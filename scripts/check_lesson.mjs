@@ -20,6 +20,10 @@ const browser = await chromium.launch();
 for (const [name, vp] of [["desktop", { width: 1280, height: 860 }], ["phone", { width: 390, height: 844 }]]) {
   const page = await browser.newPage({ viewport: vp });
   const errors = [];
+  if (process.env.LIBS) { // offline: serve gsap and lucide from a local folder with gsap/ and lucide/ (npm packs)
+    await page.route(/cdnjs.*gsap|unpkg.*lucide/, r => r.fulfill({ path: process.env.LIBS + (r.request().url().includes("gsap") ? "/gsap/dist/gsap.min.js" : "/lucide/dist/umd/lucide.min.js"), contentType: "text/javascript" }));
+    await page.route(/fonts\.googleapis|fonts\.gstatic/, r => r.abort());
+  }
   page.on("pageerror", e => errors.push(e.message));
   await page.goto(url);
   await page.waitForTimeout(800);
