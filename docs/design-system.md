@@ -43,3 +43,17 @@ Scene objects keep the same colours in light and dark mode. Only the canvas and 
 ## Colour roles in scenes
 input (text) · process · lookup · model · store · output. Use the station colour for the role, everywhere.
 Data series (table columns, chart lines) use `series` tokens in order.
+
+## Architecture scene vocabulary (system-design lessons)
+| Element | Look |
+|---|---|
+| Service | Hexagonal block, icon + name, colour by role |
+| Data store | Cylinder with a name pill (`message store`, `key-value`) |
+| Client | Isometric tile with a device or person icon |
+| Boundary | Dashed outline on the floor |
+| Flow | Packet moving along a line; colour = flow type, legend bottom-left |
+| Failure | Red X on the node, metric chip updates |
+| Callout | Pill attached to an object with one fact |
+| Rule card | Small card beside the scene (decision, state list, API contract) |
+| Metric chips | Row above the scene, values change as the design changes |
+See `docs/reference-analysis.md` and `.claude/skills/system-design-lesson/SKILL.md`.

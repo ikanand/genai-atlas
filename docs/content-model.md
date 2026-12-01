@@ -1,12 +1,24 @@
 # Content model
 
+## Hierarchy
+**Track → Part → Chapter → Lesson → steps.**
+- **Track**: a subject (`genai` now; later `ml`, `data-eng`). One `curriculum.json` per track.
+- **Part**: a few big groups (about 5–8) so the table of contents stays short.
+- **Chapter**: about 3–15 lessons on one theme (JSON key `chapters`; the old name was `modules`).
+- **Lesson**: one topic, one animated lesson (a topic array in `topics`).
+- **Steps**: a lesson's sub-topics; they are steps inside the lesson page, not another level of navigation.
+
+Example for a future ML track: Part *Supervised learning* → Chapter *Regression* → Lessons *Linear regression*, *Regularisation*.
+
 ## data/curriculum.json
 ```jsonc
 {
-  "version": 2,
+  "version": 3,
+  "track": "genai",
   "levels": {"b": "Beginner", "i": "Intermediate", "a": "Advanced"},
-  "modules": [
-    {"id": "01-foundations", "name": "Foundations", "tag": "What an LLM is made of",
+  "parts": [{"id": "01-use-llms", "name": "Use LLMs", "tag": "...", "chapters": ["00-start-here", "01-llm-basics"]}],
+  "chapters": [
+    {"id": "01-llm-basics", "name": "LLM basics", "tag": "What an LLM is and what it can and can't do",
      "topics": [
        ["Embedding",                    // name, unique
         "A list of numbers ...",        // what: one plain sentence

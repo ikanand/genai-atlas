@@ -28,6 +28,7 @@ reference: designedtoscale.app) plus reference sections (trade-offs, risks, arch
 | `docs/lesson-embedding.html` | Reference lesson: concept story (problem → idea → solved). |
 | `docs/lesson-transformer.html` | Reference lesson: build a system part by part, output after each part. |
 | `docs/plan.html` | Interactive plan / outline page (reads `curriculum.json`). |
+| `docs/reference-analysis.md` | What we learned from designed-to-scale (lesson anatomy, story shape, scene vocabulary). |
 | `docs/design-options.html` | Superseded design exploration. Do not copy. |
 | `REFERENCES.md` | Curated external repos and sources. |
 | `.claude/skills/` | Reusable agent skills (plain Markdown; any agent can read them). |
@@ -40,6 +41,7 @@ reference: designedtoscale.app) plus reference sections (trade-offs, risks, arch
 | Explain any concept simply, write narration | `.claude/skills/explain-concept/SKILL.md` |
 | Add or change a topic in the curriculum | `.claude/skills/add-topic/SKILL.md` |
 | Build an animated lesson page | `.claude/skills/build-lesson/SKILL.md` |
+| Architecture / system-design lesson (with cloud variants) | `.claude/skills/system-design-lesson/SKILL.md` |
 
 ## 4. Commands
 ```bash
@@ -49,8 +51,8 @@ python3 -m http.server -d docs 8000        # view prototypes at http://localhost
 ```
 
 ## 5. Rules
-1. **Curriculum changes go in `data/curriculum.json` only**, then run the generator. Keep module ids `NN-slug`.
-2. **Teaching order matters**: modules and topics are listed in the order a learner meets them; never depend on a later topic.
+1. **Curriculum changes go in `data/curriculum.json` only**, then run the generator. Hierarchy: Track → Part → Chapter → Lesson → steps (see `docs/content-model.md`). Keep chapter ids `NN-slug`.
+2. **Teaching order matters**: chapters and lessons are listed in the order a learner meets them; never depend on a later topic.
 3. **Every topic has a level** (`b`, `i`, `a`) and 3 to 6 sub-topics.
 4. **Lessons follow the explain-concept skill**: one running example, each step answers the question the last step raised, no unexplained words, honest numbers.
 5. **Design**: use tokens from `design/` (warm paper theme, not bright white); IBM Plex Mono for headings and labels, IBM Plex Sans for explanations; Lucide icons only; GSAP for lesson animation. No other UI or animation libraries. Never crop content with camera zooms on desktop.

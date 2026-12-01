@@ -1,10 +1,14 @@
 # GenAI Curriculum (generated from data/curriculum.json, do not edit by hand)
 
-22 modules · 218 topics · 791 sub-topics · 40 key papers. Levels: 🟢 Beginner · 🟡 Intermediate · 🔴 Advanced. ⚠️ = verify sources before writing.
+7 parts · 22 chapters · 218 lessons · 791 sub-topics · 40 key papers. Levels: 🟢 Beginner · 🟡 Intermediate · 🔴 Advanced. ⚠️ = verify sources before writing.
+
+Hierarchy: **Part → Chapter → Lesson** (a lesson is one topic; its sub-topics are the steps inside it).
+
+# Part 1. Use LLMs: Learn what an LLM is, call it well, and steer it
 
 ## 00. Start here: How to learn and how to answer
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **The architect answer pattern** | Answer every question as What, How, With what, Why, Risks and operations; the How is what shows real understanding. | · What: one line<br>· How: the mechanism<br>· With what: services and tools<br>· Why: trade-offs and the option not chosen<br>· Risks and operations | 🟢 Beginner |
 | **AI jargon map** | Prompt, context and harness engineering, agentic vs agent, RAG vs search: what each term covers and where they overlap. | · Prompt vs context vs harness engineering<br>· Agent vs agentic workflow<br>· RAG vs search vs memory<br>· Model vs system vs product | 🟢 Beginner |
@@ -12,7 +16,7 @@
 
 ## 01. LLM basics: What an LLM is and what it can and can't do
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **What an LLM is** | A model trained on huge amounts of text to predict the next token: you give it text, it writes text back. | · Text in, text out<br>· Trained on a snapshot of text<br>· Base models vs chat models<br>· What it can and can't do | 🟢 Beginner |
 | **How an LLM generates text** | It predicts a probability for every possible next token, picks one, appends it and repeats. | · Next-token prediction<br>· Probabilities over the vocabulary<br>· One token at a time<br>· When it stops | 🟢 Beginner |
@@ -28,7 +32,7 @@
 
 ## 02. Calling an LLM: The API: what you send, what you get back
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **OpenAI-compatible APIs** | A common request and response format for chat models, offered by many providers and local servers. | · Chat Completions and Responses APIs<br>· Base URL and model name<br>· Same code, different providers<br>· Local servers (Ollama, vLLM) | 🟢 Beginner |
 | **Endpoint, keys and authentication** | Where you send requests and how you prove who you are. | · Base URL<br>· API key in a header<br>· Keep keys on the server<br>· Cloud identities instead of keys | 🟢 Beginner |
@@ -42,7 +46,7 @@
 
 ## 03. Inputs that shape the output: How messages and settings change what the model writes
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **How inputs shape the output** | Instructions, examples, conversation history and settings together decide what the model writes. | · Instructions<br>· Examples<br>· Conversation history<br>· Settings like temperature | 🟢 Beginner |
 | **Temperature** | Scales randomness when picking the next token: near 0 is consistent, near 1 is varied. | · What it does to probabilities<br>· Near 0 vs near 1<br>· Not fully deterministic at 0 | 🟢 Beginner |
@@ -57,7 +61,7 @@
 
 ## 04. Prompt engineering: Steering the model with input
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **System prompt** | Top-level instructions that set the role, rules and output format. | · Role<br>· Rules<br>· Output format<br>· Order and placement | 🟢 Beginner |
 | **Few-shot examples** | Worked examples in the prompt that show what good output looks like. | · Choosing examples<br>· How many<br>· Format consistency | 🟢 Beginner |
@@ -71,7 +75,7 @@
 
 ## 05. Model selection: Picking the right model for the job
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **Model choice criteria** | Quality on your own test set, cost per token, latency, context window, modalities, region. | · Quality on your test set<br>· Cost per token<br>· Latency<br>· Context window and modalities<br>· Region and compliance | 🟢 Beginner |
 | **Open vs closed weights** | Self-host and customise an open model, or call a managed closed model; what you gain and give up. | · Self-hosting<br>· Managed APIs<br>· Licences<br>· Customisation | 🟢 Beginner |
@@ -79,9 +83,11 @@
 | **Small vs large routing** | Send easy requests to a small cheap model and hard ones to a large one. | · Classifying difficulty<br>· Cascades<br>· Cost savings | 🟡 Intermediate |
 | **Prompt, RAG or fine-tune?** | Decision guide: prompt first, RAG for knowledge, fine-tune for behaviour, format or cost. | · Decision tree<br>· Combining them<br>· Cost and effort | 🟡 Intermediate |
 
+# Part 2. Build with LLMs: Agents, tools and MCP
+
 ## 06. Agents: LLMs that take actions
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **What an agent is** | An LLM, instructions and tools running in a loop until the task is done or a limit is hit. | · LLM + instructions + tools<br>· The loop<br>· Stop conditions<br>· Agent vs chatbot vs RAG | 🟢 Beginner |
 | **How tool calling works** | Tool definitions go in, the model returns a structured call, your code runs it, the result goes back. The model never runs tools itself. | · Tool definitions (name, description, schema)<br>· Model returns a call<br>· App runs the tool<br>· Result goes back<br>· Parallel calls | 🟢 Beginner |
@@ -99,7 +105,7 @@
 
 ## 07. Model Context Protocol (MCP): One standard to connect AI apps to tools and data
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **What MCP is and why** | An open standard so one tool server works with many AI apps, instead of custom code per pair. | · The N×M integration problem<br>· One server, many clients<br>· Open specification | 🟢 Beginner |
 | **Host, client and server** | The AI app is the host; it runs one client per connection; each server offers capabilities. | · Host<br>· Client<br>· Server<br>· One client per server connection | 🟢 Beginner |
@@ -119,9 +125,11 @@
 | **MCP registries and catalogs** | A central list of approved MCP servers with owners, versions and status, so teams reuse instead of rebuild. | · What to register<br>· Owners and approval<br>· Versioning<br>· Discovery for teams | 🟡 Intermediate |
 | **Gateway limits and trade-offs** | What gateways may not cover yet (for example only tools, not resources or prompts), extra latency, and session handling. | · Feature coverage (tools vs resources and prompts)<br>· Added latency<br>· Session handling<br>· Vendor lock-in | 🔴 Advanced |
 
+# Part 3. How LLMs work: Tokens, vectors, embeddings and the transformer
+
 ## 08. Under the hood: Tokens, vectors, embeddings and transformers
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **Tokenizer (BPE)** | The algorithm that splits text into tokens by merging frequent character pairs; why 'unbelievable' may be 3 tokens. | · Byte-pair encoding step by step<br>· Vocabulary size<br>· Token IDs<br>· Special tokens<br>· Why numbers and code split oddly | 🟡 Intermediate |
 | **Vector** | An ordered list of numbers; it places something as a point in a space with many dimensions. | · A list of numbers<br>· Dimensions<br>· Length (magnitude)<br>· Direction | 🟢 Beginner |
@@ -134,9 +142,11 @@
 | **Mixture of experts** | Each token is sent to a few expert sub-networks, so the model is big but each step is cheap. | · Router<br>· Experts<br>· Active vs total parameters<br>· Trade-offs | 🔴 Advanced |
 | **Scaling laws** | Measured rules for how quality improves with more parameters, data and compute. | · Parameters, data, compute<br>· Kaplan vs Chinchilla<br>· What it means for model choice | 🟡 Intermediate |
 
+# Part 4. Knowledge and retrieval: Vector search, RAG, context and memory
+
 ## 09. Vector databases and search: How retrieval actually works
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **What a vector database is** | A store that keeps vectors with their text and metadata and finds the nearest ones fast. | · Vectors + text + metadata<br>· Collections and indexes<br>· CRUD and upserts<br>· Vector DB vs search engine vs library | 🟢 Beginner |
 | **Exact (flat) vs approximate search** | Compare against every vector (exact, slow at scale) or use an index that is fast and nearly exact. | · Brute force<br>· Recall vs speed<br>· When exact is fine | 🟡 Intermediate |
@@ -154,7 +164,7 @@
 
 ## 10. Retrieval (RAG): Giving models your knowledge
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **RAG end to end** | Ingest, extract, clean, chunk, embed, index; then retrieve, ground the prompt, answer with citations. | · Ingestion pipeline<br>· Query pipeline<br>· Grounding the prompt<br>· Citations | 🟢 Beginner |
 | **Ingestion and connectors** | Getting data from source systems: drivers, pipelines, batch vs change-driven updates. | · Source systems<br>· Batch vs event-driven<br>· Change detection<br>· Pipelines and orchestration | 🟡 Intermediate |
@@ -172,7 +182,7 @@
 
 ## 11. Context engineering and memory: What goes into the window, and when
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **Prompt vs context vs harness engineering** | Wording the request, choosing what information the model sees, and building the runtime around it. | · Prompt: the wording<br>· Context: what the model sees<br>· Harness: the runtime around it | 🟢 Beginner |
 | **Context management** | Deciding what enters the context window at each step and what stays out. | · Context budget<br>· What goes in<br>· Ordering | 🟡 Intermediate |
@@ -186,9 +196,11 @@
 | **Just-in-time retrieval** | Fetch data at the moment it is needed instead of loading everything up front. | · Fetch on demand<br>· Tools for lookup<br>· vs preloading | 🟡 Intermediate |
 | **Structured note-taking** | The agent writes notes and to-do lists to files to keep state over long tasks. | · To-do files<br>· Progress notes<br>· Resuming work | 🟡 Intermediate |
 
+# Part 5. Ship it: Evaluate, deploy, build the front end, operate
+
 ## 12. Evaluation: Knowing whether it works
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **Why evaluate** | LLM output varies; you need numbers to compare prompts, models and releases. | · Non-deterministic output<br>· Comparing versions<br>· Release gates | 🟢 Beginner |
 | **Golden datasets** | A curated set of questions with expected answers for your own use case. | · Collecting questions<br>· Expected answers<br>· Coverage<br>· Keeping it fresh | 🟢 Beginner |
@@ -203,7 +215,7 @@
 
 ## 13. LLM integration and deployment: Calling models reliably in production
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **Prompt cache vs semantic cache** | Reuse a processed prompt prefix, or reuse a whole answer for a similar question. | · Prefix caching<br>· Answer caching<br>· Similarity threshold<br>· Invalidation | 🟡 Intermediate |
 | **AI gateway** | A proxy in front of models for keys, token limits per team, load balancing, caching and logging. | · Keys and identity<br>· Token limits per team<br>· Load balancing<br>· Caching<br>· Logging | 🟡 Intermediate |
@@ -215,7 +227,7 @@
 
 ## 14. AI front ends: Good UX for AI features
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **Streaming UI** | Show partial output, loading states and a cancel button. | · Partial rendering<br>· Loading states<br>· Cancel button | 🟢 Beginner |
 | **Showing sources and uncertainty** | Citations, confidence and 'why this result' so users can trust and check. | · Citations<br>· Confidence<br>· 'Why this result' | 🟢 Beginner |
@@ -225,7 +237,7 @@
 
 ## 15. LLMOps: Operating AI systems
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **Observability** | Log inputs, outputs, latency, errors and token usage for every call. | · What to log<br>· Latency and errors<br>· Token usage<br>· Privacy in logs | 🟢 Beginner |
 | **Tracing** | Follow one request across chained calls and tools as spans (OpenTelemetry). | · Spans and traces<br>· Nested calls and tools<br>· Trace IDs end to end | 🟡 Intermediate |
@@ -241,9 +253,11 @@
 | **Model registry** | A catalog of model versions with owners, metadata and approval status. | · Versions<br>· Metadata<br>· Approval stages | 🟡 Intermediate |
 | **Continual learning** | Updating models over time without forgetting what they knew. | · Updating over time<br>· Forgetting<br>· When to retrain | 🔴 Advanced |
 
+# Part 6. Safe and responsible AI: Security, governance and responsible AI
+
 ## 16. Safety and security: Protecting AI systems from misuse and attack
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **Guardrails** | Input and output checks that enforce policy: topic, format, toxicity, groundedness. | · Input checks<br>· Output checks<br>· Topic and format rules<br>· Groundedness checks | 🟢 Beginner |
 | **Prompt injection: direct and indirect** | Attacks typed by the user, or hidden in documents and tool results the model reads. | · Direct injection<br>· Indirect via documents and tools<br>· Defences<br>· Prompt shields | 🟡 Intermediate |
@@ -257,7 +271,7 @@
 
 ## 17. Governance and Responsible AI: Rules, accountability and trust
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **What AI governance is** | The policies, roles and processes that decide which AI is built, how it is checked, and who is accountable. | · Policies<br>· Roles and responsibilities<br>· Processes and approvals<br>· Governance vs compliance | 🟢 Beginner |
 | **Responsible AI principles** | Fairness, reliability and safety, privacy and security, inclusiveness, transparency, accountability, and how to achieve each. | · Fairness<br>· Reliability and safety<br>· Privacy and security<br>· Inclusiveness<br>· Transparency<br>· Accountability | 🟢 Beginner |
@@ -272,9 +286,11 @@
 | **Regulations and standards** | EU AI Act risk tiers, GDPR, NIST AI RMF and ISO/IEC 42001, in plain terms. | · EU AI Act risk tiers<br>· GDPR<br>· NIST AI RMF<br>· ISO/IEC 42001 | 🟡 Intermediate |
 | **Responsible AI in practice** | Review boards, release checklists, impact assessments and incident response for AI. | · Review boards<br>· Release checklists<br>· Impact assessments<br>· Incident response | 🟡 Intermediate |
 
+# Part 7. Go deeper: Fine-tuning, inference, knowledge engineering, frontier
+
 ## 18. Fine-tuning: Changing the weights
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **When to fine-tune** | For consistent format, style, a narrow task or lower cost; not for adding fresh knowledge. | · Format and style<br>· Narrow tasks<br>· Cost and latency<br>· Not for fresh knowledge | 🟡 Intermediate |
 | **Training data preparation** | Collect, clean, format and split examples; quality beats quantity. | · Collecting examples<br>· Cleaning<br>· Formatting<br>· Train/validation split | 🟡 Intermediate |
@@ -289,7 +305,7 @@
 
 ## 19. Inference optimization: Faster and cheaper serving
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **Quantization** | Store weights in fewer bits (8, 4) to save memory and speed up serving. | · Bits and precision<br>· INT8, INT4, FP8<br>· Quality loss<br>· Formats (GGUF, AWQ, GPTQ) | 🟡 Intermediate |
 | **KV cache** | Keep past attention keys and values so each new token doesn't recompute them. | · What is cached<br>· Memory size<br>· Cache reuse across requests | 🟡 Intermediate |
@@ -302,7 +318,7 @@
 
 ## 20. Knowledge engineering: Turning information into context agents can use
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **RAG vs compiled knowledge** | RAG re-finds facts on every question; a compiled knowledge base is written once, kept up to date, and builds on itself. | · Re-finding vs maintaining<br>· When each fits | 🟢 Beginner |
 | **The LLM Wiki pattern** | Raw sources, an LLM-maintained wiki of linked markdown pages, and a schema file; operations ingest, query and lint (Karpathy, 2026). | · Raw sources<br>· Wiki pages<br>· Schema file<br>· Ingest, query, lint<br>· index.md and log.md | 🟢 Beginner |
@@ -319,7 +335,7 @@
 
 ## 21. Frontier: Emerging ideas, re-checked every quarter
 
-| Topic | What it is | Sub-topics | Level |
+| Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
 | **Decision models (Jev)** ⚠️ | Non-text models that output typed decisions with probabilities; related to JEPA world-model research. | · Typed decisions<br>· Probabilities<br>· JEPA world models | 🔴 Advanced |
 | **Harness engineering** | Designing the runtime around a model: tools, loop, context, permissions. | · Tools<br>· Loop<br>· Context<br>· Permissions | 🔴 Advanced |
@@ -332,7 +348,7 @@
 
 ## Key papers
 
-| Year | Paper | arXiv | Module | Level |
+| Year | Paper | arXiv | Chapter | Level |
 |---|---|---|---|---|
 | 2013 | Efficient Estimation of Word Representations in Vector Space (word2vec) | [1301.3781](https://arxiv.org/abs/1301.3781) | 08-under-the-hood | 🟢 Beginner |
 | 2015 | Neural Machine Translation of Rare Words with Subword Units (BPE) | [1508.07909](https://arxiv.org/abs/1508.07909) | 08-under-the-hood | 🟡 Intermediate |
@@ -394,7 +410,7 @@
 
 ## Radar (dated posts on named tools and ideas)
 
-| When | Item | What | Concept module |
+| When | Item | What | Chapter |
 |---|---|---|---|
 | 2026-04 | [LLM Wiki (Karpathy)](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) | Pattern: LLM maintains an interlinked markdown wiki from raw sources. | 20-knowledge-engineering |
 | 2026-06 | [Open Knowledge Format v0.1](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) | Google Cloud spec formalising the LLM Wiki as portable markdown bundles. | 20-knowledge-engineering |
@@ -416,5 +432,20 @@
 
 ### New tracks (layer 3)
 - Data Engineering
-- Machine Learning and MLOps
-- Cloud implementation guides: Azure, AWS, Databricks
+- Machine Learning: Linear algebra, Supervised learning (a chapter per model family), Unsupervised learning
+- MLOps
+- Cloud implementation guides: Azure, AWS, GCP, Databricks
+
+### System design lessons (layer 2)
+- Design a RAG system
+- Design an agent platform
+- Design an AI gateway with token limits
+- Design an MCP gateway
+- Design a support chatbot with guardrails
+- Design an LLMOps pipeline (eval gate, rollout, tracing)
+- Each lesson is vendor-neutral first, then has Azure, AWS and GCP variants that swap each box for the cloud's service
+
+### Book explainers (future feature)
+- One page per book: what each chapter covers, the 3 to 5 main points to capture, and links to our lessons
+- Start with MLOps, machine learning and linear algebra books
+- Own-words summaries only; short quotes with attribution; no copied text

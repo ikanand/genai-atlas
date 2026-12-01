@@ -90,6 +90,15 @@ On top of that:
 3. **Phase 1:** a Markdown copy of every page at `<url>.md`, announced with `<link rel="alternate" type="text/markdown">` (llms.txt v2).
 4. **Later:** read-only MCP server with `list_modules`, `search_topics`, `get_topic`, `get_papers`, built from the same `curriculum.json` and MDX files.
 
+## 3c. Hierarchy
+**Track → Part → Chapter → Lesson → steps.** The 22 former "modules" are now *chapters*, grouped into 7 *parts* (Use LLMs, Build with LLMs, How LLMs work, Knowledge and retrieval, Ship it, Safe and responsible AI, Go deeper). Sub-topics are the steps inside a lesson, not another navigation level. New subjects (Machine Learning, Data Engineering) are new tracks with the same shape.
+
+## 3d. Future features (noted, not started)
+- **System design lessons** with Azure, AWS and GCP variants (`.claude/skills/system-design-lesson/SKILL.md`).
+- **Book explainers**: for books such as MLOps and machine learning titles, a page per book with what each chapter covers and the main points to capture, linked to our lessons. Own-words summaries only.
+- Voice narration for lessons.
+- MCP server and `llms.txt` for agents.
+
 ## 4. Visual style
 
 Goal: diagrams that explain the mechanism, in the style of designed-to-scale.vercel.app (could not be opened from the build environment; screenshots needed to match it closely).

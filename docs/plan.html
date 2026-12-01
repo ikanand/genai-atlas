@@ -85,6 +85,7 @@ td.y{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
 ul.l{margin:0;padding-left:18px;font-size:15px}
 ul.l li{margin-bottom:5px}
 a{color:var(--mag)}
+.part{margin:18px 0 6px;padding:8px 12px;border-left:5px solid var(--brown);background:var(--sea);border-radius:0 8px 8px 0;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.part b{font-size:16px}.part small{color:var(--mute);font-size:13px}
 .subs{margin:4px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}
 .om{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
 .om summary{display:flex;gap:10px;align-items:center;padding:10px 12px;cursor:pointer;flex-wrap:wrap}
@@ -103,13 +104,13 @@ a{color:var(--mag)}
 <section class="band"><div class="wrap">
 <div class="top">
 <div>
-<h1>GenAI Atlas: content plan v4</h1>
+<h1>GenAI Atlas: content plan v5</h1>
 <p>Concepts first, vendor-neutral, every topic tagged by level. Each page explains the How, not just the What, so readers can answer like an architect. The content repo itself follows the LLM Wiki pattern and the Open Knowledge Format, so agents can read it directly.</p>
 </div>
 <div class="figs" id="figs"></div>
 </div>
 <div class="layers">
-<div class="ly"><em>Now</em><b>1. Concepts</b><span>The modules and topics below. What it is and how it works.</span></div>
+<div class="ly"><em>Now</em><b>1. Concepts</b><span>The parts, chapters and lessons below. What it is and how it works.</span></div>
 <div class="ly off"><em>Next</em><b>2. In practice</b><span>OpenAI, Anthropic, Microsoft Foundry, AWS, Google, Databricks; frameworks; vector store products; provider comparisons such as fine-tuning.</span></div>
 <div class="ly off"><em>Later</em><b>3. New tracks</b><span>Data Engineering, ML and MLOps, cloud implementation guides.</span></div>
 </div>
@@ -121,7 +122,7 @@ a{color:var(--mag)}
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>Full outline: modules, topics and sub-topics</h2>
+<h2>Full outline: parts, chapters, lessons and steps</h2>
 <p>This is the list to approve. The level filter and search above apply here too. Chapters are then built one at a time in this order.</p>
 <div id="outline"></div>
 </div></section>
@@ -136,7 +137,7 @@ a{color:var(--mag)}
 <div>
 <h2>Key papers library</h2>
 <p class="note">Linked from the topics they explain. arXiv IDs will be checked by the link checker in CI.</p>
-<div class="scroll"><table><thead><tr><th>Year</th><th>Paper</th><th>Module</th></tr></thead><tbody id="papers"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Year</th><th>Paper</th><th>Chapter</th></tr></thead><tbody id="papers"></tbody></table></div>
 </div>
 <div>
 <h2>Practice: worked scenarios</h2>
@@ -151,7 +152,7 @@ a{color:var(--mag)}
 </div></section>
 
 <section class="band sea"><div class="wrap">
-<h2>Build roadmap: written by level, not by module</h2>
+<h2>Build roadmap: written by level, not by chapter</h2>
 <p>Writing all beginner pages first gives readers a complete beginner path early.</p>
 <div class="road" id="road"></div>
 <p class="note" style="margin-top:18px">Stack: Next.js + MDX (Fumadocs), React diagrams and demos, Vercel. Source of truth: data/curriculum.json. License: MIT code, CC BY 4.0 content.</p>
@@ -170,25 +171,25 @@ document.getElementById("tpl").innerHTML=T.map((t,i)=>`<div class="st${t[2]?" co
 $("road").innerHTML=R.map((r,i)=>`<div class="ph${r[2]?" done":""}"><span>Phase ${i}${r[2]?" · done":""}</span><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join("");
 let D,lv="all",q="",sel=null;
 function render(){
-const M=D.modules;let shown=0;
+const M=D.chapters;let shown=0;const first={};D.parts.forEach((p,i)=>first[p.chapters[0]]={p,i});const PH=id=>first[id]?`<div class="part"><b>Part ${first[id].i+1} · ${esc(first[id].p.name)}</b><small>${esc(first[id].p.tag)}</small></div>`:"";
 $("mods").innerHTML=M.map((m,mi)=>{const ts=m.topics.map((t,ti)=>[t,ti]).filter(([t])=>(lv==="all"||t[2]===lv)&&(!q||(t[0]+" "+t[1]).toLowerCase().includes(q)));shown+=ts.length;
-return `<div class="mod${NEW.has(m.id)?" new":""}"><div class="mh"><span class="num">${mi}</span><div><b>${esc(m.name)}</b><small>${esc(m.tag)}</small>${NEW.has(m.id)?'<span class="nw">New in v2</span>':""}</div></div>${ts.length?`<div class="chips">${ts.map(([t,ti])=>`<button class="chip${sel&&sel[0]===mi&&sel[1]===ti?" sel":""}" data-k="${mi}-${ti}"><i class="dot" style="background:${LV[t[2]][1]}"></i>${esc(t[0])}${t[3]?'<em class="w" title="Verify sources">!</em>':""}</button>`).join("")}</div>`:'<div class="empty">No topics at this level</div>'}</div>`}).join("");
+return PH(m.id)+`<div class="mod${NEW.has(m.id)?" new":""}"><div class="mh"><span class="num">${mi}</span><div><b>${esc(m.name)}</b><small>${esc(m.tag)}</small>${NEW.has(m.id)?'<span class="nw">New in v2</span>':""}</div></div>${ts.length?`<div class="chips">${ts.map(([t,ti])=>`<button class="chip${sel&&sel[0]===mi&&sel[1]===ti?" sel":""}" data-k="${mi}-${ti}"><i class="dot" style="background:${LV[t[2]][1]}"></i>${esc(t[0])}${t[3]?'<em class="w" title="Verify sources">!</em>':""}</button>`).join("")}</div>`:'<div class="empty">No topics at this level</div>'}</div>`}).join("");
 $("cnt").textContent=shown+" topics shown";
-$("outline").innerHTML=M.map((m,mi)=>{const ts=m.topics.filter(t=>(lv==="all"||t[2]===lv)&&(!q||(t[0]+" "+t[1]+" "+(t[4]||[]).join(" ")).toLowerCase().includes(q)));if(!ts.length)return "";return `<details class="om"${mi<2?" open":""}><summary><span class="num">${mi}</span><b>${esc(m.name)}</b><small>${ts.length} topics · ${ts.reduce((s,t)=>s+(t[4]||[]).length,0)} sub-topics</small></summary><div class="scroll"><table class="stack"><thead><tr><th>Topic</th><th>Level</th><th>Sub-topics</th></tr></thead><tbody>${ts.map(t=>`<tr><td data-l="Topic"><b>${esc(t[0])}</b>${t[3]?' <em class="w">!</em>':""}<div class="od">${esc(t[1])}</div></td><td data-l="Level"><span class="lvl" style="background:${LV[t[2]][1]}">${LV[t[2]][0]}</span></td><td data-l="Sub-topics">${(t[4]||[]).map(s=>`<span class="sub">${esc(s)}</span>`).join("")}</td></tr>`).join("")}</tbody></table></div></details>`}).join("");
+$("outline").innerHTML=M.map((m,mi)=>{const ts=m.topics.filter(t=>(lv==="all"||t[2]===lv)&&(!q||(t[0]+" "+t[1]+" "+(t[4]||[]).join(" ")).toLowerCase().includes(q)));if(!ts.length)return "";return PH(m.id)+`<details class="om"${mi<2?" open":""}><summary><span class="num">${mi}</span><b>${esc(m.name)}</b><small>${ts.length} topics · ${ts.reduce((s,t)=>s+(t[4]||[]).length,0)} sub-topics</small></summary><div class="scroll"><table class="stack"><thead><tr><th>Topic</th><th>Level</th><th>Sub-topics</th></tr></thead><tbody>${ts.map(t=>`<tr><td data-l="Topic"><b>${esc(t[0])}</b>${t[3]?' <em class="w">!</em>':""}<div class="od">${esc(t[1])}</div></td><td data-l="Level"><span class="lvl" style="background:${LV[t[2]][1]}">${LV[t[2]][0]}</span></td><td data-l="Sub-topics">${(t[4]||[]).map(s=>`<span class="sub">${esc(s)}</span>`).join("")}</td></tr>`).join("")}</tbody></table></div></details>`}).join("");
 }
 function show(){
-if(!sel)return;const m=D.modules[sel[0]],t=m.topics[sel[1]];
+if(!sel)return;const m=D.chapters[sel[0]],t=m.topics[sel[1]],pi=D.parts.findIndex(p=>p.chapters.includes(m.id));
 const ps=D.papers.filter(p=>p[3]===m.id);
-$("panel").innerHTML=`<div class="crumb">${sel[0]}. ${esc(m.name)} › topic ${sel[1]+1} of ${m.topics.length}</div><h3>${esc(t[0])}</h3><span class="lvl" style="background:${LV[t[2]][1]}">${LV[t[2]][0]}</span><p>${esc(t[1])}</p><div class="url">/genai/${esc(m.id)}/${slug(t[0])}</div>${t[3]?'<div class="warn">Few reliable sources found yet. Verify before writing.</div>':""}${t[4]&&t[4].length?`<div class="pp"><b>Sub-topics</b><ul class="subs">${t[4].map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`:""}${ps.length?`<div class="pp"><b>Papers for this module:</b> ${ps.map(p=>esc(p[0])).join("; ")}</div>`:""}<div class="note" style="margin-top:12px">Page sections:</div><ol>${T.map(x=>`<li>${esc(x[0])}</li>`).join("")}</ol>`;
+$("panel").innerHTML=`<div class="crumb">Part ${pi+1} › ${sel[0]}. ${esc(m.name)} › lesson ${sel[1]+1} of ${m.topics.length}</div><h3>${esc(t[0])}</h3><span class="lvl" style="background:${LV[t[2]][1]}">${LV[t[2]][0]}</span><p>${esc(t[1])}</p><div class="url">/genai/${esc(m.id)}/${slug(t[0])}</div>${t[3]?'<div class="warn">Few reliable sources found yet. Verify before writing.</div>':""}${t[4]&&t[4].length?`<div class="pp"><b>Sub-topics</b><ul class="subs">${t[4].map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`:""}${ps.length?`<div class="pp"><b>Papers for this module:</b> ${ps.map(p=>esc(p[0])).join("; ")}</div>`:""}<div class="note" style="margin-top:12px">Page sections:</div><ol>${T.map(x=>`<li>${esc(x[0])}</li>`).join("")}</ol>`;
 }
 function boot(d){
-D=d;const n=d.modules.reduce((s,m)=>s+m.topics.length,0),c={b:0,i:0,a:0};d.modules.forEach(m=>m.topics.forEach(t=>c[t[2]]++));
-$("figs").innerHTML=[[d.modules.length,"modules"],[n,"topics"],[d.modules.reduce((s,m)=>s+m.topics.reduce((a,t)=>a+(t[4]||[]).length,0),0),"sub-topics"],[d.papers.length,"key papers"]].map(f=>`<div class="fg"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("");
+D=d;const n=d.chapters.reduce((s,m)=>s+m.topics.length,0),c={b:0,i:0,a:0};d.chapters.forEach(m=>m.topics.forEach(t=>c[t[2]]++));
+$("figs").innerHTML=[[d.parts.length,"parts"],[d.chapters.length,"chapters"],[n,"lessons"],[d.chapters.reduce((s,m)=>s+m.topics.reduce((a,t)=>a+(t[4]||[]).length,0),0),"sub-topics"]].map(f=>`<div class="fg"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("");
 $("ctl").innerHTML=`<span class="note">Filter by level:</span>`+[["all","All levels",n]].concat(Object.keys(LV).map(k=>[k,LV[k][0],c[k]])).map(x=>`<button data-l="${x[0]}" aria-pressed="${x[0]==="all"}">${x[0]!=="all"?`<i class="dot" style="background:${LV[x[0]][1]}"></i>`:""}${esc(x[1])} (${x[2]})</button>`).join("")+`<input id="q" type="search" placeholder="Search topics" aria-label="Search topics"><span class="note" id="cnt"></span>`;
 $("ctl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lv=b.dataset.l;$("ctl").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
 $("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
 $("mods").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;sel=c.dataset.k.split("-").map(Number);render();show();if(innerWidth<=980)$("panel").scrollIntoView({behavior:"smooth",block:"nearest"})});
-const mn=Object.fromEntries(d.modules.map((m,i)=>[m.id,i+". "+m.name]));
+const mn=Object.fromEntries(d.chapters.map((m,i)=>[m.id,i+". "+m.name]));
 $("papers").innerHTML=d.papers.slice().sort((a,b)=>a[1]-b[1]).map(p=>`<tr><td class="y">${p[1]}</td><td><i class="dot" style="background:${LV[p[4]][1]};margin-right:6px"></i>${esc(p[0])}</td><td>${esc(mn[p[3]]||p[3])}</td></tr>`).join("");
 $("scen").innerHTML=d.scenarios.map(s=>`<div>${esc(s[0])}<small>${esc(mn[s[1]]||"")}</small></div>`).join("");
 $("radar").innerHTML=(d.radar||[]).map(r=>`<div><a href="${esc(r[3])}">${esc(r[1])}</a> <small>${esc(r[0])} · ${esc(r[2])} → ${esc(mn[r[4]]||"")}</small></div>`).join("");

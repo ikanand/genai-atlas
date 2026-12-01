@@ -1,11 +1,85 @@
 {
- "version": 2,
+ "version": 3,
+ "track": "genai",
  "levels": {
   "b": "Beginner",
   "i": "Intermediate",
   "a": "Advanced"
  },
- "modules": [
+ "parts": [
+  {
+   "id": "01-use-llms",
+   "name": "Use LLMs",
+   "tag": "Learn what an LLM is, call it well, and steer it",
+   "chapters": [
+    "00-start-here",
+    "01-llm-basics",
+    "02-calling-an-llm",
+    "03-generation-parameters",
+    "04-prompt-engineering",
+    "05-model-selection"
+   ]
+  },
+  {
+   "id": "02-build-with-llms",
+   "name": "Build with LLMs",
+   "tag": "Agents, tools and MCP",
+   "chapters": [
+    "06-agents",
+    "07-mcp"
+   ]
+  },
+  {
+   "id": "03-how-llms-work",
+   "name": "How LLMs work",
+   "tag": "Tokens, vectors, embeddings and the transformer",
+   "chapters": [
+    "08-under-the-hood"
+   ]
+  },
+  {
+   "id": "04-knowledge-retrieval",
+   "name": "Knowledge and retrieval",
+   "tag": "Vector search, RAG, context and memory",
+   "chapters": [
+    "09-vector-search",
+    "10-rag",
+    "11-context-memory"
+   ]
+  },
+  {
+   "id": "05-ship-it",
+   "name": "Ship it",
+   "tag": "Evaluate, deploy, build the front end, operate",
+   "chapters": [
+    "12-evaluation",
+    "13-integration-deployment",
+    "14-ai-frontends",
+    "15-llmops"
+   ]
+  },
+  {
+   "id": "06-safe-responsible",
+   "name": "Safe and responsible AI",
+   "tag": "Security, governance and responsible AI",
+   "chapters": [
+    "16-safety-security",
+    "17-governance-responsible-ai"
+   ]
+  },
+  {
+   "id": "07-go-deeper",
+   "name": "Go deeper",
+   "tag": "Fine-tuning, inference, knowledge engineering, frontier",
+   "chapters": [
+    "18-fine-tuning",
+    "19-inference-optimization",
+    "20-knowledge-engineering",
+    "21-frontier"
+   ]
+  }
+ ],
+ "chapters": [
   {
    "id": "00-start-here",
    "name": "Start here",
@@ -3036,21 +3110,6 @@
    "20-knowledge-engineering"
   ]
  ],
- "later": {
-  "In practice (layer 2)": [
-   "Providers: OpenAI, Anthropic, Microsoft Foundry (Azure), AWS Bedrock, Google Vertex AI, Databricks",
-   "Feature comparisons: fine-tuning methods, generation parameters, tool calling, caching",
-   "Frameworks: LangChain and LangGraph, LlamaIndex, CrewAI, Microsoft Agent Framework, OpenAI Agents SDK, Claude Agent SDK",
-   "Vector store products: Azure AI Search, Cosmos DB, pgvector, Pinecone, Qdrant, Weaviate, Milvus, Elasticsearch, FAISS",
-   "Observability: MLflow, Arize Phoenix, W&B Weave, LangSmith, Langfuse, OpenTelemetry",
-   "Reference architectures: RAG on Azure, agents with MCP, AI gateway"
-  ],
-  "New tracks (layer 3)": [
-   "Data Engineering",
-   "Machine Learning and MLOps",
-   "Cloud implementation guides: Azure, AWS, Databricks"
-  ]
- },
  "radar": [
   [
    "2026-04",
@@ -3101,5 +3160,35 @@
    "https://webmachinelearning.github.io/webmcp",
    "21-frontier"
   ]
- ]
+ ],
+ "later": {
+  "In practice (layer 2)": [
+   "Providers: OpenAI, Anthropic, Microsoft Foundry (Azure), AWS Bedrock, Google Vertex AI, Databricks",
+   "Feature comparisons: fine-tuning methods, generation parameters, tool calling, caching",
+   "Frameworks: LangChain and LangGraph, LlamaIndex, CrewAI, Microsoft Agent Framework, OpenAI Agents SDK, Claude Agent SDK",
+   "Vector store products: Azure AI Search, Cosmos DB, pgvector, Pinecone, Qdrant, Weaviate, Milvus, Elasticsearch, FAISS",
+   "Observability: MLflow, Arize Phoenix, W&B Weave, LangSmith, Langfuse, OpenTelemetry",
+   "Reference architectures: RAG on Azure, agents with MCP, AI gateway"
+  ],
+  "New tracks (layer 3)": [
+   "Data Engineering",
+   "Machine Learning: Linear algebra, Supervised learning (a chapter per model family), Unsupervised learning",
+   "MLOps",
+   "Cloud implementation guides: Azure, AWS, GCP, Databricks"
+  ],
+  "System design lessons (layer 2)": [
+   "Design a RAG system",
+   "Design an agent platform",
+   "Design an AI gateway with token limits",
+   "Design an MCP gateway",
+   "Design a support chatbot with guardrails",
+   "Design an LLMOps pipeline (eval gate, rollout, tracing)",
+   "Each lesson is vendor-neutral first, then has Azure, AWS and GCP variants that swap each box for the cloud's service"
+  ],
+  "Book explainers (future feature)": [
+   "One page per book: what each chapter covers, the 3 to 5 main points to capture, and links to our lessons",
+   "Start with MLOps, machine learning and linear algebra books",
+   "Own-words summaries only; short quotes with attribution; no copied text"
+  ]
+ }
 }

@@ -4,11 +4,13 @@ Last updated: 2026-12-01
 
 ## Done
 - Plan, layers and roadmap (`PLAN.md`).
-- Curriculum v4 in learning order: 22 modules, 218 topics (`data/curriculum.json`). Basics and the API come first; agents before RAG; embeddings moved to "Under the hood".
+- Curriculum v5: 7 parts, 22 chapters, 218 lessons (`data/curriculum.json`). Basics and the API come first; agents before RAG; embeddings moved to "Under the hood".
 - Interactive plan and outline page (`docs/plan.html`).
 - Design direction, tokens, icons and motion guides (`design/`, `docs/*.md`).
 - Agent setup: `AGENTS.md`, `CLAUDE.md`, Copilot instructions, three skills.
 - **Reference lesson v4: Embedding** (`docs/lesson-embedding.html`): progressive story (problem → idea → inside the model → rows → traits → compare → sentence vector → problem solved).
+
+- Reference study of designed-to-scale lessons (`docs/reference-analysis.md`) and a `system-design-lesson` skill.
 
 ## In progress
 - Review of lesson v2 and outline by the project owner.
@@ -26,6 +28,11 @@ Last updated: 2026-12-01
 | 08 Under the hood | Embedding | v4 prototype | awaiting review |
 | 08 Under the hood | Transformer | v1 prototype (`docs/lesson-transformer.html`) | awaiting review |
 | all others | | not started | |
+
+## Future features (noted)
+- System design lessons with Azure/AWS/GCP variants.
+- Book explainers (per-chapter coverage and main points).
+- Voice narration. MCP server and `llms.txt`.
 
 ## Open questions
 - Topics marked `verify` need sources: Decision models (Jev), Contrastive LMs, Forkable agent runs.
