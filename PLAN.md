@@ -8,7 +8,7 @@ Single source of truth for topics: `data/curriculum.json` → `python3 scripts/g
 
 | Layer | What | When |
 |---|---|---|
-| **1. Concepts** | 20 modules, 197 topics, vendor-neutral. Explains What and How. | Now |
+| **1. Concepts** | 21 modules, 212 topics, 767 sub-topics, vendor-neutral. Explains What and How. | Now |
 | **2. In practice** | Provider pages (OpenAI, Anthropic, Microsoft Foundry, AWS Bedrock, Google Vertex, Databricks), framework pages, vector-store products, observability tools, feature comparisons (e.g. fine-tuning by provider), reference architectures. | After layer 1 |
 | **3. Tracks** | Data Engineering, ML and MLOps, cloud implementation guides (Azure, AWS, Databricks). | Later |
 

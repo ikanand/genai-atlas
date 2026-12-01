@@ -8,13 +8,15 @@ L = {"b": "🟢 Beginner", "i": "🟡 Intermediate", "a": "🔴 Advanced"}
 
 out = ["# GenAI Curriculum (generated from data/curriculum.json, do not edit by hand)", ""]
 n = sum(len(m["topics"]) for m in d["modules"])
-out += [f"{len(d['modules'])} modules · {n} topics · {len(d['papers'])} key papers. "
+ns = sum(len(t[4]) for m in d["modules"] for t in m["topics"] if len(t) > 4)
+out += [f"{len(d['modules'])} modules · {n} topics · {ns} sub-topics · {len(d['papers'])} key papers. "
         "Levels: 🟢 Beginner · 🟡 Intermediate · 🔴 Advanced. ⚠️ = verify sources before writing.", ""]
 for m in d["modules"]:
-    out += [f"## {m['id'][:2]}. {m['name']}: {m['tag']}", "", "| Topic | What it is | Level |", "|---|---|---|"]
+    out += [f"## {m['id'][:2]}. {m['name']}: {m['tag']}", "", "| Topic | What it is | Sub-topics | Level |", "|---|---|---|---|"]
     for t in m["topics"]:
-        flag = " ⚠️" if len(t) > 3 else ""
-        out.append(f"| {t[0]}{flag} | {t[1]} | {L[t[2]]} |")
+        flag = " ⚠️" if len(t) > 3 and t[3] else ""
+        subs = "<br>".join(f"· {x}" for x in (t[4] if len(t) > 4 else []))
+        out.append(f"| **{t[0]}**{flag} | {t[1]} | {subs} | {L[t[2]]} |")
     out.append("")
 out += ["## Key papers", "", "| Year | Paper | arXiv | Module | Level |", "|---|---|---|---|---|"]
 for p in sorted(d["papers"], key=lambda p: p[1]):
