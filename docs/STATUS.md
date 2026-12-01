@@ -24,6 +24,7 @@ Last updated: 2026-12-01
 | Module | Topic | Lesson | Notes |
 |---|---|---|---|
 | 08 Under the hood | Embedding | v4 prototype | awaiting review |
+| 08 Under the hood | Transformer | v1 prototype (`docs/lesson-transformer.html`) | awaiting review |
 | all others | | not started | |
 
 ## Open questions

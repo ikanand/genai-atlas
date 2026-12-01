@@ -32,3 +32,7 @@ All repos below confirmed to exist on GitHub (2026-11-30). Use for linking ("Go 
 - Recursive LMs: [arXiv 2512.24601](https://arxiv.org/abs/2512.24601)
 - WebMCP: [W3C WebML CG draft](https://webmachinelearning.github.io/webmcp)
 - Foundational papers (add per page): *Attention Is All You Need*, Chinchilla scaling, LoRA, DPO, FlashAttention, PagedAttention/vLLM, ReAct, RAG (Lewis et al.).
+
+## Teaching-style references
+- [3Blue1Brown](https://www.3blue1brown.com): visual, intuition-first explanations (e.g. [Attention](https://www.3blue1brown.com/lessons/attention)).
+- [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) by Jay Alammar: black box first, then each part, with one example sentence.

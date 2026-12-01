@@ -25,7 +25,8 @@ reference: designedtoscale.app) plus reference sections (trade-offs, risks, arch
 | `docs/motion.md` | Animation library, motion vocabulary and when to use which motion. |
 | `docs/content-model.md` | Schema of `curriculum.json` and topic files. |
 | `design/tokens.json`, `design/tokens.css` | Design tokens (light and dark). |
-| `docs/lesson-embedding.html` | **Reference lesson.** Copy its structure for new lessons. |
+| `docs/lesson-embedding.html` | Reference lesson: concept story (problem → idea → solved). |
+| `docs/lesson-transformer.html` | Reference lesson: build a system part by part, output after each part. |
 | `docs/plan.html` | Interactive plan / outline page (reads `curriculum.json`). |
 | `docs/design-options.html` | Superseded design exploration. Do not copy. |
 | `REFERENCES.md` | Curated external repos and sources. |

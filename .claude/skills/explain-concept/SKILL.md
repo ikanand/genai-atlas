@@ -29,6 +29,18 @@ the moment a step raises a question the lesson does not answer.
 - **Max 3 short sentences per step** in the narration, plus one optional "Key idea" line.
 - End with a recap that replays the whole journey in one view.
 
+## 2b. Teaching patterns to copy
+Study these before writing a lesson: 3Blue1Brown (https://www.3blue1brown.com, e.g. the attention lesson) and
+Jay Alammar's Illustrated Transformer (https://jalammar.github.io/illustrated-transformer/).
+- **Black box first, then open it.** Show what goes in and what comes out; then reveal the parts one by one.
+- **Build the system piece by piece.** Add one component per step and **show its output on the running example** (shape and values). Say what the component adds that was missing before.
+- **One concrete example all the way through** (Alammar: "The animal didn't cross the street because it was too tired"; 3Blue1Brown: "a fluffy blue creature"). Pick our own, everyday sentence.
+- **Give components a human question.** A query is a question a word asks ("who am I about?"); a key is what a word offers.
+- **Keep shapes visible.** "8 tokens × 4 numbers in, same shape out" is how learners keep track.
+- **Intuition before formula.** Show the weighted mix as weights and bars first; a formula line only after.
+- **Say what is simplified** (e.g. "real models mix a separate value vector").
+Reference implementation of this pattern: `docs/lesson-transformer.html`.
+
 ## 3. Visual rules (match designedtoscale.app quality)
 - **One persistent scene** for the lesson, always fully visible on desktop. Steps light up the active station and dim the rest. Use the fewest stations that tell the story (Embedding uses 4).
 - **Prefer one structure over two** when the learner can hold it as one idea (e.g. one embedding table row = ID + token + vector).
