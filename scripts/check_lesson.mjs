@@ -8,6 +8,7 @@ import { extname, join, resolve, dirname, basename } from "node:path";
 
 const file = resolve(process.argv[2] || "docs/lesson-embedding.html");
 const wait = Number(process.argv[3] || 9) * 1000;
+const FAST = process.env.FAST === "1"; // jump each step to its end state (fast, for layout checks)
 const root = dirname(file);
 const types = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".js": "text/javascript", ".css": "text/css" };
 const server = createServer(async (req, res) => {
@@ -30,7 +31,7 @@ for (const [name, vp] of [["desktop", { width: 1280, height: 860 }], ["phone", {
   const steps = await page.locator("#dots button").count();
   for (let i = 0; i < steps; i++) {
     await page.evaluate(i => document.querySelectorAll("#dots button")[i].click(), i);
-    await page.waitForTimeout(wait);
+    if (FAST) { await page.evaluate(() => window.__atlas.tl().progress(1)); await page.waitForTimeout(250); } else await page.waitForTimeout(wait);
     await page.locator("#stage").screenshot({ path: `.shots/${name}-step${i}.png` });
   }
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
