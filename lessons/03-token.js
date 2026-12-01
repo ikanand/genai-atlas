@@ -14,9 +14,9 @@ W.find=mk("g",{},svg);const fw=pill(W.find,"unbelievably",{fs:17,fill:"#fde68a",
 W.nf=pill(svg,"not in the list",{fs:14,icon:"x",fill:"#fde9d6",stroke:BAD,tc:BAD,ic:BAD});S(W.nf,{x:440,y:300});
 W.nf2=txt(svg,440,350,"New words, names, typos",{fs:13.5,fill:MUTE,a:"middle"});W.nf3=txt(svg,440,372,"and other languages keep",{fs:13.5,fill:MUTE,a:"middle"});W.nf4=txt(svg,440,394,"arriving. A list of every",{fs:13.5,fill:MUTE,a:"middle"});W.nf5=txt(svg,440,416,"word can never be complete.",{fs:13.5,fill:MUTE,a:"middle"});
 /* step 3: pieces */
-const widths=TK.map(t=>t[0].length*13+26),gap=8;W.tw=widths;let tot=widths.reduce((a,b)=>a+b,0)+gap*(TK.length-1);let x0=300-tot/2;
+const widths=TK.map(t=>t[0].length*10+24),gap=6;W.tw=widths;let tot=widths.reduce((a,b)=>a+b,0)+gap*(TK.length-1);let x0=300-tot/2;
 W.tx=widths.map(w=>{const c=x0+w/2;x0+=w+gap+0;return c});
-W.chips=TK.map((t,i)=>{const g=mk("g",{},svg);const w=widths[i];mk("rect",{x:-w/2,y:-20,width:w,height:40,rx:8,fill:TCOL[i],stroke:EDGE,"stroke-width":1.8},g);txt(g,0,6,t[0].replace(/^ /,"·"),{fs:17,wt:700,a:"middle"});return g});
+W.chips=TK.map((t,i)=>{const g=mk("g",{},svg);const w=widths[i];mk("rect",{x:-w/2,y:-20,width:w,height:40,rx:8,fill:TCOL[i],stroke:EDGE,"stroke-width":1.8},g);txt(g,0,6,t[0].replace(/^ /,"·"),{fs:15.5,wt:700,a:"middle"});return g});
 W.cut=[0,1,2,3,4,5].map(i=>{const x=W.tx[i]+widths[i]/2+gap/2;return mk("line",{x1:x,y1:50,x2:x,y2:94,stroke:BAD,"stroke-width":2.5,"stroke-dasharray":"4 3"},svg)});
 W.pcap=pill(svg,"common words: one piece. rare words: several pieces",{fs:13.5,fill:GREENBG,stroke:GOOD,tc:"#2c4a17"});S(W.pcap,{x:300,y:290});
 W.pn=txt(svg,300,330,"A dot (·) marks a space that belongs to the token.",{fs:12.5,fill:MUTE,a:"middle"});
@@ -70,7 +70,7 @@ count(tl,W.tot,0,.004,3.8,.9,v=>"$"+v.toFixed(4));inn(tl,W.bnote,5.0);inn(tl,W.b
 tl=>{out(tl,[W.bl,W.bnote,W.bnote2],0,.4);tl.set(W.sent,{x:0,y:0,scale:1},0);inn(tl,W.sent,.6,{y0:70});
 tl.set(W.chips,{autoAlpha:0},.8);W.chips.forEach((g,i)=>tl.fromTo(g,{autoAlpha:0,x:300,y:70},{autoAlpha:1,x:W.tx[i],y:150,duration:.7,ease:"back.out(1.3)"},1.4+i*.1));tl.to(W.sent,{autoAlpha:0,duration:.2},1.4);
 W.ids.forEach((g,i)=>{tl.set(g,{x:W.tx[i],y:236},2.6);tl.fromTo(g,{autoAlpha:0,y:226},{autoAlpha:1,y:246,duration:.4},2.8+i*.1);const a=W.ra[i];tl.set(a,{x:W.tx[i],y:176},2.6);tl.to(a,{autoAlpha:1,duration:.3},2.7+i*.1)});
-inn(tl,W.cnt,4.2,{y0:330});S(W.cnt,{y:330});inn(tl,W.mdl2,4.9,{y0:400});inn(tl,W.rc,5.8,{y0:500})}
+inn(tl,W.cnt,4.2,{y0:410});inn(tl,W.mdl2,4.9,{y0:460});inn(tl,W.rc,5.8,{y0:500})}
 ];
 const N=[
 {t:"Problem",tag:"THE PROBLEM",q:"How does a model read text?",h:"The model only works with numbers",b:`<p>Our sentence is <b>"I love unbelievably good coffee"</b>. A model is made of arithmetic, so it cannot take letters in directly.</p><p>Text has to become numbers first. What is the simplest way?</p>`,k:"Text must be turned into numbers before the model can use it."},
