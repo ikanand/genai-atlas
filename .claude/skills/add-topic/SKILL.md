@@ -12,7 +12,7 @@ description: Add, rename, move or remove a topic or module in the GenAI Atlas cu
    - `level`: `"b"` Beginner, `"i"` Intermediate, `"a"` Advanced.
    - `flag`: `null`, or `"verify"` when reliable sources are thin.
    - `subtopics`: 3 to 6 short phrases, in teaching order.
-3. Place the topic in **teaching order** inside its module (prerequisites first).
+3. Place the topic in **teaching order**: a topic may only depend on topics before it, in its module and in earlier modules. Course order: basics → calling an LLM → inputs → prompting → model choice → agents → MCP → under the hood → vector search → RAG → context and memory → evaluation → production → safety and governance → fine-tuning → inference → knowledge engineering → frontier.
 4. New module: add `{ "id": "NN-slug", "name": ..., "tag": ..., "topics": [...] }`. If you insert in the middle, renumber ids and update references in `papers`, `scenarios`, `radar` (each stores a module id).
 5. Papers: add `[title, year, arxivId, moduleId, level]` to `papers` if a key paper explains the topic.
 6. Run `python3 scripts/gen_curriculum.py` and check the counts it prints.

@@ -103,7 +103,7 @@ a{color:var(--mag)}
 <section class="band"><div class="wrap">
 <div class="top">
 <div>
-<h1>GenAI Atlas: content plan v3</h1>
+<h1>GenAI Atlas: content plan v4</h1>
 <p>Concepts first, vendor-neutral, every topic tagged by level. Each page explains the How, not just the What, so readers can answer like an architect. The content repo itself follows the LLM Wiki pattern and the Open Knowledge Format, so agents can read it directly.</p>
 </div>
 <div class="figs" id="figs"></div>
@@ -160,7 +160,7 @@ a{color:var(--mag)}
 <script>
 {
 const LV={b:["Beginner","var(--b)"],i:["Intermediate","var(--i)"],a:["Advanced","var(--a)"]};
-const NEW=new Set(["00-start-here","03-generation-parameters","04-model-selection","06-vector-search","10-mcp","13-integration-deployment","14-ai-frontends","18-governance-responsible-ai","19-knowledge-engineering"]);
+const NEW=new Set(["01-llm-basics","02-calling-an-llm","03-generation-parameters","08-under-the-hood"]);
 const T=[["What","one line, plain words",1],["Picture it","analogy and one diagram",1],["How","mechanism, step-through diagram",1],["With what","tool categories; links to In practice"],["Why / trade-offs","and the option not chosen"],["Risks and operations","fail, secure, monitor, cost"],["Architect answer","model 60-second answer"],["Interview questions","tagged by level"],["Quick check","3 multiple-choice"],["Papers and sources","cited"],["Related","previous, next, links"]];
 const R=[["Plan","Curriculum data, template",1],["Skeleton","Site, map, stub pages, papers"],["Beginner pages","Complete beginner path"],["Intermediate pages","Plus scenarios, question bank"],["Advanced pages","Plus Frontier"],["Interactive demos","Tokenizer, sampling, HNSW, RRF, agent loop, MCP"],["In practice","Providers, frameworks, products"],["New tracks","Data Eng, ML/MLOps, cloud guides"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

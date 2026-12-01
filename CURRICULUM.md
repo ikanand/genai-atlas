@@ -1,6 +1,6 @@
 # GenAI Curriculum (generated from data/curriculum.json, do not edit by hand)
 
-21 modules · 212 topics · 767 sub-topics · 40 key papers. Levels: 🟢 Beginner · 🟡 Intermediate · 🔴 Advanced. ⚠️ = verify sources before writing.
+22 modules · 218 topics · 791 sub-topics · 40 key papers. Levels: 🟢 Beginner · 🟡 Intermediate · 🔴 Advanced. ⚠️ = verify sources before writing.
 
 ## 00. Start here: How to learn and how to answer
 
@@ -10,40 +10,41 @@
 | **AI jargon map** | Prompt, context and harness engineering, agentic vs agent, RAG vs search: what each term covers and where they overlap. | · Prompt vs context vs harness engineering<br>· Agent vs agentic workflow<br>· RAG vs search vs memory<br>· Model vs system vs product | 🟢 Beginner |
 | **Glossary** | One-line plain definitions of every term on the site, linked to its page. | · One-line definitions<br>· Links to topic pages<br>· Common abbreviations | 🟢 Beginner |
 
-## 01. Foundations: What an LLM is made of
+## 01. LLM basics: What an LLM is and what it can and can't do
 
 | Topic | What it is | Sub-topics | Level |
 |---|---|---|---|
-| **Token** | A small chunk of text, often part of a word, that the model reads and writes; usage and cost are counted in tokens. | · Words vs tokens<br>· Why tokens are counted and billed<br>· Tokens per language<br>· Input vs output tokens | 🟢 Beginner |
-| **Tokenizer (BPE)** | The algorithm that splits text into tokens by merging frequent character pairs; why 'unbelievable' may be 3 tokens. | · Byte-pair encoding step by step<br>· Vocabulary size<br>· Token IDs<br>· Special tokens<br>· Why numbers and code split oddly | 🟡 Intermediate |
-| **Vector** | An ordered list of numbers; it places something as a point in a space with many dimensions. | · A list of numbers<br>· Dimensions<br>· Length (magnitude)<br>· Direction | 🟢 Beginner |
-| **Embedding** | A vector made by a model so that texts with similar meaning land close together. | · From text to numbers<br>· What each number stands for<br>· Word vs sentence embeddings<br>· Context changes the vector<br>· Same model for query and documents | 🟢 Beginner |
-| **Similarity and distance** | How closeness between vectors is measured: cosine similarity, dot product, Euclidean distance. | · Cosine similarity<br>· Dot product<br>· Euclidean distance<br>· Normalised vectors<br>· Which metric when | 🟢 Beginner |
-| **Semantic search** | Search by meaning: embed the query, then return the stored items whose embeddings are nearest. | · Embed the query<br>· Find nearest neighbours<br>· Top-k results<br>· Where it fails: exact codes and names | 🟢 Beginner |
+| **What an LLM is** | A model trained on huge amounts of text to predict the next token: you give it text, it writes text back. | · Text in, text out<br>· Trained on a snapshot of text<br>· Base models vs chat models<br>· What it can and can't do | 🟢 Beginner |
 | **How an LLM generates text** | It predicts a probability for every possible next token, picks one, appends it and repeats. | · Next-token prediction<br>· Probabilities over the vocabulary<br>· One token at a time<br>· When it stops | 🟢 Beginner |
-| **Transformer** | The neural network design behind LLMs: stacked attention and feed-forward layers. | · Encoder vs decoder<br>· Layers and blocks<br>· Attention + feed-forward<br>· Residual connections and normalisation | 🟡 Intermediate |
-| **Attention** | Lets each token look at every other token and decide how much each one matters (query, key, value). | · Query, key, value<br>· Attention weights<br>· Multi-head attention<br>· Self vs cross attention<br>· Cost grows with length | 🟡 Intermediate |
-| **Positional encoding** | Tells the model the order of tokens (sinusoidal, learned, RoPE). | · Why order matters<br>· Sinusoidal<br>· Learned<br>· RoPE<br>· Extending context length | 🟡 Intermediate |
+| **Token** | A small chunk of text, often part of a word, that the model reads and writes; usage and cost are counted in tokens. | · Words vs tokens<br>· Why tokens are counted and billed<br>· Tokens per language<br>· Input vs output tokens | 🟢 Beginner |
 | **Context window** | The most tokens a model can handle in one call, prompt and answer together. | · Prompt + answer share the window<br>· Window sizes<br>· Lost in the middle<br>· Cost of long context | 🟢 Beginner |
-| **Mixture of experts** | Each token is sent to a few expert sub-networks, so the model is big but each step is cheap. | · Router<br>· Experts<br>· Active vs total parameters<br>· Trade-offs | 🔴 Advanced |
-| **Scaling laws** | Measured rules for how quality improves with more parameters, data and compute. | · Parameters, data, compute<br>· Kaplan vs Chinchilla<br>· What it means for model choice | 🟡 Intermediate |
-
-## 02. Model behavior: How models are trained and why they act as they do
-
-| Topic | What it is | Sub-topics | Level |
-|---|---|---|---|
+| **Knowledge cutoff** | The date the training data ends; the model does not know later facts unless you give them. | · What the model knows<br>· Stale facts<br>· Fixing with RAG or tools | 🟢 Beginner |
+| **Hallucination** | A fluent answer that is false or not supported by the sources; why it happens, how to detect and reduce it. | · Why it happens<br>· Types: made-up facts, wrong citations<br>· Detecting it<br>· Reducing it | 🟢 Beginner |
 | **Pretraining** | Learning to predict the next token on a huge amount of text; gives knowledge but not manners. | · Training data<br>· Next-token objective<br>· Base models<br>· Cost and compute | 🟢 Beginner |
 | **Post-training** | Instruction tuning and preference tuning that turn a base model into a helpful assistant. | · Instruction tuning<br>· Preference tuning (RLHF, DPO)<br>· Safety training<br>· Base vs chat model | 🟡 Intermediate |
-| **Knowledge cutoff** | The date the training data ends; the model does not know later facts unless you give them. | · What the model knows<br>· Stale facts<br>· Fixing with RAG or tools | 🟢 Beginner |
 | **Reasoning models** | Models trained to think step by step internally before they answer. | · Thinking before answering<br>· Thinking tokens and cost<br>· When to use them | 🟡 Intermediate |
 | **Test-time compute** | Spending more compute when answering (longer thinking, several tries) to get better results. | · Longer thinking<br>· Multiple samples<br>· Search and verification | 🟡 Intermediate |
 | **Multimodality** | One model that takes or produces images, audio or video as well as text. | · Images in, text out<br>· Audio and speech<br>· Generating images<br>· Documents and screenshots | 🟡 Intermediate |
-| **Hallucination** | A fluent answer that is false or not supported by the sources; why it happens, how to detect and reduce it. | · Why it happens<br>· Types: made-up facts, wrong citations<br>· Detecting it<br>· Reducing it | 🟢 Beginner |
 
-## 03. Generation parameters: The knobs on every LLM call
+## 02. Calling an LLM: The API: what you send, what you get back
 
 | Topic | What it is | Sub-topics | Level |
 |---|---|---|---|
+| **OpenAI-compatible APIs** | A common request and response format for chat models, offered by many providers and local servers. | · Chat Completions and Responses APIs<br>· Base URL and model name<br>· Same code, different providers<br>· Local servers (Ollama, vLLM) | 🟢 Beginner |
+| **Endpoint, keys and authentication** | Where you send requests and how you prove who you are. | · Base URL<br>· API key in a header<br>· Keep keys on the server<br>· Cloud identities instead of keys | 🟢 Beginner |
+| **Request anatomy** | What you send: the model name, a list of messages with roles, and settings. | · model<br>· messages: system, user, assistant<br>· Settings (parameters)<br>· Tools (covered in Agents) | 🟢 Beginner |
+| **Response anatomy** | What you get back: the generated message, why it stopped, and how many tokens were used. | · choices and message<br>· finish_reason<br>· usage: input and output tokens<br>· IDs and metadata | 🟢 Beginner |
+| **Stateless calls and conversation history** | The model remembers nothing between calls; your app resends the conversation every time. | · Each call stands alone<br>· Resending messages<br>· Cost grows with history<br>· Trimming long chats | 🟢 Beginner |
+| **Streaming** | Send tokens to the client as they are generated (server-sent events or WebSockets). | · Server-sent events<br>· WebSockets<br>· Partial output<br>· Cancelling | 🟢 Beginner |
+| **Rate limits, retries and timeouts** | Handle 429s and timeouts with exponential backoff, jitter, queues and fallbacks. | · 429 errors<br>· Exponential backoff with jitter<br>· Timeouts<br>· Queues<br>· Fallbacks | 🟢 Beginner |
+| **Token cost control** | Count tokens, cache, use smaller models, set budgets per team. | · Counting tokens<br>· Budgets per team<br>· Caching<br>· Smaller models | 🟢 Beginner |
+| **Validating output** | Schema checks, guardrails and content filters before output is shown or used. | · Schema validation<br>· Content filters<br>· Retry on invalid | 🟢 Beginner |
+
+## 03. Inputs that shape the output: How messages and settings change what the model writes
+
+| Topic | What it is | Sub-topics | Level |
+|---|---|---|---|
+| **How inputs shape the output** | Instructions, examples, conversation history and settings together decide what the model writes. | · Instructions<br>· Examples<br>· Conversation history<br>· Settings like temperature | 🟢 Beginner |
 | **Temperature** | Scales randomness when picking the next token: near 0 is consistent, near 1 is varied. | · What it does to probabilities<br>· Near 0 vs near 1<br>· Not fully deterministic at 0 | 🟢 Beginner |
 | **top_p (nucleus sampling)** | Only sample from the smallest set of tokens whose probabilities add up to p. | · Probability mass cut-off<br>· top_p vs temperature<br>· Typical values | 🟢 Beginner |
 | **top_k** | Only sample from the k most likely tokens; not offered by every provider. | · Keep the k most likely<br>· Provider support<br>· top_k vs top_p | 🟢 Beginner |
@@ -54,17 +55,7 @@
 | **Reasoning effort** | On many reasoning models, a single effort setting replaces temperature and similar knobs. | · Effort levels<br>· Which settings reasoning models ignore<br>· Cost vs quality | 🟡 Intermediate |
 | **Choosing settings by task** | Low temperature for extraction, classification, code, tool calls and RAG; higher for brainstorming. | · Extraction and classification<br>· Code and tool calls<br>· RAG answers<br>· Brainstorming and creative text | 🟢 Beginner |
 
-## 04. Model selection: Picking the right model for the job
-
-| Topic | What it is | Sub-topics | Level |
-|---|---|---|---|
-| **Model choice criteria** | Quality on your own test set, cost per token, latency, context window, modalities, region. | · Quality on your test set<br>· Cost per token<br>· Latency<br>· Context window and modalities<br>· Region and compliance | 🟢 Beginner |
-| **Open vs closed weights** | Self-host and customise an open model, or call a managed closed model; what you gain and give up. | · Self-hosting<br>· Managed APIs<br>· Licences<br>· Customisation | 🟢 Beginner |
-| **Benchmarks vs your own test set** | Public scores show general ability; only your own examples show fit for your task. | · What benchmarks measure<br>· Contamination<br>· Building your own test set | 🟡 Intermediate |
-| **Small vs large routing** | Send easy requests to a small cheap model and hard ones to a large one. | · Classifying difficulty<br>· Cascades<br>· Cost savings | 🟡 Intermediate |
-| **Prompt, RAG or fine-tune?** | Decision guide: prompt first, RAG for knowledge, fine-tune for behaviour, format or cost. | · Decision tree<br>· Combining them<br>· Cost and effort | 🟡 Intermediate |
-
-## 05. Prompt engineering: Steering the model with input
+## 04. Prompt engineering: Steering the model with input
 
 | Topic | What it is | Sub-topics | Level |
 |---|---|---|---|
@@ -78,43 +69,17 @@
 | **Prompt caching** | Reusing the processed prefix of repeated prompts to cut cost and latency. | · Cacheable prefix<br>· Cache hits and pricing<br>· Prompt layout for caching | 🟡 Intermediate |
 | **Prompt optimization** | Improving prompts against an evaluation set, automatically or by hand, and versioning them. | · Eval set first<br>· Manual iteration<br>· Automatic optimisers (DSPy)<br>· Versioning prompts | 🟡 Intermediate |
 
-## 06. Vector databases and search: How retrieval actually works
+## 05. Model selection: Picking the right model for the job
 
 | Topic | What it is | Sub-topics | Level |
 |---|---|---|---|
-| **What a vector database is** | A store that keeps vectors with their text and metadata and finds the nearest ones fast. | · Vectors + text + metadata<br>· Collections and indexes<br>· CRUD and upserts<br>· Vector DB vs search engine vs library | 🟢 Beginner |
-| **Exact (flat) vs approximate search** | Compare against every vector (exact, slow at scale) or use an index that is fast and nearly exact. | · Brute force<br>· Recall vs speed<br>· When exact is fine | 🟡 Intermediate |
-| **HNSW** | A layered graph index: search hops from coarse to fine layers toward the nearest neighbours. | · Layered graph<br>· Search walk<br>· Parameters M and ef<br>· Memory cost | 🟡 Intermediate |
-| **IVF and product quantization** | Cluster vectors into buckets and compress them to search huge collections in less memory. | · Clustering into lists<br>· nprobe<br>· Compressing vectors<br>· Accuracy trade-off | 🔴 Advanced |
-| **On-disk indexes (DiskANN)** | Graph indexes designed to live on SSD so billions of vectors fit without huge RAM. | · SSD-based graphs<br>· Billions of vectors<br>· Latency | 🔴 Advanced |
-| **Keyword search: inverted index, TF-IDF, BM25** | Classic search that scores documents by matching words, word rarity and document length. | · Inverted index<br>· Term frequency<br>· Inverse document frequency<br>· BM25 scoring<br>· Analyzers and stemming | 🟡 Intermediate |
-| **Hybrid search and RRF** | Run keyword and vector search together and merge the two ranked lists with Reciprocal Rank Fusion. | · Why combine<br>· Reciprocal Rank Fusion step by step<br>· Weighting<br>· When hybrid wins | 🟡 Intermediate |
-| **Metadata and filtering** | Store fields like source, date, version, and filter before or after the vector search. | · What metadata to store<br>· Pre-filter vs post-filter<br>· Filter performance | 🟡 Intermediate |
-| **Security trimming** | Filter results by the user's access groups so nobody sees documents they should not. | · Access groups on chunks<br>· Filtering by user identity<br>· Keeping permissions in sync | 🟡 Intermediate |
-| **Reranking** | Re-score the top results with a stronger model (cross-encoder, semantic ranker) for precision. | · Bi-encoder vs cross-encoder<br>· Semantic ranker<br>· Top-k then rerank<br>· Latency cost | 🟡 Intermediate |
-| **Dense, sparse and multi-vector** | One vector per text, learned keyword weights (SPLADE), or one vector per token (ColBERT). | · Dense vectors<br>· Sparse (SPLADE)<br>· Multi-vector (ColBERT) | 🔴 Advanced |
-| **Text similarity toolkit** | Cosine on embeddings for meaning, BM25 or Jaccard for exact words, cross-encoder for accuracy, LLM judge for nuance. | · Cosine on embeddings<br>· BM25 and Jaccard<br>· Cross-encoder<br>· LLM as judge<br>· Picking one | 🟡 Intermediate |
-| **Choosing a vector store** | Where the data lives, hybrid and filter needs, scale, latency, managed or self-hosted, networking, cost. | · Where data already lives<br>· Hybrid and filter needs<br>· Scale and latency<br>· Managed vs self-hosted<br>· Networking and cost | 🟡 Intermediate |
+| **Model choice criteria** | Quality on your own test set, cost per token, latency, context window, modalities, region. | · Quality on your test set<br>· Cost per token<br>· Latency<br>· Context window and modalities<br>· Region and compliance | 🟢 Beginner |
+| **Open vs closed weights** | Self-host and customise an open model, or call a managed closed model; what you gain and give up. | · Self-hosting<br>· Managed APIs<br>· Licences<br>· Customisation | 🟢 Beginner |
+| **Benchmarks vs your own test set** | Public scores show general ability; only your own examples show fit for your task. | · What benchmarks measure<br>· Contamination<br>· Building your own test set | 🟡 Intermediate |
+| **Small vs large routing** | Send easy requests to a small cheap model and hard ones to a large one. | · Classifying difficulty<br>· Cascades<br>· Cost savings | 🟡 Intermediate |
+| **Prompt, RAG or fine-tune?** | Decision guide: prompt first, RAG for knowledge, fine-tune for behaviour, format or cost. | · Decision tree<br>· Combining them<br>· Cost and effort | 🟡 Intermediate |
 
-## 07. Retrieval (RAG): Giving models your knowledge
-
-| Topic | What it is | Sub-topics | Level |
-|---|---|---|---|
-| **RAG end to end** | Ingest, extract, clean, chunk, embed, index; then retrieve, ground the prompt, answer with citations. | · Ingestion pipeline<br>· Query pipeline<br>· Grounding the prompt<br>· Citations | 🟢 Beginner |
-| **Ingestion and connectors** | Getting data from source systems: drivers, pipelines, batch vs change-driven updates. | · Source systems<br>· Batch vs event-driven<br>· Change detection<br>· Pipelines and orchestration | 🟡 Intermediate |
-| **Parsing, OCR and layout** | Pulling text, tables and headings out of PDFs and scans; plain text loses table structure. | · Text extraction<br>· OCR for scans<br>· Layout models<br>· Tables and headings | 🟡 Intermediate |
-| **Cleaning and deduplication** | Remove headers, footers and boilerplate, drop duplicates by hash, remove personal data you don't need. | · Boilerplate removal<br>· Hash and near-duplicate<br>· Language detection<br>· PII removal | 🟡 Intermediate |
-| **Chunking strategies** | Fixed size with overlap, recursive, structure-aware (headings, whole tables), semantic. | · Fixed size + overlap<br>· Recursive<br>· Structure-aware<br>· Semantic<br>· Testing chunk size | 🟢 Beginner |
-| **Choosing an embedding model** | Quality, dimensions, cost, language; changing the model means re-embedding everything. | · Quality on your data<br>· Dimensions<br>· Cost<br>· Languages<br>· Re-embedding on change | 🟡 Intermediate |
-| **What to store per chunk** | Text, vector, source, page, title, date, version, access groups, status; never secrets. | · Text and vector<br>· Source, page, title<br>· Date and version<br>· Access groups<br>· What not to store | 🟡 Intermediate |
-| **Query rewriting** | Reformulate or expand the user's question (multi-query, HyDE) to find more of the right chunks. | · Rewrite<br>· Multi-query<br>· HyDE<br>· Decomposition | 🟡 Intermediate |
-| **Grounded answers and citations** | Instruct the model to answer only from the context, say when it doesn't know, and cite sources. | · Answer only from context<br>· Saying 'I don't know'<br>· Citation formats<br>· Checking citations | 🟢 Beginner |
-| **Keeping the index fresh** | Incremental indexing, handling deletes, versioning documents. | · Incremental indexing<br>· Deletes<br>· Versioning<br>· Scheduling | 🟡 Intermediate |
-| **RAG failure modes** | Missed retrieval, wrong chunk size, lost-in-the-middle, stale data, leaking restricted documents. | · Missed retrieval<br>· Wrong chunk size<br>· Lost in the middle<br>· Stale data<br>· Leaking restricted docs | 🟡 Intermediate |
-| **GraphRAG** | Build a knowledge graph from documents and retrieve over it for multi-hop questions. | · Entity extraction<br>· Community summaries<br>· Local vs global queries<br>· Cost | 🔴 Advanced |
-| **Agentic RAG** | An agent decides when, what and where to retrieve and loops until it has enough. | · Retrieval as a tool<br>· Iterative search<br>· Choosing sources<br>· Stopping | 🔴 Advanced |
-
-## 08. Agents: LLMs that take actions
+## 06. Agents: LLMs that take actions
 
 | Topic | What it is | Sub-topics | Level |
 |---|---|---|---|
@@ -132,23 +97,7 @@
 | **Testing and debugging agents** | Trace every step, build task eval sets, replay failures. | · Tracing each step<br>· Task eval sets<br>· Replaying failures | 🟡 Intermediate |
 | **Framework or plain SDK** | When a framework saves work and when calling the model SDK directly is simpler. | · What frameworks add<br>· Lock-in and complexity<br>· Decision guide | 🟡 Intermediate |
 
-## 09. Context engineering and memory: What goes into the window, and when
-
-| Topic | What it is | Sub-topics | Level |
-|---|---|---|---|
-| **Prompt vs context vs harness engineering** | Wording the request, choosing what information the model sees, and building the runtime around it. | · Prompt: the wording<br>· Context: what the model sees<br>· Harness: the runtime around it | 🟢 Beginner |
-| **Context management** | Deciding what enters the context window at each step and what stays out. | · Context budget<br>· What goes in<br>· Ordering | 🟡 Intermediate |
-| **Memory types** | Short-term (the conversation), long-term (facts across sessions), episodic (past events), semantic (searchable knowledge). | · Short-term<br>· Long-term<br>· Episodic<br>· Semantic | 🟢 Beginner |
-| **Building long-term memory** | Extract facts, store them, retrieve the relevant ones each turn, let users view and delete them. | · Extract facts<br>· Store<br>· Retrieve per turn<br>· Update and forget<br>· User control and privacy | 🟡 Intermediate |
-| **Conversations longer than the window** | Summarise, trim, or retrieve only the relevant history. | · Trimming<br>· Summaries<br>· Retrieving old turns | 🟡 Intermediate |
-| **Compaction** | Summarising history when context grows too long, keeping what matters. | · When to compact<br>· What to keep<br>· Quality loss | 🟡 Intermediate |
-| **Agent skills** | A packaged capability (instructions, scripts, resources) that an agent loads only when a task needs it. | · Instructions + scripts + resources<br>· Loading on demand<br>· Skill structure | 🟡 Intermediate |
-| **Skill vs agent** | Build a skill for repeatable know-how; build a separate agent only for a different role, context or permissions. | · Know-how vs role<br>· Context and permissions<br>· Decision guide | 🟡 Intermediate |
-| **Subagents** | Hand a subtask to a child agent with its own clean context and return only the result. | · Clean context<br>· Returning results<br>· Parallel subagents | 🟡 Intermediate |
-| **Just-in-time retrieval** | Fetch data at the moment it is needed instead of loading everything up front. | · Fetch on demand<br>· Tools for lookup<br>· vs preloading | 🟡 Intermediate |
-| **Structured note-taking** | The agent writes notes and to-do lists to files to keep state over long tasks. | · To-do files<br>· Progress notes<br>· Resuming work | 🟡 Intermediate |
-
-## 10. Model Context Protocol (MCP): One standard to connect AI apps to tools and data
+## 07. Model Context Protocol (MCP): One standard to connect AI apps to tools and data
 
 | Topic | What it is | Sub-topics | Level |
 |---|---|---|---|
@@ -170,43 +119,92 @@
 | **MCP registries and catalogs** | A central list of approved MCP servers with owners, versions and status, so teams reuse instead of rebuild. | · What to register<br>· Owners and approval<br>· Versioning<br>· Discovery for teams | 🟡 Intermediate |
 | **Gateway limits and trade-offs** | What gateways may not cover yet (for example only tools, not resources or prompts), extra latency, and session handling. | · Feature coverage (tools vs resources and prompts)<br>· Added latency<br>· Session handling<br>· Vendor lock-in | 🔴 Advanced |
 
-## 11. Fine-tuning: Changing the weights
+## 08. Under the hood: Tokens, vectors, embeddings and transformers
 
 | Topic | What it is | Sub-topics | Level |
 |---|---|---|---|
-| **When to fine-tune** | For consistent format, style, a narrow task or lower cost; not for adding fresh knowledge. | · Format and style<br>· Narrow tasks<br>· Cost and latency<br>· Not for fresh knowledge | 🟡 Intermediate |
-| **Training data preparation** | Collect, clean, format and split examples; quality beats quantity. | · Collecting examples<br>· Cleaning<br>· Formatting<br>· Train/validation split | 🟡 Intermediate |
-| **SFT** | Supervised fine-tuning on input and ideal-output pairs. | · Input/output pairs<br>· Epochs and learning rate<br>· Overfitting | 🟡 Intermediate |
-| **LoRA and QLoRA** | Train small add-on matrices instead of the whole model (on a compressed base for QLoRA). | · Adapters<br>· Rank<br>· Quantized base<br>· Merging adapters | 🟡 Intermediate |
-| **RLHF** | Train a reward model from human preferences, then optimise the model against it. | · Preference data<br>· Reward model<br>· PPO | 🔴 Advanced |
-| **DPO** | Learn directly from pairs of preferred and rejected answers, no reward model. | · Preferred vs rejected<br>· No reward model<br>· vs RLHF | 🔴 Advanced |
-| **GRPO** | Reinforcement learning that compares a group of answers to each other, no value model. | · Group sampling<br>· Relative rewards<br>· No value model | 🔴 Advanced |
-| **RLVR** | Reinforcement learning with rewards a program can check, like passing tests. | · Verifiable rewards<br>· Math and code<br>· Reward hacking | 🔴 Advanced |
-| **Distillation** | Train a small student model on a large teacher model's outputs. | · Teacher and student<br>· Generating training data<br>· Quality vs size | 🟡 Intermediate |
-| **Synthetic data** | Training or test data generated by an LLM, then filtered for quality. | · Generating examples<br>· Filtering<br>· Diversity<br>· Risks | 🟡 Intermediate |
+| **Tokenizer (BPE)** | The algorithm that splits text into tokens by merging frequent character pairs; why 'unbelievable' may be 3 tokens. | · Byte-pair encoding step by step<br>· Vocabulary size<br>· Token IDs<br>· Special tokens<br>· Why numbers and code split oddly | 🟡 Intermediate |
+| **Vector** | An ordered list of numbers; it places something as a point in a space with many dimensions. | · A list of numbers<br>· Dimensions<br>· Length (magnitude)<br>· Direction | 🟢 Beginner |
+| **Embedding** | A vector made by a model so that texts with similar meaning land close together. | · From text to numbers<br>· What each number stands for<br>· Word vs sentence embeddings<br>· Context changes the vector<br>· Same model for query and documents | 🟢 Beginner |
+| **Similarity and distance** | How closeness between vectors is measured: cosine similarity, dot product, Euclidean distance. | · Cosine similarity<br>· Dot product<br>· Euclidean distance<br>· Normalised vectors<br>· Which metric when | 🟢 Beginner |
+| **Semantic search** | Search by meaning: embed the query, then return the stored items whose embeddings are nearest. | · Embed the query<br>· Find nearest neighbours<br>· Top-k results<br>· Where it fails: exact codes and names | 🟢 Beginner |
+| **Transformer** | The neural network design behind LLMs: stacked attention and feed-forward layers. | · Encoder vs decoder<br>· Layers and blocks<br>· Attention + feed-forward<br>· Residual connections and normalisation | 🟡 Intermediate |
+| **Attention** | Lets each token look at every other token and decide how much each one matters (query, key, value). | · Query, key, value<br>· Attention weights<br>· Multi-head attention<br>· Self vs cross attention<br>· Cost grows with length | 🟡 Intermediate |
+| **Positional encoding** | Tells the model the order of tokens (sinusoidal, learned, RoPE). | · Why order matters<br>· Sinusoidal<br>· Learned<br>· RoPE<br>· Extending context length | 🟡 Intermediate |
+| **Mixture of experts** | Each token is sent to a few expert sub-networks, so the model is big but each step is cheap. | · Router<br>· Experts<br>· Active vs total parameters<br>· Trade-offs | 🔴 Advanced |
+| **Scaling laws** | Measured rules for how quality improves with more parameters, data and compute. | · Parameters, data, compute<br>· Kaplan vs Chinchilla<br>· What it means for model choice | 🟡 Intermediate |
 
-## 12. Inference optimization: Faster and cheaper serving
+## 09. Vector databases and search: How retrieval actually works
 
 | Topic | What it is | Sub-topics | Level |
 |---|---|---|---|
-| **Quantization** | Store weights in fewer bits (8, 4) to save memory and speed up serving. | · Bits and precision<br>· INT8, INT4, FP8<br>· Quality loss<br>· Formats (GGUF, AWQ, GPTQ) | 🟡 Intermediate |
-| **KV cache** | Keep past attention keys and values so each new token doesn't recompute them. | · What is cached<br>· Memory size<br>· Cache reuse across requests | 🟡 Intermediate |
-| **Continuous batching** | Add and remove requests from the running batch at every step. | · Static vs continuous<br>· Throughput gains | 🔴 Advanced |
-| **Speculative decoding** | A small model drafts tokens and the big model checks them in parallel. | · Draft model<br>· Verify in parallel<br>· Acceptance rate | 🔴 Advanced |
-| **FlashAttention** | An attention implementation that avoids slow GPU memory reads and writes. | · Memory reads and writes<br>· Tiling<br>· Speed-ups | 🔴 Advanced |
-| **PagedAttention** | Manage the KV cache in pages, like operating-system memory. | · Pages<br>· Fragmentation<br>· vLLM | 🔴 Advanced |
-| **Parallelism** | Split a model or its work across GPUs: data, tensor, pipeline, expert. | · Data<br>· Tensor<br>· Pipeline<br>· Expert | 🔴 Advanced |
-| **Prefill and decode split** | Run prompt processing and token generation on separate hardware. | · Prefill phase<br>· Decode phase<br>· Disaggregated serving | 🔴 Advanced |
+| **What a vector database is** | A store that keeps vectors with their text and metadata and finds the nearest ones fast. | · Vectors + text + metadata<br>· Collections and indexes<br>· CRUD and upserts<br>· Vector DB vs search engine vs library | 🟢 Beginner |
+| **Exact (flat) vs approximate search** | Compare against every vector (exact, slow at scale) or use an index that is fast and nearly exact. | · Brute force<br>· Recall vs speed<br>· When exact is fine | 🟡 Intermediate |
+| **HNSW** | A layered graph index: search hops from coarse to fine layers toward the nearest neighbours. | · Layered graph<br>· Search walk<br>· Parameters M and ef<br>· Memory cost | 🟡 Intermediate |
+| **IVF and product quantization** | Cluster vectors into buckets and compress them to search huge collections in less memory. | · Clustering into lists<br>· nprobe<br>· Compressing vectors<br>· Accuracy trade-off | 🔴 Advanced |
+| **On-disk indexes (DiskANN)** | Graph indexes designed to live on SSD so billions of vectors fit without huge RAM. | · SSD-based graphs<br>· Billions of vectors<br>· Latency | 🔴 Advanced |
+| **Keyword search: inverted index, TF-IDF, BM25** | Classic search that scores documents by matching words, word rarity and document length. | · Inverted index<br>· Term frequency<br>· Inverse document frequency<br>· BM25 scoring<br>· Analyzers and stemming | 🟡 Intermediate |
+| **Hybrid search and RRF** | Run keyword and vector search together and merge the two ranked lists with Reciprocal Rank Fusion. | · Why combine<br>· Reciprocal Rank Fusion step by step<br>· Weighting<br>· When hybrid wins | 🟡 Intermediate |
+| **Metadata and filtering** | Store fields like source, date, version, and filter before or after the vector search. | · What metadata to store<br>· Pre-filter vs post-filter<br>· Filter performance | 🟡 Intermediate |
+| **Security trimming** | Filter results by the user's access groups so nobody sees documents they should not. | · Access groups on chunks<br>· Filtering by user identity<br>· Keeping permissions in sync | 🟡 Intermediate |
+| **Reranking** | Re-score the top results with a stronger model (cross-encoder, semantic ranker) for precision. | · Bi-encoder vs cross-encoder<br>· Semantic ranker<br>· Top-k then rerank<br>· Latency cost | 🟡 Intermediate |
+| **Dense, sparse and multi-vector** | One vector per text, learned keyword weights (SPLADE), or one vector per token (ColBERT). | · Dense vectors<br>· Sparse (SPLADE)<br>· Multi-vector (ColBERT) | 🔴 Advanced |
+| **Text similarity toolkit** | Cosine on embeddings for meaning, BM25 or Jaccard for exact words, cross-encoder for accuracy, LLM judge for nuance. | · Cosine on embeddings<br>· BM25 and Jaccard<br>· Cross-encoder<br>· LLM as judge<br>· Picking one | 🟡 Intermediate |
+| **Choosing a vector store** | Where the data lives, hybrid and filter needs, scale, latency, managed or self-hosted, networking, cost. | · Where data already lives<br>· Hybrid and filter needs<br>· Scale and latency<br>· Managed vs self-hosted<br>· Networking and cost | 🟡 Intermediate |
+
+## 10. Retrieval (RAG): Giving models your knowledge
+
+| Topic | What it is | Sub-topics | Level |
+|---|---|---|---|
+| **RAG end to end** | Ingest, extract, clean, chunk, embed, index; then retrieve, ground the prompt, answer with citations. | · Ingestion pipeline<br>· Query pipeline<br>· Grounding the prompt<br>· Citations | 🟢 Beginner |
+| **Ingestion and connectors** | Getting data from source systems: drivers, pipelines, batch vs change-driven updates. | · Source systems<br>· Batch vs event-driven<br>· Change detection<br>· Pipelines and orchestration | 🟡 Intermediate |
+| **Parsing, OCR and layout** | Pulling text, tables and headings out of PDFs and scans; plain text loses table structure. | · Text extraction<br>· OCR for scans<br>· Layout models<br>· Tables and headings | 🟡 Intermediate |
+| **Cleaning and deduplication** | Remove headers, footers and boilerplate, drop duplicates by hash, remove personal data you don't need. | · Boilerplate removal<br>· Hash and near-duplicate<br>· Language detection<br>· PII removal | 🟡 Intermediate |
+| **Chunking strategies** | Fixed size with overlap, recursive, structure-aware (headings, whole tables), semantic. | · Fixed size + overlap<br>· Recursive<br>· Structure-aware<br>· Semantic<br>· Testing chunk size | 🟢 Beginner |
+| **Choosing an embedding model** | Quality, dimensions, cost, language; changing the model means re-embedding everything. | · Quality on your data<br>· Dimensions<br>· Cost<br>· Languages<br>· Re-embedding on change | 🟡 Intermediate |
+| **What to store per chunk** | Text, vector, source, page, title, date, version, access groups, status; never secrets. | · Text and vector<br>· Source, page, title<br>· Date and version<br>· Access groups<br>· What not to store | 🟡 Intermediate |
+| **Query rewriting** | Reformulate or expand the user's question (multi-query, HyDE) to find more of the right chunks. | · Rewrite<br>· Multi-query<br>· HyDE<br>· Decomposition | 🟡 Intermediate |
+| **Grounded answers and citations** | Instruct the model to answer only from the context, say when it doesn't know, and cite sources. | · Answer only from context<br>· Saying 'I don't know'<br>· Citation formats<br>· Checking citations | 🟢 Beginner |
+| **Keeping the index fresh** | Incremental indexing, handling deletes, versioning documents. | · Incremental indexing<br>· Deletes<br>· Versioning<br>· Scheduling | 🟡 Intermediate |
+| **RAG failure modes** | Missed retrieval, wrong chunk size, lost-in-the-middle, stale data, leaking restricted documents. | · Missed retrieval<br>· Wrong chunk size<br>· Lost in the middle<br>· Stale data<br>· Leaking restricted docs | 🟡 Intermediate |
+| **GraphRAG** | Build a knowledge graph from documents and retrieve over it for multi-hop questions. | · Entity extraction<br>· Community summaries<br>· Local vs global queries<br>· Cost | 🔴 Advanced |
+| **Agentic RAG** | An agent decides when, what and where to retrieve and loops until it has enough. | · Retrieval as a tool<br>· Iterative search<br>· Choosing sources<br>· Stopping | 🔴 Advanced |
+
+## 11. Context engineering and memory: What goes into the window, and when
+
+| Topic | What it is | Sub-topics | Level |
+|---|---|---|---|
+| **Prompt vs context vs harness engineering** | Wording the request, choosing what information the model sees, and building the runtime around it. | · Prompt: the wording<br>· Context: what the model sees<br>· Harness: the runtime around it | 🟢 Beginner |
+| **Context management** | Deciding what enters the context window at each step and what stays out. | · Context budget<br>· What goes in<br>· Ordering | 🟡 Intermediate |
+| **Memory types** | Short-term (the conversation), long-term (facts across sessions), episodic (past events), semantic (searchable knowledge). | · Short-term<br>· Long-term<br>· Episodic<br>· Semantic | 🟢 Beginner |
+| **Building long-term memory** | Extract facts, store them, retrieve the relevant ones each turn, let users view and delete them. | · Extract facts<br>· Store<br>· Retrieve per turn<br>· Update and forget<br>· User control and privacy | 🟡 Intermediate |
+| **Conversations longer than the window** | Summarise, trim, or retrieve only the relevant history. | · Trimming<br>· Summaries<br>· Retrieving old turns | 🟡 Intermediate |
+| **Compaction** | Summarising history when context grows too long, keeping what matters. | · When to compact<br>· What to keep<br>· Quality loss | 🟡 Intermediate |
+| **Agent skills** | A packaged capability (instructions, scripts, resources) that an agent loads only when a task needs it. | · Instructions + scripts + resources<br>· Loading on demand<br>· Skill structure | 🟡 Intermediate |
+| **Skill vs agent** | Build a skill for repeatable know-how; build a separate agent only for a different role, context or permissions. | · Know-how vs role<br>· Context and permissions<br>· Decision guide | 🟡 Intermediate |
+| **Subagents** | Hand a subtask to a child agent with its own clean context and return only the result. | · Clean context<br>· Returning results<br>· Parallel subagents | 🟡 Intermediate |
+| **Just-in-time retrieval** | Fetch data at the moment it is needed instead of loading everything up front. | · Fetch on demand<br>· Tools for lookup<br>· vs preloading | 🟡 Intermediate |
+| **Structured note-taking** | The agent writes notes and to-do lists to files to keep state over long tasks. | · To-do files<br>· Progress notes<br>· Resuming work | 🟡 Intermediate |
+
+## 12. Evaluation: Knowing whether it works
+
+| Topic | What it is | Sub-topics | Level |
+|---|---|---|---|
+| **Why evaluate** | LLM output varies; you need numbers to compare prompts, models and releases. | · Non-deterministic output<br>· Comparing versions<br>· Release gates | 🟢 Beginner |
+| **Golden datasets** | A curated set of questions with expected answers for your own use case. | · Collecting questions<br>· Expected answers<br>· Coverage<br>· Keeping it fresh | 🟢 Beginner |
+| **Benchmarks** | Public test suites and their limits. | · Common benchmarks<br>· Leaderboards<br>· Limits | 🟢 Beginner |
+| **LLM-as-judge** | An LLM grades answers against a rubric; check it against human ratings. | · Rubrics<br>· Pairwise vs single<br>· Bias<br>· Calibrating with humans | 🟡 Intermediate |
+| **Retrieval metrics** | recall@k, precision@k, MRR, nDCG: did we find the right chunks? | · recall@k<br>· precision@k<br>· MRR<br>· nDCG | 🟡 Intermediate |
+| **Answer metrics** | Groundedness (faithfulness), relevance and completeness of the answer. | · Groundedness<br>· Relevance<br>· Completeness<br>· Tools (RAGAS and others) | 🟡 Intermediate |
+| **Hallucination detection** | Groundedness checks, citation checks, low logprobs, comparing several answers, human review. | · Groundedness checks<br>· Citation checks<br>· Low logprobs<br>· Self-consistency<br>· Human review | 🟡 Intermediate |
+| **Trajectory evaluation** | Grade an agent's whole sequence of steps and tool calls, not only the final answer. | · Step-level grading<br>· Tool call correctness<br>· Efficiency | 🔴 Advanced |
+| **Regression tests and eval gates** | Run evals on every change and block releases that get worse. | · CI evals<br>· Thresholds<br>· Blocking releases | 🟢 Beginner |
+| **Online A/B evaluation** | Compare variants on live traffic with user and business metrics. | · Traffic split<br>· User metrics<br>· Business KPIs | 🟡 Intermediate |
 
 ## 13. LLM integration and deployment: Calling models reliably in production
 
 | Topic | What it is | Sub-topics | Level |
 |---|---|---|---|
-| **Calling an LLM API** | Request, response, roles, tokens and usage fields; SDK vs raw HTTP. | · Messages and roles<br>· Parameters<br>· Usage and tokens<br>· SDK vs HTTP | 🟢 Beginner |
-| **Rate limits, retries and timeouts** | Handle 429s and timeouts with exponential backoff, jitter, queues and fallbacks. | · 429 errors<br>· Exponential backoff with jitter<br>· Timeouts<br>· Queues<br>· Fallbacks | 🟢 Beginner |
-| **Streaming** | Send tokens to the client as they are generated (server-sent events or WebSockets). | · Server-sent events<br>· WebSockets<br>· Partial output<br>· Cancelling | 🟢 Beginner |
-| **Validating output** | Schema checks, guardrails and content filters before output is shown or used. | · Schema validation<br>· Content filters<br>· Retry on invalid | 🟢 Beginner |
-| **Token cost control** | Count tokens, cache, use smaller models, set budgets per team. | · Counting tokens<br>· Budgets per team<br>· Caching<br>· Smaller models | 🟢 Beginner |
 | **Prompt cache vs semantic cache** | Reuse a processed prompt prefix, or reuse a whole answer for a similar question. | · Prefix caching<br>· Answer caching<br>· Similarity threshold<br>· Invalidation | 🟡 Intermediate |
 | **AI gateway** | A proxy in front of models for keys, token limits per team, load balancing, caching and logging. | · Keys and identity<br>· Token limits per team<br>· Load balancing<br>· Caching<br>· Logging | 🟡 Intermediate |
 | **Model routing and fallbacks** | Choose a model per request and switch to another when one fails. | · Routing rules<br>· Health checks<br>· Failover | 🟡 Intermediate |
@@ -225,22 +223,7 @@
 | **Chat state and history** | Store sessions, manage context limits, resume multi-step flows. | · Session storage<br>· Context limits<br>· Resuming flows | 🟡 Intermediate |
 | **Securing the front end** | No keys in the browser; sign users in and call models through a backend. | · No keys in the browser<br>· Sign-in<br>· Backend proxy | 🟢 Beginner |
 
-## 15. Evaluation: Knowing whether it works
-
-| Topic | What it is | Sub-topics | Level |
-|---|---|---|---|
-| **Why evaluate** | LLM output varies; you need numbers to compare prompts, models and releases. | · Non-deterministic output<br>· Comparing versions<br>· Release gates | 🟢 Beginner |
-| **Golden datasets** | A curated set of questions with expected answers for your own use case. | · Collecting questions<br>· Expected answers<br>· Coverage<br>· Keeping it fresh | 🟢 Beginner |
-| **Benchmarks** | Public test suites and their limits. | · Common benchmarks<br>· Leaderboards<br>· Limits | 🟢 Beginner |
-| **LLM-as-judge** | An LLM grades answers against a rubric; check it against human ratings. | · Rubrics<br>· Pairwise vs single<br>· Bias<br>· Calibrating with humans | 🟡 Intermediate |
-| **Retrieval metrics** | recall@k, precision@k, MRR, nDCG: did we find the right chunks? | · recall@k<br>· precision@k<br>· MRR<br>· nDCG | 🟡 Intermediate |
-| **Answer metrics** | Groundedness (faithfulness), relevance and completeness of the answer. | · Groundedness<br>· Relevance<br>· Completeness<br>· Tools (RAGAS and others) | 🟡 Intermediate |
-| **Hallucination detection** | Groundedness checks, citation checks, low logprobs, comparing several answers, human review. | · Groundedness checks<br>· Citation checks<br>· Low logprobs<br>· Self-consistency<br>· Human review | 🟡 Intermediate |
-| **Trajectory evaluation** | Grade an agent's whole sequence of steps and tool calls, not only the final answer. | · Step-level grading<br>· Tool call correctness<br>· Efficiency | 🔴 Advanced |
-| **Regression tests and eval gates** | Run evals on every change and block releases that get worse. | · CI evals<br>· Thresholds<br>· Blocking releases | 🟢 Beginner |
-| **Online A/B evaluation** | Compare variants on live traffic with user and business metrics. | · Traffic split<br>· User metrics<br>· Business KPIs | 🟡 Intermediate |
-
-## 16. LLMOps: Operating AI systems
+## 15. LLMOps: Operating AI systems
 
 | Topic | What it is | Sub-topics | Level |
 |---|---|---|---|
@@ -258,7 +241,7 @@
 | **Model registry** | A catalog of model versions with owners, metadata and approval status. | · Versions<br>· Metadata<br>· Approval stages | 🟡 Intermediate |
 | **Continual learning** | Updating models over time without forgetting what they knew. | · Updating over time<br>· Forgetting<br>· When to retrain | 🔴 Advanced |
 
-## 17. Safety and security: Protecting AI systems from misuse and attack
+## 16. Safety and security: Protecting AI systems from misuse and attack
 
 | Topic | What it is | Sub-topics | Level |
 |---|---|---|---|
@@ -272,7 +255,7 @@
 | **Data leakage and exfiltration** | How sensitive data escapes through prompts, outputs, logs or tool calls, and how to stop it. | · Leaks through outputs<br>· Leaks through logs<br>· Exfiltration via tools and links<br>· Prevention | 🟡 Intermediate |
 | **Secure AI architecture** | Private networking, managed identities, secrets in a vault, and no keys in clients. | · Private endpoints<br>· Managed identities<br>· Secrets in a vault<br>· Network isolation | 🟡 Intermediate |
 
-## 18. Governance and Responsible AI: Rules, accountability and trust
+## 17. Governance and Responsible AI: Rules, accountability and trust
 
 | Topic | What it is | Sub-topics | Level |
 |---|---|---|---|
@@ -289,7 +272,35 @@
 | **Regulations and standards** | EU AI Act risk tiers, GDPR, NIST AI RMF and ISO/IEC 42001, in plain terms. | · EU AI Act risk tiers<br>· GDPR<br>· NIST AI RMF<br>· ISO/IEC 42001 | 🟡 Intermediate |
 | **Responsible AI in practice** | Review boards, release checklists, impact assessments and incident response for AI. | · Review boards<br>· Release checklists<br>· Impact assessments<br>· Incident response | 🟡 Intermediate |
 
-## 19. Knowledge engineering: Turning information into context agents can use
+## 18. Fine-tuning: Changing the weights
+
+| Topic | What it is | Sub-topics | Level |
+|---|---|---|---|
+| **When to fine-tune** | For consistent format, style, a narrow task or lower cost; not for adding fresh knowledge. | · Format and style<br>· Narrow tasks<br>· Cost and latency<br>· Not for fresh knowledge | 🟡 Intermediate |
+| **Training data preparation** | Collect, clean, format and split examples; quality beats quantity. | · Collecting examples<br>· Cleaning<br>· Formatting<br>· Train/validation split | 🟡 Intermediate |
+| **SFT** | Supervised fine-tuning on input and ideal-output pairs. | · Input/output pairs<br>· Epochs and learning rate<br>· Overfitting | 🟡 Intermediate |
+| **LoRA and QLoRA** | Train small add-on matrices instead of the whole model (on a compressed base for QLoRA). | · Adapters<br>· Rank<br>· Quantized base<br>· Merging adapters | 🟡 Intermediate |
+| **RLHF** | Train a reward model from human preferences, then optimise the model against it. | · Preference data<br>· Reward model<br>· PPO | 🔴 Advanced |
+| **DPO** | Learn directly from pairs of preferred and rejected answers, no reward model. | · Preferred vs rejected<br>· No reward model<br>· vs RLHF | 🔴 Advanced |
+| **GRPO** | Reinforcement learning that compares a group of answers to each other, no value model. | · Group sampling<br>· Relative rewards<br>· No value model | 🔴 Advanced |
+| **RLVR** | Reinforcement learning with rewards a program can check, like passing tests. | · Verifiable rewards<br>· Math and code<br>· Reward hacking | 🔴 Advanced |
+| **Distillation** | Train a small student model on a large teacher model's outputs. | · Teacher and student<br>· Generating training data<br>· Quality vs size | 🟡 Intermediate |
+| **Synthetic data** | Training or test data generated by an LLM, then filtered for quality. | · Generating examples<br>· Filtering<br>· Diversity<br>· Risks | 🟡 Intermediate |
+
+## 19. Inference optimization: Faster and cheaper serving
+
+| Topic | What it is | Sub-topics | Level |
+|---|---|---|---|
+| **Quantization** | Store weights in fewer bits (8, 4) to save memory and speed up serving. | · Bits and precision<br>· INT8, INT4, FP8<br>· Quality loss<br>· Formats (GGUF, AWQ, GPTQ) | 🟡 Intermediate |
+| **KV cache** | Keep past attention keys and values so each new token doesn't recompute them. | · What is cached<br>· Memory size<br>· Cache reuse across requests | 🟡 Intermediate |
+| **Continuous batching** | Add and remove requests from the running batch at every step. | · Static vs continuous<br>· Throughput gains | 🔴 Advanced |
+| **Speculative decoding** | A small model drafts tokens and the big model checks them in parallel. | · Draft model<br>· Verify in parallel<br>· Acceptance rate | 🔴 Advanced |
+| **FlashAttention** | An attention implementation that avoids slow GPU memory reads and writes. | · Memory reads and writes<br>· Tiling<br>· Speed-ups | 🔴 Advanced |
+| **PagedAttention** | Manage the KV cache in pages, like operating-system memory. | · Pages<br>· Fragmentation<br>· vLLM | 🔴 Advanced |
+| **Parallelism** | Split a model or its work across GPUs: data, tensor, pipeline, expert. | · Data<br>· Tensor<br>· Pipeline<br>· Expert | 🔴 Advanced |
+| **Prefill and decode split** | Run prompt processing and token generation on separate hardware. | · Prefill phase<br>· Decode phase<br>· Disaggregated serving | 🔴 Advanced |
+
+## 20. Knowledge engineering: Turning information into context agents can use
 
 | Topic | What it is | Sub-topics | Level |
 |---|---|---|---|
@@ -306,7 +317,7 @@
 | **Graph memory** | Memory stored as a graph so relationships between people, facts and events can be followed. | · Facts as graphs<br>· Following relationships | 🔴 Advanced |
 | **Knowledge linting and freshness** | Regular checks for contradictions, stale claims, orphan pages and missing links. | · Contradictions<br>· Stale claims<br>· Orphan pages<br>· Missing links | 🟡 Intermediate |
 
-## 20. Frontier: Emerging ideas, re-checked every quarter
+## 21. Frontier: Emerging ideas, re-checked every quarter
 
 | Topic | What it is | Sub-topics | Level |
 |---|---|---|---|
@@ -323,74 +334,75 @@
 
 | Year | Paper | arXiv | Module | Level |
 |---|---|---|---|---|
-| 2013 | Efficient Estimation of Word Representations in Vector Space (word2vec) | [1301.3781](https://arxiv.org/abs/1301.3781) | 01-foundations | 🟢 Beginner |
-| 2015 | Neural Machine Translation of Rare Words with Subword Units (BPE) | [1508.07909](https://arxiv.org/abs/1508.07909) | 01-foundations | 🟡 Intermediate |
-| 2016 | Efficient and robust ANN search using HNSW graphs | [1603.09320](https://arxiv.org/abs/1603.09320) | 06-vector-search | 🟡 Intermediate |
-| 2017 | Attention Is All You Need | [1706.03762](https://arxiv.org/abs/1706.03762) | 01-foundations | 🟢 Beginner |
-| 2017 | Outrageously Large Neural Networks (Mixture of Experts) | [1701.06538](https://arxiv.org/abs/1701.06538) | 01-foundations | 🔴 Advanced |
-| 2018 | BERT | [1810.04805](https://arxiv.org/abs/1810.04805) | 01-foundations | 🟡 Intermediate |
-| 2019 | Sentence-BERT | [1908.10084](https://arxiv.org/abs/1908.10084) | 06-vector-search | 🟡 Intermediate |
+| 2013 | Efficient Estimation of Word Representations in Vector Space (word2vec) | [1301.3781](https://arxiv.org/abs/1301.3781) | 08-under-the-hood | 🟢 Beginner |
+| 2015 | Neural Machine Translation of Rare Words with Subword Units (BPE) | [1508.07909](https://arxiv.org/abs/1508.07909) | 08-under-the-hood | 🟡 Intermediate |
+| 2016 | Efficient and robust ANN search using HNSW graphs | [1603.09320](https://arxiv.org/abs/1603.09320) | 09-vector-search | 🟡 Intermediate |
+| 2017 | Attention Is All You Need | [1706.03762](https://arxiv.org/abs/1706.03762) | 08-under-the-hood | 🟢 Beginner |
+| 2017 | Outrageously Large Neural Networks (Mixture of Experts) | [1701.06538](https://arxiv.org/abs/1701.06538) | 08-under-the-hood | 🔴 Advanced |
+| 2018 | BERT | [1810.04805](https://arxiv.org/abs/1810.04805) | 08-under-the-hood | 🟡 Intermediate |
+| 2019 | Sentence-BERT | [1908.10084](https://arxiv.org/abs/1908.10084) | 09-vector-search | 🟡 Intermediate |
 | 2019 | The Curious Case of Neural Text Degeneration (top_p) | [1904.09751](https://arxiv.org/abs/1904.09751) | 03-generation-parameters | 🟡 Intermediate |
-| 2020 | Scaling Laws for Neural Language Models | [2001.08361](https://arxiv.org/abs/2001.08361) | 01-foundations | 🟡 Intermediate |
-| 2020 | Language Models are Few-Shot Learners (GPT-3) | [2005.14165](https://arxiv.org/abs/2005.14165) | 02-model-behavior | 🟢 Beginner |
-| 2020 | Retrieval-Augmented Generation for Knowledge-Intensive NLP | [2005.11401](https://arxiv.org/abs/2005.11401) | 07-rag | 🟢 Beginner |
-| 2020 | Dense Passage Retrieval | [2004.04906](https://arxiv.org/abs/2004.04906) | 06-vector-search | 🟡 Intermediate |
-| 2020 | ColBERT | [2004.12832](https://arxiv.org/abs/2004.12832) | 06-vector-search | 🔴 Advanced |
-| 2021 | RoFormer (RoPE) | [2104.09864](https://arxiv.org/abs/2104.09864) | 01-foundations | 🔴 Advanced |
-| 2021 | LoRA | [2106.09685](https://arxiv.org/abs/2106.09685) | 11-fine-tuning | 🟡 Intermediate |
-| 2022 | Chain-of-Thought Prompting | [2201.11903](https://arxiv.org/abs/2201.11903) | 05-prompt-engineering | 🟢 Beginner |
-| 2022 | Self-Consistency | [2203.11171](https://arxiv.org/abs/2203.11171) | 05-prompt-engineering | 🟡 Intermediate |
-| 2022 | Training Compute-Optimal LLMs (Chinchilla) | [2203.15556](https://arxiv.org/abs/2203.15556) | 01-foundations | 🟡 Intermediate |
-| 2022 | Training LMs to Follow Instructions (InstructGPT) | [2203.02155](https://arxiv.org/abs/2203.02155) | 02-model-behavior | 🟡 Intermediate |
-| 2022 | FlashAttention | [2205.14135](https://arxiv.org/abs/2205.14135) | 12-inference-optimization | 🔴 Advanced |
-| 2022 | ReAct: Synergizing Reasoning and Acting | [2210.03629](https://arxiv.org/abs/2210.03629) | 08-agents | 🟢 Beginner |
-| 2022 | Fast Inference via Speculative Decoding | [2211.17192](https://arxiv.org/abs/2211.17192) | 12-inference-optimization | 🔴 Advanced |
-| 2022 | Constitutional AI | [2212.08073](https://arxiv.org/abs/2212.08073) | 17-safety-security | 🟡 Intermediate |
-| 2023 | Toolformer | [2302.04761](https://arxiv.org/abs/2302.04761) | 08-agents | 🟡 Intermediate |
-| 2023 | Reflexion | [2303.11366](https://arxiv.org/abs/2303.11366) | 08-agents | 🟡 Intermediate |
-| 2023 | Generative Agents (memory) | [2304.03442](https://arxiv.org/abs/2304.03442) | 09-context-memory | 🟡 Intermediate |
-| 2023 | QLoRA | [2305.14314](https://arxiv.org/abs/2305.14314) | 11-fine-tuning | 🟡 Intermediate |
-| 2023 | Direct Preference Optimization | [2305.18290](https://arxiv.org/abs/2305.18290) | 11-fine-tuning | 🔴 Advanced |
-| 2023 | Tree of Thoughts | [2305.10601](https://arxiv.org/abs/2305.10601) | 05-prompt-engineering | 🟡 Intermediate |
-| 2023 | Judging LLM-as-a-Judge | [2306.05685](https://arxiv.org/abs/2306.05685) | 15-evaluation | 🟡 Intermediate |
-| 2023 | Lost in the Middle | [2307.03172](https://arxiv.org/abs/2307.03172) | 07-rag | 🟡 Intermediate |
-| 2023 | Efficient Memory Management with PagedAttention (vLLM) | [2309.06180](https://arxiv.org/abs/2309.06180) | 12-inference-optimization | 🔴 Advanced |
-| 2023 | RAGAS | [2309.15217](https://arxiv.org/abs/2309.15217) | 15-evaluation | 🟡 Intermediate |
-| 2023 | Self-RAG | [2310.11511](https://arxiv.org/abs/2310.11511) | 07-rag | 🔴 Advanced |
-| 2024 | Mixtral of Experts | [2401.04088](https://arxiv.org/abs/2401.04088) | 01-foundations | 🔴 Advanced |
-| 2024 | DeepSeekMath (GRPO) | [2402.03300](https://arxiv.org/abs/2402.03300) | 11-fine-tuning | 🔴 Advanced |
-| 2024 | From Local to Global: GraphRAG | [2404.16130](https://arxiv.org/abs/2404.16130) | 07-rag | 🔴 Advanced |
-| 2025 | DeepSeek-R1 | [2501.12948](https://arxiv.org/abs/2501.12948) | 02-model-behavior | 🔴 Advanced |
-| 2025 | Recursive Language Models | [2512.24601](https://arxiv.org/abs/2512.24601) | 20-frontier | 🔴 Advanced |
-| 2025 | Mem0: Production-Ready AI Agents with Scalable Long-Term Memory | [2504.19413](https://arxiv.org/abs/2504.19413) | 19-knowledge-engineering | 🟡 Intermediate |
+| 2020 | Scaling Laws for Neural Language Models | [2001.08361](https://arxiv.org/abs/2001.08361) | 08-under-the-hood | 🟡 Intermediate |
+| 2020 | Language Models are Few-Shot Learners (GPT-3) | [2005.14165](https://arxiv.org/abs/2005.14165) | 01-llm-basics | 🟢 Beginner |
+| 2020 | Retrieval-Augmented Generation for Knowledge-Intensive NLP | [2005.11401](https://arxiv.org/abs/2005.11401) | 10-rag | 🟢 Beginner |
+| 2020 | Dense Passage Retrieval | [2004.04906](https://arxiv.org/abs/2004.04906) | 09-vector-search | 🟡 Intermediate |
+| 2020 | ColBERT | [2004.12832](https://arxiv.org/abs/2004.12832) | 09-vector-search | 🔴 Advanced |
+| 2021 | RoFormer (RoPE) | [2104.09864](https://arxiv.org/abs/2104.09864) | 08-under-the-hood | 🔴 Advanced |
+| 2021 | LoRA | [2106.09685](https://arxiv.org/abs/2106.09685) | 18-fine-tuning | 🟡 Intermediate |
+| 2022 | Chain-of-Thought Prompting | [2201.11903](https://arxiv.org/abs/2201.11903) | 04-prompt-engineering | 🟢 Beginner |
+| 2022 | Self-Consistency | [2203.11171](https://arxiv.org/abs/2203.11171) | 04-prompt-engineering | 🟡 Intermediate |
+| 2022 | Training Compute-Optimal LLMs (Chinchilla) | [2203.15556](https://arxiv.org/abs/2203.15556) | 08-under-the-hood | 🟡 Intermediate |
+| 2022 | Training LMs to Follow Instructions (InstructGPT) | [2203.02155](https://arxiv.org/abs/2203.02155) | 01-llm-basics | 🟡 Intermediate |
+| 2022 | FlashAttention | [2205.14135](https://arxiv.org/abs/2205.14135) | 19-inference-optimization | 🔴 Advanced |
+| 2022 | ReAct: Synergizing Reasoning and Acting | [2210.03629](https://arxiv.org/abs/2210.03629) | 06-agents | 🟢 Beginner |
+| 2022 | Fast Inference via Speculative Decoding | [2211.17192](https://arxiv.org/abs/2211.17192) | 19-inference-optimization | 🔴 Advanced |
+| 2022 | Constitutional AI | [2212.08073](https://arxiv.org/abs/2212.08073) | 16-safety-security | 🟡 Intermediate |
+| 2023 | Toolformer | [2302.04761](https://arxiv.org/abs/2302.04761) | 06-agents | 🟡 Intermediate |
+| 2023 | Reflexion | [2303.11366](https://arxiv.org/abs/2303.11366) | 06-agents | 🟡 Intermediate |
+| 2023 | Generative Agents (memory) | [2304.03442](https://arxiv.org/abs/2304.03442) | 11-context-memory | 🟡 Intermediate |
+| 2023 | QLoRA | [2305.14314](https://arxiv.org/abs/2305.14314) | 18-fine-tuning | 🟡 Intermediate |
+| 2023 | Direct Preference Optimization | [2305.18290](https://arxiv.org/abs/2305.18290) | 18-fine-tuning | 🔴 Advanced |
+| 2023 | Tree of Thoughts | [2305.10601](https://arxiv.org/abs/2305.10601) | 04-prompt-engineering | 🟡 Intermediate |
+| 2023 | Judging LLM-as-a-Judge | [2306.05685](https://arxiv.org/abs/2306.05685) | 12-evaluation | 🟡 Intermediate |
+| 2023 | Lost in the Middle | [2307.03172](https://arxiv.org/abs/2307.03172) | 10-rag | 🟡 Intermediate |
+| 2023 | Efficient Memory Management with PagedAttention (vLLM) | [2309.06180](https://arxiv.org/abs/2309.06180) | 19-inference-optimization | 🔴 Advanced |
+| 2023 | RAGAS | [2309.15217](https://arxiv.org/abs/2309.15217) | 12-evaluation | 🟡 Intermediate |
+| 2023 | Self-RAG | [2310.11511](https://arxiv.org/abs/2310.11511) | 10-rag | 🔴 Advanced |
+| 2024 | Mixtral of Experts | [2401.04088](https://arxiv.org/abs/2401.04088) | 08-under-the-hood | 🔴 Advanced |
+| 2024 | DeepSeekMath (GRPO) | [2402.03300](https://arxiv.org/abs/2402.03300) | 18-fine-tuning | 🔴 Advanced |
+| 2024 | From Local to Global: GraphRAG | [2404.16130](https://arxiv.org/abs/2404.16130) | 10-rag | 🔴 Advanced |
+| 2025 | DeepSeek-R1 | [2501.12948](https://arxiv.org/abs/2501.12948) | 01-llm-basics | 🔴 Advanced |
+| 2025 | Recursive Language Models | [2512.24601](https://arxiv.org/abs/2512.24601) | 21-frontier | 🔴 Advanced |
+| 2025 | Mem0: Production-Ready AI Agents with Scalable Long-Term Memory | [2504.19413](https://arxiv.org/abs/2504.19413) | 20-knowledge-engineering | 🟡 Intermediate |
 
 ## Practice scenarios
 
+- Call an OpenAI-compatible endpoint and read the response (02-calling-an-llm)
 - Temperature near 0 vs near 1 (03-generation-parameters)
-- Detecting and reducing hallucination (15-evaluation)
-- Optimising a prompt (05-prompt-engineering)
-- Are two texts similar? (06-vector-search)
-- How tool calling works (08-agents)
-- Design a RAG ingestion and query pipeline (07-rag)
-- How is MCP different from REST? (10-mcp)
-- Stop an agent from looping or overspending (08-agents)
-- Long-term memory for an assistant (09-context-memory)
-- Roll out a new model version safely (16-llmops)
-- Handle 429s, timeouts and retries (13-integration-deployment)
-- Choose a vector store (06-vector-search)
-- Build a knowledge base agents can read (19-knowledge-engineering)
+- Detecting and reducing hallucination (12-evaluation)
+- Optimising a prompt (04-prompt-engineering)
+- Are two texts similar? (09-vector-search)
+- How tool calling works (06-agents)
+- Design a RAG ingestion and query pipeline (10-rag)
+- How is MCP different from REST? (07-mcp)
+- Stop an agent from looping or overspending (06-agents)
+- Long-term memory for an assistant (11-context-memory)
+- Roll out a new model version safely (15-llmops)
+- Handle 429s, timeouts and retries (02-calling-an-llm)
+- Choose a vector store (09-vector-search)
+- Build a knowledge base agents can read (20-knowledge-engineering)
 
 ## Radar (dated posts on named tools and ideas)
 
 | When | Item | What | Concept module |
 |---|---|---|---|
-| 2026-04 | [LLM Wiki (Karpathy)](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) | Pattern: LLM maintains an interlinked markdown wiki from raw sources. | 19-knowledge-engineering |
-| 2026-06 | [Open Knowledge Format v0.1](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) | Google Cloud spec formalising the LLM Wiki as portable markdown bundles. | 19-knowledge-engineering |
-| 2026 | [Graphify](https://github.com/Graphify-Labs/graphify) | Turns a project (code, docs, media) into a queryable knowledge graph for coding agents. | 19-knowledge-engineering |
-| 2025 | [Mem0](https://arxiv.org/abs/2504.19413) | Open-source memory layer for agents; user, session and agent scopes. | 19-knowledge-engineering |
-| 2026 | [qmd](https://github.com/tobi/qmd) | Local markdown search (BM25 + vector) with an MCP server; suggested in the LLM Wiki gist. | 06-vector-search |
-| 2025-12 | [Recursive Language Models](https://arxiv.org/abs/2512.24601) | Model inspects long input with code and calls itself on parts. | 20-frontier |
-| 2026 | [WebMCP](https://webmachinelearning.github.io/webmcp) | Draft W3C CG proposal: web pages expose tools to in-browser agents. | 20-frontier |
+| 2026-04 | [LLM Wiki (Karpathy)](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) | Pattern: LLM maintains an interlinked markdown wiki from raw sources. | 20-knowledge-engineering |
+| 2026-06 | [Open Knowledge Format v0.1](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) | Google Cloud spec formalising the LLM Wiki as portable markdown bundles. | 20-knowledge-engineering |
+| 2026 | [Graphify](https://github.com/Graphify-Labs/graphify) | Turns a project (code, docs, media) into a queryable knowledge graph for coding agents. | 20-knowledge-engineering |
+| 2025 | [Mem0](https://arxiv.org/abs/2504.19413) | Open-source memory layer for agents; user, session and agent scopes. | 20-knowledge-engineering |
+| 2026 | [qmd](https://github.com/tobi/qmd) | Local markdown search (BM25 + vector) with an MCP server; suggested in the LLM Wiki gist. | 09-vector-search |
+| 2025-12 | [Recursive Language Models](https://arxiv.org/abs/2512.24601) | Model inspects long input with code and calls itself on parts. | 21-frontier |
+| 2026 | [WebMCP](https://webmachinelearning.github.io/webmcp) | Draft W3C CG proposal: web pages expose tools to in-browser agents. | 21-frontier |
 
 ## Later
 

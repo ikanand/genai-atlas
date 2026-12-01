@@ -115,7 +115,7 @@ a{color:var(--acc)}
 
 <header class="top pad">
 <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</div>
-<div class="crumbs"><span class="mid">Generative AI</span><span class="mid" data-i="chevron-right"></span><span>01 Foundations</span><span data-i="chevron-right"></span><b>Embedding</b></div>
+<div class="crumbs"><span class="mid">Generative AI</span><span class="mid" data-i="chevron-right"></span><span>08 Under the hood</span><span data-i="chevron-right"></span><b>Embedding</b></div>
 <button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
 </header>
 
@@ -126,7 +126,7 @@ a{color:var(--acc)}
 </details>
 
 <main class="card main">
-<div class="head"><div><div class="eyebrow">01. Foundations / Lesson 4 of 13</div><h1>Embedding</h1><p class="sub">How text becomes numbers that carry meaning.</p></div>
+<div class="head"><div><div class="eyebrow">08. Under the hood / Lesson 3 of 10</div><h1>Embedding</h1><p class="sub">How text becomes numbers that carry meaning.</p></div>
 <div class="meta"><span class="chip c1"><span data-i="clock"></span>7 min</span><span class="chip c2"><span data-i="gauge"></span>Beginner</span><span class="chip c3"><span data-i="list-ordered"></span>8 steps</span></div></div>
 <div class="stagewrap" id="wrap">
 <div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
@@ -152,7 +152,7 @@ a{color:var(--acc)}
 
 <div class="below pad">
 <div class="card sec"><h3>Remember</h3><ul><li>A vector is a list of numbers</li><li>An embedding is a vector whose numbers describe meaning</li><li>Similar meaning gives similar numbers</li></ul></div>
-<div class="card sec"><h3>Where you meet it</h3><ul><li>Search by meaning (semantic search)</li><li>RAG: finding the right documents for a chatbot</li><li>"Find similar" products, tickets or images</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Search by meaning (next lessons: Semantic search, Vector databases)</li><li>RAG: finding the right documents for a chatbot (module 10)</li><li>"Find similar" products, tickets or images</li></ul></div>
 <div class="card sec"><h3>Watch out</h3><ul><li>Use the same model for documents and questions</li><li>New model means embedding everything again</li><li>Exact codes and names: add keyword search too</li></ul></div>
 <div class="wide">
 <div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"An embedding is a vector a model produces for text so that similar meanings land close together. Text is tokenized, each token ID selects a row of a learned embedding table, and the model's layers adjust those vectors using context; for a sentence they are pooled into one fixed-length vector. We embed documents at ingest and the query at search time with the same model, and rank by cosine similarity. I choose the model on our own retrieval test set and pair it with keyword search for exact terms."</p></div>
@@ -176,9 +176,9 @@ document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.
 $("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
 
 const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
-const MODS=[["Start here",3],["Foundations",13,1],["Model behavior",7],["Generation parameters",9],["Model selection",5],["Prompt engineering",9],["Vector databases and search",13],["Retrieval (RAG)",13],["Agents",13],["Context and memory",11],["Model Context Protocol",17],["Fine-tuning",10],["Inference optimization",8],["Integration and deployment",12],["AI front ends",5],["Evaluation",10],["LLMOps",13],["Safety and security",8],["Governance and Responsible AI",12],["Knowledge engineering",12],["Frontier",8]];
-const FT=[["Token","done"],["Tokenizer (BPE)","done"],["Vector","done"],["Embedding","cur"],["Similarity and distance"],["Semantic search"]];
-$("mods").innerHTML=MODS.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m[0]}</span><em>${m[2]?"3/":"0/"}${m[1]}</em></div>${m[2]?`<ul class="tops">${FT.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[0]}</li>`).join("")}<li>+ 7 more</li></ul>`:""}</li>`).join("");
+const MODS=[["Start here",3],["LLM basics",11],["Calling an LLM",9],["Inputs that shape the output",10],["Prompt engineering",9],["Model selection",5],["Agents",13],["Model Context Protocol (MCP)",17],["Under the hood",10,1],["Vector databases and search",13],["Retrieval (RAG)",13],["Context engineering and memory",11],["Evaluation",10],["LLM integration and deployment",7],["AI front ends",5],["LLMOps",13],["Safety and security",9],["Governance and Responsible AI",12],["Fine-tuning",10],["Inference optimization",8],["Knowledge engineering",12],["Frontier",8]];
+const FT=[["Tokenizer (BPE)","done"],["Vector","done"],["Embedding","cur"],["Similarity and distance"],["Semantic search"],["Transformer"]];
+$("mods").innerHTML=MODS.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m[0]}</span><em>${m[2]?"2/":"0/"}${m[1]}</em></div>${m[2]?`<ul class="tops">${FT.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[0]}</li>`).join("")}<li>+ 4 more</li></ul>`:""}</li>`).join("");
 
 /* ---------------- scene ---------------- */
 const svg=$("scene");

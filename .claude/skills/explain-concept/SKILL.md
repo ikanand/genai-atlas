@@ -16,6 +16,7 @@ the moment a step raises a question the lesson does not answer.
 5. **The "aha"**: the one picture the learner should remember.
 
 ## 2. Story rules
+- **No forward references.** A lesson may only rely on topics that come earlier in `data/curriculum.json`. If you must mention a later idea, say where it is taught ("covered in RAG").
 - **Each step answers the question the previous step raised.** Write the question first ("Where does the ID come from?"), then the step.
 - **Define every new word the first time, in the same sentence.** "a token, a small piece of text the model knows".
 - **Show the real mechanism, simplified, not a metaphor instead of it.** An analogy may support a step, never replace it. Max one analogy per lesson, and only if it is closer to the truth than confusing (no "seat numbers" for IDs: say "row number in the vocabulary list", which is what it is).
