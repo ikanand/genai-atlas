@@ -29,3 +29,5 @@ for k, v in d["later"].items():
     out += ["", f"### {k}"] + [f"- {x}" for x in v]
 (root / "CURRICULUM.md").write_text("\n".join(out) + "\n")
 print(f"{len(d['modules'])} modules, {n} topics, {len(d['papers'])} papers")
+# keep the plan page's data copy in sync
+(root / "docs/curriculum.json").write_text((root / "data/curriculum.json").read_text())

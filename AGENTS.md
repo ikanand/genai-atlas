@@ -1,0 +1,67 @@
+# AGENTS.md: how to work on GenAI Atlas
+
+This file is for any coding agent (Claude Code, Codex, GitHub Copilot, Cursor) and for humans.
+Read it fully before changing anything.
+
+## 1. What this project is
+GenAI Atlas is an open-source learning site for Generative AI engineering, built as a professional,
+enterprise-grade learning platform. Each concept gets an **animated, step-by-step lesson** (style
+reference: designedtoscale.app) plus reference sections (trade-offs, risks, architect answer, quiz, papers).
+
+- Audience: new learners first; every topic is tagged Beginner / Intermediate / Advanced.
+- Concepts are vendor-neutral (layer 1). Provider and product pages come later (layer 2). Data
+  Engineering and ML tracks come after that (layer 3).
+
+## 2. Repository map
+| Path | What it is |
+|---|---|
+| `data/curriculum.json` | **Single source of truth** for modules, topics, sub-topics, levels, papers, scenarios, radar. |
+| `CURRICULUM.md` | Generated from the JSON. Never edit by hand. |
+| `PLAN.md` | Product plan: layers, page template, site structure, roadmap. |
+| `docs/STATUS.md` | What is done, in progress and next. Update it when you finish work. |
+| `docs/lesson-authoring.md` | How to write and build a lesson, step by step. |
+| `docs/design-system.md` | Colours, type, layout, components. Tokens live in `design/`. |
+| `docs/icons.md` | Icon library, version and the concept-to-icon map. |
+| `docs/motion.md` | Animation library, motion vocabulary and when to use which motion. |
+| `docs/content-model.md` | Schema of `curriculum.json` and topic files. |
+| `design/tokens.json`, `design/tokens.css` | Design tokens (light and dark). |
+| `docs/lesson-embedding.html` | **Reference lesson.** Copy its structure for new lessons. |
+| `docs/plan.html` | Interactive plan / outline page (reads `curriculum.json`). |
+| `docs/design-options.html` | Superseded design exploration. Do not copy. |
+| `REFERENCES.md` | Curated external repos and sources. |
+| `.claude/skills/` | Reusable agent skills (plain Markdown; any agent can read them). |
+| `scripts/gen_curriculum.py` | Regenerates `CURRICULUM.md`. |
+| `scripts/check_lesson.mjs` | Screenshots every step of a lesson on desktop and phone. |
+
+## 3. Skills (read the one that matches your task)
+| Task | Skill file |
+|---|---|
+| Explain any concept simply, write narration | `.claude/skills/explain-concept/SKILL.md` |
+| Add or change a topic in the curriculum | `.claude/skills/add-topic/SKILL.md` |
+| Build an animated lesson page | `.claude/skills/build-lesson/SKILL.md` |
+
+## 4. Commands
+```bash
+python3 scripts/gen_curriculum.py          # after any change to data/curriculum.json
+node scripts/check_lesson.mjs docs/lesson-embedding.html   # screenshots to ./.shots/
+python3 -m http.server -d docs 8000        # view prototypes at http://localhost:8000
+```
+
+## 5. Rules
+1. **Curriculum changes go in `data/curriculum.json` only**, then run the generator. Keep module ids `NN-slug`.
+2. **Every topic has a level** (`b`, `i`, `a`) and 3 to 6 sub-topics.
+3. **Lessons follow the explain-concept skill**: one running example, each step answers the question the last step raised, no unexplained words, honest numbers.
+4. **Design**: use tokens from `design/`; Inter for UI, JetBrains Mono for scene labels and numbers; Lucide icons only; GSAP for lesson animation. No other UI or animation libraries.
+5. **Pin versions** of CDN libraries (see `docs/icons.md`, `docs/motion.md`).
+6. **Vendor-neutral concept pages.** Product names only as examples; provider specifics go to layer 2.
+7. **Cite sources** for every factual claim (papers, official docs). Flag uncertain topics with `"verify"`.
+8. **Accessibility**: works at 390px wide, light and dark mode, keyboard (← → Space R), `prefers-reduced-motion`.
+9. **No personal or company details** from source material in content.
+10. Update `docs/STATUS.md` when you finish a piece of work.
+
+## 6. Definition of done for a lesson
+- [ ] Narration passes the explain-concept checklist.
+- [ ] `node scripts/check_lesson.mjs <file>` shows no overlaps or cut-off labels at 1280px and 390px.
+- [ ] No console errors; light and dark mode readable.
+- [ ] Reference sections filled: Remember, Where you meet it, Watch out, Architect answer, Quick check, Papers, Related, Referenced by.
+- [ ] Topic marked done in `docs/STATUS.md`.

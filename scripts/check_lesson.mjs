@@ -1,0 +1,36 @@
+// Screenshot every step of a lesson at desktop and phone width.
+// Usage: node scripts/check_lesson.mjs docs/lesson-embedding.html [stepSeconds]
+// Needs Playwright (npm i -D playwright). Writes PNGs to .shots/ and prints page errors.
+import { chromium } from "playwright";
+import { createServer } from "node:http";
+import { readFile, mkdir } from "node:fs/promises";
+import { extname, join, resolve, dirname, basename } from "node:path";
+
+const file = resolve(process.argv[2] || "docs/lesson-embedding.html");
+const wait = Number(process.argv[3] || 9) * 1000;
+const root = dirname(file);
+const types = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".js": "text/javascript", ".css": "text/css" };
+const server = createServer(async (req, res) => {
+  try { const p = join(root, decodeURIComponent(req.url.split("?")[0])); res.writeHead(200, { "content-type": types[extname(p)] || "application/octet-stream" }); res.end(await readFile(p)); }
+  catch { res.writeHead(404); res.end(); }
+}).listen(0);
+const url = `http://localhost:${server.address().port}/${basename(file)}`;
+await mkdir(".shots", { recursive: true });
+const browser = await chromium.launch();
+for (const [name, vp] of [["desktop", { width: 1280, height: 860 }], ["phone", { width: 390, height: 844 }]]) {
+  const page = await browser.newPage({ viewport: vp });
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  await page.goto(url);
+  await page.waitForTimeout(800);
+  const steps = await page.locator("#dots button").count();
+  for (let i = 0; i < steps; i++) {
+    await page.evaluate(i => document.querySelectorAll("#dots button")[i].click(), i);
+    await page.waitForTimeout(wait);
+    await page.locator("#stage").screenshot({ path: `.shots/${name}-step${i}.png` });
+  }
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  console.log(`${name}: ${steps} steps, page width ${width}px (viewport ${vp.width}), errors: ${errors.length ? errors.join(" | ") : "none"}`);
+}
+await browser.close();
+server.close();

@@ -1,0 +1,3022 @@
+{
+ "version": 2,
+ "levels": {
+  "b": "Beginner",
+  "i": "Intermediate",
+  "a": "Advanced"
+ },
+ "modules": [
+  {
+   "id": "00-start-here",
+   "name": "Start here",
+   "tag": "How to learn and how to answer",
+   "topics": [
+    [
+     "The architect answer pattern",
+     "Answer every question as What, How, With what, Why, Risks and operations; the How is what shows real understanding.",
+     "b",
+     null,
+     [
+      "What: one line",
+      "How: the mechanism",
+      "With what: services and tools",
+      "Why: trade-offs and the option not chosen",
+      "Risks and operations"
+     ]
+    ],
+    [
+     "AI jargon map",
+     "Prompt, context and harness engineering, agentic vs agent, RAG vs search: what each term covers and where they overlap.",
+     "b",
+     null,
+     [
+      "Prompt vs context vs harness engineering",
+      "Agent vs agentic workflow",
+      "RAG vs search vs memory",
+      "Model vs system vs product"
+     ]
+    ],
+    [
+     "Glossary",
+     "One-line plain definitions of every term on the site, linked to its page.",
+     "b",
+     null,
+     [
+      "One-line definitions",
+      "Links to topic pages",
+      "Common abbreviations"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "01-foundations",
+   "name": "Foundations",
+   "tag": "What an LLM is made of",
+   "topics": [
+    [
+     "Token",
+     "A small chunk of text, often part of a word, that the model reads and writes; usage and cost are counted in tokens.",
+     "b",
+     null,
+     [
+      "Words vs tokens",
+      "Why tokens are counted and billed",
+      "Tokens per language",
+      "Input vs output tokens"
+     ]
+    ],
+    [
+     "Tokenizer (BPE)",
+     "The algorithm that splits text into tokens by merging frequent character pairs; why 'unbelievable' may be 3 tokens.",
+     "i",
+     null,
+     [
+      "Byte-pair encoding step by step",
+      "Vocabulary size",
+      "Token IDs",
+      "Special tokens",
+      "Why numbers and code split oddly"
+     ]
+    ],
+    [
+     "Vector",
+     "An ordered list of numbers; it places something as a point in a space with many dimensions.",
+     "b",
+     null,
+     [
+      "A list of numbers",
+      "Dimensions",
+      "Length (magnitude)",
+      "Direction"
+     ]
+    ],
+    [
+     "Embedding",
+     "A vector made by a model so that texts with similar meaning land close together.",
+     "b",
+     null,
+     [
+      "From text to numbers",
+      "What each number stands for",
+      "Word vs sentence embeddings",
+      "Context changes the vector",
+      "Same model for query and documents"
+     ]
+    ],
+    [
+     "Similarity and distance",
+     "How closeness between vectors is measured: cosine similarity, dot product, Euclidean distance.",
+     "b",
+     null,
+     [
+      "Cosine similarity",
+      "Dot product",
+      "Euclidean distance",
+      "Normalised vectors",
+      "Which metric when"
+     ]
+    ],
+    [
+     "Semantic search",
+     "Search by meaning: embed the query, then return the stored items whose embeddings are nearest.",
+     "b",
+     null,
+     [
+      "Embed the query",
+      "Find nearest neighbours",
+      "Top-k results",
+      "Where it fails: exact codes and names"
+     ]
+    ],
+    [
+     "How an LLM generates text",
+     "It predicts a probability for every possible next token, picks one, appends it and repeats.",
+     "b",
+     null,
+     [
+      "Next-token prediction",
+      "Probabilities over the vocabulary",
+      "One token at a time",
+      "When it stops"
+     ]
+    ],
+    [
+     "Transformer",
+     "The neural network design behind LLMs: stacked attention and feed-forward layers.",
+     "i",
+     null,
+     [
+      "Encoder vs decoder",
+      "Layers and blocks",
+      "Attention + feed-forward",
+      "Residual connections and normalisation"
+     ]
+    ],
+    [
+     "Attention",
+     "Lets each token look at every other token and decide how much each one matters (query, key, value).",
+     "i",
+     null,
+     [
+      "Query, key, value",
+      "Attention weights",
+      "Multi-head attention",
+      "Self vs cross attention",
+      "Cost grows with length"
+     ]
+    ],
+    [
+     "Positional encoding",
+     "Tells the model the order of tokens (sinusoidal, learned, RoPE).",
+     "i",
+     null,
+     [
+      "Why order matters",
+      "Sinusoidal",
+      "Learned",
+      "RoPE",
+      "Extending context length"
+     ]
+    ],
+    [
+     "Context window",
+     "The most tokens a model can handle in one call, prompt and answer together.",
+     "b",
+     null,
+     [
+      "Prompt + answer share the window",
+      "Window sizes",
+      "Lost in the middle",
+      "Cost of long context"
+     ]
+    ],
+    [
+     "Mixture of experts",
+     "Each token is sent to a few expert sub-networks, so the model is big but each step is cheap.",
+     "a",
+     null,
+     [
+      "Router",
+      "Experts",
+      "Active vs total parameters",
+      "Trade-offs"
+     ]
+    ],
+    [
+     "Scaling laws",
+     "Measured rules for how quality improves with more parameters, data and compute.",
+     "i",
+     null,
+     [
+      "Parameters, data, compute",
+      "Kaplan vs Chinchilla",
+      "What it means for model choice"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "02-model-behavior",
+   "name": "Model behavior",
+   "tag": "How models are trained and why they act as they do",
+   "topics": [
+    [
+     "Pretraining",
+     "Learning to predict the next token on a huge amount of text; gives knowledge but not manners.",
+     "b",
+     null,
+     [
+      "Training data",
+      "Next-token objective",
+      "Base models",
+      "Cost and compute"
+     ]
+    ],
+    [
+     "Post-training",
+     "Instruction tuning and preference tuning that turn a base model into a helpful assistant.",
+     "i",
+     null,
+     [
+      "Instruction tuning",
+      "Preference tuning (RLHF, DPO)",
+      "Safety training",
+      "Base vs chat model"
+     ]
+    ],
+    [
+     "Knowledge cutoff",
+     "The date the training data ends; the model does not know later facts unless you give them.",
+     "b",
+     null,
+     [
+      "What the model knows",
+      "Stale facts",
+      "Fixing with RAG or tools"
+     ]
+    ],
+    [
+     "Reasoning models",
+     "Models trained to think step by step internally before they answer.",
+     "i",
+     null,
+     [
+      "Thinking before answering",
+      "Thinking tokens and cost",
+      "When to use them"
+     ]
+    ],
+    [
+     "Test-time compute",
+     "Spending more compute when answering (longer thinking, several tries) to get better results.",
+     "i",
+     null,
+     [
+      "Longer thinking",
+      "Multiple samples",
+      "Search and verification"
+     ]
+    ],
+    [
+     "Multimodality",
+     "One model that takes or produces images, audio or video as well as text.",
+     "i",
+     null,
+     [
+      "Images in, text out",
+      "Audio and speech",
+      "Generating images",
+      "Documents and screenshots"
+     ]
+    ],
+    [
+     "Hallucination",
+     "A fluent answer that is false or not supported by the sources; why it happens, how to detect and reduce it.",
+     "b",
+     null,
+     [
+      "Why it happens",
+      "Types: made-up facts, wrong citations",
+      "Detecting it",
+      "Reducing it"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "03-generation-parameters",
+   "name": "Generation parameters",
+   "tag": "The knobs on every LLM call",
+   "topics": [
+    [
+     "Temperature",
+     "Scales randomness when picking the next token: near 0 is consistent, near 1 is varied.",
+     "b",
+     null,
+     [
+      "What it does to probabilities",
+      "Near 0 vs near 1",
+      "Not fully deterministic at 0"
+     ]
+    ],
+    [
+     "top_p (nucleus sampling)",
+     "Only sample from the smallest set of tokens whose probabilities add up to p.",
+     "b",
+     null,
+     [
+      "Probability mass cut-off",
+      "top_p vs temperature",
+      "Typical values"
+     ]
+    ],
+    [
+     "top_k",
+     "Only sample from the k most likely tokens; not offered by every provider.",
+     "b",
+     null,
+     [
+      "Keep the k most likely",
+      "Provider support",
+      "top_k vs top_p"
+     ]
+    ],
+    [
+     "Max tokens and stop sequences",
+     "Limit how long the answer can be, and strings that end it early.",
+     "b",
+     null,
+     [
+      "Limiting length",
+      "Truncated answers",
+      "Stop strings"
+     ]
+    ],
+    [
+     "Frequency and presence penalty",
+     "Lower the chance of repeating tokens already used, by count or at all.",
+     "i",
+     null,
+     [
+      "Reducing repetition",
+      "Count-based vs yes/no",
+      "Side effects"
+     ]
+    ],
+    [
+     "Seed and determinism",
+     "A seed makes sampling repeatable; output is still not fully deterministic, even at temperature 0.",
+     "i",
+     null,
+     [
+      "Repeatable sampling",
+      "Why outputs still vary",
+      "Testing with seeds"
+     ]
+    ],
+    [
+     "logprobs",
+     "Returns the probability of each output token; measures confidence, it is not a randomness setting.",
+     "i",
+     null,
+     [
+      "Token probabilities",
+      "Confidence scores",
+      "Classification with logprobs",
+      "Flagging uncertain answers"
+     ]
+    ],
+    [
+     "Reasoning effort",
+     "On many reasoning models, a single effort setting replaces temperature and similar knobs.",
+     "i",
+     null,
+     [
+      "Effort levels",
+      "Which settings reasoning models ignore",
+      "Cost vs quality"
+     ]
+    ],
+    [
+     "Choosing settings by task",
+     "Low temperature for extraction, classification, code, tool calls and RAG; higher for brainstorming.",
+     "b",
+     null,
+     [
+      "Extraction and classification",
+      "Code and tool calls",
+      "RAG answers",
+      "Brainstorming and creative text"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "04-model-selection",
+   "name": "Model selection",
+   "tag": "Picking the right model for the job",
+   "topics": [
+    [
+     "Model choice criteria",
+     "Quality on your own test set, cost per token, latency, context window, modalities, region.",
+     "b",
+     null,
+     [
+      "Quality on your test set",
+      "Cost per token",
+      "Latency",
+      "Context window and modalities",
+      "Region and compliance"
+     ]
+    ],
+    [
+     "Open vs closed weights",
+     "Self-host and customise an open model, or call a managed closed model; what you gain and give up.",
+     "b",
+     null,
+     [
+      "Self-hosting",
+      "Managed APIs",
+      "Licences",
+      "Customisation"
+     ]
+    ],
+    [
+     "Benchmarks vs your own test set",
+     "Public scores show general ability; only your own examples show fit for your task.",
+     "i",
+     null,
+     [
+      "What benchmarks measure",
+      "Contamination",
+      "Building your own test set"
+     ]
+    ],
+    [
+     "Small vs large routing",
+     "Send easy requests to a small cheap model and hard ones to a large one.",
+     "i",
+     null,
+     [
+      "Classifying difficulty",
+      "Cascades",
+      "Cost savings"
+     ]
+    ],
+    [
+     "Prompt, RAG or fine-tune?",
+     "Decision guide: prompt first, RAG for knowledge, fine-tune for behaviour, format or cost.",
+     "i",
+     null,
+     [
+      "Decision tree",
+      "Combining them",
+      "Cost and effort"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "05-prompt-engineering",
+   "name": "Prompt engineering",
+   "tag": "Steering the model with input",
+   "topics": [
+    [
+     "System prompt",
+     "Top-level instructions that set the role, rules and output format.",
+     "b",
+     null,
+     [
+      "Role",
+      "Rules",
+      "Output format",
+      "Order and placement"
+     ]
+    ],
+    [
+     "Few-shot examples",
+     "Worked examples in the prompt that show what good output looks like.",
+     "b",
+     null,
+     [
+      "Choosing examples",
+      "How many",
+      "Format consistency"
+     ]
+    ],
+    [
+     "Chain-of-thought",
+     "Asking the model to reason step by step before the final answer.",
+     "b",
+     null,
+     [
+      "Step-by-step reasoning",
+      "When it helps",
+      "Reasoning models do it built in"
+     ]
+    ],
+    [
+     "Structured outputs",
+     "Forcing the answer to match a JSON schema so code can rely on it.",
+     "b",
+     null,
+     [
+      "JSON mode vs JSON schema",
+      "Constrained decoding",
+      "Validation and retries"
+     ]
+    ],
+    [
+     "Prompt structure",
+     "Role, rules, context before the question, task split into steps, clear output format.",
+     "b",
+     null,
+     [
+      "Context before question",
+      "Delimiters and sections",
+      "Splitting a big task into steps"
+     ]
+    ],
+    [
+     "Self-consistency",
+     "Generate several reasoning paths and take the majority answer.",
+     "i",
+     null,
+     [
+      "Sample many, vote",
+      "Cost trade-off"
+     ]
+    ],
+    [
+     "Meta-prompting",
+     "Using an LLM to write or improve prompts.",
+     "i",
+     null,
+     [
+      "LLM writes prompts",
+      "LLM critiques prompts"
+     ]
+    ],
+    [
+     "Prompt caching",
+     "Reusing the processed prefix of repeated prompts to cut cost and latency.",
+     "i",
+     null,
+     [
+      "Cacheable prefix",
+      "Cache hits and pricing",
+      "Prompt layout for caching"
+     ]
+    ],
+    [
+     "Prompt optimization",
+     "Improving prompts against an evaluation set, automatically or by hand, and versioning them.",
+     "i",
+     null,
+     [
+      "Eval set first",
+      "Manual iteration",
+      "Automatic optimisers (DSPy)",
+      "Versioning prompts"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "06-vector-search",
+   "name": "Vector databases and search",
+   "tag": "How retrieval actually works",
+   "topics": [
+    [
+     "What a vector database is",
+     "A store that keeps vectors with their text and metadata and finds the nearest ones fast.",
+     "b",
+     null,
+     [
+      "Vectors + text + metadata",
+      "Collections and indexes",
+      "CRUD and upserts",
+      "Vector DB vs search engine vs library"
+     ]
+    ],
+    [
+     "Exact (flat) vs approximate search",
+     "Compare against every vector (exact, slow at scale) or use an index that is fast and nearly exact.",
+     "i",
+     null,
+     [
+      "Brute force",
+      "Recall vs speed",
+      "When exact is fine"
+     ]
+    ],
+    [
+     "HNSW",
+     "A layered graph index: search hops from coarse to fine layers toward the nearest neighbours.",
+     "i",
+     null,
+     [
+      "Layered graph",
+      "Search walk",
+      "Parameters M and ef",
+      "Memory cost"
+     ]
+    ],
+    [
+     "IVF and product quantization",
+     "Cluster vectors into buckets and compress them to search huge collections in less memory.",
+     "a",
+     null,
+     [
+      "Clustering into lists",
+      "nprobe",
+      "Compressing vectors",
+      "Accuracy trade-off"
+     ]
+    ],
+    [
+     "On-disk indexes (DiskANN)",
+     "Graph indexes designed to live on SSD so billions of vectors fit without huge RAM.",
+     "a",
+     null,
+     [
+      "SSD-based graphs",
+      "Billions of vectors",
+      "Latency"
+     ]
+    ],
+    [
+     "Keyword search: inverted index, TF-IDF, BM25",
+     "Classic search that scores documents by matching words, word rarity and document length.",
+     "i",
+     null,
+     [
+      "Inverted index",
+      "Term frequency",
+      "Inverse document frequency",
+      "BM25 scoring",
+      "Analyzers and stemming"
+     ]
+    ],
+    [
+     "Hybrid search and RRF",
+     "Run keyword and vector search together and merge the two ranked lists with Reciprocal Rank Fusion.",
+     "i",
+     null,
+     [
+      "Why combine",
+      "Reciprocal Rank Fusion step by step",
+      "Weighting",
+      "When hybrid wins"
+     ]
+    ],
+    [
+     "Metadata and filtering",
+     "Store fields like source, date, version, and filter before or after the vector search.",
+     "i",
+     null,
+     [
+      "What metadata to store",
+      "Pre-filter vs post-filter",
+      "Filter performance"
+     ]
+    ],
+    [
+     "Security trimming",
+     "Filter results by the user's access groups so nobody sees documents they should not.",
+     "i",
+     null,
+     [
+      "Access groups on chunks",
+      "Filtering by user identity",
+      "Keeping permissions in sync"
+     ]
+    ],
+    [
+     "Reranking",
+     "Re-score the top results with a stronger model (cross-encoder, semantic ranker) for precision.",
+     "i",
+     null,
+     [
+      "Bi-encoder vs cross-encoder",
+      "Semantic ranker",
+      "Top-k then rerank",
+      "Latency cost"
+     ]
+    ],
+    [
+     "Dense, sparse and multi-vector",
+     "One vector per text, learned keyword weights (SPLADE), or one vector per token (ColBERT).",
+     "a",
+     null,
+     [
+      "Dense vectors",
+      "Sparse (SPLADE)",
+      "Multi-vector (ColBERT)"
+     ]
+    ],
+    [
+     "Text similarity toolkit",
+     "Cosine on embeddings for meaning, BM25 or Jaccard for exact words, cross-encoder for accuracy, LLM judge for nuance.",
+     "i",
+     null,
+     [
+      "Cosine on embeddings",
+      "BM25 and Jaccard",
+      "Cross-encoder",
+      "LLM as judge",
+      "Picking one"
+     ]
+    ],
+    [
+     "Choosing a vector store",
+     "Where the data lives, hybrid and filter needs, scale, latency, managed or self-hosted, networking, cost.",
+     "i",
+     null,
+     [
+      "Where data already lives",
+      "Hybrid and filter needs",
+      "Scale and latency",
+      "Managed vs self-hosted",
+      "Networking and cost"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "07-rag",
+   "name": "Retrieval (RAG)",
+   "tag": "Giving models your knowledge",
+   "topics": [
+    [
+     "RAG end to end",
+     "Ingest, extract, clean, chunk, embed, index; then retrieve, ground the prompt, answer with citations.",
+     "b",
+     null,
+     [
+      "Ingestion pipeline",
+      "Query pipeline",
+      "Grounding the prompt",
+      "Citations"
+     ]
+    ],
+    [
+     "Ingestion and connectors",
+     "Getting data from source systems: drivers, pipelines, batch vs change-driven updates.",
+     "i",
+     null,
+     [
+      "Source systems",
+      "Batch vs event-driven",
+      "Change detection",
+      "Pipelines and orchestration"
+     ]
+    ],
+    [
+     "Parsing, OCR and layout",
+     "Pulling text, tables and headings out of PDFs and scans; plain text loses table structure.",
+     "i",
+     null,
+     [
+      "Text extraction",
+      "OCR for scans",
+      "Layout models",
+      "Tables and headings"
+     ]
+    ],
+    [
+     "Cleaning and deduplication",
+     "Remove headers, footers and boilerplate, drop duplicates by hash, remove personal data you don't need.",
+     "i",
+     null,
+     [
+      "Boilerplate removal",
+      "Hash and near-duplicate",
+      "Language detection",
+      "PII removal"
+     ]
+    ],
+    [
+     "Chunking strategies",
+     "Fixed size with overlap, recursive, structure-aware (headings, whole tables), semantic.",
+     "b",
+     null,
+     [
+      "Fixed size + overlap",
+      "Recursive",
+      "Structure-aware",
+      "Semantic",
+      "Testing chunk size"
+     ]
+    ],
+    [
+     "Choosing an embedding model",
+     "Quality, dimensions, cost, language; changing the model means re-embedding everything.",
+     "i",
+     null,
+     [
+      "Quality on your data",
+      "Dimensions",
+      "Cost",
+      "Languages",
+      "Re-embedding on change"
+     ]
+    ],
+    [
+     "What to store per chunk",
+     "Text, vector, source, page, title, date, version, access groups, status; never secrets.",
+     "i",
+     null,
+     [
+      "Text and vector",
+      "Source, page, title",
+      "Date and version",
+      "Access groups",
+      "What not to store"
+     ]
+    ],
+    [
+     "Query rewriting",
+     "Reformulate or expand the user's question (multi-query, HyDE) to find more of the right chunks.",
+     "i",
+     null,
+     [
+      "Rewrite",
+      "Multi-query",
+      "HyDE",
+      "Decomposition"
+     ]
+    ],
+    [
+     "Grounded answers and citations",
+     "Instruct the model to answer only from the context, say when it doesn't know, and cite sources.",
+     "b",
+     null,
+     [
+      "Answer only from context",
+      "Saying 'I don't know'",
+      "Citation formats",
+      "Checking citations"
+     ]
+    ],
+    [
+     "Keeping the index fresh",
+     "Incremental indexing, handling deletes, versioning documents.",
+     "i",
+     null,
+     [
+      "Incremental indexing",
+      "Deletes",
+      "Versioning",
+      "Scheduling"
+     ]
+    ],
+    [
+     "RAG failure modes",
+     "Missed retrieval, wrong chunk size, lost-in-the-middle, stale data, leaking restricted documents.",
+     "i",
+     null,
+     [
+      "Missed retrieval",
+      "Wrong chunk size",
+      "Lost in the middle",
+      "Stale data",
+      "Leaking restricted docs"
+     ]
+    ],
+    [
+     "GraphRAG",
+     "Build a knowledge graph from documents and retrieve over it for multi-hop questions.",
+     "a",
+     null,
+     [
+      "Entity extraction",
+      "Community summaries",
+      "Local vs global queries",
+      "Cost"
+     ]
+    ],
+    [
+     "Agentic RAG",
+     "An agent decides when, what and where to retrieve and loops until it has enough.",
+     "a",
+     null,
+     [
+      "Retrieval as a tool",
+      "Iterative search",
+      "Choosing sources",
+      "Stopping"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "08-agents",
+   "name": "Agents",
+   "tag": "LLMs that take actions",
+   "topics": [
+    [
+     "What an agent is",
+     "An LLM, instructions and tools running in a loop until the task is done or a limit is hit.",
+     "b",
+     null,
+     [
+      "LLM + instructions + tools",
+      "The loop",
+      "Stop conditions",
+      "Agent vs chatbot vs RAG"
+     ]
+    ],
+    [
+     "How tool calling works",
+     "Tool definitions go in, the model returns a structured call, your code runs it, the result goes back. The model never runs tools itself.",
+     "b",
+     null,
+     [
+      "Tool definitions (name, description, schema)",
+      "Model returns a call",
+      "App runs the tool",
+      "Result goes back",
+      "Parallel calls"
+     ]
+    ],
+    [
+     "Workflow vs agent",
+     "A workflow follows code paths you define; an agent lets the LLM choose the next step.",
+     "b",
+     null,
+     [
+      "Code-defined paths",
+      "LLM-chosen steps",
+      "When to use each"
+     ]
+    ],
+    [
+     "Agent patterns",
+     "Single tool-using agent, router, planner and executor, orchestrator with sub-agents.",
+     "i",
+     null,
+     [
+      "Single tool-using agent",
+      "Router",
+      "Planner and executor",
+      "Orchestrator with sub-agents",
+      "Evaluator-optimizer"
+     ]
+    ],
+    [
+     "ReAct",
+     "Reason, act (call a tool), observe the result, repeat.",
+     "i",
+     null,
+     [
+      "Reason",
+      "Act",
+      "Observe",
+      "Example trace"
+     ]
+    ],
+    [
+     "Reflection",
+     "The agent reviews its own output and tries again.",
+     "i",
+     null,
+     [
+      "Self-critique",
+      "Retry with feedback",
+      "Cost"
+     ]
+    ],
+    [
+     "Loop control and limits",
+     "Max steps, time and cost budgets, stop conditions, so agents can't run away.",
+     "i",
+     null,
+     [
+      "Max steps",
+      "Time and cost budgets",
+      "Loop detection",
+      "Graceful stop"
+     ]
+    ],
+    [
+     "Human-in-the-loop",
+     "Approval before write or risky actions, and review of uncertain results.",
+     "b",
+     null,
+     [
+      "Approval gates",
+      "Review queues",
+      "Interrupt and resume"
+     ]
+    ],
+    [
+     "Multi-agent systems",
+     "Several specialised agents coordinating; when it helps and when it just adds cost.",
+     "a",
+     null,
+     [
+      "Roles",
+      "Hand-offs",
+      "Shared state",
+      "When it hurts"
+     ]
+    ],
+    [
+     "Computer use",
+     "Agents that operate a screen through screenshots, mouse and keyboard.",
+     "a",
+     null,
+     [
+      "Screenshots",
+      "Mouse and keyboard actions",
+      "Risks"
+     ]
+    ],
+    [
+     "Sandboxed execution",
+     "Running agent-written code in an isolated environment.",
+     "i",
+     null,
+     [
+      "Containers",
+      "Network limits",
+      "File system limits"
+     ]
+    ],
+    [
+     "Testing and debugging agents",
+     "Trace every step, build task eval sets, replay failures.",
+     "i",
+     null,
+     [
+      "Tracing each step",
+      "Task eval sets",
+      "Replaying failures"
+     ]
+    ],
+    [
+     "Framework or plain SDK",
+     "When a framework saves work and when calling the model SDK directly is simpler.",
+     "i",
+     null,
+     [
+      "What frameworks add",
+      "Lock-in and complexity",
+      "Decision guide"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "09-context-memory",
+   "name": "Context engineering and memory",
+   "tag": "What goes into the window, and when",
+   "topics": [
+    [
+     "Prompt vs context vs harness engineering",
+     "Wording the request, choosing what information the model sees, and building the runtime around it.",
+     "b",
+     null,
+     [
+      "Prompt: the wording",
+      "Context: what the model sees",
+      "Harness: the runtime around it"
+     ]
+    ],
+    [
+     "Context management",
+     "Deciding what enters the context window at each step and what stays out.",
+     "i",
+     null,
+     [
+      "Context budget",
+      "What goes in",
+      "Ordering"
+     ]
+    ],
+    [
+     "Memory types",
+     "Short-term (the conversation), long-term (facts across sessions), episodic (past events), semantic (searchable knowledge).",
+     "b",
+     null,
+     [
+      "Short-term",
+      "Long-term",
+      "Episodic",
+      "Semantic"
+     ]
+    ],
+    [
+     "Building long-term memory",
+     "Extract facts, store them, retrieve the relevant ones each turn, let users view and delete them.",
+     "i",
+     null,
+     [
+      "Extract facts",
+      "Store",
+      "Retrieve per turn",
+      "Update and forget",
+      "User control and privacy"
+     ]
+    ],
+    [
+     "Conversations longer than the window",
+     "Summarise, trim, or retrieve only the relevant history.",
+     "i",
+     null,
+     [
+      "Trimming",
+      "Summaries",
+      "Retrieving old turns"
+     ]
+    ],
+    [
+     "Compaction",
+     "Summarising history when context grows too long, keeping what matters.",
+     "i",
+     null,
+     [
+      "When to compact",
+      "What to keep",
+      "Quality loss"
+     ]
+    ],
+    [
+     "Agent skills",
+     "A packaged capability (instructions, scripts, resources) that an agent loads only when a task needs it.",
+     "i",
+     null,
+     [
+      "Instructions + scripts + resources",
+      "Loading on demand",
+      "Skill structure"
+     ]
+    ],
+    [
+     "Skill vs agent",
+     "Build a skill for repeatable know-how; build a separate agent only for a different role, context or permissions.",
+     "i",
+     null,
+     [
+      "Know-how vs role",
+      "Context and permissions",
+      "Decision guide"
+     ]
+    ],
+    [
+     "Subagents",
+     "Hand a subtask to a child agent with its own clean context and return only the result.",
+     "i",
+     null,
+     [
+      "Clean context",
+      "Returning results",
+      "Parallel subagents"
+     ]
+    ],
+    [
+     "Just-in-time retrieval",
+     "Fetch data at the moment it is needed instead of loading everything up front.",
+     "i",
+     null,
+     [
+      "Fetch on demand",
+      "Tools for lookup",
+      "vs preloading"
+     ]
+    ],
+    [
+     "Structured note-taking",
+     "The agent writes notes and to-do lists to files to keep state over long tasks.",
+     "i",
+     null,
+     [
+      "To-do files",
+      "Progress notes",
+      "Resuming work"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "10-mcp",
+   "name": "Model Context Protocol (MCP)",
+   "tag": "One standard to connect AI apps to tools and data",
+   "topics": [
+    [
+     "What MCP is and why",
+     "An open standard so one tool server works with many AI apps, instead of custom code per pair.",
+     "b",
+     null,
+     [
+      "The N×M integration problem",
+      "One server, many clients",
+      "Open specification"
+     ]
+    ],
+    [
+     "Host, client and server",
+     "The AI app is the host; it runs one client per connection; each server offers capabilities.",
+     "b",
+     null,
+     [
+      "Host",
+      "Client",
+      "Server",
+      "One client per server connection"
+     ]
+    ],
+    [
+     "MCP vs REST",
+     "JSON-RPC messages in a session with capability negotiation and self-describing tools, vs HTTP verbs on fixed URLs.",
+     "i",
+     null,
+     [
+      "Messages vs endpoints",
+      "Session vs stateless",
+      "Discovery at runtime",
+      "When REST is enough"
+     ]
+    ],
+    [
+     "JSON-RPC 2.0 messages",
+     "Requests, responses and notifications as small JSON objects with a method and an id.",
+     "i",
+     null,
+     [
+      "Requests",
+      "Responses",
+      "Notifications",
+      "Errors"
+     ]
+    ],
+    [
+     "Lifecycle and capability negotiation",
+     "The initialize handshake where client and server agree on versions and features.",
+     "i",
+     null,
+     [
+      "initialize",
+      "Version agreement",
+      "Capabilities",
+      "Shutdown"
+     ]
+    ],
+    [
+     "Transports",
+     "stdio for local servers, Streamable HTTP for remote ones.",
+     "i",
+     null,
+     [
+      "stdio",
+      "Streamable HTTP",
+      "Choosing a transport"
+     ]
+    ],
+    [
+     "Server features",
+     "Tools (actions), resources (data to read) and prompts (reusable templates).",
+     "b",
+     null,
+     [
+      "Tools",
+      "Resources",
+      "Prompts",
+      "Tool annotations"
+     ]
+    ],
+    [
+     "Client features",
+     "Sampling (server asks the client's model), roots (allowed folders), elicitation (ask the user).",
+     "i",
+     null,
+     [
+      "Sampling",
+      "Roots",
+      "Elicitation"
+     ]
+    ],
+    [
+     "Notifications",
+     "Server-sent updates, for example when its tool list changes.",
+     "i",
+     null,
+     [
+      "list_changed",
+      "Progress",
+      "Logging"
+     ]
+    ],
+    [
+     "Authorization (OAuth 2.1)",
+     "How remote servers check tokens; the token must be issued for that server.",
+     "a",
+     null,
+     [
+      "Authorization server",
+      "Token audience checks",
+      "Dynamic client registration",
+      "Scopes"
+     ]
+    ],
+    [
+     "MCP security risks",
+     "Tool poisoning, prompt injection through tool results, confused deputy, token passthrough.",
+     "a",
+     null,
+     [
+      "Tool poisoning",
+      "Prompt injection via tool results",
+      "Confused deputy",
+      "Token passthrough",
+      "Over-broad permissions"
+     ]
+    ],
+    [
+     "Building an MCP server",
+     "Use an official SDK, clear tool names, descriptions and schemas, host it, test it.",
+     "i",
+     null,
+     [
+      "Official SDKs",
+      "Tool names, descriptions and schemas",
+      "Hosting",
+      "Testing with an inspector"
+     ]
+    ],
+    [
+     "Scaling MCP",
+     "Sessions are stateful: plan session affinity and load-test many sessions at once.",
+     "a",
+     null,
+     [
+      "Stateful sessions",
+      "Session affinity",
+      "Load testing many sessions",
+      "Horizontal scaling"
+     ]
+    ],
+    [
+     "MCP gateway",
+     "A proxy in front of MCP servers that handles sign-in, policies, rate limits, logging and routing for many servers in one place.",
+     "i",
+     null,
+     [
+      "Single entry point",
+      "Authentication and authorization",
+      "Rate limits and quotas",
+      "Logging and monitoring",
+      "Routing to many servers"
+     ]
+    ],
+    [
+     "Exposing REST APIs as MCP tools",
+     "Wrapping an existing API so each operation becomes a tool that agents can discover and call.",
+     "i",
+     null,
+     [
+      "From OpenAPI to tools",
+      "Choosing which operations",
+      "Writing good tool descriptions"
+     ]
+    ],
+    [
+     "MCP registries and catalogs",
+     "A central list of approved MCP servers with owners, versions and status, so teams reuse instead of rebuild.",
+     "i",
+     null,
+     [
+      "What to register",
+      "Owners and approval",
+      "Versioning",
+      "Discovery for teams"
+     ]
+    ],
+    [
+     "Gateway limits and trade-offs",
+     "What gateways may not cover yet (for example only tools, not resources or prompts), extra latency, and session handling.",
+     "a",
+     null,
+     [
+      "Feature coverage (tools vs resources and prompts)",
+      "Added latency",
+      "Session handling",
+      "Vendor lock-in"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "11-fine-tuning",
+   "name": "Fine-tuning",
+   "tag": "Changing the weights",
+   "topics": [
+    [
+     "When to fine-tune",
+     "For consistent format, style, a narrow task or lower cost; not for adding fresh knowledge.",
+     "i",
+     null,
+     [
+      "Format and style",
+      "Narrow tasks",
+      "Cost and latency",
+      "Not for fresh knowledge"
+     ]
+    ],
+    [
+     "Training data preparation",
+     "Collect, clean, format and split examples; quality beats quantity.",
+     "i",
+     null,
+     [
+      "Collecting examples",
+      "Cleaning",
+      "Formatting",
+      "Train/validation split"
+     ]
+    ],
+    [
+     "SFT",
+     "Supervised fine-tuning on input and ideal-output pairs.",
+     "i",
+     null,
+     [
+      "Input/output pairs",
+      "Epochs and learning rate",
+      "Overfitting"
+     ]
+    ],
+    [
+     "LoRA and QLoRA",
+     "Train small add-on matrices instead of the whole model (on a compressed base for QLoRA).",
+     "i",
+     null,
+     [
+      "Adapters",
+      "Rank",
+      "Quantized base",
+      "Merging adapters"
+     ]
+    ],
+    [
+     "RLHF",
+     "Train a reward model from human preferences, then optimise the model against it.",
+     "a",
+     null,
+     [
+      "Preference data",
+      "Reward model",
+      "PPO"
+     ]
+    ],
+    [
+     "DPO",
+     "Learn directly from pairs of preferred and rejected answers, no reward model.",
+     "a",
+     null,
+     [
+      "Preferred vs rejected",
+      "No reward model",
+      "vs RLHF"
+     ]
+    ],
+    [
+     "GRPO",
+     "Reinforcement learning that compares a group of answers to each other, no value model.",
+     "a",
+     null,
+     [
+      "Group sampling",
+      "Relative rewards",
+      "No value model"
+     ]
+    ],
+    [
+     "RLVR",
+     "Reinforcement learning with rewards a program can check, like passing tests.",
+     "a",
+     null,
+     [
+      "Verifiable rewards",
+      "Math and code",
+      "Reward hacking"
+     ]
+    ],
+    [
+     "Distillation",
+     "Train a small student model on a large teacher model's outputs.",
+     "i",
+     null,
+     [
+      "Teacher and student",
+      "Generating training data",
+      "Quality vs size"
+     ]
+    ],
+    [
+     "Synthetic data",
+     "Training or test data generated by an LLM, then filtered for quality.",
+     "i",
+     null,
+     [
+      "Generating examples",
+      "Filtering",
+      "Diversity",
+      "Risks"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "12-inference-optimization",
+   "name": "Inference optimization",
+   "tag": "Faster and cheaper serving",
+   "topics": [
+    [
+     "Quantization",
+     "Store weights in fewer bits (8, 4) to save memory and speed up serving.",
+     "i",
+     null,
+     [
+      "Bits and precision",
+      "INT8, INT4, FP8",
+      "Quality loss",
+      "Formats (GGUF, AWQ, GPTQ)"
+     ]
+    ],
+    [
+     "KV cache",
+     "Keep past attention keys and values so each new token doesn't recompute them.",
+     "i",
+     null,
+     [
+      "What is cached",
+      "Memory size",
+      "Cache reuse across requests"
+     ]
+    ],
+    [
+     "Continuous batching",
+     "Add and remove requests from the running batch at every step.",
+     "a",
+     null,
+     [
+      "Static vs continuous",
+      "Throughput gains"
+     ]
+    ],
+    [
+     "Speculative decoding",
+     "A small model drafts tokens and the big model checks them in parallel.",
+     "a",
+     null,
+     [
+      "Draft model",
+      "Verify in parallel",
+      "Acceptance rate"
+     ]
+    ],
+    [
+     "FlashAttention",
+     "An attention implementation that avoids slow GPU memory reads and writes.",
+     "a",
+     null,
+     [
+      "Memory reads and writes",
+      "Tiling",
+      "Speed-ups"
+     ]
+    ],
+    [
+     "PagedAttention",
+     "Manage the KV cache in pages, like operating-system memory.",
+     "a",
+     null,
+     [
+      "Pages",
+      "Fragmentation",
+      "vLLM"
+     ]
+    ],
+    [
+     "Parallelism",
+     "Split a model or its work across GPUs: data, tensor, pipeline, expert.",
+     "a",
+     null,
+     [
+      "Data",
+      "Tensor",
+      "Pipeline",
+      "Expert"
+     ]
+    ],
+    [
+     "Prefill and decode split",
+     "Run prompt processing and token generation on separate hardware.",
+     "a",
+     null,
+     [
+      "Prefill phase",
+      "Decode phase",
+      "Disaggregated serving"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "13-integration-deployment",
+   "name": "LLM integration and deployment",
+   "tag": "Calling models reliably in production",
+   "topics": [
+    [
+     "Calling an LLM API",
+     "Request, response, roles, tokens and usage fields; SDK vs raw HTTP.",
+     "b",
+     null,
+     [
+      "Messages and roles",
+      "Parameters",
+      "Usage and tokens",
+      "SDK vs HTTP"
+     ]
+    ],
+    [
+     "Rate limits, retries and timeouts",
+     "Handle 429s and timeouts with exponential backoff, jitter, queues and fallbacks.",
+     "b",
+     null,
+     [
+      "429 errors",
+      "Exponential backoff with jitter",
+      "Timeouts",
+      "Queues",
+      "Fallbacks"
+     ]
+    ],
+    [
+     "Streaming",
+     "Send tokens to the client as they are generated (server-sent events or WebSockets).",
+     "b",
+     null,
+     [
+      "Server-sent events",
+      "WebSockets",
+      "Partial output",
+      "Cancelling"
+     ]
+    ],
+    [
+     "Validating output",
+     "Schema checks, guardrails and content filters before output is shown or used.",
+     "b",
+     null,
+     [
+      "Schema validation",
+      "Content filters",
+      "Retry on invalid"
+     ]
+    ],
+    [
+     "Token cost control",
+     "Count tokens, cache, use smaller models, set budgets per team.",
+     "b",
+     null,
+     [
+      "Counting tokens",
+      "Budgets per team",
+      "Caching",
+      "Smaller models"
+     ]
+    ],
+    [
+     "Prompt cache vs semantic cache",
+     "Reuse a processed prompt prefix, or reuse a whole answer for a similar question.",
+     "i",
+     null,
+     [
+      "Prefix caching",
+      "Answer caching",
+      "Similarity threshold",
+      "Invalidation"
+     ]
+    ],
+    [
+     "AI gateway",
+     "A proxy in front of models for keys, token limits per team, load balancing, caching and logging.",
+     "i",
+     null,
+     [
+      "Keys and identity",
+      "Token limits per team",
+      "Load balancing",
+      "Caching",
+      "Logging"
+     ]
+    ],
+    [
+     "Model routing and fallbacks",
+     "Choose a model per request and switch to another when one fails.",
+     "i",
+     null,
+     [
+      "Routing rules",
+      "Health checks",
+      "Failover"
+     ]
+    ],
+    [
+     "Serving engines",
+     "Software that hosts open models efficiently (vLLM, SGLang, TGI, Ollama).",
+     "i",
+     null,
+     [
+      "vLLM",
+      "SGLang",
+      "TGI",
+      "Ollama",
+      "Choosing one"
+     ]
+    ],
+    [
+     "Load balancing and autoscaling",
+     "Spread traffic across deployments and scale replicas with demand.",
+     "i",
+     null,
+     [
+      "Across deployments",
+      "Across regions",
+      "Scale to zero"
+     ]
+    ],
+    [
+     "Quotas and capacity",
+     "Tokens-per-minute quotas, regions, provisioned vs pay-as-you-go capacity.",
+     "i",
+     null,
+     [
+      "Tokens per minute",
+      "Provisioned vs pay-as-you-go",
+      "Regions"
+     ]
+    ],
+    [
+     "On-device models",
+     "Running small models on phones, laptops or edge hardware.",
+     "i",
+     null,
+     [
+      "Small models",
+      "Quantized formats",
+      "Privacy and offline"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "14-ai-frontends",
+   "name": "AI front ends",
+   "tag": "Good UX for AI features",
+   "topics": [
+    [
+     "Streaming UI",
+     "Show partial output, loading states and a cancel button.",
+     "b",
+     null,
+     [
+      "Partial rendering",
+      "Loading states",
+      "Cancel button"
+     ]
+    ],
+    [
+     "Showing sources and uncertainty",
+     "Citations, confidence and 'why this result' so users can trust and check.",
+     "b",
+     null,
+     [
+      "Citations",
+      "Confidence",
+      "'Why this result'"
+     ]
+    ],
+    [
+     "Collecting feedback",
+     "Thumbs up or down and comments, logged to improve prompts and models.",
+     "b",
+     null,
+     [
+      "Thumbs up/down",
+      "Comments",
+      "Logging for improvement"
+     ]
+    ],
+    [
+     "Chat state and history",
+     "Store sessions, manage context limits, resume multi-step flows.",
+     "i",
+     null,
+     [
+      "Session storage",
+      "Context limits",
+      "Resuming flows"
+     ]
+    ],
+    [
+     "Securing the front end",
+     "No keys in the browser; sign users in and call models through a backend.",
+     "b",
+     null,
+     [
+      "No keys in the browser",
+      "Sign-in",
+      "Backend proxy"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "15-evaluation",
+   "name": "Evaluation",
+   "tag": "Knowing whether it works",
+   "topics": [
+    [
+     "Why evaluate",
+     "LLM output varies; you need numbers to compare prompts, models and releases.",
+     "b",
+     null,
+     [
+      "Non-deterministic output",
+      "Comparing versions",
+      "Release gates"
+     ]
+    ],
+    [
+     "Golden datasets",
+     "A curated set of questions with expected answers for your own use case.",
+     "b",
+     null,
+     [
+      "Collecting questions",
+      "Expected answers",
+      "Coverage",
+      "Keeping it fresh"
+     ]
+    ],
+    [
+     "Benchmarks",
+     "Public test suites and their limits.",
+     "b",
+     null,
+     [
+      "Common benchmarks",
+      "Leaderboards",
+      "Limits"
+     ]
+    ],
+    [
+     "LLM-as-judge",
+     "An LLM grades answers against a rubric; check it against human ratings.",
+     "i",
+     null,
+     [
+      "Rubrics",
+      "Pairwise vs single",
+      "Bias",
+      "Calibrating with humans"
+     ]
+    ],
+    [
+     "Retrieval metrics",
+     "recall@k, precision@k, MRR, nDCG: did we find the right chunks?",
+     "i",
+     null,
+     [
+      "recall@k",
+      "precision@k",
+      "MRR",
+      "nDCG"
+     ]
+    ],
+    [
+     "Answer metrics",
+     "Groundedness (faithfulness), relevance and completeness of the answer.",
+     "i",
+     null,
+     [
+      "Groundedness",
+      "Relevance",
+      "Completeness",
+      "Tools (RAGAS and others)"
+     ]
+    ],
+    [
+     "Hallucination detection",
+     "Groundedness checks, citation checks, low logprobs, comparing several answers, human review.",
+     "i",
+     null,
+     [
+      "Groundedness checks",
+      "Citation checks",
+      "Low logprobs",
+      "Self-consistency",
+      "Human review"
+     ]
+    ],
+    [
+     "Trajectory evaluation",
+     "Grade an agent's whole sequence of steps and tool calls, not only the final answer.",
+     "a",
+     null,
+     [
+      "Step-level grading",
+      "Tool call correctness",
+      "Efficiency"
+     ]
+    ],
+    [
+     "Regression tests and eval gates",
+     "Run evals on every change and block releases that get worse.",
+     "b",
+     null,
+     [
+      "CI evals",
+      "Thresholds",
+      "Blocking releases"
+     ]
+    ],
+    [
+     "Online A/B evaluation",
+     "Compare variants on live traffic with user and business metrics.",
+     "i",
+     null,
+     [
+      "Traffic split",
+      "User metrics",
+      "Business KPIs"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "16-llmops",
+   "name": "LLMOps",
+   "tag": "Operating AI systems",
+   "topics": [
+    [
+     "Observability",
+     "Log inputs, outputs, latency, errors and token usage for every call.",
+     "b",
+     null,
+     [
+      "What to log",
+      "Latency and errors",
+      "Token usage",
+      "Privacy in logs"
+     ]
+    ],
+    [
+     "Tracing",
+     "Follow one request across chained calls and tools as spans (OpenTelemetry).",
+     "i",
+     null,
+     [
+      "Spans and traces",
+      "Nested calls and tools",
+      "Trace IDs end to end"
+     ]
+    ],
+    [
+     "OpenTelemetry for GenAI",
+     "The open standard for traces and metrics, with conventions for LLM calls, tokens and tool use, so any tool can read your data.",
+     "i",
+     null,
+     [
+      "Semantic conventions for LLM calls",
+      "Token and cost attributes",
+      "Exporters",
+      "Vendor-neutral data"
+     ]
+    ],
+    [
+     "Observability tool landscape",
+     "The types of tools for tracing, evaluation and monitoring of LLM apps, and how to choose between them.",
+     "i",
+     null,
+     [
+      "Tracing platforms",
+      "Evaluation platforms",
+      "Experiment tracking",
+      "Open source vs managed",
+      "Choosing one"
+     ]
+    ],
+    [
+     "Cost tracking",
+     "Measure token spend per user, feature and model; budgets and alerts.",
+     "b",
+     null,
+     [
+      "Per user, feature, model",
+      "Budgets and alerts",
+      "Cost dashboards"
+     ]
+    ],
+    [
+     "Prompt versioning",
+     "Keep prompts in code or a registry with versions, reviews and rollbacks.",
+     "b",
+     null,
+     [
+      "Prompts in code",
+      "Prompt registries",
+      "Rollback"
+     ]
+    ],
+    [
+     "Versioning models, prompts and data together",
+     "Record which model, prompt and data produced each result, for reproducibility.",
+     "i",
+     null,
+     [
+      "Lineage",
+      "Reproducibility",
+      "Tags"
+     ]
+    ],
+    [
+     "CI/CD for AI services",
+     "Build, test, eval gate, deploy, roll back.",
+     "i",
+     null,
+     [
+      "Build and test",
+      "Eval gate",
+      "Deploy",
+      "Rollback"
+     ]
+    ],
+    [
+     "Safe rollout",
+     "Canary, blue-green, shadow traffic and feature flags for new models or prompts.",
+     "i",
+     null,
+     [
+      "Canary",
+      "Blue-green",
+      "Shadow traffic",
+      "Feature flags"
+     ]
+    ],
+    [
+     "Production monitoring",
+     "Latency, errors, cost, drift and quality signals, with alerts.",
+     "i",
+     null,
+     [
+      "Latency",
+      "Errors",
+      "Cost",
+      "Drift",
+      "Quality signals"
+     ]
+    ],
+    [
+     "Feedback loops",
+     "Turn user feedback and failures into new test cases and fixes.",
+     "i",
+     null,
+     [
+      "Collect",
+      "Triage",
+      "Add to test set",
+      "Fix"
+     ]
+    ],
+    [
+     "Model registry",
+     "A catalog of model versions with owners, metadata and approval status.",
+     "i",
+     null,
+     [
+      "Versions",
+      "Metadata",
+      "Approval stages"
+     ]
+    ],
+    [
+     "Continual learning",
+     "Updating models over time without forgetting what they knew.",
+     "a",
+     null,
+     [
+      "Updating over time",
+      "Forgetting",
+      "When to retrain"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "17-safety-security",
+   "name": "Safety and security",
+   "tag": "Protecting AI systems from misuse and attack",
+   "topics": [
+    [
+     "Guardrails",
+     "Input and output checks that enforce policy: topic, format, toxicity, groundedness.",
+     "b",
+     null,
+     [
+      "Input checks",
+      "Output checks",
+      "Topic and format rules",
+      "Groundedness checks"
+     ]
+    ],
+    [
+     "Prompt injection: direct and indirect",
+     "Attacks typed by the user, or hidden in documents and tool results the model reads.",
+     "i",
+     null,
+     [
+      "Direct injection",
+      "Indirect via documents and tools",
+      "Defences",
+      "Prompt shields"
+     ]
+    ],
+    [
+     "Jailbreaks",
+     "Prompts crafted to get around a model's safety training.",
+     "i",
+     null,
+     [
+      "Common techniques",
+      "Defences",
+      "Testing"
+     ]
+    ],
+    [
+     "PII redaction",
+     "Detect and mask personal data before and after model calls.",
+     "b",
+     null,
+     [
+      "Detecting PII",
+      "Masking",
+      "Before and after model calls"
+     ]
+    ],
+    [
+     "Content moderation",
+     "Classify and filter harmful content.",
+     "b",
+     null,
+     [
+      "Harm categories",
+      "Severity levels",
+      "Blocking vs flagging"
+     ]
+    ],
+    [
+     "Least-privilege tools",
+     "Give agents only the tools and scopes they need; approval for write actions.",
+     "i",
+     null,
+     [
+      "Scopes",
+      "Read-only by default",
+      "Approvals for writes"
+     ]
+    ],
+    [
+     "Red teaming",
+     "Attack your own system before release to find failures.",
+     "i",
+     null,
+     [
+      "Attack planning",
+      "Automated red teaming",
+      "Reporting and fixing"
+     ]
+    ],
+    [
+     "Data leakage and exfiltration",
+     "How sensitive data escapes through prompts, outputs, logs or tool calls, and how to stop it.",
+     "i",
+     null,
+     [
+      "Leaks through outputs",
+      "Leaks through logs",
+      "Exfiltration via tools and links",
+      "Prevention"
+     ]
+    ],
+    [
+     "Secure AI architecture",
+     "Private networking, managed identities, secrets in a vault, and no keys in clients.",
+     "i",
+     null,
+     [
+      "Private endpoints",
+      "Managed identities",
+      "Secrets in a vault",
+      "Network isolation"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "18-governance-responsible-ai",
+   "name": "Governance and Responsible AI",
+   "tag": "Rules, accountability and trust",
+   "topics": [
+    [
+     "What AI governance is",
+     "The policies, roles and processes that decide which AI is built, how it is checked, and who is accountable.",
+     "b",
+     null,
+     [
+      "Policies",
+      "Roles and responsibilities",
+      "Processes and approvals",
+      "Governance vs compliance"
+     ]
+    ],
+    [
+     "Responsible AI principles",
+     "Fairness, reliability and safety, privacy and security, inclusiveness, transparency, accountability, and how to achieve each.",
+     "b",
+     null,
+     [
+      "Fairness",
+      "Reliability and safety",
+      "Privacy and security",
+      "Inclusiveness",
+      "Transparency",
+      "Accountability"
+     ]
+    ],
+    [
+     "Fairness and bias",
+     "How models can treat groups differently, and how to test and reduce it.",
+     "i",
+     null,
+     [
+      "Sources of bias",
+      "Testing across groups",
+      "Mitigation"
+     ]
+    ],
+    [
+     "Transparency and explainability",
+     "Telling users they are using AI, showing sources, and explaining why a result was given.",
+     "b",
+     null,
+     [
+      "Disclosing AI use",
+      "Showing sources",
+      "Explaining decisions"
+     ]
+    ],
+    [
+     "Human oversight and accountability",
+     "Named owners, human review for high-impact decisions, and clear escalation.",
+     "b",
+     null,
+     [
+      "Named owners",
+      "Human review",
+      "Escalation paths"
+     ]
+    ],
+    [
+     "AI risk assessment",
+     "Rating each use case by impact and likelihood of harm before building it.",
+     "i",
+     null,
+     [
+      "Use-case inventory",
+      "Impact and likelihood",
+      "Risk tiers",
+      "Mitigations"
+     ]
+    ],
+    [
+     "Model and system cards",
+     "Short documents that describe what a model or AI system does, its limits and how it was tested.",
+     "i",
+     null,
+     [
+      "Intended use",
+      "Limits",
+      "Evaluation results",
+      "Updates"
+     ]
+    ],
+    [
+     "Cataloguing AI assets",
+     "Register models, prompts, agents and MCP servers with owners and approval status.",
+     "i",
+     null,
+     [
+      "Models",
+      "Prompts",
+      "Agents",
+      "MCP servers",
+      "Owners and status"
+     ]
+    ],
+    [
+     "Audit logs",
+     "Records of who asked what and which actions the system took.",
+     "b",
+     null,
+     [
+      "What to record",
+      "Retention",
+      "Tamper evidence"
+     ]
+    ],
+    [
+     "Data governance for AI",
+     "Data lineage, consent, retention and residency for training data, prompts and outputs.",
+     "i",
+     null,
+     [
+      "Lineage",
+      "Consent",
+      "Retention",
+      "Residency"
+     ]
+    ],
+    [
+     "Regulations and standards",
+     "EU AI Act risk tiers, GDPR, NIST AI RMF and ISO/IEC 42001, in plain terms.",
+     "i",
+     null,
+     [
+      "EU AI Act risk tiers",
+      "GDPR",
+      "NIST AI RMF",
+      "ISO/IEC 42001"
+     ]
+    ],
+    [
+     "Responsible AI in practice",
+     "Review boards, release checklists, impact assessments and incident response for AI.",
+     "i",
+     null,
+     [
+      "Review boards",
+      "Release checklists",
+      "Impact assessments",
+      "Incident response"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "19-knowledge-engineering",
+   "name": "Knowledge engineering",
+   "tag": "Turning information into context agents can use",
+   "topics": [
+    [
+     "RAG vs compiled knowledge",
+     "RAG re-finds facts on every question; a compiled knowledge base is written once, kept up to date, and builds on itself.",
+     "b",
+     null,
+     [
+      "Re-finding vs maintaining",
+      "When each fits"
+     ]
+    ],
+    [
+     "The LLM Wiki pattern",
+     "Raw sources, an LLM-maintained wiki of linked markdown pages, and a schema file; operations ingest, query and lint (Karpathy, 2026).",
+     "b",
+     null,
+     [
+      "Raw sources",
+      "Wiki pages",
+      "Schema file",
+      "Ingest, query, lint",
+      "index.md and log.md"
+     ]
+    ],
+    [
+     "Open Knowledge Format (OKF)",
+     "Open spec that formalises the LLM Wiki: a folder of markdown files with YAML frontmatter, one concept per file, a required type field, optional index.md and log.md (Google Cloud, v0.1, 2026).",
+     "i",
+     null,
+     [
+      "Markdown + YAML frontmatter",
+      "The type field",
+      "Concepts as files",
+      "Bundles"
+     ]
+    ],
+    [
+     "Agent context files",
+     "AGENTS.md, CLAUDE.md and similar files that tell an agent the conventions and workflows of a project.",
+     "b",
+     null,
+     [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "What to put in them"
+     ]
+    ],
+    [
+     "Knowledge graphs",
+     "Facts stored as entities and relationships (subject, relation, object) that can be traversed and queried.",
+     "b",
+     null,
+     [
+      "Entities",
+      "Relationships",
+      "Triples",
+      "Graph queries"
+     ]
+    ],
+    [
+     "Ontologies and taxonomies",
+     "The agreed vocabulary of a domain: types of things, their properties and how they relate.",
+     "i",
+     null,
+     [
+      "Classes",
+      "Properties",
+      "Hierarchies"
+     ]
+    ],
+    [
+     "Entity and relation extraction",
+     "Using models to pull named things and their relationships out of text.",
+     "i",
+     null,
+     [
+      "Named entities",
+      "Relations",
+      "LLM-based extraction"
+     ]
+    ],
+    [
+     "Automatic ontology generation",
+     "LLMs propose classes, properties and hierarchy from documents; humans review scope and hierarchy, the weak points.",
+     "a",
+     null,
+     [
+      "LLM-proposed classes",
+      "Human review",
+      "Weak points: scope and hierarchy"
+     ]
+    ],
+    [
+     "Code and project knowledge graphs",
+     "Map code, docs and media into a queryable graph (syntax trees for code, LLM extraction for the rest) so agents query instead of grepping.",
+     "i",
+     null,
+     [
+      "Syntax-tree extraction",
+      "Docs and media",
+      "Querying the graph"
+     ]
+    ],
+    [
+     "Agent memory layers",
+     "A service between app and LLM that extracts facts from conversations, consolidates them and retrieves them per user, session or agent.",
+     "i",
+     null,
+     [
+      "Extract",
+      "Consolidate",
+      "Retrieve",
+      "Scopes: user, session, agent"
+     ]
+    ],
+    [
+     "Graph memory",
+     "Memory stored as a graph so relationships between people, facts and events can be followed.",
+     "a",
+     null,
+     [
+      "Facts as graphs",
+      "Following relationships"
+     ]
+    ],
+    [
+     "Knowledge linting and freshness",
+     "Regular checks for contradictions, stale claims, orphan pages and missing links.",
+     "i",
+     null,
+     [
+      "Contradictions",
+      "Stale claims",
+      "Orphan pages",
+      "Missing links"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "20-frontier",
+   "name": "Frontier",
+   "tag": "Emerging ideas, re-checked every quarter",
+   "topics": [
+    [
+     "Decision models (Jev)",
+     "Non-text models that output typed decisions with probabilities; related to JEPA world-model research.",
+     "a",
+     "verify",
+     [
+      "Typed decisions",
+      "Probabilities",
+      "JEPA world models"
+     ]
+    ],
+    [
+     "Harness engineering",
+     "Designing the runtime around a model: tools, loop, context, permissions.",
+     "a",
+     null,
+     [
+      "Tools",
+      "Loop",
+      "Context",
+      "Permissions"
+     ]
+    ],
+    [
+     "Loop engineering",
+     "Designing agent loops: stop conditions, retries, verification steps.",
+     "a",
+     null,
+     [
+      "Stop conditions",
+      "Retries",
+      "Verification steps"
+     ]
+    ],
+    [
+     "Recursive LMs",
+     "The model treats long input as an environment it inspects with code and calls itself on (arXiv 2512.24601).",
+     "a",
+     null,
+     [
+      "Input as environment",
+      "Self-calls on parts",
+      "Long inputs"
+     ]
+    ],
+    [
+     "Contrastive LMs",
+     "Language models using contrastive training objectives or decoding.",
+     "a",
+     "verify",
+     [
+      "Contrastive objectives",
+      "Contrastive decoding"
+     ]
+    ],
+    [
+     "Verifier engineering",
+     "Building checkers (tests, graders, reward models) that score outputs for RL and selection.",
+     "a",
+     null,
+     [
+      "Tests",
+      "Graders",
+      "Reward models"
+     ]
+    ],
+    [
+     "WebMCP",
+     "Draft W3C community proposal letting web pages expose tools to in-browser agents; Chrome preview.",
+     "a",
+     null,
+     [
+      "Declarative API",
+      "Imperative API",
+      "Browser support"
+     ]
+    ],
+    [
+     "Forkable agent runs",
+     "Snapshotting agent state so runs can be branched, replayed or explored in parallel.",
+     "a",
+     "verify",
+     [
+      "Snapshots",
+      "Branching",
+      "Replay"
+     ]
+    ]
+   ]
+  }
+ ],
+ "papers": [
+  [
+   "Efficient Estimation of Word Representations in Vector Space (word2vec)",
+   2013,
+   "1301.3781",
+   "01-foundations",
+   "b"
+  ],
+  [
+   "Neural Machine Translation of Rare Words with Subword Units (BPE)",
+   2015,
+   "1508.07909",
+   "01-foundations",
+   "i"
+  ],
+  [
+   "Attention Is All You Need",
+   2017,
+   "1706.03762",
+   "01-foundations",
+   "b"
+  ],
+  [
+   "Outrageously Large Neural Networks (Mixture of Experts)",
+   2017,
+   "1701.06538",
+   "01-foundations",
+   "a"
+  ],
+  [
+   "BERT",
+   2018,
+   "1810.04805",
+   "01-foundations",
+   "i"
+  ],
+  [
+   "Sentence-BERT",
+   2019,
+   "1908.10084",
+   "06-vector-search",
+   "i"
+  ],
+  [
+   "The Curious Case of Neural Text Degeneration (top_p)",
+   2019,
+   "1904.09751",
+   "03-generation-parameters",
+   "i"
+  ],
+  [
+   "Scaling Laws for Neural Language Models",
+   2020,
+   "2001.08361",
+   "01-foundations",
+   "i"
+  ],
+  [
+   "Language Models are Few-Shot Learners (GPT-3)",
+   2020,
+   "2005.14165",
+   "02-model-behavior",
+   "b"
+  ],
+  [
+   "Retrieval-Augmented Generation for Knowledge-Intensive NLP",
+   2020,
+   "2005.11401",
+   "07-rag",
+   "b"
+  ],
+  [
+   "Dense Passage Retrieval",
+   2020,
+   "2004.04906",
+   "06-vector-search",
+   "i"
+  ],
+  [
+   "ColBERT",
+   2020,
+   "2004.12832",
+   "06-vector-search",
+   "a"
+  ],
+  [
+   "Efficient and robust ANN search using HNSW graphs",
+   2016,
+   "1603.09320",
+   "06-vector-search",
+   "i"
+  ],
+  [
+   "RoFormer (RoPE)",
+   2021,
+   "2104.09864",
+   "01-foundations",
+   "a"
+  ],
+  [
+   "LoRA",
+   2021,
+   "2106.09685",
+   "11-fine-tuning",
+   "i"
+  ],
+  [
+   "Chain-of-Thought Prompting",
+   2022,
+   "2201.11903",
+   "05-prompt-engineering",
+   "b"
+  ],
+  [
+   "Self-Consistency",
+   2022,
+   "2203.11171",
+   "05-prompt-engineering",
+   "i"
+  ],
+  [
+   "Training Compute-Optimal LLMs (Chinchilla)",
+   2022,
+   "2203.15556",
+   "01-foundations",
+   "i"
+  ],
+  [
+   "Training LMs to Follow Instructions (InstructGPT)",
+   2022,
+   "2203.02155",
+   "02-model-behavior",
+   "i"
+  ],
+  [
+   "FlashAttention",
+   2022,
+   "2205.14135",
+   "12-inference-optimization",
+   "a"
+  ],
+  [
+   "ReAct: Synergizing Reasoning and Acting",
+   2022,
+   "2210.03629",
+   "08-agents",
+   "b"
+  ],
+  [
+   "Fast Inference via Speculative Decoding",
+   2022,
+   "2211.17192",
+   "12-inference-optimization",
+   "a"
+  ],
+  [
+   "Constitutional AI",
+   2022,
+   "2212.08073",
+   "17-safety-security",
+   "i"
+  ],
+  [
+   "Toolformer",
+   2023,
+   "2302.04761",
+   "08-agents",
+   "i"
+  ],
+  [
+   "Reflexion",
+   2023,
+   "2303.11366",
+   "08-agents",
+   "i"
+  ],
+  [
+   "Generative Agents (memory)",
+   2023,
+   "2304.03442",
+   "09-context-memory",
+   "i"
+  ],
+  [
+   "QLoRA",
+   2023,
+   "2305.14314",
+   "11-fine-tuning",
+   "i"
+  ],
+  [
+   "Direct Preference Optimization",
+   2023,
+   "2305.18290",
+   "11-fine-tuning",
+   "a"
+  ],
+  [
+   "Tree of Thoughts",
+   2023,
+   "2305.10601",
+   "05-prompt-engineering",
+   "i"
+  ],
+  [
+   "Judging LLM-as-a-Judge",
+   2023,
+   "2306.05685",
+   "15-evaluation",
+   "i"
+  ],
+  [
+   "Lost in the Middle",
+   2023,
+   "2307.03172",
+   "07-rag",
+   "i"
+  ],
+  [
+   "Efficient Memory Management with PagedAttention (vLLM)",
+   2023,
+   "2309.06180",
+   "12-inference-optimization",
+   "a"
+  ],
+  [
+   "RAGAS",
+   2023,
+   "2309.15217",
+   "15-evaluation",
+   "i"
+  ],
+  [
+   "Self-RAG",
+   2023,
+   "2310.11511",
+   "07-rag",
+   "a"
+  ],
+  [
+   "Mixtral of Experts",
+   2024,
+   "2401.04088",
+   "01-foundations",
+   "a"
+  ],
+  [
+   "DeepSeekMath (GRPO)",
+   2024,
+   "2402.03300",
+   "11-fine-tuning",
+   "a"
+  ],
+  [
+   "From Local to Global: GraphRAG",
+   2024,
+   "2404.16130",
+   "07-rag",
+   "a"
+  ],
+  [
+   "DeepSeek-R1",
+   2025,
+   "2501.12948",
+   "02-model-behavior",
+   "a"
+  ],
+  [
+   "Recursive Language Models",
+   2025,
+   "2512.24601",
+   "20-frontier",
+   "a"
+  ],
+  [
+   "Mem0: Production-Ready AI Agents with Scalable Long-Term Memory",
+   2025,
+   "2504.19413",
+   "19-knowledge-engineering",
+   "i"
+  ]
+ ],
+ "scenarios": [
+  [
+   "Temperature near 0 vs near 1",
+   "03-generation-parameters"
+  ],
+  [
+   "Detecting and reducing hallucination",
+   "15-evaluation"
+  ],
+  [
+   "Optimising a prompt",
+   "05-prompt-engineering"
+  ],
+  [
+   "Are two texts similar?",
+   "06-vector-search"
+  ],
+  [
+   "How tool calling works",
+   "08-agents"
+  ],
+  [
+   "Design a RAG ingestion and query pipeline",
+   "07-rag"
+  ],
+  [
+   "How is MCP different from REST?",
+   "10-mcp"
+  ],
+  [
+   "Stop an agent from looping or overspending",
+   "08-agents"
+  ],
+  [
+   "Long-term memory for an assistant",
+   "09-context-memory"
+  ],
+  [
+   "Roll out a new model version safely",
+   "16-llmops"
+  ],
+  [
+   "Handle 429s, timeouts and retries",
+   "13-integration-deployment"
+  ],
+  [
+   "Choose a vector store",
+   "06-vector-search"
+  ],
+  [
+   "Build a knowledge base agents can read",
+   "19-knowledge-engineering"
+  ]
+ ],
+ "later": {
+  "In practice (layer 2)": [
+   "Providers: OpenAI, Anthropic, Microsoft Foundry (Azure), AWS Bedrock, Google Vertex AI, Databricks",
+   "Feature comparisons: fine-tuning methods, generation parameters, tool calling, caching",
+   "Frameworks: LangChain and LangGraph, LlamaIndex, CrewAI, Microsoft Agent Framework, OpenAI Agents SDK, Claude Agent SDK",
+   "Vector store products: Azure AI Search, Cosmos DB, pgvector, Pinecone, Qdrant, Weaviate, Milvus, Elasticsearch, FAISS",
+   "Observability: MLflow, Arize Phoenix, W&B Weave, LangSmith, Langfuse, OpenTelemetry",
+   "Reference architectures: RAG on Azure, agents with MCP, AI gateway"
+  ],
+  "New tracks (layer 3)": [
+   "Data Engineering",
+   "Machine Learning and MLOps",
+   "Cloud implementation guides: Azure, AWS, Databricks"
+  ]
+ },
+ "radar": [
+  [
+   "2026-04",
+   "LLM Wiki (Karpathy)",
+   "Pattern: LLM maintains an interlinked markdown wiki from raw sources.",
+   "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+   "19-knowledge-engineering"
+  ],
+  [
+   "2026-06",
+   "Open Knowledge Format v0.1",
+   "Google Cloud spec formalising the LLM Wiki as portable markdown bundles.",
+   "https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing",
+   "19-knowledge-engineering"
+  ],
+  [
+   "2026",
+   "Graphify",
+   "Turns a project (code, docs, media) into a queryable knowledge graph for coding agents.",
+   "https://github.com/Graphify-Labs/graphify",
+   "19-knowledge-engineering"
+  ],
+  [
+   "2025",
+   "Mem0",
+   "Open-source memory layer for agents; user, session and agent scopes.",
+   "https://arxiv.org/abs/2504.19413",
+   "19-knowledge-engineering"
+  ],
+  [
+   "2026",
+   "qmd",
+   "Local markdown search (BM25 + vector) with an MCP server; suggested in the LLM Wiki gist.",
+   "https://github.com/tobi/qmd",
+   "06-vector-search"
+  ],
+  [
+   "2025-12",
+   "Recursive Language Models",
+   "Model inspects long input with code and calls itself on parts.",
+   "https://arxiv.org/abs/2512.24601",
+   "20-frontier"
+  ],
+  [
+   "2026",
+   "WebMCP",
+   "Draft W3C CG proposal: web pages expose tools to in-browser agents.",
+   "https://webmachinelearning.github.io/webmcp",
+   "20-frontier"
+  ]
+ ]
+}
