@@ -1,0 +1,267 @@
+<title>Atlas Design Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Overpass:wght@400;600;800&family=Literata:opsz,wght@7..72,400;7..72,600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning; one lesson shown in four token sets
+   IDEA a classroom: course tree, live diagram canvas, step narration (layout pattern of designedtoscale.app)
+   PICTURE the diagram canvas, redrawn per step: keyword miss, tokens, encoder to vector, embedding map, nearest neighbours, recap
+   COLOUR per token set; default D warm paper
+   TYPE D JetBrains Mono, A Overpass, B Literata, C Nunito
+   LAYOUT laptop: sidebar | canvas | step panel; under 1100 sidebar folds; phone: header, canvas, steps, panel */
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,[data-opt=d]{--font:"JetBrains Mono",ui-monospace,Menlo,monospace;--fs:14px;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--canvas:light-dark(#eef0ec,#1c1f1d);--tint:light-dark(#efe4d6,#2a2620);--ink:light-dark(#1d1b18,#efe6d6);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--accent:light-dark(#4f7a2c,#b2d491);--accent-bg:light-dark(#cfe5b4,#3b4a2c);--on-accent:light-dark(#1d1b18,#1d1b18);--r:12px;--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--in:light-dark(#2a7a3d,#8fd69f);--proc:light-dark(#b0661c,#f0b170);--model:light-dark(#5a43a6,#b7a6f0);--store:light-dark(#1f63a0,#8cc0ef);--bad:light-dark(#b3261e,#ff8a80)}
+[data-opt=a]{--font:Overpass,system-ui,sans-serif;--fs:15px;--bg:light-dark(#fbfbf2,#0d1c24);--surface:light-dark(#ffffff,#132a35);--canvas:light-dark(#eef7f9,#0f2530);--tint:light-dark(#bfe3ee,#123544);--ink:light-dark(#13242e,#e6eef0);--muted:light-dark(#4b5d66,#9fb3bb);--line:light-dark(#d9d6c4,#24414e);--strong:light-dark(#b9b49c,#35596a);--accent:light-dark(#d6127e,#ff5fae);--accent-bg:light-dark(#d6127e,#ff5fae);--on-accent:#fff;--r:10px;--shadow:none;--in:light-dark(#2f7d4f,#6fd39a);--proc:light-dark(#b8661f,#e8a066);--model:light-dark(#d6127e,#ff5fae);--store:light-dark(#1f6f8b,#62c3e6);--bad:light-dark(#b3261e,#ff8a80)}
+[data-opt=b]{--font:Literata,Georgia,serif;--fs:15px;--bg:light-dark(#ffffff,#0f1217);--surface:light-dark(#ffffff,#151a22);--canvas:light-dark(#f6f7f9,#121720);--tint:light-dark(#f1f3f6,#1b212b);--ink:light-dark(#10131a,#e9ecf2);--muted:light-dark(#525a68,#a3acbb);--line:light-dark(#d5d9e0,#2a3140);--strong:light-dark(#aab1bd,#3c4558);--accent:light-dark(#c1121f,#ff6b6b);--accent-bg:light-dark(#c1121f,#ff6b6b);--on-accent:#fff;--r:3px;--shadow:none;--in:light-dark(#0b4f8a,#79b2ff);--proc:light-dark(#7a5c00,#e3c15a);--model:light-dark(#c1121f,#ff6b6b);--store:light-dark(#2b6b4f,#6fcf9f);--bad:light-dark(#c1121f,#ff6b6b)}
+[data-opt=c]{--font:Nunito,system-ui,sans-serif;--fs:15px;--bg:light-dark(#f7f6fb,#16151d);--surface:light-dark(#ffffff,#211f2b);--canvas:light-dark(#f3f0fb,#1c1a26);--tint:light-dark(#ebe5fa,#2c2740);--ink:light-dark(#2b2838,#ece9f6);--muted:light-dark(#5f5a72,#aaa4c0);--line:light-dark(#ddd6f0,#3a3450);--strong:light-dark(#c3b8e6,#4c4468);--accent:light-dark(#6a4bd1,#b9a4ff);--accent-bg:light-dark(#6a4bd1,#b9a4ff);--on-accent:#fff;--r:16px;--shadow:0 8px 20px -14px #6a4bd155;--in:light-dark(#2e8a63,#7fdcb0);--proc:light-dark(#c26a1b,#f2ae6b);--model:light-dark(#6a4bd1,#b9a4ff);--store:light-dark(#2f78b8,#86bff0);--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 var(--font);overflow-x:clip}
+.pad{padding-left:max(2vw,16px,env(safe-area-inset-left,0px));padding-right:max(2vw,16px,env(safe-area-inset-right,0px))}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line)}
+.logo{display:flex;gap:8px;align-items:center;font-weight:800;font-size:16px}
+.logo svg{width:22px;height:22px;color:var(--accent)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg span{font-size:13px;color:var(--muted)}
+.seg button{font:600 13px var(--font);min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.room{display:grid;grid-template-columns:240px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:10px}
+.side summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:32px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:8px 0 0;padding:0;font-size:13px}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start;line-height:1.3}
+.mrow svg{width:16px;height:16px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 0 8px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center;line-height:1.3}
+.tops li i{width:8px;height:8px;border-radius:50%;flex:none}
+.tops li.cur{background:var(--accent-bg);color:var(--on-accent);font-weight:600;border:1px solid var(--accent)}
+.main{padding:14px}
+.crumb{font-size:12px;color:var(--muted)}
+.head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start}
+h1{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;margin:4px 0 4px;font-weight:800}
+.sub{color:var(--muted);font-size:13px;margin:0 0 10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;border:1px solid var(--strong);display:flex;gap:5px;align-items:center;white-space:nowrap}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stage{border:1px solid var(--line);border-radius:var(--r);background:var(--canvas);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px;position:relative;overflow:hidden}
+.stats{display:flex;flex-wrap:wrap;gap:8px;padding:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 10px;min-width:96px}
+.stat small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.stat b{font-size:15px;font-variant-numeric:tabular-nums}
+.fig{position:relative;height:clamp(300px,46vh,440px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:var(--font);paint-order:stroke;stroke:var(--canvas);stroke-width:4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:0 12px 10px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;border:2px solid currentColor}
+.tl{margin-top:12px;padding:10px 12px}
+.tl .h{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.dots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:15px;left:8%;right:8%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:12px var(--font);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0 2px;line-height:1.25}
+.dots b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink)}
+.dots button.on{color:var(--ink);font-weight:600}
+.dots button.on b{background:var(--accent-bg);border-color:var(--accent);color:var(--on-accent)}
+.dots button.done b{border-color:var(--accent)}
+.right{display:grid;gap:14px;position:sticky;top:10px}
+.stepp{padding:14px;display:flex;flex-direction:column;min-height:420px}
+.stepp .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tag{font-size:11px;font-weight:800;border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.stepp h2{font-size:18px;line-height:1.25;margin:10px 0 8px}
+.stepp p{margin:0 0 10px;font-size:13.5px}
+.stepp code{background:var(--tint);border-radius:4px;padding:1px 5px;font-size:12.5px;font-family:"JetBrains Mono",ui-monospace,monospace}
+.key{background:light-dark(#e9e1f7,#2f2940);border:1px solid light-dark(#cfc2ee,#4a3f66);border-radius:10px;padding:10px;font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:8px}
+.key svg{width:18px;height:18px;color:var(--model)}
+.key small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.nav{margin-top:auto;padding-top:12px;display:flex;gap:8px}
+.btn{font:600 13px var(--font);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between;text-align:left}
+.btn.pri{flex:1;background:var(--accent-bg);border-color:var(--accent);color:var(--on-accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+kbd{font:11px var(--font);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--surface)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 8px;font-weight:600}
+.learn label{display:flex;gap:8px;font-size:13px;color:var(--muted);padding:3px 0;line-height:1.35}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:24px}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:13.5px}
+.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:14.5px;line-height:1.65;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:13px var(--font);text-align:left;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--in);box-shadow:inset 4px 0 0 var(--in)}
+.mcq button.no{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.fb{font-size:13px;margin-top:8px}
+.pn{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pn a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.pn small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+a{color:var(--accent)}
+.cmp{grid-column:1/-1;padding:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+.rec{color:var(--accent);font-weight:800}
+@media(max-width:1100px){.room{grid-template-columns:minmax(0,1fr) 290px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr)}.right{position:static}.stepp{min-height:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="bar pad">
+<div class="logo"><i data-lucide="network"></i>GenAI Atlas</div>
+<div class="seg" id="seg"><span>Token set:</span>
+<button data-o="d" aria-pressed="true">D: Warm paper (recommended)</button>
+<button data-o="a" aria-pressed="false">A: Atlas</button>
+<button data-o="b" aria-pressed="false">B: Plate</button>
+<button data-o="c" aria-pressed="false">C: Pastel</button>
+</div>
+</header>
+
+<div class="room pad">
+<details class="panel side" id="side" open>
+<summary><span>Course</span><small>197 topics</small></summary>
+<ul class="mods" id="mods"></ul>
+</details>
+
+<main>
+<div class="panel main">
+<div class="head"><div><div class="crumb">01. Foundations / Lesson 4 of 13</div><h1>Embedding</h1><p class="sub">Turn text into numbers so a computer can compare meaning.</p></div>
+<div class="chips"><span class="chip c1"><i data-lucide="clock"></i>6 min</span><span class="chip c2"><i data-lucide="gauge"></i>Beginner</span><span class="chip c3"><i data-lucide="list-ordered"></i>6 steps</span></div></div>
+<div class="stage">
+<div class="stats" id="stats"></div>
+<div class="fig" id="fig"></div>
+<div class="legend"><span style="color:var(--in)"><i></i>text in</span><span style="color:var(--proc)"><i></i>process</span><span style="color:var(--model)"><i></i>model</span><span style="color:var(--store)"><i></i>vector / store</span></div>
+</div>
+</div>
+<div class="panel tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+
+<aside class="right">
+<div class="panel stepp" aria-live="polite">
+<div class="top"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<h2 id="st"></h2>
+<div id="sb"></div>
+<div class="nav"><button class="btn" id="back"><i data-lucide="arrow-left"></i>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step</div>
+</div>
+<div class="panel learn"><h3>You'll learn</h3>
+<label><input type="checkbox"> What an embedding is, in one line</label>
+<label><input type="checkbox"> How text becomes a vector</label>
+<label><input type="checkbox"> Why close vectors mean similar meaning</label>
+<label><input type="checkbox"> How cosine similarity finds neighbours</label>
+<label><input type="checkbox"> What breaks when you change the model</label>
+</div>
+</aside>
+</div>
+
+<div class="below pad">
+<div class="panel sec"><h3>With what</h3><ul><li>Embedding models: hosted APIs or open models (sentence-transformers)</li><li>A vector database or a search index with vector fields</li><li>Provider details: <a href="#">In practice</a> tabs (layer 2)</li></ul></div>
+<div class="panel sec"><h3>Why and trade-offs</h3><ul><li>Finds meaning, not only matching words</li><li>Misses exact codes and names: pair with keyword search</li><li>More dimensions: better quality, more storage and cost</li></ul></div>
+<div class="panel sec"><h3>Risks and operations</h3><ul><li>New model means re-embedding everything</li><li>Query and documents must use the same model</li><li>Vectors can leak information: protect them like the text</li></ul></div>
+<div class="wide">
+<div class="panel sec"><h3>Architect answer</h3><p class="answer">"An embedding is a vector a model produces for text so that similar meanings land close together. The text is tokenized, an encoder reads all tokens with attention, and the outputs are pooled into one fixed-length vector, often normalised. We embed documents at ingest and the query at search time with the same model, and compare with cosine similarity. I pick the model on our own retrieval test set, weighing quality, dimensions, cost and language, and pair it with keyword search for exact terms."</p></div>
+<div class="panel sec"><h3>Quick check</h3><p style="margin:0;font-size:13.5px">You switch to a new embedding model. What must you do?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="panel sec"><h3>Papers</h3><ul><li><a href="https://arxiv.org/abs/1301.3781">word2vec</a> (2013)</li><li><a href="https://arxiv.org/abs/1908.10084">Sentence-BERT</a> (2019)</li></ul></div>
+<div class="panel sec"><h3>Related</h3><ul><li>Similarity and distance</li><li>Semantic search</li><li>Choosing an embedding model</li></ul></div>
+<div class="panel sec"><h3>Referenced by</h3><ul><li>Vector database</li><li>Chunking strategies</li><li>Agent memory layers</li></ul></div>
+<div class="pn"><a href="#"><small>Previous</small>← Vector</a><a href="#" style="text-align:right"><small>Next</small>Similarity and distance →</a></div>
+<div class="panel cmp"><h3>Token sets compared</h3><div class="scroll"><table><thead><tr><th></th><th class="rec">D Warm paper</th><th>A Atlas</th><th>B Plate</th><th>C Pastel</th></tr></thead><tbody>
+<tr><td>Feel</td><td>Workbench, hands-on, close to designedtoscale.app</td><td>Map legend, friendly technical</td><td>Textbook, best for long reading</td><td>Soft, like the Master Tree image</td></tr>
+<tr><td>Font</td><td>JetBrains Mono</td><td>Overpass</td><td>Literata</td><td>Nunito</td></tr>
+<tr><td>Ground</td><td>Warm paper + grid canvas</td><td>Off-white + sea tint</td><td>White</td><td>Lavender white</td></tr>
+<tr><td>Accent</td><td>Leaf green</td><td>Magenta</td><td>Carmine</td><td>Violet</td></tr>
+<tr><td>Radius</td><td>12px</td><td>10px</td><td>3px</td><td>16px</td></tr>
+<tr><td>Same in all</td><td colspan="4">Layout (course tree, canvas, step panel, timeline), Lucide icons, five diagram role colours, module colours on folder icons, level chips.</td></tr>
+</tbody></table></div></div>
+</div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const icons=()=>{try{window.lucide&&lucide.createIcons()}catch(e){}};
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+const MODS=[["Start here",3],["Foundations",13,1],["Model behavior",7],["Generation parameters",9],["Model selection",5],["Prompt engineering",9],["Vector databases and search",13],["Retrieval (RAG)",13],["Agents",13],["Context and memory",11],["MCP",14],["Fine-tuning",10],["Inference optimization",8],["Integration and deployment",12],["AI front ends",5],["Evaluation",10],["LLMOps",11],["Safety and governance",11],["Knowledge engineering",12],["Frontier",8]];
+const FT=[["Token","b"],["Tokenizer (BPE)","i"],["Vector","b"],["Embedding","b",1],["Similarity and distance","b"],["Semantic search","b"],["How an LLM generates text","b"]];
+const LC={b:"var(--in)",i:"var(--proc)",a:"var(--bad)"};
+$("mods").innerHTML=MODS.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24" fill="${HUE[i%HUE.length]}" stroke="${HUE[i%HUE.length]}" stroke-width="1.5"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill-opacity=".55"/></svg><span>${String(i).padStart(2,"0")}. ${m[0]}</span><em>${m[2]?"3/":"0/"}${m[1]}</em></div>${m[2]?`<ul class="tops">${FT.map(t=>`<li class="${t[2]?"cur":""}"><i style="background:${LC[t[1]]}"></i>${t[0]}</li>`).join("")}<li>+ 6 more</li></ul>`:""}</li>`).join("");
+const W=[["cat",-.62,.5],["kitten",-.72,.36],["dog",-.4,.66],["puppy",-.3,.5],["car",.62,.52],["truck",.8,.34],["bus",.5,.68],["invoice",.12,-.78],["receipt",.36,-.66],["payment",-.12,-.7]];
+const cos=(a,b)=>(a[1]*b[1]+a[2]*b[2])/Math.hypot(a[1],a[2])/Math.hypot(b[1],b[2]);
+const Q=["kitten care",-.46,.26];
+const VEC=[.12,-.53,.08,.41,-.22,.67,-.05,.29,-.38,.15,.51,-.19];
+const S=[
+{t:"Problem",tag:"PROBLEM",c:"--bad",h:"Keyword search misses meaning",b:`<p>A user searches <code>kitten care</code>. Your best document is titled <code>How to look after your cat</code>.</p><p>No words match, so keyword search returns nothing useful. We need a way to compare <b>meaning</b>.</p>`,k:"Computers compare numbers easily. If similar meanings had similar numbers, search would work by meaning.",st:[["Query","kitten care"],["Word overlap","0"],["Match","none"]]},
+{t:"Tokenize",tag:"STEP",c:"--proc",h:"Split the text into tokens",b:`<p>The tokenizer cuts text into tokens and maps each to an ID the model knows.</p><p><code>How to look after your cat</code> becomes 6 tokens.</p>`,k:"Tokens are the model's alphabet. Same tokenizer, same model, every time.",st:[["Tokens","6"],["Vocabulary","~100k"],["Model","encoder"]]},
+{t:"Encode",tag:"MECHANISM",c:"--model",h:"The encoder turns tokens into one vector",b:`<p>A transformer encoder reads all tokens at once. Attention lets each token take meaning from the others.</p><p>The outputs are <b>pooled</b> into one fixed-length list of numbers, often scaled to length 1.</p>`,k:"Every text, short or long, becomes a vector of the same length, for example 768 numbers.",st:[["Dimensions","768"],["Shown","12"],["Normalised","yes"]]},
+{t:"Map",tag:"KEY IDEA",c:"--store",h:"Similar meanings land close together",b:`<p>Each vector is a point in space. Training pushed texts with similar meaning toward each other.</p><p>Animals cluster, vehicles cluster, payments cluster. Shown here in 2 dimensions for the eye.</p>`,k:"Distance in this space stands for difference in meaning.",st:[["Points","10"],["Clusters","3"],["Real dims","384 to 3,072"]]},
+{t:"Compare",tag:"MECHANISM",c:"--in",h:"Cosine similarity finds the nearest",b:`<p>Embed the query with the <b>same model</b>, then compare it to every stored vector.</p><p><b>Cosine similarity</b> measures the angle between two vectors: 1 is the same direction, 0 is unrelated.</p>`,k:"The query 'kitten care' lands next to 'cat' and 'kitten', so the cat document is found.",st:[]},
+{t:"Recap",tag:"RECAP",c:"--accent",h:"Text in, vector out, compare by angle",b:`<p><b>What:</b> an embedding is a vector a model makes for text so that similar meanings are close.</p><p><b>How:</b> tokenize, encode, pool, store; embed the query with the same model and rank by cosine.</p><p><b>Watch out:</b> changing the model means re-embedding everything.</p>`,k:"Next lesson: the different ways to measure closeness, and when each fits.",st:[["Steps","4"],["Same model","required"],["Pair with","keyword search"]]}];
+let n=0;
+const fig=$("fig");const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");fig.append(svg);
+const T=(x,y,s,o="")=>`<text x="${x}" y="${y}" ${o}>${s}</text>`;
+function box(x,y,w,h,c,lab,sub){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--surface)" stroke="var(${c})" stroke-width="2"/>${T(x+w/2,y+h/2-(sub?4:-5),lab,`text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)"`)}${sub?T(x+w/2,y+h/2+15,sub,`text-anchor="middle" font-size="12" fill="var(--muted)"`):""}`}
+const arrow=(x1,y1,x2,y2,c="--strong")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(${c})" stroke-width="2" marker-end="url(#ah)"/>`;
+function mapView(w,h,q){
+const m=44,cx=w/2,cy=h/2,sx=w/2-m-20,sy=h/2-m;const X=p=>cx+p[1]*sx,Y=p=>cy-p[2]*sy;const cl=i=>i<4?"--in":i<7?"--store":"--proc";
+let s=`<line x1="${m}" y1="${cy}" x2="${w-m}" y2="${cy}" stroke="var(--strong)" stroke-dasharray="3 5"/><line x1="${cx}" y1="${m/2}" x2="${cx}" y2="${h-m/2}" stroke="var(--strong)" stroke-dasharray="3 5"/>`;
+if(q){const nn=W.map(x=>[x,cos(Q,x)]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+s+=nn.map(([x,c])=>`<line x1="${X(Q)}" y1="${Y(Q)}" x2="${X(x)}" y2="${Y(x)}" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>`).join("");
+s+=`<circle cx="${X(Q)}" cy="${Y(Q)}" r="11" fill="var(--accent)" stroke="var(--surface)" stroke-width="3"/>`+T(X(Q)+16,Y(Q)+22,"query: kitten care",`font-size="13" font-weight="700" fill="var(--accent)"`);
+$("stats").innerHTML=nn.map(([x,c])=>`<div class="stat"><small>cos(query, ${x[0]})</small><b>${c.toFixed(3)}</b></div>`).join("");}
+s+=W.map((x,i)=>`<circle cx="${X(x)}" cy="${Y(x)}" r="8" fill="var(${cl(i)})" stroke="var(--surface)" stroke-width="3"/>`+T(X(x),Y(x)+(x[2]>0?-14:24),x[0],`text-anchor="middle" font-size="13" fill="var(--ink)"`)).join("");
+return s}
+function draw(){
+const w=fig.clientWidth,h=fig.clientHeight,narrow=w<560;let s=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--strong)"/></marker></defs>`;
+if(n===0){const bw=Math.min(300,w*.42),y1=h*.18,y2=h*.58;
+s+=box(w*.06,y1,bw,64,"--in","query","kitten care")+box(w*.94-bw,y2,bw,64,"--store","document","How to look after your cat");
+s+=`<line x1="${w*.06+bw}" y1="${y1+32}" x2="${w*.94-bw}" y2="${y2+32}" stroke="var(--bad)" stroke-width="2" stroke-dasharray="6 5"/>`;
+const mx=(w*.06+bw+w*.94-bw)/2,my=(y1+y2+64)/2;s+=`<circle cx="${mx}" cy="${my}" r="18" fill="var(--surface)" stroke="var(--bad)" stroke-width="2"/><path d="M${mx-7} ${my-7}L${mx+7} ${my+7}M${mx+7} ${my-7}L${mx-7} ${my+7}" stroke="var(--bad)" stroke-width="3"/>`+T(mx,my+40,"0 shared words",`text-anchor="middle" font-size="13" fill="var(--bad)" font-weight="700"`);}
+else if(n===1){const tk=["How"," to"," look"," after"," your"," cat"],ids=[4438,311,1427,1306,701,8415];
+s+=box(w/2-Math.min(170,w*.4),h*.1,Math.min(340,w*.8),54,"--in","How to look after your cat","");
+const per=narrow?3:6,cw=Math.min(110,(w-40)/per-10);
+tk.forEach((t,i)=>{const r=Math.floor(i/per),c=i%per,rw=per*(cw+10)-10,x=w/2-rw/2+c*(cw+10),y=h*.42+r*96;
+s+=arrow(w/2,h*.1+56,x+cw/2,y-4)+`<rect x="${x}" y="${y}" width="${cw}" height="40" rx="8" fill="var(--surface)" stroke="var(--proc)" stroke-width="2"/>`+T(x+cw/2,y+25,t.replace(" ","·"),`text-anchor="middle" font-size="14" fill="var(--ink)" font-weight="700"`)+T(x+cw/2,y+60,"id "+ids[i],`text-anchor="middle" font-size="12" fill="var(--muted)"`)});}
+else if(n===2){const ex=narrow?w*.08:w*.06,ew=narrow?w*.84:w*.3,ey=narrow?h*.06:h*.3;
+s+=box(ex,ey,ew,narrow?70:110,"--model","encoder","attention layers");
+const vx=narrow?w*.08:w*.46,vw=narrow?w*.84:w*.48,vy=narrow?h*.36:h*.12,vh=narrow?h*.56:h*.74,bw=vw/VEC.length;
+s+=narrow?arrow(w/2,ey+72,w/2,vy-6):arrow(ex+ew+4,ey+55,vx-8,ey+55);
+s+=`<line x1="${vx}" y1="${vy+vh/2}" x2="${vx+vw}" y2="${vy+vh/2}" stroke="var(--strong)"/>`;
+s+=VEC.map((v,i)=>{const bh=Math.abs(v)*vh*.62,y=v>0?vy+vh/2-bh:vy+vh/2;return `<rect x="${vx+i*bw+3}" y="${y}" width="${bw-6}" height="${bh}" rx="3" fill="var(--store)"/>`+(narrow&&i%2?"":T(vx+i*bw+bw/2,v>0?y-6:y+bh+15,v.toFixed(2),`text-anchor="middle" font-size="11" fill="var(--muted)"`))}).join("");
+s+=T(vx+vw,vy+12,"first 12 of 768 numbers",`text-anchor="end" font-size="12" fill="var(--muted)"`);}
+else if(n===3){s+=mapView(w,h,0)}
+else if(n===4){s+=mapView(w,h,1)}
+else{const L=[["text","--in"],["tokens","--proc"],["encoder","--model"],["vector","--store"],["cosine","--accent"]];const per=narrow?1:5,bw=narrow?Math.min(220,w*.6):Math.min(130,(w-60)/5-18),bh=narrow?40:60;
+L.forEach((l,i)=>{const x=narrow?w/2-bw/2:30+i*((w-60)/5)+((w-60)/5-bw)/2,y=narrow?h*.06+i*(bh+20):h/2-bh/2;
+s+=box(x,y,bw,bh,l[1],l[0],"");if(i<4)s+=narrow?arrow(w/2,y+bh+2,w/2,y+bh+18):arrow(x+bw+3,y+bh/2,x+(w-60)/5-3,y+bh/2)});}
+svg.setAttribute("viewBox",`0 0 ${w} ${h}`);svg.innerHTML=s;
+}
+function go(i){n=Math.max(0,Math.min(S.length-1,i));const x=S[n];
+$("sn").textContent=`Step ${n+1} / ${S.length}`;$("tag").textContent=x.tag;$("tag").style.color=`var(${x.c})`;$("st").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key"><i data-lucide="sparkles"></i><div><small>Key idea</small>${x.k}</div></div>`;
+$("back").disabled=n===0;$("next").innerHTML=n<S.length-1?`<span>Next: ${S[n+1].t}</span><i data-lucide="arrow-right"></i>`:`<span>Done: next lesson</span><i data-lucide="check"></i>`;
+$("tlc").textContent=`Step ${n+1} of ${S.length}`;
+$("dots").innerHTML=S.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="Step ${j+1}: ${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");
+if(x.st.length)$("stats").innerHTML=x.st.map(s=>`<div class="stat"><small>${s[0]}</small><b>${s[1]}</b></div>`).join("");
+draw();icons();}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>go(n+1);
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,button"))return;if(e.key==="ArrowRight")go(n+1);if(e.key==="ArrowLeft")go(n-1)});
+const ro=new ResizeObserver(draw);ro.observe(fig);
+const MQ=[["Nothing, vectors work across models",0,"Each model has its own space; vectors from two models can't be compared."],["Re-embed all documents with the new model",1,"Right. Queries and documents must come from the same model, so the index is rebuilt."],["Only embed new documents with it",0,"Old and new vectors would live in different spaces, so search breaks."]];
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+function opt(o){document.documentElement.dataset.opt=o;$("seg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===o));try{localStorage.setItem("atlas-opt2",o)}catch(e){}draw()}
+$("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)opt(b.dataset.o)});
+let o="d";try{o=localStorage.getItem("atlas-opt2")||"d"}catch(e){}
+if(innerWidth<1100)$("side").open=false;
+go(0);opt(o);
+}
+</script>
