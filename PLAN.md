@@ -8,7 +8,7 @@ Single source of truth for topics: `data/curriculum.json` → `python3 scripts/g
 
 | Layer | What | When |
 |---|---|---|
-| **1. Concepts** | 19 modules, 185 topics, vendor-neutral. Explains What and How. | Now |
+| **1. Concepts** | 20 modules, 197 topics, vendor-neutral. Explains What and How. | Now |
 | **2. In practice** | Provider pages (OpenAI, Anthropic, Microsoft Foundry, AWS Bedrock, Google Vertex, Databricks), framework pages, vector-store products, observability tools, feature comparisons (e.g. fine-tuning by provider), reference architectures. | After layer 1 |
 | **3. Tracks** | Data Engineering, ML and MLOps, cloud implementation guides (Azure, AWS, Databricks). | Later |
 
@@ -40,6 +40,7 @@ Beginner pages may stop at section 6; Intermediate and Advanced pages fill all 1
 /genai/<module>            Module overview
 /genai/<module>/<topic>    Topic page
 /papers                    Key papers library (by year, module, level)
+/radar                     Dated short posts on named tools and ideas (LLM Wiki, OKF, Graphify, Mem0…), each linked to its concept page
 /practice/scenarios        Worked scenario answers
 /practice/questions        Question bank by module and level
 /in-practice/...           Layer 2 (later)
@@ -65,7 +66,24 @@ Broken wiki links fail the CI build.
 
 ## 3b. Readable by LLMs and agents
 
-Static HTML from MDX is already easy for LLMs to parse. On top of that:
+**The content repo is itself an LLM Wiki / OKF bundle.** Karpathy's LLM Wiki pattern (Apr 2026) and Google's Open Knowledge Format v0.1 (Jun 2026) describe a folder of interlinked markdown files with YAML frontmatter, one concept per file, plus `index.md` and `log.md`. Our content follows that:
+
+```
+content/genai/
+├── index.md                 catalog of all modules (progressive disclosure)
+├── log.md                   append-only change log: "## [2026-12-01] add | Embedding"
+├── 01-foundations/
+│   ├── index.md
+│   └── embedding.mdx        frontmatter: type: concept, title, description, level, tags, last_reviewed
+└── ...
+AGENTS.md                    schema: conventions for humans and agents editing the wiki
+```
+
+- Every page has `type` (concept, paper, scenario, radar), as OKF requires.
+- Links are normal markdown links, so the pages form a graph (also drawn as a graph view on the site).
+- **Lint** (from the LLM Wiki pattern) runs in CI: orphan pages, missing cross-links, broken links, pages past `last_reviewed`, contradictions flagged for review.
+
+On top of that:
 
 1. **Now (phase 1):** clean semantic HTML, one `<h1>` per page, frontmatter metadata, sitemap.xml.
 2. **Phase 1:** `/llms.txt` index (llmstxt.org format) + `/llms-full.txt` (all content in one file).
@@ -89,6 +107,7 @@ Next.js + MDX (Fumadocs), React components for diagrams and demos, Mermaid for s
 | Phase | Scope |
 |---|---|
 | 0 ✅ | Plan, curriculum data, template |
+| 0b | AGENTS.md schema, index.md / log.md conventions, lint script |
 | 1 | Site skeleton, home map with level filter, 185 stub pages (What + level), papers page |
 | 2 | Beginner topics across all modules (59 pages): a complete beginner path first |
 | 3 | Intermediate topics (95), scenarios, question bank |

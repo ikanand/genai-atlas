@@ -94,7 +94,7 @@ a{color:var(--mag)}
 <div class="top">
 <div>
 <h1>GenAI Atlas: content plan v2</h1>
-<p>Concepts first, vendor-neutral, every topic tagged by level. Each page explains the How, not just the What, so readers can answer like an architect.</p>
+<p>Concepts first, vendor-neutral, every topic tagged by level. Each page explains the How, not just the What, so readers can answer like an architect. The content repo itself follows the LLM Wiki pattern and the Open Knowledge Format, so agents can read it directly.</p>
 </div>
 <div class="figs" id="figs"></div>
 </div>
@@ -126,6 +126,9 @@ a{color:var(--mag)}
 <h2>Practice: worked scenarios</h2>
 <p class="note">Each one gets a full architect-level answer and links back to its concepts. A question bank by module and level comes in phase 3.</p>
 <div class="sc" id="scen"></div>
+<h3 style="margin-top:24px">Radar: dated posts on named tools and ideas</h3>
+<p class="note">Short, dated posts. Each links to the concept page that explains the idea behind it.</p>
+<div class="sc" id="radar"></div>
 <h3 style="margin-top:24px">Layer 2 and 3 backlog</h3>
 <div id="later"></div>
 </div>
@@ -141,7 +144,7 @@ a{color:var(--mag)}
 <script>
 {
 const LV={b:["Beginner","var(--b)"],i:["Intermediate","var(--i)"],a:["Advanced","var(--a)"]};
-const NEW=new Set(["00-start-here","03-generation-parameters","04-model-selection","06-vector-search","10-mcp","13-integration-deployment","14-ai-frontends"]);
+const NEW=new Set(["00-start-here","03-generation-parameters","04-model-selection","06-vector-search","10-mcp","13-integration-deployment","14-ai-frontends","18-knowledge-engineering"]);
 const T=[["What","one line, plain words",1],["Picture it","analogy and one diagram",1],["How","mechanism, step-through diagram",1],["With what","tool categories; links to In practice"],["Why / trade-offs","and the option not chosen"],["Risks and operations","fail, secure, monitor, cost"],["Architect answer","model 60-second answer"],["Interview questions","tagged by level"],["Quick check","3 multiple-choice"],["Papers and sources","cited"],["Related","previous, next, links"]];
 const R=[["Plan","Curriculum data, template",1],["Skeleton","Site, map, stub pages, papers"],["Beginner pages","Complete beginner path"],["Intermediate pages","Plus scenarios, question bank"],["Advanced pages","Plus Frontier"],["Interactive demos","Tokenizer, sampling, HNSW, RRF, agent loop, MCP"],["In practice","Providers, frameworks, products"],["New tracks","Data Eng, ML/MLOps, cloud guides"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -171,6 +174,7 @@ $("mods").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)r
 const mn=Object.fromEntries(d.modules.map((m,i)=>[m.id,i+". "+m.name]));
 $("papers").innerHTML=d.papers.slice().sort((a,b)=>a[1]-b[1]).map(p=>`<tr><td class="y">${p[1]}</td><td><i class="dot" style="background:${LV[p[4]][1]};margin-right:6px"></i>${esc(p[0])}</td><td>${esc(mn[p[3]]||p[3])}</td></tr>`).join("");
 $("scen").innerHTML=d.scenarios.map(s=>`<div>${esc(s[0])}<small>${esc(mn[s[1]]||"")}</small></div>`).join("");
+$("radar").innerHTML=(d.radar||[]).map(r=>`<div><a href="${esc(r[3])}">${esc(r[1])}</a> <small>${esc(r[0])} · ${esc(r[2])} → ${esc(mn[r[4]]||"")}</small></div>`).join("");
 $("later").innerHTML=Object.entries(d.later).map(([k,v])=>`<p style="margin:10px 0 4px"><b>${esc(k)}</b></p><ul class="l">${v.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("");
 sel=[1,0];render();show();
 }

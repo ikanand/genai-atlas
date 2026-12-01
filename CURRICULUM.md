@@ -1,6 +1,6 @@
 # GenAI Curriculum (generated from data/curriculum.json, do not edit by hand)
 
-19 modules · 185 topics · 39 key papers. Levels: 🟢 Beginner · 🟡 Intermediate · 🔴 Advanced. ⚠️ = verify sources before writing.
+20 modules · 197 topics · 40 key papers. Levels: 🟢 Beginner · 🟡 Intermediate · 🔴 Advanced. ⚠️ = verify sources before writing.
 
 ## 00. Start here: How to learn and how to answer
 
@@ -269,7 +269,24 @@
 | Compliance | Data retention, data residency, GDPR, EU AI Act. | 🟡 Intermediate |
 | Responsible AI principles | Fairness, reliability and safety, privacy and security, inclusiveness, transparency, accountability, and how to achieve each. | 🟢 Beginner |
 
-## 18. Frontier: Emerging ideas, re-checked every quarter
+## 18. Knowledge engineering: Turning information into context agents can use
+
+| Topic | What it is | Level |
+|---|---|---|
+| RAG vs compiled knowledge | RAG re-finds facts on every question; a compiled knowledge base is written once, kept up to date, and builds on itself. | 🟢 Beginner |
+| The LLM Wiki pattern | Raw sources, an LLM-maintained wiki of linked markdown pages, and a schema file; operations ingest, query and lint (Karpathy, 2026). | 🟢 Beginner |
+| Open Knowledge Format (OKF) | Open spec that formalises the LLM Wiki: a folder of markdown files with YAML frontmatter, one concept per file, a required type field, optional index.md and log.md (Google Cloud, v0.1, 2026). | 🟡 Intermediate |
+| Agent context files | AGENTS.md, CLAUDE.md and similar files that tell an agent the conventions and workflows of a project. | 🟢 Beginner |
+| Knowledge graphs | Facts stored as entities and relationships (subject, relation, object) that can be traversed and queried. | 🟢 Beginner |
+| Ontologies and taxonomies | The agreed vocabulary of a domain: types of things, their properties and how they relate. | 🟡 Intermediate |
+| Entity and relation extraction | Using models to pull named things and their relationships out of text. | 🟡 Intermediate |
+| Automatic ontology generation | LLMs propose classes, properties and hierarchy from documents; humans review scope and hierarchy, the weak points. | 🔴 Advanced |
+| Code and project knowledge graphs | Map code, docs and media into a queryable graph (syntax trees for code, LLM extraction for the rest) so agents query instead of grepping. | 🟡 Intermediate |
+| Agent memory layers | A service between app and LLM that extracts facts from conversations, consolidates them and retrieves them per user, session or agent. | 🟡 Intermediate |
+| Graph memory | Memory stored as a graph so relationships between people, facts and events can be followed. | 🔴 Advanced |
+| Knowledge linting and freshness | Regular checks for contradictions, stale claims, orphan pages and missing links. | 🟡 Intermediate |
+
+## 19. Frontier: Emerging ideas, re-checked every quarter
 
 | Topic | What it is | Level |
 |---|---|---|
@@ -324,7 +341,8 @@
 | 2024 | DeepSeekMath (GRPO) | [2402.03300](https://arxiv.org/abs/2402.03300) | 11-fine-tuning | 🔴 Advanced |
 | 2024 | From Local to Global: GraphRAG | [2404.16130](https://arxiv.org/abs/2404.16130) | 07-rag | 🔴 Advanced |
 | 2025 | DeepSeek-R1 | [2501.12948](https://arxiv.org/abs/2501.12948) | 02-model-behavior | 🔴 Advanced |
-| 2025 | Recursive Language Models | [2512.24601](https://arxiv.org/abs/2512.24601) | 18-frontier | 🔴 Advanced |
+| 2025 | Recursive Language Models | [2512.24601](https://arxiv.org/abs/2512.24601) | 19-frontier | 🔴 Advanced |
+| 2025 | Mem0: Production-Ready AI Agents with Scalable Long-Term Memory | [2504.19413](https://arxiv.org/abs/2504.19413) | 18-knowledge-engineering | 🟡 Intermediate |
 
 ## Practice scenarios
 
@@ -340,6 +358,19 @@
 - Roll out a new model version safely (16-llmops)
 - Handle 429s, timeouts and retries (13-integration-deployment)
 - Choose a vector store (06-vector-search)
+- Build a knowledge base agents can read (18-knowledge-engineering)
+
+## Radar (dated posts on named tools and ideas)
+
+| When | Item | What | Concept module |
+|---|---|---|---|
+| 2026-04 | [LLM Wiki (Karpathy)](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) | Pattern: LLM maintains an interlinked markdown wiki from raw sources. | 18-knowledge-engineering |
+| 2026-06 | [Open Knowledge Format v0.1](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) | Google Cloud spec formalising the LLM Wiki as portable markdown bundles. | 18-knowledge-engineering |
+| 2026 | [Graphify](https://github.com/Graphify-Labs/graphify) | Turns a project (code, docs, media) into a queryable knowledge graph for coding agents. | 18-knowledge-engineering |
+| 2025 | [Mem0](https://arxiv.org/abs/2504.19413) | Open-source memory layer for agents; user, session and agent scopes. | 18-knowledge-engineering |
+| 2026 | [qmd](https://github.com/tobi/qmd) | Local markdown search (BM25 + vector) with an MCP server; suggested in the LLM Wiki gist. | 06-vector-search |
+| 2025-12 | [Recursive Language Models](https://arxiv.org/abs/2512.24601) | Model inspects long input with code and calls itself on parts. | 19-frontier |
+| 2026 | [WebMCP](https://webmachinelearning.github.io/webmcp) | Draft W3C CG proposal: web pages expose tools to in-browser agents. | 19-frontier |
 
 ## Later
 

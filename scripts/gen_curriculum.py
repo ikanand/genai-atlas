@@ -20,6 +20,8 @@ out += ["## Key papers", "", "| Year | Paper | arXiv | Module | Level |", "|---|
 for p in sorted(d["papers"], key=lambda p: p[1]):
     out.append(f"| {p[1]} | {p[0]} | [{p[2]}](https://arxiv.org/abs/{p[2]}) | {p[3]} | {L[p[4]]} |")
 out += ["", "## Practice scenarios", ""] + [f"- {s[0]} ({s[1]})" for s in d["scenarios"]]
+out += ["", "## Radar (dated posts on named tools and ideas)", "", "| When | Item | What | Concept module |", "|---|---|---|---|"]
+out += [f"| {r[0]} | [{r[1]}]({r[3]}) | {r[2]} | {r[4]} |" for r in d.get("radar", [])]
 out += ["", "## Later"]
 for k, v in d["later"].items():
     out += ["", f"### {k}"] + [f"- {x}" for x in v]
