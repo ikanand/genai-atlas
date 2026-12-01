@@ -13,6 +13,7 @@ Last updated: 2026-12-01
 - Reference study of designed-to-scale lessons (`docs/reference-analysis.md`) and a `system-design-lesson` skill.
 
 ## In progress
+- Chapter 01 LLM basics: first 3 lessons built with the new pipeline (`lessons/*.json|js` + `scripts/build_lessons.py` -> `docs/lessons/*.html`); owner review pending.
 - Review of lesson v2 and outline by the project owner.
 
 ## Next (in order)
@@ -27,6 +28,7 @@ Last updated: 2026-12-01
 |---|---|---|---|
 | 08 Under the hood | Embedding | v4 prototype | awaiting review |
 | 08 Under the hood | Transformer | v1 prototype (`docs/lesson-transformer.html`) | awaiting review |
+| 01 LLM basics | What an LLM is, How an LLM generates text, Token | draft (`docs/lessons/`) | awaiting review of first 3 |
 | all others | | not started | |
 
 ## Future features (noted)
