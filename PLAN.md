@@ -1,104 +1,109 @@
-# GenAI Atlas — Project Plan
+# GenAI Atlas: Project Plan (v2)
 
-> One-stop, open-source education site for Generative AI engineering concepts.
-> Structure based on the 13-layer "AI Engineering Master Tree for 2026" (DailyDoseofDS).
-> Later tracks: Data Engineering, Classical ML.
+Open-source learning site for Generative AI engineering. Concepts first, vendor-neutral, every claim cited, every topic tagged Beginner / Intermediate / Advanced so readers can filter and start easy.
 
----
+Single source of truth for topics: `data/curriculum.json` → `python3 scripts/gen_curriculum.py` regenerates `CURRICULUM.md`.
 
-## 1. Goals
+## 1. Three layers
 
-1. **Explain every concept** in the tree (13 modules × 8 topics = 104 topic pages).
-2. **Same template for every page** — easy to read, easy to contribute.
-3. **Visual + interactive** — diagrams and small playgrounds, not walls of text.
-4. **Curated, cited** — every page links to primary sources (papers, official docs) and best repos.
-5. **Extensible** — "tracks" so Data Engineering and ML can be added without restructuring.
+| Layer | What | When |
+|---|---|---|
+| **1. Concepts** | 19 modules, 185 topics, vendor-neutral. Explains What and How. | Now |
+| **2. In practice** | Provider pages (OpenAI, Anthropic, Microsoft Foundry, AWS Bedrock, Google Vertex, Databricks), framework pages, vector-store products, observability tools, feature comparisons (e.g. fine-tuning by provider), reference architectures. | After layer 1 |
+| **3. Tracks** | Data Engineering, ML and MLOps, cloud implementation guides (Azure, AWS, Databricks). | Later |
 
-## 2. Site structure
+Why keep providers out of concept pages: provider features and names change fast (e.g. Azure AI Foundry became Microsoft Foundry and Azure AI Services became Foundry Tools; Claude 3 Haiku fine-tuning on Bedrock reached end of life in Sept 2026). Concept pages stay stable; each has an **"In practice"** slot that links to layer-2 pages, which carry a `last_reviewed` date.
 
-```
-/                       Home: the Master Tree as a clickable grid (13 rows × 8 cards)
-/learn                  Learning paths (Beginner → Builder → Production → Frontier)
-/genai/<module>         Module overview: why it matters, topic cards, prerequisites
-/genai/<module>/<topic> Topic page (template below)
-/glossary               A–Z one-line definitions (auto-generated from topic frontmatter)
-/resources              Curated repos, courses, books, papers
-/cheatsheets            One-page printable summary per module
-```
-
-Future tracks plug in at the same level: `/data-eng/...`, `/ml/...`.
-
-## 3. Topic page template (every page)
+## 2. Topic page template (the architect answer pattern)
 
 | # | Section | Content |
-|---|---------|---------|
-| 1 | **TL;DR** | 1–2 sentence definition |
-| 2 | **Why it matters** | The problem it solves; where you meet it in real systems |
-| 3 | **Intuition** | Analogy + diagram (SVG/Mermaid) |
-| 4 | **How it works** | Step-by-step mechanism, minimal math |
-| 5 | **In code** | Short runnable snippet (Python), link to notebook |
-| 6 | **Trade-offs** | Pros / cons / when NOT to use |
-| 7 | **Common pitfalls** | Mistakes practitioners make |
-| 8 | **Interview Qs** | 3–5 questions with collapsible answers |
-| 9 | **Quick check** | 3 MCQs (self-test) |
-| 10 | **Related topics** | Prev / next + cross-links |
-| 11 | **Go deeper** | Papers, docs, repos (cited) |
+|---|---|---|
+| 1 | **What** | One line, plain words |
+| 2 | **Picture it** | Analogy + one diagram |
+| 3 | **How** | Mechanism step by step, as an interactive step-through diagram |
+| 4 | **With what** | Generic tool categories; "In practice" tabs link to layer 2 |
+| 5 | **Why / trade-offs** | When to use it, and the option you did not choose |
+| 6 | **Risks and operations** | How it fails; how to secure, monitor and pay for it |
+| 7 | **Architect answer** | A model 60-second spoken answer using the pattern above |
+| 8 | **Interview questions** | Tagged by level, with collapsible answers |
+| 9 | **Quick check** | 3 multiple-choice questions |
+| 10 | **Papers and sources** | Key papers + official docs |
+| 11 | **Related** | Previous, next, cross-links |
 
-Frontmatter drives navigation, glossary, search: `title, module, order, level, summary, prerequisites, related, tags, last_reviewed`.
-See `content/_template.mdx`.
+Beginner pages may stop at section 6; Intermediate and Advanced pages fill all 11.
 
-## 4. Tech stack (recommended)
-
-| Need | Choice | Why |
-|------|--------|-----|
-| Framework | **Next.js + MDX** (via Fumadocs or Nextra) | Docs-style site, React components inside content |
-| Diagrams | Mermaid + hand-made SVG | Versionable in git, theme-aware |
-| Interactive demos | React components (tokenizer, attention heatmap, chunking & sampling playgrounds) | "Learn by touching" |
-| Search | Built-in (Fumadocs/Pagefind) | No backend |
-| Notebooks | `/notebooks/<module>/<topic>.ipynb` + "Open in Colab" | Runnable code |
-| Hosting | Vercel (free) | Preview deploy per PR |
-| Quality | markdownlint, link checker, frontmatter schema check in CI | Keeps 100+ pages consistent |
-
-## 5. Repo layout
+## 3. Site structure
 
 ```
-genai-atlas/
-├── PLAN.md, CURRICULUM.md, REFERENCES.md, CONTRIBUTING.md
-├── content/
-│   ├── _template.mdx
-│   └── genai/
-│       ├── 01-foundations/{index.mdx, tokens.mdx, ...}
-│       └── ... 13-frontier/
-├── notebooks/            runnable examples per topic
-├── components/           interactive widgets
-├── public/diagrams/      SVGs
-└── app/                  site code
+/                          Home: module map, level filter
+/start-here                Answer pattern, jargon map, glossary
+/genai/<module>            Module overview
+/genai/<module>/<topic>    Topic page
+/papers                    Key papers library (by year, module, level)
+/practice/scenarios        Worked scenario answers
+/practice/questions        Question bank by module and level
+/in-practice/...           Layer 2 (later)
+/data-eng, /ml             Layer 3 (later)
 ```
+
+## 3a. Navigation (wiki-style, generated from frontmatter)
+
+| Link type | Where | Source |
+|---|---|---|
+| Sidebar tree | Every page | Module → topic order in `curriculum.json` |
+| Breadcrumbs | Top of page | Track › Module › Topic |
+| Previous / Next | Bottom | Order within module, then next module |
+| Prerequisites | Top ("Read first") | `prerequisites` in frontmatter |
+| Inline term links | In text | `[[Embedding]]` wiki links, auto-resolved to topic URLs |
+| Backlinks | Bottom ("Referenced by") | Built at compile time from all wiki links |
+| Related | Bottom | `related` in frontmatter |
+| Hover preview | On any internal link | Topic's one-line "What" |
+| Level filter + search | Home, module pages, search | `level` tag |
+| Papers ↔ topics | Both ways | `papers` list in `curriculum.json` |
+
+Broken wiki links fail the CI build.
+
+## 3b. Readable by LLMs and agents
+
+Static HTML from MDX is already easy for LLMs to parse. On top of that:
+
+1. **Now (phase 1):** clean semantic HTML, one `<h1>` per page, frontmatter metadata, sitemap.xml.
+2. **Phase 1:** `/llms.txt` index (llmstxt.org format) + `/llms-full.txt` (all content in one file).
+3. **Phase 1:** a Markdown copy of every page at `<url>.md`, announced with `<link rel="alternate" type="text/markdown">` (llms.txt v2).
+4. **Later:** read-only MCP server with `list_modules`, `search_topics`, `get_topic`, `get_papers`, built from the same `curriculum.json` and MDX files.
+
+## 4. Visual style
+
+Goal: diagrams that explain the mechanism, in the style of designed-to-scale.vercel.app (could not be opened from the build environment; screenshots needed to match it closely).
+
+- Every "How" section has a step-through diagram: Next/Previous buttons highlight one stage at a time with a short caption.
+- Signature interactive demos: tokenizer, embedding space (2-D projection), similarity calculator (cosine vs BM25), sampling playground (temperature, top_p, top_k on a real distribution), HNSW search walk, hybrid search + RRF merge, chunking playground, agent loop, MCP handshake sequence, RAG pipeline.
+- One colour language: input, process, store, model, output each have a fixed colour across all diagrams.
+
+## 5. Tech stack
+
+Next.js + MDX (Fumadocs), React components for diagrams and demos, Mermaid for simple flows, Pagefind/Fumadocs search, Vercel hosting. CI: frontmatter schema check, link checker (also validates arXiv IDs), markdownlint. License: MIT for code, CC BY 4.0 for content.
 
 ## 6. Roadmap
 
-| Phase | Scope | Output |
-|-------|-------|--------|
-| **0 — Plan** ✅ | Curriculum, template, references | This repo |
-| **1 — Skeleton** | Site scaffold, home grid, 13 module pages, 104 stub pages with TL;DR | Navigable site |
-| **2 — Core content** | Modules 1–6 full pages (Foundations → Context engineering) | 48 pages |
-| **3 — Production content** | Modules 7–12 (Fine-tuning → Safety) | 48 pages |
-| **4 — Frontier + extras** | Module 13, learning paths, cheatsheets, quizzes | Complete GenAI track |
-| **5 — Interactivity** | Tokenizer, attention, sampling, chunking, RAG pipeline playgrounds | Widgets |
-| **6 — New tracks** | Data Engineering, Classical ML | `/data-eng`, `/ml` |
+| Phase | Scope |
+|---|---|
+| 0 ✅ | Plan, curriculum data, template |
+| 1 | Site skeleton, home map with level filter, 185 stub pages (What + level), papers page |
+| 2 | Beginner topics across all modules (59 pages): a complete beginner path first |
+| 3 | Intermediate topics (95), scenarios, question bank |
+| 4 | Advanced topics (31) and Frontier |
+| 5 | Interactive demos |
+| 6 | Layer 2: In practice (providers, frameworks, products) |
+| 7 | Layer 3: Data Engineering, ML/MLOps, cloud guides |
 
-Per-page workflow: draft → add diagram + code → verify every claim against a cited source → review → set `last_reviewed`.
+Writing by level (not module by module) gives readers a full beginner path early.
 
 ## 7. Content rules
 
-- Every factual claim → a source link (paper, official docs, or reputable repo).
-- Plain language first, math second.
-- Vendor-neutral; show 2+ tools where relevant.
-- Fast-moving topics (Module 13, Module 6) carry a `last_reviewed` date and get re-checked quarterly.
-- Link to reference repos; do not copy their content (respect licenses).
-
-## 8. Open decisions
-
-1. Site name / domain (working name: **GenAI Atlas**).
-2. Fumadocs vs Nextra (both Next.js + MDX).
-3. GitHub org/visibility and license (suggest: MIT for code, CC BY 4.0 for content).
+- Every factual claim links to a source (paper, official docs, reputable repo).
+- Plain language first; math second.
+- Explain the How, not only the What.
+- Layer-1 pages are vendor-neutral; product names only as examples.
+- Fast-moving pages carry `last_reviewed` and are re-checked quarterly.
+- No personal or company details from source material; interview content is generalised.

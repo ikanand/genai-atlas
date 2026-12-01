@@ -4,12 +4,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday learning, organised like a reference atlas
-   IDEA a survey map legend: the curriculum is terrain, learning paths are routes across it
-   PICTURE the full hierarchy: track > 13 modules > 104 topic chips, routes highlight modules, click a chip for its definition
+   IDEA a survey map legend: curriculum as terrain, level filter as map layers
+   PICTURE the full hierarchy: 19 modules > 185 topic chips, filter by level, click for definition and page plan
    COLOUR land #fbfbf2, sea #bfe3ee, contour brown #a8551b, ink #13242e, route magenta #d6127e
    TYPE Overpass 800 + Overpass
-   LAYOUT laptop: title + figures row, then map (modules grid) with sticky detail panel at right; phone: stacked, panel under map */
-:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123544);--ink:light-dark(#13242e,#e6eef0);--mute:light-dark(#4b5d66,#9fb3bb);--brown:light-dark(#a8551b,#e08a4c);--mag:light-dark(#d6127e,#ff5fae);--card:light-dark(#ffffff,#132a35);--line:light-dark(#d9d6c4,#24414e);--b:light-dark(#2f7d4f,#6fd39a);--i:light-dark(#a8551b,#e8a066);--a:light-dark(#d6127e,#ff6fb6)}
+   LAYOUT laptop: title + figures, layers strip, then map with sticky detail panel; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123544);--ink:light-dark(#13242e,#e6eef0);--mute:light-dark(#4b5d66,#9fb3bb);--brown:light-dark(#a8551b,#e08a4c);--mag:light-dark(#d6127e,#ff5fae);--card:light-dark(#ffffff,#132a35);--line:light-dark(#d9d6c4,#24414e);--b:light-dark(#2f7d4f,#6fd39a);--i:light-dark(#b8661f,#e8a066);--a:light-dark(#d6127e,#ff6fb6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;margin:0;overflow-x:clip}
@@ -18,182 +18,162 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,san
 h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
 h2{font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
 h3{font-size:18px;margin:0 0 6px}
-p{margin:0 0 12px;max-width:70ch}
-.top{display:grid;gap:20px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end}
+p{margin:0 0 12px;max-width:72ch}
+.top{display:grid;gap:20px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .fg{background:var(--sea);border-radius:10px;padding:12px}
 .fg b{display:block;font-size:30px;font-weight:800;line-height:1}
-.fg span{font-size:13px;color:var(--ink)}
-.tracks{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px;align-items:center}
-.tk{border:1.5px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
-.tk.off{border-style:dashed;color:var(--mute);border-color:var(--mute)}
-.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px;align-items:center}
-.ctl button{font:600 14px Overpass,sans-serif;min-height:40px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.ctl button[aria-pressed=true]{background:var(--mag);border-color:var(--mag);color:#fff}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
-.map{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.fg span{font-size:13px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 6px}
+.ly{border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px;background:var(--card)}
+.ly.off{border-style:dashed;border-color:var(--mute);background:transparent}
+.ly b{display:block;font-size:16px}
+.ly span{font-size:14px;color:var(--mute);display:block;line-height:1.4}
+.ly em{font-style:normal;font-size:13px;font-weight:600;color:var(--mag)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px;align-items:center}
+.ctl button{font:600 14px Overpass,sans-serif;min-height:40px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;gap:6px;align-items:center}
+.ctl button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ctl input{font:16px Overpass,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:220px;max-width:100%}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.note{font-size:13px;color:var(--mute)}
+.map{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:20px;align-items:start;margin-top:10px}
 .mods{display:grid;gap:8px}
-.mod{display:grid;grid-template-columns:190px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:opacity .2s}
-.mod.dim{opacity:.28}
-.mod.on{outline:2.5px solid var(--mag);outline-offset:-1px}
+.mod{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mod.new .mh{background:color-mix(in srgb,var(--mag) 16%,var(--sea))}
 .mh{background:var(--sea);padding:10px 12px;display:flex;gap:10px;align-items:center}
-.num{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--brown);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--brown);background:var(--bg)}
+.num{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--brown);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--brown);background:var(--bg)}
 .mh b{font-size:15px;line-height:1.15;display:block}
-.mh small{font-size:13px;color:var(--mute);display:block;line-height:1.2}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:9px}
-.chip{font:14px Overpass,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:4px 9px 3px;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:32px}
+.mh small{font-size:13px;color:var(--mute);display:block;line-height:1.25}
+.mh .nw{font-size:12px;font-weight:600;color:var(--mag)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:9px;align-content:flex-start}
+.chip{font:14px Overpass,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:4px 9px 3px;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:32px;text-align:left}
 .chip:hover,.chip:focus-visible{border-color:var(--ink)}
 .chip.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip i{width:8px;height:8px;border-radius:50%;flex:none}
 .chip .w{color:var(--a);font-style:normal;font-weight:800}
+.empty{padding:9px;font-size:14px;color:var(--mute)}
 .panel{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
 .panel .crumb{font-size:13px;color:var(--mute);margin-bottom:6px}
 .panel h3{font-size:24px;font-weight:800;line-height:1.1;letter-spacing:-.01em;margin-bottom:8px}
 .lvl{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;margin-bottom:12px;color:#fff}
 .panel ol{margin:6px 0 0;padding-left:20px;font-size:14px;color:var(--mute)}
 .panel .url{font-size:13px;background:var(--sea);border-radius:6px;padding:6px 8px;overflow-wrap:anywhere;margin:10px 0}
+.panel .pp{font-size:14px;margin-top:10px}
 .warn{font-size:14px;border-left:3px solid var(--a);padding-left:10px;margin-top:10px}
 .sea{background:var(--sea)}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.page{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.page ol{margin:0;padding-left:22px}
-.page li{padding:5px 0;border-bottom:1px dashed var(--line);font-size:15px}
-.page li:last-child{border:0}
-.page li span{color:var(--mute);font-size:14px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;line-height:1.5;overflow-x:auto;margin:0}
-.road{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin-top:8px}
+.tpl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:s}
+.st{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;position:relative}
+.st b{display:block;font-size:16px}
+.st span{font-size:14px;color:var(--mute)}
+.st.core{border:2px solid var(--mag)}
+.st i{font-style:normal;font-size:13px;font-weight:800;color:var(--brown)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.y{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.sc div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px}
+.sc small{display:block;color:var(--mute);font-size:13px}
+.road{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:8px}
 .ph{border-top:6px solid var(--line);padding:12px 10px 0 0;position:relative}
 .ph.done{border-color:var(--mag)}
 .ph::before{content:"";position:absolute;top:-11px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--brown)}
 .ph.done::before{background:var(--mag);border-color:var(--mag)}
 .ph b{display:block;font-size:15px;line-height:1.2;margin:4px 0}
 .ph span{font-size:14px;color:var(--mute);display:block}
-.paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
-.pc .r{font-size:14px;color:var(--mag);font-weight:600;margin:4px 0}
-.pc p{font-size:14px;color:var(--mute);margin:0}
+ul.l{margin:0;padding-left:18px;font-size:15px}
+ul.l li{margin-bottom:5px}
 a{color:var(--mag)}
-.refs{columns:2;column-gap:28px;font-size:15px;padding-left:18px}
-.refs li{break-inside:avoid;margin-bottom:6px}
-.note{font-size:13px;color:var(--mute)}
-@media(max-width:980px){.map{grid-template-columns:minmax(0,1fr)}.panel{position:static}.road{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}.paths{grid-template-columns:repeat(2,minmax(0,1fr))}.top{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:720px){.grid3{grid-template-columns:minmax(0,1fr)}.refs{columns:1}}
-@media(max-width:600px){.mod{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.road{grid-template-columns:repeat(2,minmax(0,1fr))}.paths{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.mod{transition:none}}
+@media(max-width:980px){.map{grid-template-columns:minmax(0,1fr)}.panel{position:static}.road{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mod{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.road{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}}
 </style>
 
 <section class="band"><div class="wrap">
 <div class="top">
 <div>
-<h1>GenAI Atlas: the content plan</h1>
-<p>An open-source learning site for Generative AI engineering. Every concept from the 2026 AI Engineering Master Tree gets one page, built from the same template, with sources cited.</p>
+<h1>GenAI Atlas: content plan v2</h1>
+<p>Concepts first, vendor-neutral, every topic tagged by level. Each page explains the How, not just the What, so readers can answer like an architect.</p>
 </div>
-<div class="figs">
-<div class="fg"><b>13</b><span>modules</span></div>
-<div class="fg"><b>104</b><span>topic pages</span></div>
-<div class="fg"><b>4</b><span>learning paths</span></div>
-<div class="fg"><b>11</b><span>sections per page</span></div>
+<div class="figs" id="figs"></div>
 </div>
+<div class="layers">
+<div class="ly"><em>Now</em><b>1. Concepts</b><span>The modules and topics below. What it is and how it works.</span></div>
+<div class="ly off"><em>Next</em><b>2. In practice</b><span>OpenAI, Anthropic, Microsoft Foundry, AWS, Google, Databricks; frameworks; vector store products; provider comparisons such as fine-tuning.</span></div>
+<div class="ly off"><em>Later</em><b>3. New tracks</b><span>Data Engineering, ML and MLOps, cloud implementation guides.</span></div>
 </div>
-
-<div class="tracks"><span class="note">Tracks:</span><span class="tk">Generative AI (now)</span><span class="tk off">Data Engineering (later)</span><span class="tk off">Machine Learning (later)</span></div>
 <div class="ctl" id="ctl"></div>
-<div class="legend"><span><i class="dot" style="background:var(--b)"></i>Beginner</span><span><i class="dot" style="background:var(--i)"></i>Intermediate</span><span><i class="dot" style="background:var(--a)"></i>Advanced</span><span><b style="color:var(--a)">!</b> Needs source check before writing</span><span>Click any topic for its definition</span></div>
-<div class="map" style="margin-top:14px">
-<div class="mods" id="mods"></div>
+<div class="map">
+<div class="mods" id="mods"><p class="note">Loading curriculum…</p></div>
 <aside class="panel" id="panel" aria-live="polite"></aside>
 </div>
 </div></section>
 
 <section class="band sea"><div class="wrap">
-<h2>Every topic page follows one template</h2>
-<div class="grid3">
-<div class="page"><h3>Topic page sections</h3><ol id="tpl"></ol></div>
-<div><h3>Site structure</h3>
-<pre>/                         Home: the tree as a clickable grid
-/learn                    Learning paths
-/genai/&lt;module&gt;           Module overview + topic cards
-/genai/&lt;module&gt;/&lt;topic&gt;   Topic page
-/glossary                 A–Z definitions
-/resources                Curated repos, books, papers
-/cheatsheets              One page per module
-/data-eng, /ml            Future tracks</pre></div>
-<div><h3>Repository layout</h3>
-<pre>genai-atlas/
-├─ PLAN.md  CURRICULUM.md
-├─ REFERENCES.md
-├─ content/genai/
-│  ├─ 01-foundations/
-│  │  ├─ index.mdx
-│  │  └─ tokens.mdx …
-│  └─ … 13-frontier/
-├─ notebooks/   runnable code
-├─ components/  interactive demos
-└─ public/diagrams/</pre></div>
+<h2>Every topic page follows the architect answer pattern</h2>
+<p>Sections 1 to 3 are the core every reader needs. Beginner pages may stop at 6; intermediate and advanced pages fill all 11. "How" sections get a step-through diagram.</p>
+<div class="tpl" id="tpl"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>Key papers library</h2>
+<p class="note">Linked from the topics they explain. arXiv IDs will be checked by the link checker in CI.</p>
+<div class="scroll"><table><thead><tr><th>Year</th><th>Paper</th><th>Module</th></tr></thead><tbody id="papers"></tbody></table></div>
+</div>
+<div>
+<h2>Practice: worked scenarios</h2>
+<p class="note">Each one gets a full architect-level answer and links back to its concepts. A question bank by module and level comes in phase 3.</p>
+<div class="sc" id="scen"></div>
+<h3 style="margin-top:24px">Layer 2 and 3 backlog</h3>
+<div id="later"></div>
 </div>
 </div></section>
 
-<section class="band"><div class="wrap">
-<h2>Learning paths</h2>
-<div class="paths" id="paths"></div>
-</div></section>
-
-<section class="band"><div class="wrap">
-<h2>Build roadmap</h2>
-<div class="road" id="road"></div>
-<p class="note" style="margin-top:18px">Stack: Next.js + MDX (Fumadocs), Mermaid/SVG diagrams, React demos, Colab notebooks, hosted on Vercel. License: MIT for code, CC BY 4.0 for content.</p>
-</div></section>
-
 <section class="band sea"><div class="wrap">
-<h2>Reference repos used for "Go deeper" links</h2>
-<ul class="refs" id="refs"></ul>
-<p class="note">All repos confirmed to exist on GitHub on 30 Nov 2026. Structure source: <a href="https://blog.dailydoseofds.com/p/the-ai-engineering-master-stack-for">DailyDoseofDS, AI Engineering Master Stack for 2026</a>.</p>
+<h2>Build roadmap: written by level, not by module</h2>
+<p>Writing all beginner pages first gives readers a complete beginner path early.</p>
+<div class="road" id="road"></div>
+<p class="note" style="margin-top:18px">Stack: Next.js + MDX (Fumadocs), React diagrams and demos, Vercel. Source of truth: data/curriculum.json. License: MIT code, CC BY 4.0 content.</p>
 </div></section>
 
 <script>
 {
-const M=[
-["Foundations","What an LLM is made of",[["Tokens","Sub-word units (e.g. BPE) that text is split into; the unit of model input, output and pricing.","b"],["Embeddings","Dense vectors representing text so that similar meanings sit close together.","b"],["Transformer","Stacked attention + feed-forward layers; the architecture behind modern LLMs.","i"],["Attention","Lets each token weigh every other token (Q·K gives weights over V).","i"],["Positional encoding","Injects word order into the model (sinusoidal, learned, RoPE, ALiBi).","i"],["Context window","Maximum tokens a model handles in one call, prompt plus output.","b"],["Mixture of experts","Routes each token to a few expert sub-networks: more parameters, same compute.","a"],["Scaling laws","Empirical rules linking loss to model size, data and compute (Kaplan, Chinchilla).","i"]]],
-["Model behavior","How models learn and generate",[["Pretraining","Self-supervised next-token prediction on huge text corpora.","b"],["Post-training","Instruction tuning plus preference/RL tuning that turns a base model into an assistant.","i"],["Sampling","How the next token is picked from probabilities (greedy, top-k, top-p, min-p).","b"],["Temperature","Scales logits to control randomness: low is focused, high is diverse.","b"],["Reasoning models","Models trained to reason at length before answering.","i"],["Test-time compute","Spending more compute at inference (thinking, multiple samples, search) for better answers.","i"],["Multimodality","Handling images, audio and video alongside text in one model.","i"],["Hallucinations","Fluent but false or unsupported output; causes and fixes.","b"]]],
-["Prompt engineering","Steering the model with input",[["System prompt","Top-level instructions setting role, rules and format.","b"],["Few-shot","Worked examples in the prompt that show the task.","b"],["Chain-of-thought","Asking the model to reason step by step before answering.","b"],["Structured outputs","Forcing output to match a schema (JSON Schema, constrained decoding).","i"],["Self-consistency","Sample several reasoning paths and take the majority answer.","i"],["Meta-prompting","Using an LLM to write or improve prompts.","i"],["Prompt caching","Reusing computed state for repeated prompt prefixes to cut cost and latency.","i"],["Prompt optimization","Systematic, automatic prompt search against an eval set (e.g. DSPy).","a"]]],
-["Retrieval (RAG)","Giving models outside knowledge",[["Document parsing","Extracting clean text, tables and structure from PDFs, HTML and docs.","b"],["Chunking","Splitting documents into retrievable pieces (fixed, recursive, semantic).","b"],["Vector database","Stores embeddings and indexes them for fast similarity search (ANN, HNSW).","b"],["Hybrid search","Combines keyword (BM25) and vector search, fused with e.g. RRF.","i"],["Query rewriting","Reformulating or expanding queries (HyDE, multi-query) for better recall.","i"],["Reranking","Re-scoring retrieved candidates with a stronger model (cross-encoder).","i"],["GraphRAG","Retrieval over a knowledge graph built from documents, for multi-hop questions.","a"],["Agentic RAG","An agent decides when, what and where to retrieve, looping until it has enough.","a"]]],
-["Agents","LLMs that take actions",[["Function calling","The model emits structured calls to tools the developer defines.","b"],["ReAct","Loop of reason, act (call a tool), observe, until done.","i"],["Planning","Breaking a goal into steps before or while executing.","i"],["Reflection","The agent critiques its own output and retries.","i"],["Multi-agent","Several specialised agents working together (orchestrator-worker, debate).","a"],["Computer use","Agents operating screens with screenshots, mouse and keyboard.","a"],["Human-in-the-loop","Approval or feedback checkpoints for risky or uncertain actions.","b"],["Sandboxed execution","Running agent-written code and actions in an isolated environment.","i"]]],
-["Context engineering","What enters the window, and when",[["Context management","Deciding what information enters the context window at each step.","i"],["Compaction","Summarising or pruning history when context grows too long.","i"],["Memory","Keeping information across turns and sessions (short-term, long-term, episodic).","i"],["MCP","Model Context Protocol: an open standard for connecting models to tools and data.","b"],["Agent skills","Packaged instructions and scripts an agent loads when needed.","i"],["Subagents","Handing subtasks to child agents with their own clean context.","i"],["Just-in-time retrieval","Fetching data at the moment it is needed instead of preloading it.","i"],["Structured note-taking","The agent writes notes and to-dos to files to keep state.","i"]]],
-["Fine-tuning","Changing the weights",[["SFT","Supervised fine-tuning on input-to-output example pairs.","i"],["LoRA / QLoRA","Training small low-rank adapters (on a quantized base model for QLoRA).","i"],["RLHF","A reward model trained on human preferences, then RL (PPO) to align the model.","a"],["DPO","Direct Preference Optimization: learns from preference pairs with no reward model.","a"],["GRPO","Group Relative Policy Optimization: RL with group-relative rewards and no value model.","a"],["RLVR","RL with verifiable rewards such as unit tests or math checkers.","a"],["Distillation","Training a small student model on a larger teacher's outputs.","i"],["Synthetic data","LLM-generated training or eval data, filtered for quality.","i"]]],
-["Inference optimization","Faster, cheaper serving",[["Quantization","Lower-precision weights and activations (INT8, INT4, FP8) to save memory and compute.","i"],["KV cache","Stores past keys and values so each new token skips recomputing attention.","i"],["Continuous batching","Adding and removing requests from the batch at every decode step.","a"],["Speculative decoding","A small draft model proposes tokens; the large model verifies them in parallel.","a"],["FlashAttention","An IO-aware exact attention kernel that minimises GPU memory traffic.","a"],["PagedAttention","KV cache managed in pages like OS virtual memory; used by vLLM.","a"],["Parallelism","Splitting models and work across GPUs (data, tensor, pipeline, expert).","a"],["Prefill / decode split","Running prompt processing and token generation on separate hardware.","a"]]],
-["Deployment","Running LLM apps in production",[["Serving engines","Inference servers such as vLLM, SGLang, TGI, TensorRT-LLM, Ollama.","i"],["Model routing","Sending each request to the cheapest model that can handle it.","i"],["Semantic caching","Returning cached answers for queries with the same meaning.","i"],["Streaming","Sending tokens to the client as they are generated (SSE).","b"],["Load balancer","Spreading requests across replicas or providers.","b"],["Autoscaling","Adding and removing GPU replicas with demand.","i"],["Fallbacks","Retrying with another model or provider when one fails.","b"],["On-device","Running models locally on phones, laptops or edge hardware.","i"]]],
-["Evaluation","Knowing whether it works",[["Benchmarks","Standard test suites (MMLU, GPQA, SWE-bench) and their limits.","b"],["LLM-as-judge","An LLM grading outputs against a rubric.","i"],["Golden datasets","Curated inputs and expected outputs for your own use case.","b"],["RAG metrics","Retrieval metrics (recall@k, MRR) plus generation metrics (faithfulness, relevance).","i"],["Hallucination detection","Flagging unsupported claims (grounding checks, NLI, self-check).","i"],["Trajectory evaluation","Grading an agent's whole sequence of steps and tool calls, not just the answer.","a"],["Regression tests","Re-running evals on every prompt or model change to catch breakage.","b"],["Online A/B evals","Comparing variants on live traffic using user metrics.","i"]]],
-["LLMOps","Operating LLM systems",[["Observability","Logging inputs, outputs, latency and errors of LLM calls.","b"],["Tracing","Following one request across chained calls and tools (spans).","i"],["Cost tracking","Measuring token spend per user, feature and model.","b"],["Prompt versioning","Managing prompts like code: versions, diffs, rollbacks.","b"],["Feedback loops","Capturing user feedback to improve prompts, data and models.","i"],["Drift monitoring","Detecting changes in inputs or output quality over time.","i"],["Model registry","A catalogue of model versions, metadata and approvals.","i"],["Continual learning","Updating models and systems over time without forgetting.","a"]]],
-["Safety & security","Keeping systems safe",[["Guardrails","Input and output checks that enforce policy (topic, format, toxicity).","b"],["Prompt injection","Malicious instructions hidden in input or retrieved content that hijack the model.","i"],["Jailbreaks","Prompts crafted to get around a model's safety training.","i"],["PII redaction","Detecting and masking personal data before and after model calls.","b"],["Red teaming","Probing a system adversarially to find failures before attackers do.","i"],["Content moderation","Classifying and filtering harmful content.","b"],["Tool permissions","Least-privilege scopes and approvals for agent tools.","i"],["Audit logs","Tamper-evident records of agent and model actions.","b"]]],
-["Frontier","Emerging, re-checked every quarter",[["Decision models (Jev)","Non-text models that output typed decisions with probabilities; related to JEPA world-model research.","a",1],["Harness engineering","Designing the runtime around a model: tools, loop, context, permissions.","a"],["Loop engineering","Designing agent loops: stop conditions, retries, verification steps.","a"],["Recursive LMs","The model treats long input as an environment it inspects with code and calls itself on (arXiv 2512.24601).","a"],["Contrastive LMs","Language models using contrastive training objectives or decoding.","a",1],["Verifier engineering","Building checkers (tests, graders, reward models) that score outputs for RL and selection.","a"],["WebMCP","Draft W3C community proposal letting web pages expose tools to in-browser agents; Chrome preview.","a"],["Forkable agent runs","Snapshotting agent state so runs can be branched, replayed or explored in parallel.","a",1]]]];
 const LV={b:["Beginner","var(--b)"],i:["Intermediate","var(--i)"],a:["Advanced","var(--a)"]};
-const P=[["All modules",[1,2,3,4,5,6,7,8,9,10,11,12,13],"",""],["Beginner",[1,2,3],"Understand LLMs","Capstone: tokenizer + mini-GPT notebook"],["Builder",[3,4,5,6,10],"Ship an LLM app","Capstone: RAG chatbot over your docs, with evals; agent with MCP and memory"],["Production",[8,9,10,11,12],"Run it reliably","Capstone: serve with vLLM, add tracing, cost tracking, guardrails"],["Researcher",[7,8,13],"Train and push limits","Capstone: LoRA fine-tune, DPO/GRPO experiment"]];
-const T=[["TL;DR","one-line definition"],["Why it matters","the problem it solves"],["Intuition","analogy + diagram"],["How it works","step by step, light math"],["In code","short Python + notebook"],["Trade-offs","pros, cons, when not to use"],["Common pitfalls","mistakes people make"],["Interview questions","3–5, with answers"],["Quick check","3 multiple-choice questions"],["Related","previous, next, cross-links"],["Go deeper","papers, docs, repos (cited)"]];
-const R=[["Plan","Curriculum, template, references",1],["Skeleton","Site, home grid, 104 stub pages"],["Modules 1–6","Foundations to Context engineering"],["Modules 7–12","Fine-tuning to Safety"],["Module 13 + extras","Frontier, cheatsheets, quizzes"],["Interactive demos","Tokenizer, attention, sampling, chunking, RAG"],["New tracks","Data Engineering, ML"]];
-const REF=[["mlabonne/llm-course","LLM roadmap"],["aishwaryanr/awesome-generative-ai-guide","GenAI guide and courses"],["patchy631/ai-engineering-hub","Hands-on LLM, RAG, agent projects"],["chiphuyen/aie-book","AI Engineering book companion"],["rasbt/LLMs-from-scratch","Modules 1–2"],["karpathy/nn-zero-to-hero","Modules 1–2"],["dair-ai/Prompt-Engineering-Guide","Module 3"],["anthropics/courses","Module 3"],["NirDiamant/RAG_Techniques","Module 4"],["NirDiamant/GenAI_Agents","Modules 5–6"],["huggingface/agents-course","Modules 5–6"],["microsoft/ai-agents-for-beginners","Modules 5–6"],["huggingface/smol-course","Module 7"],["stas00/ml-engineering","Module 8"],["NirDiamant/agents-towards-production","Modules 9–11"],["decodingml/llm-twin-course","Modules 9–11"],["Shubhamsaboo/awesome-llm-apps","Example apps"],["anthropics/anthropic-cookbook","Recipes"],["openai/openai-cookbook","Recipes"],["microsoft/generative-ai-for-beginners","Beginner course"],["Hannibal046/Awesome-LLM","Papers list"],["SylphAI-Inc/LLM-engineer-handbook","Resource list"]];
+const NEW=new Set(["00-start-here","03-generation-parameters","04-model-selection","06-vector-search","10-mcp","13-integration-deployment","14-ai-frontends"]);
+const T=[["What","one line, plain words",1],["Picture it","analogy and one diagram",1],["How","mechanism, step-through diagram",1],["With what","tool categories; links to In practice"],["Why / trade-offs","and the option not chosen"],["Risks and operations","fail, secure, monitor, cost"],["Architect answer","model 60-second answer"],["Interview questions","tagged by level"],["Quick check","3 multiple-choice"],["Papers and sources","cited"],["Related","previous, next, links"]];
+const R=[["Plan","Curriculum data, template",1],["Skeleton","Site, map, stub pages, papers"],["Beginner pages","Complete beginner path"],["Intermediate pages","Plus scenarios, question bank"],["Advanced pages","Plus Frontier"],["Interactive demos","Tokenizer, sampling, HNSW, RRF, agent loop, MCP"],["In practice","Providers, frameworks, products"],["New tracks","Data Eng, ML/MLOps, cloud guides"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-let sel=[0,0],path=0;
-const mods=document.getElementById("mods"),panel=document.getElementById("panel"),ctl=document.getElementById("ctl");
-mods.innerHTML=M.map((m,mi)=>`<div class="mod" data-m="${mi+1}"><div class="mh"><span class="num">${mi+1}</span><div><b>${esc(m[0])}</b><small>${esc(m[1])}</small></div></div><div class="chips">${m[2].map((t,ti)=>`<button class="chip" data-k="${mi}-${ti}"><i style="background:${LV[t[2]][1]}"></i>${esc(t[0])}${t[3]?'<em class="w" title="Needs source check">!</em>':""}</button>`).join("")}</div></div>`).join("");
-ctl.innerHTML='<span class="note">Highlight a learning path:</span>'+P.map((p,i)=>`<button data-p="${i}" aria-pressed="${i===0}">${esc(p[0])}</button>`).join("");
+const $=id=>document.getElementById(id);
+document.getElementById("tpl").innerHTML=T.map((t,i)=>`<div class="st${t[2]?" core":""}"><i>${i+1}</i><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join("");
+$("road").innerHTML=R.map((r,i)=>`<div class="ph${r[2]?" done":""}"><span>Phase ${i}${r[2]?" · done":""}</span><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join("");
+let D,lv="all",q="",sel=null;
+function render(){
+const M=D.modules;let shown=0;
+$("mods").innerHTML=M.map((m,mi)=>{const ts=m.topics.map((t,ti)=>[t,ti]).filter(([t])=>(lv==="all"||t[2]===lv)&&(!q||(t[0]+" "+t[1]).toLowerCase().includes(q)));shown+=ts.length;
+return `<div class="mod${NEW.has(m.id)?" new":""}"><div class="mh"><span class="num">${mi}</span><div><b>${esc(m.name)}</b><small>${esc(m.tag)}</small>${NEW.has(m.id)?'<span class="nw">New in v2</span>':""}</div></div>${ts.length?`<div class="chips">${ts.map(([t,ti])=>`<button class="chip${sel&&sel[0]===mi&&sel[1]===ti?" sel":""}" data-k="${mi}-${ti}"><i class="dot" style="background:${LV[t[2]][1]}"></i>${esc(t[0])}${t[3]?'<em class="w" title="Verify sources">!</em>':""}</button>`).join("")}</div>`:'<div class="empty">No topics at this level</div>'}</div>`}).join("");
+$("cnt").textContent=shown+" topics shown";
+}
 function show(){
-const m=M[sel[0]],t=m[2][sel[1]];
-document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("sel",c.dataset.k===sel.join("-")));
-panel.innerHTML=`<div class="crumb">Generative AI › ${sel[0]+1}. ${esc(m[0])} › topic ${sel[1]+1} of 8</div><h3>${esc(t[0])}</h3><span class="lvl" style="background:${LV[t[2]][1]}">${LV[t[2]][0]}</span><p>${esc(t[1])}</p><div class="url">/genai/${String(sel[0]+1).padStart(2,"0")}-${slug(m[0])}/${slug(t[0])}</div>${t[3]?'<div class="warn">Few reliable sources found yet. Verify before writing this page.</div>':""}<div class="note" style="margin-top:12px">This page will have 11 sections:</div><ol>${T.map(x=>`<li>${esc(x[0])}</li>`).join("")}</ol>`;
+if(!sel)return;const m=D.modules[sel[0]],t=m.topics[sel[1]];
+const ps=D.papers.filter(p=>p[3]===m.id);
+$("panel").innerHTML=`<div class="crumb">${sel[0]}. ${esc(m.name)} › topic ${sel[1]+1} of ${m.topics.length}</div><h3>${esc(t[0])}</h3><span class="lvl" style="background:${LV[t[2]][1]}">${LV[t[2]][0]}</span><p>${esc(t[1])}</p><div class="url">/genai/${esc(m.id)}/${slug(t[0])}</div>${t[3]?'<div class="warn">Few reliable sources found yet. Verify before writing.</div>':""}${ps.length?`<div class="pp"><b>Papers for this module:</b> ${ps.map(p=>esc(p[0])).join("; ")}</div>`:""}<div class="note" style="margin-top:12px">Page sections:</div><ol>${T.map(x=>`<li>${esc(x[0])}</li>`).join("")}</ol>`;
 }
-function hl(){
-const on=P[path][1];
-document.querySelectorAll(".mod").forEach(d=>{const n=+d.dataset.m;d.classList.toggle("dim",!on.includes(n));d.classList.toggle("on",path>0&&on.includes(n))});
-ctl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.p===path));
+function boot(d){
+D=d;const n=d.modules.reduce((s,m)=>s+m.topics.length,0),c={b:0,i:0,a:0};d.modules.forEach(m=>m.topics.forEach(t=>c[t[2]]++));
+$("figs").innerHTML=[[d.modules.length,"modules"],[n,"topics"],[d.papers.length,"key papers"],[d.scenarios.length,"scenarios"]].map(f=>`<div class="fg"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("");
+$("ctl").innerHTML=`<span class="note">Filter by level:</span>`+[["all","All levels",n]].concat(Object.keys(LV).map(k=>[k,LV[k][0],c[k]])).map(x=>`<button data-l="${x[0]}" aria-pressed="${x[0]==="all"}">${x[0]!=="all"?`<i class="dot" style="background:${LV[x[0]][1]}"></i>`:""}${esc(x[1])} (${x[2]})</button>`).join("")+`<input id="q" type="search" placeholder="Search topics" aria-label="Search topics"><span class="note" id="cnt"></span>`;
+$("ctl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lv=b.dataset.l;$("ctl").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+$("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+$("mods").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;sel=c.dataset.k.split("-").map(Number);render();show();if(innerWidth<=980)$("panel").scrollIntoView({behavior:"smooth",block:"nearest"})});
+const mn=Object.fromEntries(d.modules.map((m,i)=>[m.id,i+". "+m.name]));
+$("papers").innerHTML=d.papers.slice().sort((a,b)=>a[1]-b[1]).map(p=>`<tr><td class="y">${p[1]}</td><td><i class="dot" style="background:${LV[p[4]][1]};margin-right:6px"></i>${esc(p[0])}</td><td>${esc(mn[p[3]]||p[3])}</td></tr>`).join("");
+$("scen").innerHTML=d.scenarios.map(s=>`<div>${esc(s[0])}<small>${esc(mn[s[1]]||"")}</small></div>`).join("");
+$("later").innerHTML=Object.entries(d.later).map(([k,v])=>`<p style="margin:10px 0 4px"><b>${esc(k)}</b></p><ul class="l">${v.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("");
+sel=[1,0];render();show();
 }
-mods.addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;sel=c.dataset.k.split("-").map(Number);show();if(innerWidth<=980)panel.scrollIntoView({behavior:"smooth",block:"nearest"})});
-ctl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;path=+b.dataset.p;hl()});
-document.getElementById("tpl").innerHTML=T.map(x=>`<li><b>${esc(x[0])}</b> <span>${esc(x[1])}</span></li>`).join("");
-document.getElementById("paths").innerHTML=P.slice(1).map((p,i)=>`<div class="pc"><h3>${i+1}. ${esc(p[0])}</h3><div class="r">Modules ${p[1].join(" → ")}</div><p><b>${esc(p[2])}.</b> ${esc(p[3])}</p></div>`).join("");
-document.getElementById("road").innerHTML=R.map((r,i)=>`<div class="ph${r[2]?" done":""}"><span>Phase ${i}${r[2]?" · done":""}</span><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join("");
-document.getElementById("refs").innerHTML=REF.map(r=>`<li><a href="https://github.com/${r[0]}">${esc(r[0])}</a> <span class="note">${esc(r[1])}</span></li>`).join("");
-show();hl();
+fetch("curriculum.json").then(r=>r.json()).then(boot).catch(()=>{$("mods").innerHTML='<p class="note">Could not load curriculum.json.</p>'});
 }
 </script>
