@@ -34,12 +34,12 @@ Helpers (already in scope): `$ svg W S hid mk txt pill box panel arrow dot iconE
 
 ## Check (required before you call a lesson done)
 ```bash
-export NODE_PATH=/opt/node-tools/node_modules LIBS=<dir with gsap/ and lucide/ npm packs>
+export NODE_PATH=/opt/node-tools/node_modules LIBS=/tmp/atlas-libs SHOTS=/tmp/shots-<id>
 python3 scripts/build_lessons.py <id>
 FAST=1 node scripts/check_lesson.mjs docs/lessons/<id>.html 1      # end state of every step -> .shots/
-python3 scripts/sheet.py .shots desktop /tmp/<id>.png               # contact sheet; open it and look
+python3 scripts/sheet.py /tmp/shots-<id> desktop /tmp/<id>.png               # contact sheet; open it and look
 ```
-Look for overlapping text, cut-off labels, content outside the frame, empty steps, leftovers from the previous step. Fix and repeat. Console errors must be none. Phone sheet: `python3 scripts/sheet.py .shots phone out.png`.
+Look for overlapping text, cut-off labels, content outside the frame, empty steps, leftovers from the previous step. Fix and repeat. Console errors must be none. Phone sheet: `python3 scripts/sheet.py /tmp/shots-<id> phone /tmp/<id>-phone.png`.
 
 ## Content rules
 Follow `.claude/skills/explain-concept/SKILL.md`. Vendor-neutral (product names only as examples). Never depend on a lesson that comes later in `data/curriculum.json`; mention later ideas as "covered in <lesson name>". Do not copy text from other sites. No AI attribution lines anywhere. Reference lessons to imitate: `lessons/c01-01-what-an-llm-is.*`, `c01-02-*`, `c01-03-*`.

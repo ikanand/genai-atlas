@@ -16,7 +16,8 @@ const server = createServer(async (req, res) => {
   catch { res.writeHead(404); res.end(); }
 }).listen(0);
 const url = `http://localhost:${server.address().port}/${basename(file)}`;
-await mkdir(".shots", { recursive: true });
+const SHOTS = process.env.SHOTS || ".shots";
+await mkdir(SHOTS, { recursive: true });
 const browser = await chromium.launch();
 for (const [name, vp] of [["desktop", { width: 1280, height: 860 }], ["phone", { width: 390, height: 844 }]]) {
   const page = await browser.newPage({ viewport: vp });
@@ -32,7 +33,7 @@ for (const [name, vp] of [["desktop", { width: 1280, height: 860 }], ["phone", {
   for (let i = 0; i < steps; i++) {
     await page.evaluate(i => document.querySelectorAll("#dots button")[i].click(), i);
     if (FAST) { await page.evaluate(() => window.__atlas.tl().progress(1)); await page.waitForTimeout(250); } else await page.waitForTimeout(wait);
-    await page.locator("#stage").screenshot({ path: `.shots/${name}-step${i}.png` });
+    await page.locator("#stage").screenshot({ path: `${SHOTS}/${name}-step${i}.png` });
   }
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   console.log(`${name}: ${steps} steps, page width ${width}px (viewport ${vp.width}), errors: ${errors.length ? errors.join(" | ") : "none"}`);
