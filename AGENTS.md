@@ -51,7 +51,7 @@ python3 -m http.server -d docs 8000        # view prototypes at http://localhost
 1. **Curriculum changes go in `data/curriculum.json` only**, then run the generator. Keep module ids `NN-slug`.
 2. **Every topic has a level** (`b`, `i`, `a`) and 3 to 6 sub-topics.
 3. **Lessons follow the explain-concept skill**: one running example, each step answers the question the last step raised, no unexplained words, honest numbers.
-4. **Design**: use tokens from `design/`; Inter for UI, JetBrains Mono for scene labels and numbers; Lucide icons only; GSAP for lesson animation. No other UI or animation libraries.
+4. **Design**: use tokens from `design/` (warm paper theme, not bright white); IBM Plex Mono for headings and labels, IBM Plex Sans for explanations; Lucide icons only; GSAP for lesson animation. No other UI or animation libraries. Never crop content with camera zooms on desktop.
 5. **Pin versions** of CDN libraries (see `docs/icons.md`, `docs/motion.md`).
 6. **Vendor-neutral concept pages.** Product names only as examples; provider specifics go to layer 2.
 7. **Cite sources** for every factual claim (papers, official docs). Flag uncertain topics with `"verify"`.

@@ -2,164 +2,165 @@
 <title>Embedding Lesson</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE enterprise learning platform, calm and precise
-   IDEA one isometric journey map; the camera travels station to station while one sentence is processed
-   PICTURE the stage: six stations (Text, Tokenizer, Vocabulary, Embedding table, Vectors, Meaning map) with packets, pop-out lists and tables
-   COLOUR slate neutrals, indigo primary, pastel station colours with ink outlines
-   TYPE Inter for UI, JetBrains Mono for scene labels and numbers
-   LAYOUT laptop: course | stage | step panel; phone: stage full width, panel, fixed bottom nav */
-:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#0e1116);--surface:light-dark(#ffffff,#161b22);--sunk:light-dark(#f1f3f6,#1b212a);--ink:light-dark(#111827,#e7ebf0);--muted:light-dark(#5b6575,#9aa4b2);--line:light-dark(#e3e7ed,#262d38);--strong:light-dark(#cbd2dc,#3a4352);--primary:light-dark(#4338ca,#a5b4fc);--primary-bg:light-dark(#eef0ff,#262a4a);--canvas:light-dark(#eef2f6,#121821);--grid:light-dark(#dbe2ea,#1e2733);--ok:light-dark(#15803d,#4ade80);--warn:light-dark(#b45309,#fbbf24);--shadow:0 1px 2px #0f172a0d,0 8px 24px -12px #0f172a26;--r:12px}
+/* VOICE calm learning workbench, light and easy to read (reference: designedtoscale.app)
+   IDEA one small isometric journey: Text → Tokenizer → Embedding table → Meaning map; the whole scene stays in view, the active part is lit
+   PICTURE the stage with tiles, packets, the embedding table card (ID, token, vector) and the meaning map
+   COLOUR warm paper #f4ebe0, card #f8f0e6, ink #1d1b18, leaf-green active state, pastel stations with dark outlines
+   TYPE IBM Plex Mono for headings, labels, numbers; IBM Plex Sans for explanations
+   LAYOUT laptop: course | stage | step panel; phone: portrait stage, panel, fixed Back/Next */
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-.pad{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
-.top{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-block:12px;background:var(--surface);border-bottom:1px solid var(--line)}
-.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:16px;letter-spacing:-.01em}
-.brand i{width:30px;height:30px;border-radius:8px;background:var(--primary);display:grid;place-items:center;color:#fff}
-.brand i svg{width:18px;height:18px}
-.crumbs{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
-.crumbs svg{width:14px;height:14px;flex:none}
-.crumbs b{color:var(--ink);font-weight:600}
-.ib{width:38px;height:38px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
-.ib:hover{border-color:var(--strong)}
-.ib svg{width:18px;height:18px}
-.room{display:grid;grid-template-columns:248px minmax(0,1fr) 330px;gap:20px;padding-block:20px;align-items:start;max-width:1560px;margin:0 auto}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
-.side{padding:14px;position:sticky;top:16px;font-size:13px}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
 .side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
-.side summary small{font-weight:500;color:var(--muted)}
-.cp{height:6px;border-radius:9px;background:var(--sunk);margin:8px 0 12px;overflow:hidden}.cp i{display:block;height:100%;background:var(--primary)}
-.mods{list-style:none;margin:0;padding:0}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
 .mods>li{padding:5px 0}
-.mrow{display:flex;gap:8px;align-items:flex-start;line-height:1.3;color:var(--ink)}
-.mrow .n{font:600 11px "JetBrains Mono",monospace;color:var(--muted);width:20px;flex:none;padding-top:2px}
-.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
-.tops{list-style:none;margin:6px 0 4px 28px;padding:0;border-left:2px solid var(--line)}
-.tops li{padding:5px 10px;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);display:flex;gap:8px;align-items:center;line-height:1.3}
-.tops li svg{width:14px;height:14px;flex:none}
-.tops li.done{color:var(--ink)}.tops li.done svg{color:var(--ok)}
-.tops li.cur{border-left-color:var(--primary);color:var(--primary);font-weight:600;background:var(--primary-bg);border-radius:0 6px 6px 0}
-.head{padding:16px 18px 12px;display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:flex-end}
-.eyebrow{font-size:12px;color:var(--muted);font-weight:500}
-h1{font-size:clamp(24px,2.4vw,30px);line-height:1.15;letter-spacing:-.025em;margin:2px 0 0;font-weight:800}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
 .meta{display:flex;gap:6px;flex-wrap:wrap}
-.tagc{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--sunk);color:var(--ink);white-space:nowrap}
-.tagc svg{width:13px;height:13px}
-.tagc.b{background:light-dark(#dcfce7,#14351f);color:light-dark(#166534,#86efac)}
-.stagebar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-top:1px solid var(--line)}
-.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font-size:12px;font-weight:600}
-.stn span{flex:none;white-space:nowrap;padding:4px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface);transition:all .3s}
-.stn span.on{color:#fff;background:var(--primary);border-color:var(--primary)}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
 .ctrls{display:flex;gap:6px;flex:none}
-.stage{position:relative;aspect-ratio:4/3;max-height:74vh;margin:0 auto;background:var(--canvas);border-top:1px solid var(--line);overflow:hidden;touch-action:pan-y}
+.stage{position:relative;aspect-ratio:4/3;max-height:72vh;margin:0 auto;touch-action:pan-y}
 .stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--primary)}
-.dots{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));position:relative;padding:12px 10px 14px;border-top:1px solid var(--line)}
-.dots::before{content:"";position:absolute;top:25px;left:6%;right:6%;height:2px;background:var(--line)}
-.dots button{background:none;border:0;color:var(--muted);font:500 11px Inter,sans-serif;cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
-.dots b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--strong);background:var(--surface);color:var(--muted);font-size:11px}
-.dots b svg{width:12px;height:12px}
-.dots button.on{color:var(--ink);font-weight:700}.dots button.on b{background:var(--primary);border-color:var(--primary);color:#fff}
-.dots button.done b{border-color:var(--primary);color:var(--primary)}
-.right{display:grid;gap:16px;position:sticky;top:16px}
-.story{padding:18px;display:flex;flex-direction:column;gap:12px}
-.story .sh{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);font-weight:600}
-.pilltag{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--primary-bg);color:var(--primary);letter-spacing:.02em}
-.ask{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;background:var(--sunk);border-radius:10px;padding:9px 11px}
-.ask svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--primary)}
-.story h2{font-size:20px;line-height:1.25;letter-spacing:-.015em;margin:0}
-.story p{margin:0;font-size:14.5px}
-.story p b{font-weight:700}
-.key{border:1px solid light-dark(#c7d2fe,#3b4280);background:var(--primary-bg);border-radius:10px;padding:10px 12px;font-size:13.5px;display:grid;grid-template-columns:auto 1fr;gap:10px}
-.key svg{width:18px;height:18px;color:var(--primary);margin-top:1px}
-.key small{display:block;font-size:11px;font-weight:700;color:var(--primary);letter-spacing:.04em}
-.fine{font-size:12.5px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
-.nav{display:flex;gap:8px;margin-top:4px}
-.btn{font:600 14px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center}
-.btn.pri{flex:1;background:var(--primary);border-color:var(--primary);color:light-dark(#fff,#111827);justify-content:space-between}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
 .btn.pulse{animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--primary) 25%,transparent)}}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
 .btn:disabled{opacity:.45;cursor:default}
 .btn svg{width:16px;height:16px;flex:none}
-.hint{font-size:11.5px;color:var(--muted);text-align:center}
-kbd{font:600 11px "JetBrains Mono",monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--surface)}
-.learn{padding:16px 18px}
-.learn h3,.sec h3{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 10px;letter-spacing:.03em}
-.learn li{display:flex;gap:8px;font-size:13.5px;padding:4px 0;line-height:1.4}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
 .learn ul{list-style:none;margin:0;padding:0}
-.learn svg{width:16px;height:16px;flex:none;color:var(--muted);margin-top:2px}
-.learn li.done svg{color:var(--ok)}
-.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:32px;max-width:1560px;margin:0 auto}
-.sec{padding:18px}
-.sec ul{margin:0;padding-left:18px;font-size:14px}.sec li{margin-bottom:5px}
-.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
-.answer{font-size:14.5px;line-height:1.7;margin:0}
-.mcq{display:grid;gap:8px;margin-top:10px}
-.mcq button{font:14px Inter,sans-serif;text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.mcq button.ok{border-color:var(--ok);box-shadow:inset 3px 0 0 var(--ok)}.mcq button.no{border-color:#dc2626;box-shadow:inset 3px 0 0 #dc2626}
-.fb{font-size:13.5px;margin-top:8px}
-a{color:var(--primary)}
-.big{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
 .big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
 .big .cap{display:block}
-.cap{display:none;padding:10px 16px;font-size:15px;font-weight:600;border-top:1px solid var(--line);background:var(--surface)}
-@media(max-width:1240px){.room{grid-template-columns:minmax(0,1fr) 320px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods,.side:not([open]) .cp{display:none}}
-@media(max-width:860px){.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.room{grid-template-columns:minmax(0,1fr);padding-bottom:90px}.right{position:static}.main{margin-inline:-16px;border-radius:0;border-inline:0}.dots span{display:none}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint{display:none}.crumbs .mid{display:none}.crumbs{justify-content:flex-end}}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs .mid{display:none}}
+@media(max-width:600px){.stage{aspect-ratio:3/4;max-height:70vh}}
 @media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
 </style>
 
 <header class="top pad">
-<div class="brand"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></i>GenAI Atlas</div>
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</div>
 <div class="crumbs"><span class="mid">Generative AI</span><span class="mid" data-i="chevron-right"></span><span>01 Foundations</span><span data-i="chevron-right"></span><b>Embedding</b></div>
 <button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
 </header>
 
 <div class="room pad">
 <details class="card side" id="side" open>
-<summary><span>Foundations</span><small>3 of 13 done</small></summary>
-<div class="cp"><i style="width:23%"></i></div>
+<summary><span>Course</span><small>212 topics</small></summary>
 <ul class="mods" id="mods"></ul>
 </details>
 
 <main class="card main">
-<div class="head"><div><div class="eyebrow">Lesson 4 of 13</div><h1>Embedding</h1></div>
-<div class="meta"><span class="tagc b"><span data-i="signal"></span>Beginner</span><span class="tagc"><span data-i="clock"></span>8 min</span><span class="tagc"><span data-i="list-checks"></span>9 steps</span></div></div>
-<div id="wrap">
+<div class="head"><div><div class="eyebrow">01. Foundations / Lesson 4 of 13</div><h1>Embedding</h1><p class="sub">How text becomes numbers that carry meaning.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>7 min</span><span class="chip c2"><span data-i="gauge"></span>Beginner</span><span class="chip c3"><span data-i="list-ordered"></span>8 steps</span></div></div>
+<div class="stagewrap" id="wrap">
 <div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
-<div class="stage" id="stage"><svg id="scene" viewBox="-40 -10 1120 840" role="img" aria-label="Animated journey of a sentence becoming embeddings"></svg></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 760 570" role="img" aria-label="Animated journey of a sentence becoming embeddings"></svg></div>
 <div class="prog"><i id="prog"></i></div>
 <div class="cap" id="cap"></div>
 </div>
-<div class="dots" id="dots"></div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
 </main>
 
 <aside class="right">
 <div class="card story" aria-live="polite">
-<div class="sh"><span id="sn"></span><span class="pilltag" id="tag"></span></div>
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
 <div class="ask" id="ask"></div>
 <h2 id="st"></h2>
-<div id="sb" style="display:grid;gap:12px"></div>
+<div id="sb" style="display:grid;gap:11px"></div>
 <div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
-<div class="hint"><kbd>←</kbd> <kbd>→</kbd> steps · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
 </div>
-<div class="card learn"><h3>YOU'LL LEARN</h3><ul id="learn"></ul></div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
 </aside>
 </div>
 
 <div class="below pad">
-<div class="card sec"><h3>REMEMBER</h3><ul><li>An embedding is a list of numbers for a piece of text</li><li>Similar meaning gives similar numbers</li><li>The words around a word adjust its numbers</li></ul></div>
-<div class="card sec"><h3>WHERE YOU MEET IT</h3><ul><li>Search by meaning (semantic search)</li><li>RAG: finding the right documents for a chatbot</li><li>"Find similar" products, tickets or images</li></ul></div>
-<div class="card sec"><h3>WATCH OUT</h3><ul><li>Use the same model for documents and questions</li><li>New model means embedding everything again</li><li>Exact codes and names: add keyword search too</li></ul></div>
+<div class="card sec"><h3>Remember</h3><ul><li>A vector is a list of numbers</li><li>An embedding is a vector whose numbers describe meaning</li><li>Similar meaning gives similar numbers</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Search by meaning (semantic search)</li><li>RAG: finding the right documents for a chatbot</li><li>"Find similar" products, tickets or images</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>Use the same model for documents and questions</li><li>New model means embedding everything again</li><li>Exact codes and names: add keyword search too</li></ul></div>
 <div class="wide">
-<div class="card sec"><h3>FOR INTERVIEWS: THE ARCHITECT ANSWER</h3><p class="answer">"An embedding is a vector a model produces for text so that similar meanings land close together. Text is tokenized, each token ID selects a row of a learned embedding table, and an encoder mixes in context with attention; the outputs are pooled into one fixed-length vector. We embed documents at ingest and the query at search time with the same model, and rank by cosine similarity. I choose the model on our own retrieval test set and pair it with keyword search for exact terms."</p></div>
-<div class="card sec"><h3>QUICK CHECK</h3><p style="margin:0;font-size:14px">What is a token's ID?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"An embedding is a vector a model produces for text so that similar meanings land close together. Text is tokenized, each token ID selects a row of a learned embedding table, and the model's layers adjust those vectors using context; for a sentence they are pooled into one fixed-length vector. We embed documents at ingest and the query at search time with the same model, and rank by cosine similarity. I choose the model on our own retrieval test set and pair it with keyword search for exact terms."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">What does one row of the embedding table hold?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
 </div>
-<div class="card sec"><h3>PAPERS</h3><ul><li><a href="https://arxiv.org/abs/1301.3781">word2vec</a> (2013): words as learned vectors</li><li><a href="https://arxiv.org/abs/1810.04805">BERT</a> (2018): context changes the vector</li><li><a href="https://arxiv.org/abs/1908.10084">Sentence-BERT</a> (2019): one vector per sentence</li></ul></div>
-<div class="card sec"><h3>RELATED</h3><ul><li>Token</li><li>Similarity and distance</li><li>Semantic search</li></ul></div>
-<div class="card sec"><h3>REFERENCED BY</h3><ul><li>Vector database</li><li>Chunking strategies</li><li>Agent memory layers</li></ul></div>
+<div class="card sec"><h3>Papers</h3><ul><li><a href="https://arxiv.org/abs/1301.3781">word2vec</a> (2013): words as learned vectors</li><li><a href="https://arxiv.org/abs/1810.04805">BERT</a> (2018): context changes the vector</li><li><a href="https://arxiv.org/abs/1908.10084">Sentence-BERT</a> (2019): one vector per sentence</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>Token</li><li>Similarity and distance</li><li>Semantic search</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul><li>Vector database</li><li>Chunking strategies</li><li>Agent memory layers</li></ul></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -168,190 +169,188 @@ a{color:var(--primary)}
 {
 const $=id=>document.getElementById(id);
 const NS="http://www.w3.org/2000/svg";
-const L=window.lucide;
 const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
-function iconEl(name,size=18){try{const e=L.createElement(L.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
 const ih=(n,s)=>iconEl(n,s).outerHTML;
 document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
 $("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
 
-const FT=[["Token","done"],["Tokenizer (BPE)","done"],["Vector","done"],["Embedding","cur"],["Similarity and distance"],["Semantic search"],["How an LLM generates text"],["Transformer"],["Attention"]];
-const MODS=["Start here","Foundations","Model behavior","Generation parameters","Model selection","Prompt engineering","Vector databases and search","Retrieval (RAG)","Agents","Context and memory","Model Context Protocol","Fine-tuning","Inference optimization","Integration and deployment","AI front ends","Evaluation","LLMOps","Safety and security","Governance and Responsible AI","Knowledge engineering","Frontier"];
-const CNT=[3,13,7,9,5,9,13,13,13,11,17,10,8,12,5,10,13,8,12,12,8];
-$("mods").innerHTML=MODS.map((m,i)=>`<li><div class="mrow"><span class="n">${String(i).padStart(2,"0")}</span><span>${m}</span><em>${i===1?"3/":"0/"}${CNT[i]}</em></div>${i===1?`<ul class="tops">${FT.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",14)}${t[0]}</li>`).join("")}<li>+ 4 more</li></ul>`:""}</li>`).join("");
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+const MODS=[["Start here",3],["Foundations",13,1],["Model behavior",7],["Generation parameters",9],["Model selection",5],["Prompt engineering",9],["Vector databases and search",13],["Retrieval (RAG)",13],["Agents",13],["Context and memory",11],["Model Context Protocol",17],["Fine-tuning",10],["Inference optimization",8],["Integration and deployment",12],["AI front ends",5],["Evaluation",10],["LLMOps",13],["Safety and security",8],["Governance and Responsible AI",12],["Knowledge engineering",12],["Frontier",8]];
+const FT=[["Token","done"],["Tokenizer (BPE)","done"],["Vector","done"],["Embedding","cur"],["Similarity and distance"],["Semantic search"]];
+$("mods").innerHTML=MODS.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m[0]}</span><em>${m[2]?"3/":"0/"}${m[1]}</em></div>${m[2]?`<ul class="tops">${FT.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[0]}</li>`).join("")}<li>+ 7 more</li></ul>`:""}</li>`).join("");
 
+/* ---------------- scene ---------------- */
 const svg=$("scene");
 const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
 const defs=mk("defs",{},svg);
-defs.innerHTML=`<pattern id="iso" width="56" height="32.33" patternUnits="userSpaceOnUse"><path d="M0 0L56 32.33M56 0L0 32.33" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0f172a" flood-opacity=".16"/></filter>`;
-const EDGE="#1e293b",PAPER="#ffffff",TXT="#0f172a",MUTE="#64748b";
-const C={base:["#f3eee6","#e2d8c9","#d2c5b2"],sent:["#fff4d6","#f6dc9a","#e9c770"],tok:["#ffe1c2","#f7bd86","#ea9f5c"],voc:["#d6f2d0","#a9dc9f","#8ccb80"],emb:["#d9e6ff","#aac4f5","#8aabea"],vec:["#e9e1ff","#c9b8f6","#b19ded"],map:["#d4f3ee","#a6e0d6","#86cfc3"]};
-const COLS=[["royalty","#d97706"],["masculine","#2563eb"],["fruit","#16a34a"],["colour","#db2777"]];
-const ROWS=[["king",[.95,.90,.00,.05]],["queen",[.95,.05,.00,.05]],["man",[.05,.95,.00,.00]],["woman",[.05,.05,.00,.00]],["apple",[.00,.00,.90,.30]],["orange",[.00,.00,.90,.80]]];
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".16"/></filter>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961";
+const C={base:["#f3ebdf","#e3d7c6","#d4c5b0"],text:["#fff1cf","#f3d897","#e6c36b"],tok:["#ffdcbc","#f5b981","#e79a57"],tab:["#dbe7ff","#adc5f3","#8eabe6"],map:["#d2f0e8","#a3dccf","#83cbbc"]};
+const COLS=[["royal","#c2410c"],["male","#1d4ed8"],["fruit","#15803d"],["colour","#be185d"]];
+const ROWS=[["1043","man",[.05,.95,.00,.00]],["2110","apple",[.00,.00,.90,.30]],["5389","woman",[.05,.05,.00,.00]],["10045","king",[.95,.90,.00,.05]],["16599","queen",[.95,.05,.00,.05]],["21469","orange",[.00,.00,.90,.80]]];
+const RI=w=>ROWS.findIndex(r=>r[1]===w);
 const cos=(a,b)=>{let d=0,x=0,y=0;a.forEach((v,i)=>{d+=v*b[i];x+=v*v;y+=b[i]*b[i]});return d/Math.sqrt(x*y)};
-const ST={sent:[140,200,"Text","file-text"],tok:[440,200,"Tokenizer","scissors"],voc:[740,200,"Vocabulary","book-open"],emb:[740,600,"Embedding table","table-2"],vec:[440,600,"Vectors","rows-3"],map:[140,620,"Meaning map","map"]};
-const CAM={ov:[-40,-10,1120,840],f1:[20,30,560,420],f2:[590,0,560,420],f3:[600,360,560,420],f4:[138,262,560,420],f6:[-90,410,560,420],f7:[-20,240,720,540]};
-const MAPC={cx:140,cy:620,hw:170};MAPC.h=MAPC.hw*.5774;
-const MP=(u,v)=>[MAPC.cx+(u-v)*MAPC.hw,MAPC.cy-MAPC.h+(u+v)*MAPC.h];
-const PINS={king:[.85,.3,48,0],queen:[.85,.5,-52,0],man:[.3,.1,-44,0],woman:[.48,.12,52,0],apple:[.1,.7,0,-30],orange:[.38,.85,-58,0],sunset:[.72,.95,50,0]};
-const GRP={king:"#d97706",queen:"#d97706",man:"#2563eb",woman:"#2563eb",apple:"#16a34a",orange:"#ea580c",sunset:"#db2777"};
+/* cameras: desktop always shows the whole scene; phones (portrait stage) use frames so text stays readable */
+const OV=[0,10,760,570];
+const PH={ov:[0,-220,760,1013],tok:[0,0,420,560],tab:[392,10,368,490],cmp:[392,30,368,490],map:[60,250,440,587],ctx:[150,20,610,813]};
+const narrow=()=>$("stage").clientWidth<520;
+const camv=k=>(narrow()?PH[k]:OV).join(" ");
+const MAP={cx:280,cy:455,hw:190};MAP.h=MAP.hw*.5774;
+const MP=(u,v)=>[MAP.cx+(u-v)*MAP.hw,MAP.cy-MAP.h+(u+v)*MAP.h];
+const PINS={king:[.85,.3,44,0],queen:[.85,.52,-48,0],man:[.35,.08,-38,0],woman:[.52,.1,50,0],apple:[.12,.68,0,-28],orange:[.32,.86,-56,0],sunset:[.7,.95,52,0]};
+const GRP={king:"#c2410c",queen:"#c2410c",man:"#1d4ed8",woman:"#1d4ed8",apple:"#15803d",orange:"#ea580c",sunset:"#be185d"};
 const pts=a=>a.map(p=>p.join(",")).join(" ");
-function iso(p,cx,cy,hw,t,col,sw=2){const h=hw*.5774,g=mk("g",{stroke:EDGE,"stroke-width":sw,"stroke-linejoin":"round"},p);
+function iso(p,cx,cy,hw,t,col,sw=1.8){const h=hw*.5774,g=mk("g",{stroke:EDGE,"stroke-width":sw,"stroke-linejoin":"round"},p);
 mk("polygon",{points:pts([[cx-hw,cy],[cx,cy+h],[cx,cy+h+t],[cx-hw,cy+t]]),fill:col[1]},g);mk("polygon",{points:pts([[cx,cy+h],[cx+hw,cy],[cx+hw,cy+t],[cx,cy+h+t]]),fill:col[2]},g);mk("polygon",{points:pts([[cx,cy-h],[cx+hw,cy],[cx,cy+h],[cx-hw,cy]]),fill:col[0]},g);return g}
-function pill(p,text,o={}){const fs=o.fs||17,w=(o.w||text.length*fs*.6)+(o.icon?fs+30:24),h=o.h||fs+15;const g=mk("g",{},p);
-mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||2},g);
-let tx=0;if(o.icon){const ic=iconEl(o.icon,fs+1);ic.setAttribute("x",-w/2+11);ic.setAttribute("y",-(fs+1)/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+8)/2}
-const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"JetBrains Mono,monospace","font-size":fs,"font-weight":o.wt||700,fill:o.tc||TXT},g);t.textContent=text;g._t=t;return g}
-function cardBox(p,x,y,w,h,title){const g=mk("g",{},p);mk("rect",{x,y,width:w,height:h,rx:12,fill:PAPER,stroke:EDGE,"stroke-width":2,filter:"url(#sh)"},g);if(title){const t=mk("text",{x:x+14,y:y+24,"font-family":"Inter,sans-serif","font-size":13,"font-weight":800,fill:MUTE,"letter-spacing":".05em"},g);t.textContent=title}return g}
-const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":o.ui?"Inter,sans-serif":"JetBrains Mono,monospace","font-size":o.fs||16,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,cw=fs*.6,w=(o.w||text.length*cw)+(o.icon?fs+24:20),h=o.h||fs+13;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+9);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g._t=t;return g}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||14,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
 const S=(t,v)=>gsap.set(t,v);
-const TX=322,TY=302,TW=372,ROWH=30,CW=66;
 let W={};
+const TB={x:410,y:40,w:340,h:262};
 function buildWorld(){
 svg.innerHTML="";svg.appendChild(defs);W={};
-mk("rect",{x:-600,y:-600,width:2400,height:2100,fill:"url(#iso)"},svg);
-const conn=mk("g",{},svg);W.paths={};
-const P={st:"M240 200 L340 200",tv:"M540 200 L640 200",ve:"M740 286 L740 492",ev:"M640 600 L540 600",vm:"M340 600 L300 612"};
-for(const k in P){const pa=mk("path",{d:P[k],fill:"none",stroke:"#475569","stroke-width":2.5,"stroke-dasharray":"7 7","stroke-linecap":"round"},conn);W.paths[k]=pa;S(pa,{autoAlpha:0})}
-W.st={};
-for(const k in ST){const [x,y,name,ic]=ST[k];const g=mk("g",{},svg);
-if(k==="map"){iso(g,x,y,MAPC.hw,18,C.map);for(let i=1;i<5;i++){const a=MP(i/5,0),b=MP(i/5,1),c=MP(0,i/5),d=MP(1,i/5);mk("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"#ffffffaa","stroke-width":1.2},g);mk("line",{x1:c[0],y1:c[1],x2:d[0],y2:d[1],stroke:"#ffffffaa","stroke-width":1.2},g)}}
-else{iso(g,x,y,100,16,C.base);iso(g,x,y-34,55,34,C[k])}
-const bg=mk("g",{},g);const by=k==="map"?y-MAPC.h-26:y-92;mk("circle",{cx:x,cy:by,r:21,fill:PAPER,stroke:EDGE,"stroke-width":2},bg);const ie=iconEl(ic,22);ie.setAttribute("x",x-11);ie.setAttribute("y",by-11);ie.setAttribute("color",TXT);bg.appendChild(ie);
-const np=pill(g,name,{fs:20});S(np,{x,y:k==="map"?y+MAPC.h+46:y+98});
-W.st[k]={g,badge:bg};S(g,{autoAlpha:0,y:20});}
-W.sentP=pill(svg,"The king ate an orange",{fs:18,icon:"file-text"});S(W.sentP,{x:140,y:122,autoAlpha:0});
-const words=["The","king","ate","an","orange"],X0=440-22*10.8/2,ranges=[[0,2],[4,7],[9,11],[13,14],[16,21]];
-W.cutX=[3,8,12,15].map(i=>X0+(i+.5)*10.8+(i>3?0:0));
-W.cuts=W.cutX.map(x=>{const l=mk("line",{x1:x+10,y1:90,x2:x+10,y2:130,stroke:"#dc2626","stroke-width":3,"stroke-linecap":"round"},svg);S(l,{autoAlpha:0});return l});
-W.sc=mk("g",{},svg);mk("circle",{r:19,fill:PAPER,stroke:EDGE,"stroke-width":2},W.sc);const sci=iconEl("scissors",24);sci.setAttribute("x",-12);sci.setAttribute("y",-12);sci.setAttribute("color","#dc2626");W.sc.appendChild(sci);S(W.sc,{x:X0-30,y:62,autoAlpha:0});
-W.tokX=[150,245,340,435,530];W.tokY=350;
-W.pieces=words.map((w,i)=>{const cx=X0+10+(ranges[i][0]+ranges[i][1]+1)/2*10.8;const g=pill(svg,w,{fs:18,w:w.length*10.8});S(g,{x:cx,y:110,autoAlpha:0});g._cx=cx;return g});
-W.blocks=words.map((w,i)=>{const g=mk("g",{},svg);iso(g,0,0,30,16,C.tok,1.8);S(g,{x:W.tokX[i],y:W.tokY+28,autoAlpha:0,scale:.3,transformOrigin:"50% 50%"});return g});
-W.tokCap=pill(svg,"5 tokens",{fs:17,fill:"#fff7ed",stroke:"#c2410c",tc:"#9a3412"});S(W.tokCap,{x:340,y:428,autoAlpha:0});
-W.kingRing=mk("rect",{x:-50,y:-23,width:100,height:46,rx:23,fill:"none",stroke:"#4338ca","stroke-width":3},svg);S(W.kingRing,{x:245,y:W.tokY,autoAlpha:0,scale:1.3,transformOrigin:"50% 50%"});
-W.voc=cardBox(svg,860,56,190,252,"VOCABULARY");S(W.voc,{autoAlpha:0,x:30});
-const clip=mk("clipPath",{id:"vclip"},defs);mk("rect",{x:860,y:84,width:190,height:200},clip);
-W.vhl=mk("rect",{x:866,y:0,width:178,height:28,rx:7,fill:"#e0e7ff",stroke:"#4338ca","stroke-width":2},W.voc);
-const vin=mk("g",{"clip-path":"url(#vclip)"},W.voc);W.vlist=mk("g",{},vin);
-[["0","!"],["1","\""],["2","#"],["3","$"],["…","…"],["10042","kid"],["10043","kin"],["10044","kind"],["10045","king"],["10046","kingdom"],["10047","kings"],["10048","kiss"]].forEach((r,i)=>{const y=106+i*30;txt(W.vlist,876,y,"#"+r[0],{fs:15,fill:MUTE,wt:700});txt(W.vlist,960,y,r[1],{fs:16,wt:700})});
-S(W.vhl,{attr:{y:106+8*30-19-210},autoAlpha:0});
-txt(W.voc,876,298,"~100,000 rows · example IDs",{fs:11.5,fill:MUTE,ui:1});
-W.idP=pill(svg,"ID 10045",{fs:18,icon:"hash",fill:"#eef2ff",stroke:"#4338ca",tc:"#3730a3",ic:"#4338ca"});S(W.idP,{x:740,y:160,autoAlpha:0});
-W.vcap=pill(svg,"ID = row number in this list",{fs:15,fill:"#f8fafc",stroke:"#94a3b8",sw:1.5,tc:"#334155",wt:600});S(W.vcap,{x:735,y:382,autoAlpha:0});
-W.emb=cardBox(svg,872,452,212,256,"EMBEDDING TABLE");S(W.emb,{autoAlpha:0,x:30});
-txt(W.emb,886,498,"row",{fs:12,fill:MUTE,ui:1,wt:700});txt(W.emb,946,498,"numbers learned in training",{fs:11,fill:MUTE,ui:1});
-W.ehl=mk("rect",{x:878,y:582,width:200,height:30,rx:7,fill:"#e0e7ff",stroke:"#4338ca","stroke-width":2},W.emb);S(W.ehl,{autoAlpha:0});
-[10043,10044,10045,10046,10047].forEach((id,i)=>{const y=520+i*34;const g=mk("g",{},W.emb);txt(g,886,y+15,String(id),{fs:14,wt:700,fill:id===10045?TXT:MUTE});for(let j=0;j<4;j++){const v=id===10045?ROWS[0][1][j]:[.3,.7,.5,.2,.6,.4,.8][(i*3+j)%7];mk("rect",{x:948+j*26,y,width:22,height:20,rx:4,fill:COLS[j][1],"fill-opacity":.15+.75*v},g)}txt(g,1058,y+15,"…",{fs:15,fill:MUTE})});
-txt(W.emb,886,696,"real rows: hundreds of numbers",{fs:11.5,fill:MUTE,ui:1});
-W.strip=mk("g",{},svg);mk("rect",{x:-150,y:-26,width:300,height:52,rx:12,fill:PAPER,stroke:EDGE,"stroke-width":2,filter:"url(#sh)"},W.strip);txt(W.strip,-136,6,"king",{fs:17,wt:800});
-W.stripCells=[0,1,2,3].map(j=>{const r=mk("rect",{x:-74+j*52,y:-17,width:46,height:34,rx:6,fill:COLS[j][1],"fill-opacity":.15},W.strip);const t=txt(W.strip,-51+j*52,6,"0.00",{fs:14,wt:800,a:"middle"});return{r,t}});txt(W.strip,138,6,"…",{fs:16,fill:MUTE,a:"end"});
-S(W.strip,{x:990,y:582,autoAlpha:0,scale:.6,transformOrigin:"50% 50%"});
-W.tab=cardBox(svg,TX,TY,TW,262,"");S(W.tab,{autoAlpha:0});
-W.th=COLS.map((c,j)=>txt(W.tab,TX+126+j*CW,TY+28,"col "+(j+1),{fs:12.5,wt:700,a:"middle",fill:MUTE,ui:1}));
-txt(W.tab,TX+16,TY+28,"word",{fs:12.5,wt:700,fill:MUTE,ui:1});
-W.trows=ROWS.map((r,i)=>{const g=mk("g",{},W.tab);const y=TY+44+i*ROWH;const bg=mk("rect",{x:TX+6,y:y-2,width:TW-12,height:ROWH-2,rx:6,fill:"#eef2ff"},g);S(bg,{autoAlpha:0});txt(g,TX+16,y+18,r[0],{fs:15,wt:800});const cells=r[1].map((v,j)=>{const rr=mk("rect",{x:TX+95+j*CW,y:y+1,width:CW-4,height:ROWH-8,rx:5,fill:COLS[j][1],"fill-opacity":0},g);const t=txt(g,TX+126+j*CW,y+17,"0.00",{fs:13,wt:800,a:"middle"});return{r:rr,t,v}});S(g,{autoAlpha:0});return{g,bg,cells}});
-W.tnote=txt(W.tab,TX+16,TY+250,"column names are made up for learning",{fs:11.5,fill:MUTE,ui:1});S(W.tnote,{autoAlpha:0});
-W.colhl=mk("rect",{x:TX+93+CW,y:TY+10,width:CW,height:226,rx:8,fill:"none",stroke:"#2563eb","stroke-width":2.5,"stroke-dasharray":"6 5"},W.tab);S(W.colhl,{autoAlpha:0});
-W.meters=[["king","queen"],["orange","apple"],["king","apple"]].map((pr,i)=>{const g=mk("g",{},svg);const y=330+i*76;mk("rect",{x:146,y,width:168,height:64,rx:10,fill:PAPER,stroke:EDGE,"stroke-width":2,filter:"url(#sh)"},g);txt(g,158,y+22,pr[0]+" vs "+pr[1],{fs:13,wt:800});mk("rect",{x:158,y:y+34,width:100,height:12,rx:6,fill:"#e2e8f0"},g);const f=mk("rect",{x:158,y:y+34,width:0,height:12,rx:6,fill:"#4338ca"},g);const v=cos(ROWS.find(r=>r[0]===pr[0])[1],ROWS.find(r=>r[0]===pr[1])[1]);const t=txt(g,304,y+45,"0.00",{fs:15,wt:800,a:"end"});S(g,{autoAlpha:0,x:-16});return{g,f,t,v}});
-W.simcap=pill(svg,"similarity: 1 = same, 0 = unrelated",{fs:13,fill:"#f8fafc",stroke:"#94a3b8",sw:1.5,tc:"#334155",wt:600});S(W.simcap,{x:508,y:285,autoAlpha:0});
-W.pins={};Object.keys(PINS).forEach(n=>{const g=mk("g",{},svg);mk("ellipse",{cx:0,cy:0,rx:11,ry:5,fill:"#0f172a33"},g);mk("line",{x1:0,y1:0,x2:0,y2:-20,stroke:EDGE,"stroke-width":2.5},g);mk("circle",{cx:0,cy:-24,r:9,fill:GRP[n],stroke:EDGE,"stroke-width":2},g);const o=PINS[n];const lp=pill(g,n,{fs:14,h:26});S(lp,{x:o[2],y:-24+o[3]});W.pins[n]={g};S(g,{autoAlpha:0,x:TX+40,y:TY+60})});
-W.clusters=[["royals",.85,.4,"#d97706"],["people",.4,.1,"#2563eb"],["fruits",.24,.78,"#16a34a"]].map(c=>{const[x,y]=MP(c[1],c[2]);const g=mk("g",{},svg);mk("ellipse",{cx:x,cy:y-14,rx:66,ry:40,fill:c[3],"fill-opacity":.1,stroke:c[3],"stroke-width":2,"stroke-dasharray":"6 5"},g);svg.insertBefore(g,W.pins.king.g);S(g,{autoAlpha:0,scale:.6,svgOrigin:`${x} ${y-14}`});return g});
-W.mapcap=pill(svg,"close on the map = similar meaning",{fs:14,fill:"#f8fafc",stroke:"#94a3b8",sw:1.5,tc:"#334155",wt:600});S(W.mapcap,{x:190,y:446,autoAlpha:0});
-W.ctx1=pill(svg,"I drank orange juice",{fs:16,icon:"message-square",fill:"#f0fdf4",stroke:"#16a34a",ic:"#16a34a"});S(W.ctx1,{x:508,y:280,autoAlpha:0});
-W.ctx2=pill(svg,"The sky turned orange",{fs:16,icon:"message-square",fill:"#fdf2f8",stroke:"#db2777",ic:"#db2777"});S(W.ctx2,{x:508,y:280,autoAlpha:0});
-W.packet=mk("g",{},svg);mk("circle",{r:11,fill:"#4338ca",stroke:"#fff","stroke-width":3},W.packet);S(W.packet,{autoAlpha:0,x:240,y:200});
-W.recap=pill(svg,"text → tokens → IDs → vectors → meaning",{fs:20,icon:"sparkles",fill:"#eef2ff",stroke:"#4338ca",tc:"#3730a3",ic:"#4338ca"});S(W.recap,{x:500,y:410,autoAlpha:0});
-svg.setAttribute("viewBox",CAM.ov.join(" "));
+mk("rect",{x:-400,y:-400,width:1600,height:1600,fill:"url(#iso)"},svg);
+W.paths={};const P={tt:"M162 135 L222 135",tb:"M356 135 L402 135",bm:"M560 306 L470 380"};
+for(const k in P){const pa=mk("path",{d:P[k],fill:"none",stroke:"#5c5248","stroke-width":2.2,"stroke-dasharray":"6 6","stroke-linecap":"round"},svg);W.paths[k]=pa;S(pa,{autoAlpha:0})}
+/* stations */
+W.zone={};
+const station=(k,x,y,name,ic)=>{const g=mk("g",{},svg);iso(g,x,y,66,12,C.base);iso(g,x,y-24,36,24,C[k]);const bg=mk("g",{},g);mk("circle",{cx:x,cy:y-66,r:16,fill:PAPER,stroke:EDGE,"stroke-width":1.8},bg);const ie=iconEl(ic,18);ie.setAttribute("x",x-9);ie.setAttribute("y",y-75);ie.setAttribute("color",TXT);bg.appendChild(ie);const np=pill(g,name,{fs:14});S(np,{x,y:y+64});W.zone[k]={g,badge:bg};S(g,{autoAlpha:0,y:14})};
+station("text",90,135,"Text","file-text");station("tok",290,135,"Tokenizer","scissors");
+/* embedding table card */
+const tg=mk("g",{},svg);W.zone.tab={g:tg};
+mk("rect",{x:TB.x,y:TB.y,width:TB.w,height:TB.h,rx:12,fill:PAPER,stroke:EDGE,"stroke-width":1.8,filter:"url(#sh)"},tg);
+mk("rect",{x:TB.x,y:TB.y,width:TB.w,height:34,rx:12,fill:"#dbe7ff",stroke:EDGE,"stroke-width":1.8},tg);mk("rect",{x:TB.x+1,y:TB.y+20,width:TB.w-2,height:14,fill:"#dbe7ff"},tg);mk("line",{x1:TB.x,y1:TB.y+34,x2:TB.x+TB.w,y2:TB.y+34,stroke:EDGE,"stroke-width":1.8},tg);
+const ti=iconEl("table-2",16);ti.setAttribute("x",TB.x+12);ti.setAttribute("y",TB.y+9);ti.setAttribute("color",TXT);tg.appendChild(ti);
+txt(tg,TB.x+34,TB.y+22,"Embedding table",{fs:14,wt:700});txt(tg,TB.x+TB.w-12,TB.y+22,"inside the model",{fs:11,fill:MUTE,a:"end"});
+txt(tg,TB.x+12,TB.y+54,"ID",{fs:11,fill:MUTE,wt:600});txt(tg,TB.x+72,TB.y+54,"token",{fs:11,fill:MUTE,wt:600});W.vhead=txt(tg,TB.x+146,TB.y+54,"vector (its numbers)",{fs:11,fill:MUTE,wt:600});
+W.th=COLS.map((c,j)=>{const t=txt(tg,TB.x+167+j*44,TB.y+54,"",{fs:11,wt:700,a:"middle",fill:c[1]});return t});
+W.rows=ROWS.map((r,i)=>{const y=TB.y+64+i*30;const g=mk("g",{},tg);const hl=mk("rect",{x:TB.x+5,y:y-1,width:TB.w-10,height:28,rx:7,fill:"#cfe5b4",stroke:"#4f7a2c","stroke-width":1.8},g);S(hl,{autoAlpha:0});
+txt(g,TB.x+12,y+18,"#"+r[0],{fs:12.5,fill:MUTE,wt:600});txt(g,TB.x+72,y+18,r[1],{fs:14,wt:700});
+const cells=r[2].map((v,j)=>{const rr=mk("rect",{x:TB.x+146+j*44,y:y+3,width:40,height:21,rx:5,fill:COLS[j][1],"fill-opacity":.08+.55*v},g);const t=txt(g,TB.x+166+j*44,y+18,v.toFixed(2),{fs:11.5,wt:600,a:"middle",fill:"#3d3630"});return{r:rr,t,v}});
+txt(g,TB.x+TB.w-14,y+18,"…",{fs:13,fill:MUTE,a:"end"});return{g,hl,cells}});
+W.tfoot=txt(tg,TB.x+12,TB.y+TB.h-12,"~100,000 rows · example IDs and numbers",{fs:10.5,fill:MUTE});
+S(tg,{autoAlpha:0,y:14});
+/* meaning map */
+const mg=mk("g",{},svg);iso(mg,MAP.cx,MAP.cy,MAP.hw,14,C.map);for(let i=1;i<5;i++){const a=MP(i/5,0),b=MP(i/5,1),c=MP(0,i/5),d=MP(1,i/5);mk("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"#ffffffb0","stroke-width":1.1},mg);mk("line",{x1:c[0],y1:c[1],x2:d[0],y2:d[1],stroke:"#ffffffb0","stroke-width":1.1},mg)}
+const mn=pill(mg,"Meaning map",{fs:14,icon:"map"});S(mn,{x:MAP.cx+MAP.hw-20,y:MAP.cy+MAP.h-12});W.zone.map={g:mg};S(mg,{autoAlpha:0,y:14});
+/* step 1 objects */
+W.sent=pill(svg,"The king ate an orange",{fs:15,icon:"file-text"});S(W.sent,{x:120,y:40,autoAlpha:0});
+const words=["The","king","ate","an","orange"],X0=290-22*9/2,rg=[[0,2],[4,7],[9,11],[13,14],[16,21]];
+W.cutX=[3,8,12,15].map(i=>X0+(i+.5)*9);
+W.cuts=W.cutX.map(x=>{const l=mk("line",{x1:x,y1:22,x2:x,y2:58,stroke:"#b3261e","stroke-width":2.5,"stroke-linecap":"round"},svg);S(l,{autoAlpha:0});return l});
+W.sc=mk("g",{},svg);mk("circle",{r:14,fill:PAPER,stroke:EDGE,"stroke-width":1.8},W.sc);const sci=iconEl("scissors",16);sci.setAttribute("x",-8);sci.setAttribute("y",-8);sci.setAttribute("color","#b3261e");W.sc.appendChild(sci);S(W.sc,{x:X0-20,y:8,autoAlpha:0});
+W.tokX=[46,113,180,240,312];W.tokY=262;
+W.pieces=words.map((w,i)=>{const cx=X0+(rg[i][0]+rg[i][1]+1)/2*9;const g=pill(svg,w,{fs:15,stroke:"#b4561c"});S(g,{x:cx,y:40,autoAlpha:0});g._cx=cx;return g});
+W.bricks=words.map((w,i)=>{const g=mk("g",{},svg);iso(g,0,0,20,9,C.tok,1.5);S(g,{x:W.tokX[i],y:W.tokY+24,autoAlpha:0,scale:.3,transformOrigin:"50% 50%"});return g});
+W.tokCap=pill(svg,"5 tokens",{fs:13,fill:"#fde9d6",stroke:"#b4561c",tc:"#7a3410"});S(W.tokCap,{x:180,y:318,autoAlpha:0});
+/* step 2 lookup */
+W.look=pill(svg,"king → row #10045 → its vector",{fs:13,icon:"search",fill:"#eef6e6",stroke:"#4f7a2c",tc:"#2c4a17",ic:"#4f7a2c"});S(W.look,{x:580,y:326,autoAlpha:0});
+W.look2=pill(svg,"orange → row #21469 → its vector",{fs:13,icon:"search",fill:"#eef6e6",stroke:"#4f7a2c",tc:"#2c4a17",ic:"#4f7a2c"});S(W.look2,{x:580,y:360,autoAlpha:0});
+/* step 3 trait note */
+W.tnote=pill(svg,"names are made up: real columns have no names",{fs:11.5,fill:"#fff7e6",stroke:"#b45309",tc:"#7a3d06",sw:1.4});S(W.tnote,{x:580,y:326,autoAlpha:0});
+/* step 4 meters */
+W.meters=[["king","queen"],["orange","apple"],["king","apple"]].map((pr,i)=>{const g=mk("g",{},svg);const y=320+i*56;mk("rect",{x:470,y,width:280,height:46,rx:10,fill:PAPER,stroke:EDGE,"stroke-width":1.8,filter:"url(#sh)"},g);txt(g,482,y+19,pr[0]+" vs "+pr[1],{fs:13,wt:700});mk("rect",{x:482,y:y+27,width:190,height:9,rx:4.5,fill:"#e8dfd2"},g);const f=mk("rect",{x:482,y:y+27,width:0,height:9,rx:4.5,fill:"#4f7a2c"},g);const v=cos(ROWS[RI(pr[0])][2],ROWS[RI(pr[1])][2]);const t=txt(g,738,y+37,"0.00",{fs:15,wt:700,a:"end"});S(g,{autoAlpha:0,x:20});return{g,f,t,v,pr}});
+W.simcap=pill(svg,"similarity: 1 = alike, 0 = unrelated",{fs:12,fill:"#f6eee3",stroke:"#a89a87",sw:1.4,tc:"#3d3630"});S(W.simcap,{x:610,y:500,autoAlpha:0});
+/* step 5 pins */
+W.pins={};Object.keys(PINS).forEach(n=>{const g=mk("g",{},svg);mk("ellipse",{rx:9,ry:4,fill:"#3c281433"},g);mk("line",{x1:0,y1:0,x2:0,y2:-17,stroke:EDGE,"stroke-width":2},g);mk("circle",{cy:-21,r:7.5,fill:GRP[n],stroke:EDGE,"stroke-width":1.8},g);const o=PINS[n];const lp=pill(g,n,{fs:12.5,h:22});S(lp,{x:o[2],y:-21+o[3]});W.pins[n]={g};S(g,{autoAlpha:0})});
+W.clusters=[[.85,.42,"#c2410c"],[.44,.1,"#1d4ed8"],[.2,.78,"#15803d"]].map(c=>{const[x,y]=MP(c[0],c[1]);const e=mk("ellipse",{cx:x,cy:y-12,rx:58,ry:34,fill:c[2],"fill-opacity":.09,stroke:c[2],"stroke-width":1.8,"stroke-dasharray":"5 5"},svg);svg.insertBefore(e,W.pins.man.g);S(e,{autoAlpha:0,scale:.6,svgOrigin:`${x} ${y-12}`});return e});
+W.mapcap=pill(svg,"close together = similar meaning",{fs:12,fill:"#f6eee3",stroke:"#a89a87",sw:1.4,tc:"#3d3630"});S(W.mapcap,{x:150,y:330,autoAlpha:0});
+/* step 6 context */
+W.ctx1=pill(svg,"I drank orange juice",{fs:13.5,icon:"message-square",fill:"#eef6e6",stroke:"#15803d",ic:"#15803d"});S(W.ctx1,{x:580,y:330,autoAlpha:0});
+W.ctx2=pill(svg,"The sky turned orange",{fs:13.5,icon:"message-square",fill:"#fbe8f1",stroke:"#be185d",ic:"#be185d"});S(W.ctx2,{x:580,y:330,autoAlpha:0});
+/* overview packet + recap */
+W.packet=mk("g",{},svg);mk("circle",{r:8,fill:"#4f7a2c",stroke:"#fffaf3","stroke-width":2.5},W.packet);S(W.packet,{autoAlpha:0});
+W.recap=pill(svg,"text → tokens → table rows → meaning map",{fs:14,icon:"sparkles",fill:"#cfe5b4",stroke:"#4f7a2c",tc:"#2c4a17",ic:"#4f7a2c"});S(W.recap,{x:565,y:350,autoAlpha:0});
+svg.setAttribute("viewBox",camv("ov"));
 }
-const camv=k=>{const c=CAM[k];if(k==="ov"||$("stage").clientWidth>=520)return c.join(" ");const f=.84,w=c[2]*f,h=c[3]*f;return [c[0]+(c[2]-w)/2,c[1]+(c[3]-h)/2,w,h].join(" ")};
-const cam=(tl,k,at,d=1.3)=>tl.to(svg,{attr:{viewBox:camv(k)},duration:d,ease:"power3.inOut"},at);
+/* ---------------- helpers ---------------- */
+const cam=(tl,k,at,d=1.1)=>{if(narrow())tl.to(svg,{attr:{viewBox:camv(k)},duration:d,ease:"power2.inOut"},at)};
+const focus=(tl,keys,at)=>Object.keys(W.zone).forEach(k=>tl.to(W.zone[k].g,{opacity:keys.includes(k)?1:.35,duration:.5},at));
 const count=(tl,el,from,to,at,d=.8)=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=o.v.toFixed(2)},at)};
 const travel=(tl,pa,obj,at,d)=>{const len=pa.getTotalLength();const o={p:0};tl.to(o,{p:1,duration:d,ease:"power1.inOut",onUpdate:()=>{const q=pa.getPointAtLength(o.p*len);gsap.set(obj,{x:q.x,y:q.y})}},at)};
 const pulse=(tl,el,at)=>tl.to(el,{scale:1.15,duration:.2,yoyo:true,repeat:1,ease:"power1.inOut",transformOrigin:"50% 50%"},at);
+const rowOn=(tl,i,on,at)=>tl.to(W.rows[i].hl,{autoAlpha:on?1:0,duration:.3},at);
+/* ---------------- steps ---------------- */
 const STEPS=[
-tl=>{Object.keys(ST).forEach((k,i)=>tl.to(W.st[k].g,{autoAlpha:1,y:0,duration:.6,ease:"back.out(1.6)"},.2+i*.18));
-Object.keys(W.paths).forEach((k,i)=>tl.fromTo(W.paths[k],{autoAlpha:1,attr:{"stroke-dashoffset":210}},{attr:{"stroke-dashoffset":0},duration:.8,ease:"none"},1.3+i*.2));
-tl.set(W.packet,{autoAlpha:1,x:240,y:200},2.6);["st","tv","ve","ev","vm"].forEach((k,i)=>{travel(tl,W.paths[k],W.packet,2.6+i*.8,.8);pulse(tl,W.st[["tok","voc","emb","vec","map"][i]].badge,3.3+i*.8)});
-tl.to(W.packet,{autoAlpha:0,duration:.3},6.7)},
-tl=>{cam(tl,"f1",0);tl.to(W.sentP,{autoAlpha:1,duration:.4},.4);tl.to(W.sentP,{x:450,y:110,duration:1.1,ease:"power2.inOut"},1.2);pulse(tl,W.st.tok.badge,2.2);
-tl.to(W.sc,{autoAlpha:1,duration:.3},2.5);
-W.cutX.forEach((x,i)=>{tl.to(W.sc,{x:x+10,y:62,duration:.4,ease:"power2.inOut"},2.6+i*.5);tl.to(W.cuts[i],{autoAlpha:1,duration:.1},3.0+i*.5);tl.to(W.cuts[i],{autoAlpha:0,duration:.4},4.9)});
-tl.to(W.sc,{autoAlpha:0,duration:.3},4.8);tl.set(W.pieces,{autoAlpha:1},4.9);tl.to(W.sentP,{autoAlpha:0,duration:.15},4.9);
-W.pieces.forEach((p,i)=>tl.to(p,{x:p._cx+(i-2)*30,duration:.6,ease:"back.out(2)"},5.0));
-W.pieces.forEach((p,i)=>{tl.to(p,{x:W.tokX[i],y:W.tokY,duration:.8,ease:"power3.inOut"},5.8+i*.12);tl.to(W.blocks[i],{autoAlpha:1,scale:1,duration:.5,ease:"back.out(2)"},6.2+i*.12)});
-tl.to(W.tokCap,{autoAlpha:1,duration:.4},7.3);tl.to(W.kingRing,{autoAlpha:1,scale:1,duration:.5,ease:"back.out(2)"},8.0)},
-tl=>{cam(tl,"f2",0);tl.to([W.tokCap,W.kingRing],{autoAlpha:0,duration:.3},0);
-tl.to(W.pieces[1],{x:740,y:112,duration:1.3,ease:"power3.inOut"},.2);pulse(tl,W.st.voc.badge,1.5);
-tl.to(W.voc,{autoAlpha:1,x:0,duration:.6,ease:"power3.out"},1.4);
-tl.to(W.vlist,{y:-210,duration:1.8,ease:"power2.inOut"},2.1);tl.to(W.vhl,{autoAlpha:1,duration:.3},3.8);tl.to(W.vhl,{attr:{fill:"#c7d2fe"},duration:.25,yoyo:true,repeat:3},4.0);
-tl.fromTo(W.idP,{autoAlpha:0,x:955,y:107,scale:.6},{autoAlpha:1,x:740,y:162,scale:1,duration:1.0,ease:"power3.inOut"},4.8);tl.to(W.pieces[1],{y:78,duration:.6,ease:"power2.out"},4.8);
-tl.to(W.vcap,{autoAlpha:1,duration:.5},6.0)},
-tl=>{cam(tl,"f3",0);tl.to([W.vcap,W.voc,...W.pieces,...W.blocks],{autoAlpha:0,duration:.4},.1);
-tl.to(W.idP,{x:740,y:286,duration:.6,ease:"power2.in"},.2);travel(tl,W.paths.ve,W.idP,.8,1.2);pulse(tl,W.st.emb.badge,2.0);
-tl.to(W.emb,{autoAlpha:1,x:0,duration:.6,ease:"power3.out"},2.0);tl.to(W.idP,{x:820,y:597,scale:.8,duration:.8,ease:"power2.inOut"},2.3);
-tl.to(W.ehl,{autoAlpha:1,duration:.3},3.0);tl.to(W.ehl,{attr:{fill:"#c7d2fe"},duration:.25,yoyo:true,repeat:3},3.2);
-tl.to(W.strip,{autoAlpha:1,scale:1,duration:.5,ease:"back.out(1.6)"},4.3);tl.to(W.strip,{x:765,y:744,duration:1.1,ease:"power3.inOut"},4.4);
-W.stripCells.forEach((c,j)=>{tl.to(c.r,{attr:{"fill-opacity":.15+.75*ROWS[0][1][j]},duration:.6},5.5+j*.15);count(tl,c.t,0,ROWS[0][1][j],5.5+j*.15)});
-tl.to(W.idP,{autoAlpha:0,duration:.4},6.8)},
-tl=>{cam(tl,"f4",0);tl.to([W.emb,W.st.vec.badge],{autoAlpha:0,duration:.4},.3);tl.to(W.tab,{autoAlpha:1,duration:.5},.6);
-tl.to(W.strip,{x:508,y:362,scale:.9,duration:1.2,ease:"power3.inOut"},.4);tl.to(W.strip,{autoAlpha:0,duration:.3},1.6);
-W.trows.forEach((r,i)=>{const at=i?2.0+i*.45:1.6;tl.fromTo(r.g,{autoAlpha:0,x:i?60:0},{autoAlpha:1,x:0,duration:.5,ease:"power2.out"},at);r.cells.forEach((c,j)=>{tl.to(c.r,{attr:{"fill-opacity":.12+.78*c.v},duration:.5},at+.15);count(tl,c.t,0,c.v,at+.15,.7)})});
-W.th.forEach((t,j)=>{tl.to(t,{autoAlpha:0,duration:.25},5.4+j*.25);tl.set(t,{textContent:COLS[j][0],attr:{fill:COLS[j][1]}},5.65+j*.25);tl.to(t,{autoAlpha:1,duration:.3},5.66+j*.25)});
-tl.to(W.tnote,{autoAlpha:1,duration:.4},6.8)},
-tl=>{const hl=(a,b,at)=>W.trows.forEach((r,i)=>tl.to(r.bg,{autoAlpha:(ROWS[i][0]===a||ROWS[i][0]===b)?1:0,duration:.3},at));
-hl("king","queen",.3);tl.to(W.colhl,{autoAlpha:1,duration:.3},.9);tl.to(W.colhl,{autoAlpha:0,duration:.3},2.6);tl.to(W.simcap,{autoAlpha:1,duration:.4},.6);
-W.meters.forEach((m,i)=>{const at=1.1+i*2.0;if(i===1)hl("orange","apple",at-.3);if(i===2)hl("king","apple",at-.3);tl.to(m.g,{autoAlpha:1,x:0,duration:.5,ease:"power2.out"},at);tl.to(m.f,{attr:{width:100*m.v},duration:.9,ease:"power2.out"},at+.3);count(tl,m.t,0,m.v,at+.3,.9)});
-hl("","",7.4)},
-tl=>{cam(tl,"f6",0);tl.to([W.simcap,...W.meters.map(m=>m.g)],{autoAlpha:0,duration:.3},0);
-ROWS.forEach((r,i)=>{const n=r[0],[x,y]=MP(PINS[n][0],PINS[n][1]);tl.set(W.pins[n].g,{x:TX+30,y:TY+60+i*ROWH},.2);tl.to(W.pins[n].g,{autoAlpha:1,duration:.2},.6+i*.3);tl.to(W.pins[n].g,{x,y,duration:1.1,ease:"power3.inOut"},.6+i*.3);tl.fromTo(W.trows[i].bg,{autoAlpha:1},{autoAlpha:0,duration:.6},.6+i*.3)});
-W.clusters.forEach((c,i)=>tl.to(c,{autoAlpha:1,scale:1,duration:.6,ease:"back.out(1.8)"},3.4+i*.3));tl.to(W.mapcap,{autoAlpha:1,duration:.4},4.6)},
-tl=>{cam(tl,"f7",0);tl.to(W.mapcap,{autoAlpha:0,duration:.3},0);const o=W.trows[5];tl.to(o.bg,{autoAlpha:1,duration:.3},.6);
-const su=MP(PINS.sunset[0],PINS.sunset[1]);tl.set(W.pins.sunset.g,{x:su[0],y:su[1]-40},.1);tl.to(W.pins.sunset.g,{autoAlpha:1,y:su[1],duration:.7,ease:"bounce.out"},.8);
-const setv=(prev,next,at)=>[2,3].forEach((j,k)=>{tl.to(o.cells[j].r,{attr:{"fill-opacity":.12+.78*next[k]},duration:.6},at);count(tl,o.cells[j].t,prev[k],next[k],at)});
-tl.to(W.ctx1,{autoAlpha:1,duration:.4},1.5);pulse(tl,W.ctx1,2.0);setv([.9,.8],[.97,.3],2.4);const j=MP(.16,.74);tl.to(W.pins.orange.g,{x:j[0]+16,y:j[1]+8,duration:1.1,ease:"power3.inOut"},2.6);
-tl.to(W.ctx1,{autoAlpha:0,duration:.3},4.6);tl.to(W.ctx2,{autoAlpha:1,duration:.4},4.8);pulse(tl,W.ctx2,5.3);setv([.97,.3],[.3,.95],5.7);const s=MP(.58,.86);tl.to(W.pins.orange.g,{x:s[0],y:s[1],duration:1.1,ease:"power3.inOut"},5.9)},
-tl=>{cam(tl,"ov",0,1.5);tl.to([W.ctx2,W.tab,...W.pieces,...W.blocks],{autoAlpha:0,duration:.4},.2);tl.to(W.st.vec.badge,{autoAlpha:1,duration:.3},.6);
-tl.set(W.packet,{autoAlpha:1,x:240,y:200},1.6);["st","tv","ve","ev","vm"].forEach((k,i)=>{travel(tl,W.paths[k],W.packet,1.6+i*.75,.75);pulse(tl,W.st[["tok","voc","emb","vec","map"][i]].badge,2.3+i*.75)});
-tl.to(W.packet,{autoAlpha:0,duration:.3},5.5);tl.fromTo(W.recap,{autoAlpha:0,scale:.8},{autoAlpha:1,scale:1,duration:.6,ease:"back.out(1.7)",transformOrigin:"50% 50%"},5.6)}
+tl=>{cam(tl,"ov",0,.01);["text","tok","tab","map"].forEach((k,i)=>tl.to(W.zone[k].g,{autoAlpha:1,y:0,duration:.6,ease:"back.out(1.5)"},.2+i*.25));
+["tt","tb","bm"].forEach((k,i)=>tl.fromTo(W.paths[k],{autoAlpha:1,attr:{"stroke-dashoffset":120}},{attr:{"stroke-dashoffset":0},duration:.7,ease:"none"},1.4+i*.2));
+tl.set(W.packet,{autoAlpha:1,x:162,y:135},2.4);travel(tl,W.paths.tt,W.packet,2.4,.7);pulse(tl,W.zone.tok.badge,3.0);travel(tl,W.paths.tb,W.packet,3.2,.6);tl.to(W.zone.tab.g,{scale:1.02,duration:.2,yoyo:true,repeat:1,transformOrigin:"50% 50%"},3.8);travel(tl,W.paths.bm,W.packet,4.3,.8);tl.to(W.packet,{autoAlpha:0,duration:.3},5.1)},
+tl=>{cam(tl,"tok",0);focus(tl,["text","tok"],0);tl.to(W.sent,{autoAlpha:1,duration:.4},.3);tl.to(W.sent,{x:290,y:40,duration:1.0,ease:"power2.inOut"},1.0);pulse(tl,W.zone.tok.badge,1.9);
+tl.to(W.sc,{autoAlpha:1,duration:.3},2.1);W.cutX.forEach((x,i)=>{tl.to(W.sc,{x,y:8,duration:.4,ease:"power2.inOut"},2.2+i*.5);tl.to(W.cuts[i],{autoAlpha:1,duration:.1},2.55+i*.5);tl.to(W.cuts[i],{autoAlpha:0,duration:.4},4.5)});
+tl.to(W.sc,{autoAlpha:0,duration:.3},4.4);tl.set(W.pieces,{autoAlpha:1},4.5);tl.to(W.sent,{autoAlpha:0,duration:.15},4.5);
+W.pieces.forEach((p,i)=>tl.to(p,{x:p._cx+(i-2)*22,duration:.5,ease:"back.out(2)"},4.6));
+W.pieces.forEach((p,i)=>{tl.to(p,{x:W.tokX[i],y:W.tokY,duration:.8,ease:"power3.inOut"},5.3+i*.12);tl.to(W.bricks[i],{autoAlpha:1,scale:1,duration:.5,ease:"back.out(2)"},5.7+i*.12)});
+tl.to(W.tokCap,{autoAlpha:1,duration:.4},6.9)},
+tl=>{cam(tl,"tab",0);focus(tl,["tok","tab"],0);tl.to(W.tokCap,{autoAlpha:0,duration:.3},0);
+[[1,"king",.4],[4,"orange",4.0]].forEach(([pi,w,at],n)=>{const i=RI(w),y=TB.y+64+i*30+13;
+tl.to(W.pieces[pi],{x:TB.x-30,y,duration:1.1,ease:"power3.inOut"},at);tl.to(W.pieces[pi],{autoAlpha:0,x:TB.x+90,duration:.5,ease:"power2.in"},at+1.2);
+rowOn(tl,i,1,at+1.5);tl.to(W.rows[i].hl,{attr:{fill:"#b9d998"},duration:.22,yoyo:true,repeat:3},at+1.7);
+W.rows[i].cells.forEach((c,j)=>{tl.to(c.r,{attr:{"fill-opacity":.15+.75*c.v},duration:.5},at+1.8+j*.1);tl.to(c.t,{attr:{fill:"#1d1b18","font-weight":800},duration:.01},at+1.8+j*.1);count(tl,c.t,0,c.v,at+1.8+j*.1,.6)});
+tl.to(n?W.look2:W.look,{autoAlpha:1,duration:.4},at+2.6)})},
+tl=>{cam(tl,"tab",0,.01);focus(tl,["tab"],0);tl.to([W.look,W.look2,...W.pieces,...W.bricks],{autoAlpha:0,duration:.3},0);[RI("king"),RI("orange")].forEach(i=>rowOn(tl,i,0,0));
+W.rows.forEach(r=>r.cells.forEach(c=>{tl.to(c.r,{attr:{"fill-opacity":.15+.75*c.v},duration:.5},.3);tl.to(c.t,{attr:{fill:"#1d1b18","font-weight":800},duration:.01},.3)}));
+tl.to(W.vhead,{autoAlpha:0,duration:.3},.8);W.th.forEach((t,j)=>{tl.set(t,{textContent:COLS[j][0]},1.1+j*.35);tl.fromTo(t,{autoAlpha:0,y:-6},{autoAlpha:1,y:0,duration:.4},1.1+j*.35)});
+tl.to(W.tnote,{autoAlpha:1,duration:.4},2.8);rowOn(tl,RI("king"),1,3.6);rowOn(tl,RI("king"),0,5.4);rowOn(tl,RI("apple"),1,5.6)},
+tl=>{cam(tl,"cmp",0);focus(tl,["tab"],0);tl.to(W.tnote,{autoAlpha:0,duration:.3},0);rowOn(tl,RI("apple"),0,0);
+const hl=(a,b,at)=>ROWS.forEach((r,i)=>rowOn(tl,i,r[1]===a||r[1]===b,at));
+tl.to(W.simcap,{autoAlpha:1,duration:.4},.4);
+W.meters.forEach((m,i)=>{const at=.6+i*2.1;hl(m.pr[0],m.pr[1],at);tl.to(m.g,{autoAlpha:1,x:0,duration:.5,ease:"power2.out"},at+.3);tl.to(m.f,{attr:{width:190*m.v},duration:.9,ease:"power2.out"},at+.6);count(tl,m.t,0,m.v,at+.6,.9)});
+hl("","",7.2)},
+tl=>{cam(tl,"map",0);focus(tl,["tab","map"],0);tl.to([W.simcap,...W.meters.map(m=>m.g)],{autoAlpha:0,duration:.3},0);
+ROWS.forEach((r,i)=>{const n=r[1],[x,y]=MP(PINS[n][0],PINS[n][1]);tl.set(W.pins[n].g,{x:TB.x+90,y:TB.y+78+i*30},.3);rowOn(tl,i,1,.5+i*.35);tl.to(W.pins[n].g,{autoAlpha:1,duration:.2},.6+i*.35);tl.to(W.pins[n].g,{x,y,duration:1.2,ease:"power3.inOut"},.6+i*.35);rowOn(tl,i,0,1.4+i*.35)});
+W.clusters.forEach((c,i)=>tl.to(c,{autoAlpha:1,scale:1,duration:.6,ease:"back.out(1.8)"},3.6+i*.3));tl.to(W.mapcap,{autoAlpha:1,duration:.4},4.7)},
+tl=>{cam(tl,"ctx",0);focus(tl,["tab","map"],0);tl.to(W.mapcap,{autoAlpha:0,duration:.3},0);const i=RI("orange"),o=W.rows[i];rowOn(tl,i,1,.4);
+const su=MP(PINS.sunset[0],PINS.sunset[1]);tl.set(W.pins.sunset.g,{x:su[0],y:su[1]-36},.1);tl.to(W.pins.sunset.g,{autoAlpha:1,y:su[1],duration:.7,ease:"bounce.out"},.7);
+const setv=(prev,next,at)=>[2,3].forEach((j,k)=>{tl.to(o.cells[j].r,{attr:{"fill-opacity":.15+.75*next[k]},duration:.6},at);count(tl,o.cells[j].t,prev[k],next[k],at)});
+tl.to(W.ctx1,{autoAlpha:1,duration:.4},1.4);pulse(tl,W.ctx1,1.9);setv([.9,.8],[.97,.3],2.3);const a=MP(.18,.76);tl.to(W.pins.orange.g,{x:a[0]+14,y:a[1]+10,duration:1.1,ease:"power3.inOut"},2.5);
+tl.to(W.ctx1,{autoAlpha:0,duration:.3},4.5);tl.to(W.ctx2,{autoAlpha:1,duration:.4},4.7);pulse(tl,W.ctx2,5.2);setv([.97,.3],[.3,.95],5.6);const s=MP(.56,.86);tl.to(W.pins.orange.g,{x:s[0],y:s[1],duration:1.1,ease:"power3.inOut"},5.8)},
+tl=>{cam(tl,"ov",0,1.2);focus(tl,["text","tok","tab","map"],0);tl.to([W.ctx2,...W.pieces,...W.bricks],{autoAlpha:0,duration:.4},.1);rowOn(tl,RI("orange"),0,.1);
+tl.set(W.packet,{autoAlpha:1,x:162,y:135},1.0);travel(tl,W.paths.tt,W.packet,1.0,.7);pulse(tl,W.zone.tok.badge,1.6);travel(tl,W.paths.tb,W.packet,1.8,.6);rowOn(tl,RI("king"),1,2.4);travel(tl,W.paths.bm,W.packet,2.9,.8);tl.to(W.packet,{autoAlpha:0,duration:.3},3.7);
+tl.fromTo(W.recap,{autoAlpha:0,scale:.85},{autoAlpha:1,scale:1,duration:.6,ease:"back.out(1.7)",transformOrigin:"50% 50%"},3.9)}
 ];
+/* ---------------- narration ---------------- */
 const N=[
-{t:"Goal",tag:"OVERVIEW",q:"What is an embedding?",h:"Turning words into numbers that keep their meaning",b:`<p>Computers can only work with numbers. An <b>embedding</b> is a list of numbers for a word or a piece of text, made so that words with similar meanings get similar numbers.</p><p>We'll follow one sentence through these six stations.</p>`,k:"Goal: similar meaning gives similar numbers."},
-{t:"Tokens",tag:"STEP 1",q:"How does the computer start reading text?",h:"Cut the sentence into tokens",b:`<p>The <b>tokenizer</b> cuts text into <b>tokens</b>: small pieces of text the model knows.</p><p>Common words are one token each, so "The king ate an orange" becomes 5 tokens.</p>`,k:"Long or rare words can be cut into several tokens."},
-{t:"IDs",tag:"STEP 2",q:"How does a token become a number?",h:"Find the token's ID in the vocabulary",b:`<p>The model comes with a <b>vocabulary</b>: a numbered list of every token it knows, about 100,000 of them.</p><p>A token's <b>ID</b> is simply its row number in that list. "king" is on row 10045, so its ID is 10045.</p>`,k:"The ID is only an address. It tells the model where to look, not what the word means.",f:"The IDs shown are examples. Every model has its own list."},
-{t:"Vector",tag:"STEP 3",q:"If the ID has no meaning, where does the meaning come from?",h:"Use the ID to pull the token's vector",b:`<p>The model also has an <b>embedding table</b>: one row per ID, each row a list of numbers learned during training.</p><p>It goes to row 10045 and copies it. That list of numbers is the <b>vector</b> for "king".</p>`,k:"Vector = an ordered list of numbers. Real ones have hundreds of numbers; we show four."},
-{t:"Table",tag:"STEP 4",q:"What do those numbers mean?",h:"Stack the vectors and read the columns",b:`<p>Pull the vectors for a few more words and stack them into a table.</p><p>Imagine each column measures one trait: <b>royalty</b>, <b>masculine</b>, <b>fruit</b>, <b>colour</b>. King scores high on royalty and masculine; apple scores high on fruit.</p>`,k:"Words that share traits get similar rows.",f:"In real models the columns have no names. The model learns them on its own; we named four so you can see the idea."},
-{t:"Compare",tag:"STEP 5",q:"How do we know two words are similar?",h:"Similar rows mean similar meaning",b:`<p>Compare two rows column by column. King and queen match on royalty and differ only on masculine, so they score high.</p><p>Orange and apple match on fruit. King and apple share almost nothing.</p>`,k:"The score is called cosine similarity: near 1 means very similar, near 0 means unrelated. It is computed from the table shown."},
-{t:"Map",tag:"STEP 6",q:"How can we see all the words at once?",h:"Draw each row as a dot on a map",b:`<p>Squash each row into two numbers and draw it as a dot. Words with similar rows land close together: royals, people and fruits form groups.</p><p>Searching by meaning is finding the dots nearest to your question.</p>`,k:"Close on the map means similar in meaning."},
-{t:"Context",tag:"STEP 7",q:"What about words with two meanings?",h:"The sentence adjusts the numbers",b:`<p>"Orange" can be a fruit or a colour. After the lookup, the model reads the words around it and adjusts the row.</p><p>In "I drank orange juice" the fruit score goes up. In "The sky turned orange" the colour score goes up, and the dot moves toward sunset.</p>`,k:"This is why modern embeddings are called contextual."},
-{t:"Recap",tag:"RECAP",q:"So what is an embedding, in one line?",h:"The whole journey",b:`<p><b>Text → tokens → IDs → vectors → compare.</b></p><p>An embedding is the list of numbers at the end of this journey. Similar meaning gives similar numbers, so computers can search and compare by meaning.</p>`,k:"Use the same embedding model for documents and questions, or the numbers won't match."}];
-const LEARN=["What an embedding is, in one line","How text becomes tokens","What a token ID is","How the ID pulls a vector","How rows show similar meaning","Why context changes the numbers"];
-const LMAP=[0,1,2,3,4,4,4,5,6];
-const STN=["Text","Tokenizer","Vocabulary","Embedding table","Vectors","Meaning map"];
-const SMAP=[[],[0,1],[2],[3],[4],[4],[5],[4,5],[]];
+{t:"Goal",tag:"OVERVIEW",q:"What is an embedding?",h:"Numbers that carry meaning",b:`<p>A <b>vector</b> is a list of numbers. When those numbers describe what a word or text <b>means</b>, we call the vector an <b>embedding</b>.</p><p>Words with similar meanings get similar numbers. Let's follow one sentence through four stations.</p>`,k:"Goal: similar meaning, similar numbers."},
+{t:"Tokens",tag:"STEP 1",q:"How does the model start reading text?",h:"Cut the sentence into tokens",b:`<p>The <b>tokenizer</b> cuts text into <b>tokens</b>: small pieces of text the model knows.</p><p>Common words are one token each, so "The king ate an orange" becomes 5 tokens.</p>`,k:"Long or rare words can be cut into several tokens."},
+{t:"Look up",tag:"STEP 2",q:"How does a token become numbers?",h:"Find the token's row in the embedding table",b:`<p>Inside the model is an <b>embedding table</b>: one row for every token it knows, about 100,000 rows.</p><p>Each row holds the token's <b>ID</b> (its row number) and its <b>vector</b>. The model finds the row for "king" and takes its numbers.</p>`,k:"Token in, its row out: the ID says where the row is, the vector holds the meaning.",f:"IDs and numbers here are examples. Every model has its own table."},
+{t:"Traits",tag:"STEP 3",q:"What do the numbers mean?",h:"Each column is like a trait",b:`<p>Imagine each column measures one trait: <b>royal</b>, <b>male</b>, <b>fruit</b>, <b>colour</b>.</p><p>King scores high on royal and male. Apple scores high on fruit. So a row describes the word.</p>`,k:"Words that share traits get similar rows.",f:"Real models have hundreds of columns and they have no names. The model learns them; we named four so you can see the idea."},
+{t:"Compare",tag:"STEP 4",q:"How do we know two words are similar?",h:"Similar rows mean similar meaning",b:`<p>Compare two rows column by column. King and queen match on royal and differ only on male, so they score high.</p><p>Orange and apple match on fruit. King and apple share almost nothing.</p>`,k:"The score is called cosine similarity: 1 means alike, 0 means unrelated. It is computed from the table shown."},
+{t:"Map",tag:"STEP 5",q:"How can we see all the words at once?",h:"Each row becomes a dot on a map",b:`<p>Squash each row into two numbers and draw it as a dot. Similar rows land close together: royals, people and fruits form groups.</p><p>Searching by meaning is finding the dots nearest to your question.</p>`,k:"Close on the map means similar in meaning."},
+{t:"Context",tag:"STEP 6",q:"What about words with two meanings?",h:"The sentence adjusts the numbers",b:`<p>"Orange" can be a fruit or a colour. After the lookup, the model's other layers read the words around it and adjust the numbers.</p><p>In "I drank orange juice" the fruit score goes up. In "The sky turned orange" the colour score goes up.</p>`,k:"So the final embedding depends on the whole sentence, not just the word."},
+{t:"Recap",tag:"RECAP",q:"So what is an embedding, in one line?",h:"The whole journey",b:`<p><b>Text → tokens → table rows → adjusted by context → compare.</b></p><p>An embedding is the list of numbers at the end. Similar meaning gives similar numbers, so computers can search and compare by meaning.</p>`,k:"Use the same embedding model for documents and questions, or the numbers won't match."}];
+const LEARN=["What a vector and an embedding are","How text becomes tokens","How a token gets its numbers","What the numbers stand for","How similar meaning shows up","Why context changes the numbers"];
+const LMAP=[1,2,3,4,5,5,6,6];
+const STN=["Text","Tokenizer","Embedding table","Meaning map"];
+const SMAP=[[],[0,1],[1,2],[2],[2],[2,3],[2,3],[]];
 let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
 function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
-function ui(){const x=N[n];$("sn").textContent=n===0?"Overview":`Step ${n} of ${N.length-2}`;if(n===N.length-1)$("sn").textContent="Recap";$("tag").textContent=x.tag;$("ask").innerHTML=ih("circle-help",16)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
-$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",18)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+function ui(){const x=N[n];$("sn").textContent=n===0?"Overview":n===N.length-1?"Recap":`Step ${n} of ${N.length-2}`;$("tag").textContent=x.tag;$("tag").style.color=n===0||n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
 $("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
-$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j===0?ih("map",12):j===N.length-1?ih("flag",12):j}</b><span>${s.t}</span></button>`).join("");
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j===0?ih("map",13):j===N.length-1?ih("flag",13):j}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
 $("stn").innerHTML=STN.map((s,j)=>`<span class="${SMAP[n].includes(j)?"on":""}">${s}</span>`).join("");
-$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",16)}${s}</li>`).join("")}
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
 function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
 $("back").onclick=()=>go(n-1);$("next").onclick=()=>go(n+1);$("replay").onclick=()=>go(n);
 $("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
 $("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
 addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
 let tx=null;$("stage").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx=null});
-$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":"";go(n)};
+let lastNarrow=null;addEventListener("resize",()=>{const nw=narrow();if(lastNarrow!==null&&nw!==lastNarrow)go(n);lastNarrow=nw});
 const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
 const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
 try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
-const MQ=[["A number that describes the word's meaning",0,"No. The ID has no meaning; the vector pulled with it does."],["The token's row number in the model's vocabulary",1,"Right. It is an address the model uses to find the token's vector."],["A random number given each time",0,"No. The same token always gets the same ID in the same model."]];
+const MQ=[["Only the token's meaning",0,"Not quite. The row also has the token's ID, its row number."],["The token's ID and its vector",1,"Right. The ID says which row; the vector is the list of numbers that describes the token."],["The whole sentence",0,"No. There is one row per token. The model combines tokens later."]];
 $("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
 $("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
-if(innerWidth<1240)$("side").open=false;
+if(innerWidth<1220)$("side").open=false;
+lastNarrow=narrow();
 if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
 }
 </script>

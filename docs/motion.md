@@ -7,14 +7,15 @@ Do not add other animation libraries.
 ## Principles
 1. **Motion explains.** Every move shows cause and effect: data travels, a list scrolls to a row, a number counts up.
 2. **One thing at a time.** Stagger related items; don't start a new idea until the last one has landed.
-3. **The camera tells you where you are.** Overview at the start and recap; focus boxes for each station.
+3. **Never crop.** Desktop keeps the whole scene in view and dims inactive parts. Zoom only on phones, with frames that contain all of the step's content.
 4. **Calm and quick.** No bouncing logos, no spinning, no looping decoration.
 5. **Respect `prefers-reduced-motion`**: jump to the end state of each step.
 
 ## Motion vocabulary: which one when
 | Motion | Use when | How | Duration / ease |
 |---|---|---|---|
-| Camera move | Focus on a station, zoom out for overview or recap | `cam(tl, key, at)` tweens the SVG `viewBox` | 1.2–1.5s, `power3.inOut` |
+| Focus | Show which station is active (desktop) | `focus(tl, keys, at)` dims other zones to 0.35 | 0.5s |
+| Camera move | Phones only: frame the step's content | `cam(tl, key, at)` tweens the SVG `viewBox` to a portrait frame | 1.1s, `power2.inOut` |
 | Reveal | An element appears for the first time | `autoAlpha 0→1`, small `y` or `x` offset | 0.4–0.6s, `power2.out` / `back.out(1.6)` |
 | Travel (packet) | Data moves between stations | `travel(tl, path, obj, at, d)` along a dashed connector | 0.8–1.4s, `power1.inOut` |
 | Move | An object changes place (token drops onto a block, row flies to a table) | `to({x,y})` | 0.8–1.3s, `power3.inOut` |

@@ -20,7 +20,7 @@ Rules: overview first, recap last, 6 to 9 steps, one running example.
 - Stations are isometric tiles on one canvas. Snake layout: row 1 left → right, row 2 right → left.
 - Station = base tile `iso(x,y,100,16,C.base)` + block `iso(x,y-34,55,34,C[colour])` + Lucide badge + name pill.
 - Leave room beside each station for its pop-out card (lists, tables). Keep cards inside that step's camera box.
-- Define camera boxes in `CAM` as `[x, y, w, h]` with a 4:3 ratio. Overview shows everything.
+- Desktop: the whole world (about 760×570) stays in view; use `focus()` to dim inactive stations. Phones: define portrait (3:4) frames in `PH` that contain all of each step's content.
 
 ## 3. Engine pattern (keep it)
 - `buildWorld()` creates every element in its starting state (`gsap.set`).

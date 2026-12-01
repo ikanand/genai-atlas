@@ -1,25 +1,16 @@
-/* GenAI Atlas design tokens. Mirrors design/tokens.json. */
 :root{
   color-scheme:light dark;
-  --font-ui:Inter,system-ui,sans-serif;
-  --font-mono:"JetBrains Mono",ui-monospace,monospace;
-  --bg:light-dark(#f6f7f9,#0e1116);
-  --surface:light-dark(#ffffff,#161b22);
-  --sunk:light-dark(#f1f3f6,#1b212a);
-  --ink:light-dark(#111827,#e7ebf0);
-  --muted:light-dark(#5b6575,#9aa4b2);
-  --line:light-dark(#e3e7ed,#262d38);
-  --strong:light-dark(#cbd2dc,#3a4352);
-  --primary:light-dark(#4338ca,#a5b4fc);
-  --primary-bg:light-dark(#eef0ff,#262a4a);
-  --ok:light-dark(#15803d,#4ade80);
-  --warn:light-dark(#b45309,#fbbf24);
-  --canvas:light-dark(#eef2f6,#121821);
-  --grid:light-dark(#dbe2ea,#1e2733);
-  --level-b:#16a34a;--level-i:#d97706;--level-a:#dc2626;
-  --scene-edge:#1e293b;--scene-paper:#ffffff;--scene-text:#0f172a;--scene-muted:#64748b;--packet:#4338ca;
-  --r-sm:6px;--r-md:10px;--r-lg:12px;
-  --shadow:0 1px 2px #0f172a0d,0 8px 24px -12px #0f172a26;
+  --font-heading:"IBM Plex Mono",ui-monospace,monospace;
+  --font-body:"IBM Plex Sans",system-ui,sans-serif;
+  --bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--surface-2:light-dark(#f6eee3,#24201c);
+  --ink:light-dark(#1d1b18,#efe6d6);--ink-2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);
+  --line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);
+  --accent:light-dark(#4f7a2c,#b2d491);--accent-bg:light-dark(#cfe5b4,#3b4a2c);--accent-ink:light-dark(#2c4a17,#e2f1d2);
+  --canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);
+  --key:light-dark(#e9e1f7,#2f2940);--warn:light-dark(#b45309,#f0b170);
+  --level-b:#15803d;--level-i:#b45309;--level-a:#b3261e;
+  --scene-edge:#2b2621;--scene-paper:#fffaf3;--scene-text:#1d1b18;--scene-muted:#6f6961;--packet:#4f7a2c;
+  --shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}

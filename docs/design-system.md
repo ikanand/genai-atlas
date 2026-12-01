@@ -1,23 +1,26 @@
 # Design system
 
 Tokens: `design/tokens.json` (source) and `design/tokens.css` (CSS custom properties, light and dark via `light-dark()`).
-Look and feel: calm enterprise learning platform with rich isometric explainer scenes (reference: designedtoscale.app).
+Look and feel: warm, light "workbench" theme from the reference (designedtoscale.app): paper background, soft cards, leaf-green active state, isometric explainer scenes. Not bright white.
 
 ## Typography
-- **Inter** for all UI text (400–800). Titles 24–30px, weight 800, tracking -0.025em. Body 15px / 1.6.
-- **JetBrains Mono** for scene labels, numbers, IDs, code (500–800).
+- **IBM Plex Mono** for headings, UI chrome, scene labels, numbers and IDs (400–700). Titles 22–28px, weight 700.
+- **IBM Plex Sans** for explanations and body text (15px / 1.6), chosen for readability in long passages.
 - Labels in sentence case. Small section labels may use 12px uppercase with letter-spacing (UI only).
 
 ## Layout
-- Lesson page: course nav (248px) | lesson stage | step panel (330px); max width 1560px.
-- ≤1240px: course nav folds above. ≤860px: single column, stage full-bleed, Back/Next fixed at the bottom.
+- Lesson page: course nav (220px) | lesson stage | step panel (300px); max width 1500px.
+- ≤1220px: course nav folds above. ≤820px: single column, stage full-bleed, Back/Next fixed at the bottom. ≤600px: the stage turns portrait (3:4).
+
+## Camera rule
+On desktop the whole scene stays in view; the active part is lit and the rest dims to 35% opacity. Never crop content. Only phones (portrait stage) use per-step camera frames, and each frame must contain everything that step shows.
 - Below the lesson: reference cards in a 3-column grid (Remember, Where you meet it, Watch out, Architect answer, Quick check, Papers, Related, Referenced by).
 
 ## Components
 | Component | Spec |
 |---|---|
 | Card | `--surface`, 1px `--line`, radius 12px, `--shadow` |
-| Button primary | `--primary` fill, white text, radius 10px, min height 44px |
+| Button primary | `--accent-bg` fill, `--accent` border, `--accent-ink` text, radius 10px, min height 44px |
 | Chip (meta) | radius 999px, 12px 600, `--sunk` background; level chips use level colours |
 | Station chips | "You are here" bar above the stage; active = primary fill |
 | Step dots | 9 dots, overview icon first, flag icon for recap |

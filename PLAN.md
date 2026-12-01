@@ -100,7 +100,7 @@ Goal: diagrams that explain the mechanism, in the style of designed-to-scale.ver
 
 ## 5. Tech stack
 
-Next.js + MDX (Fumadocs); lesson scenes in SVG animated with GSAP 3.12.5; Lucide icons; Inter + JetBrains Mono (see docs/design-system.md, docs/motion.md, docs/icons.md); Pagefind/Fumadocs search, Vercel hosting. CI: frontmatter schema check, link checker (also validates arXiv IDs), markdownlint. License: MIT for code, CC BY 4.0 for content.
+Next.js + MDX (Fumadocs); lesson scenes in SVG animated with GSAP 3.12.5; Lucide icons; IBM Plex Mono + IBM Plex Sans (see docs/design-system.md, docs/motion.md, docs/icons.md); Pagefind/Fumadocs search, Vercel hosting. CI: frontmatter schema check, link checker (also validates arXiv IDs), markdownlint. License: MIT for code, CC BY 4.0 for content.
 
 ## 6. Roadmap
 

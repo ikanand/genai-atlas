@@ -27,7 +27,8 @@ the moment a step raises a question the lesson does not answer.
 - End with a recap that replays the whole journey in one view.
 
 ## 3. Visual rules (match designedtoscale.app quality)
-- **One persistent scene** for the lesson. The stations of the journey sit on one isometric canvas. Steps move the camera between stations; the overview at the start and at the recap shows where you are.
+- **One persistent scene** for the lesson, always fully visible on desktop. Steps light up the active station and dim the rest. Use the fewest stations that tell the story (Embedding uses 4).
+- **Prefer one structure over two** when the learner can hold it as one idea (e.g. one embedding table row = ID + token + vector).
 - **Isometric platform tiles** with thickness, 2px ink outline, pastel top, darker sides. Objects sit on tiles.
 - **Outlined pill labels** (white fill, 1.8px ink stroke, mono text) for names and values.
 - **Flat pop-out cards** (lists, tables) next to a station when it is in focus.
