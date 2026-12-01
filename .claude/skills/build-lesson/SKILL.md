@@ -16,7 +16,13 @@ Write a table in the PR or a scratch file:
 
 Rules: overview first, recap last, 6 to 9 steps, one running example.
 
-## 2. Lay out the journey (world coordinates)
+## 2. Build the scene progressively
+- **Start from an empty canvas.** Each step adds one idea; nothing appears before the step that explains it. Do not pre-draw a map of everything.
+- Objects that carry the story (a vector, a table) move from one step to the next; everything else fades out when its step is done.
+- First step = the problem in a concrete, everyday example. Last step = the same example, now solved.
+- Scene is a fixed 600×600 viewBox (square stage); no camera moves needed.
+
+## 2b. Journey layout (only for lessons that really are a pipeline)
 - Stations are isometric tiles on one canvas. Snake layout: row 1 left → right, row 2 right → left.
 - Station = base tile `iso(x,y,100,16,C.base)` + block `iso(x,y-34,55,34,C[colour])` + Lucide badge + name pill.
 - Leave room beside each station for its pop-out card (lists, tables). Keep cards inside that step's camera box.

@@ -16,6 +16,8 @@ the moment a step raises a question the lesson does not answer.
 5. **The "aha"**: the one picture the learner should remember.
 
 ## 2. Story rules
+- **Problem first, solved last.** Open with a concrete failure the concept fixes (e.g. keyword search returns the wrong document); close by solving that same example.
+- **Assume only earlier lessons.** State what the learner already knows (e.g. "you know a vector is a list of numbers") and build on it.
 - **No forward references.** A lesson may only rely on topics that come earlier in `data/curriculum.json`. If you must mention a later idea, say where it is taught ("covered in RAG").
 - **Each step answers the question the previous step raised.** Write the question first ("Where does the ID come from?"), then the step.
 - **Define every new word the first time, in the same sentence.** "a token, a small piece of text the model knows".

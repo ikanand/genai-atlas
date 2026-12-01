@@ -8,7 +8,7 @@ Last updated: 2026-12-01
 - Interactive plan and outline page (`docs/plan.html`).
 - Design direction, tokens, icons and motion guides (`design/`, `docs/*.md`).
 - Agent setup: `AGENTS.md`, `CLAUDE.md`, Copilot instructions, three skills.
-- **Reference lesson v3: Embedding** (`docs/lesson-embedding.html`): 4 stations, one embedding table (ID + token + vector), no desktop zoom, warm theme, IBM Plex fonts.
+- **Reference lesson v4: Embedding** (`docs/lesson-embedding.html`): progressive story (problem → idea → inside the model → rows → traits → compare → sentence vector → problem solved).
 
 ## In progress
 - Review of lesson v2 and outline by the project owner.
@@ -23,7 +23,7 @@ Last updated: 2026-12-01
 ## Lesson tracker
 | Module | Topic | Lesson | Notes |
 |---|---|---|---|
-| 08 Under the hood | Embedding | v3 prototype | awaiting review |
+| 08 Under the hood | Embedding | v4 prototype | awaiting review |
 | all others | | not started | |
 
 ## Open questions
