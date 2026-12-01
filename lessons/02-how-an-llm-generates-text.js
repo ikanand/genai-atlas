@@ -21,7 +21,7 @@ W.sum=pill(svg,"all scores add up to 100%",{fs:13,fill:GREENBG,stroke:GOOD,tc:"#
 W.ex3=txt(svg,300,563,"example scores; a real vocabulary has about 100,000 tokens",{fs:12.5,fill:MUTE,a:"middle"});
 /* step 4: picking */
 W.seg=[];let sx=60;W.segs=mk("g",{},svg);PR.forEach((r,i)=>{const w=r[1]*480;mk("rect",{x:sx,y:300,width:w,height:44,fill:COLS6[i],stroke:EDGE,"stroke-width":1.5},W.segs);if(r[1]>=.5)txt(W.segs,sx+w/2,329,"Paris 90%",{fs:16,wt:700,fill:"#fff",a:"middle"});sx+=w});
-W.segLab=txt(svg,300,284,"one bar, split by score",{fs:13,fill:MUTE,a:"middle",wt:600});
+W.segLab=txt(svg,300,372,"one bar, split by score",{fs:13,fill:MUTE,a:"middle",wt:600});
 W.ptr=mk("g",{},svg);mk("path",{d:"M0 0 L-9 -16 L9 -16z",fill:EDGE},W.ptr);mk("rect",{x:-1.5,y:-40,width:3,height:26,fill:EDGE},W.ptr);S(W.ptr,{x:300,y:300});
 W.gr=mk("g",{},svg);box(W.gr,40,400,250,120,{flat:1});txt(W.gr,56,430,"Greedy",{fs:16,wt:700});txt(W.gr,56,456,"always take the highest",{fs:12.5,fill:MUTE});W.grP=pill(W.gr,"Paris",{fs:16,fill:"#cfe5b4",stroke:GOOD});S(W.grP,{x:165,y:494});
 W.sm=mk("g",{},svg);box(W.sm,310,400,250,120,{flat:1});txt(W.sm,326,430,"Sampling",{fs:16,wt:700});txt(W.sm,326,456,"pick at random, by score",{fs:12.5,fill:MUTE});W.smP=pill(W.sm,"Paris",{fs:16,fill:"#cfe5b4",stroke:GOOD});S(W.smP,{x:435,y:494});
@@ -37,10 +37,10 @@ W.st1=mk("g",{},svg);box(W.st1,40,110,520,130,{fill:"#fde9d6"});const e1=iconEl(
 W.st2=mk("g",{},svg);box(W.st2,40,280,520,170,{fill:"#dbe7ff"});const e2=iconEl("ruler",28);e2.setAttribute("x",60);e2.setAttribute("y",312);e2.setAttribute("color","#1d4ed8");W.st2.appendChild(e2);txt(W.st2,108,316,"Or the length limit is reached",{fs:17,wt:700});txt(W.st2,108,346,"You can set a maximum number of tokens to generate.",{fs:13.5,fill:MUTE});
 W.lim=mk("rect",{x:60,y:384,width:480,height:20,rx:6,fill:"#fffaf3",stroke:EDGE,"stroke-width":1.5},W.st2);W.limF=mk("rect",{x:60,y:384,width:0,height:20,rx:6,fill:"#1d4ed8"},W.st2);txt(W.st2,60,432,"cut off here, mid-sentence if needed: finish_reason: length",{fs:12.5,fill:MUTE});
 /* step 7: loop recap */
-NODE=[["text so far","message-square",300,100],["LLM scores every token","brain",500,300],["pick one token","target",300,500],["add it to the text","plus",100,300]];
+NODE=[["text so far","message-square",300,100],["LLM scores","brain",530,300],["pick one token","target",300,500],["add to text","plus",70,300]];
 W.nodes=NODE.map(nd=>{const g=pill(svg,nd[0],{fs:13.5,icon:nd[1],fill:PAPER,stroke:EDGE});S(g,{x:nd[2],y:nd[3]});return g});
-W.loopA=[mk("path",{d:"M380 100 Q500 100 500 276",fill:"none",stroke:"#5c5248","stroke-width":2.2,"marker-end":"url(#ar)"},svg),mk("path",{d:"M500 326 Q500 500 380 500",fill:"none",stroke:"#5c5248","stroke-width":2.2,"marker-end":"url(#ar)"},svg),mk("path",{d:"M220 500 Q100 500 100 326",fill:"none",stroke:"#5c5248","stroke-width":2.2,"marker-end":"url(#ar)"},svg),mk("path",{d:"M100 276 Q100 100 220 100",fill:"none",stroke:"#5c5248","stroke-width":2.2,"marker-end":"url(#ar)"},svg)];
-W.final=pill(svg,"The capital of France is Paris.",{fs:16,fill:"#cfe5b4",stroke:GOOD});S(W.final,{x:300,y:300});W.finalL=txt(svg,300,336,"built one token at a time, then stopped",{fs:12.5,fill:MUTE,a:"middle"});
+W.loopA=[mk("path",{d:"M380 100 Q530 100 530 276",fill:"none",stroke:"#5c5248","stroke-width":2.2,"marker-end":"url(#ar)"},svg),mk("path",{d:"M530 326 Q530 500 380 500",fill:"none",stroke:"#5c5248","stroke-width":2.2,"marker-end":"url(#ar)"},svg),mk("path",{d:"M220 500 Q70 500 70 326",fill:"none",stroke:"#5c5248","stroke-width":2.2,"marker-end":"url(#ar)"},svg),mk("path",{d:"M70 276 Q70 100 220 100",fill:"none",stroke:"#5c5248","stroke-width":2.2,"marker-end":"url(#ar)"},svg)];
+W.final=pill(svg,"The capital of France is Paris.",{fs:13.5,fill:"#cfe5b4",stroke:GOOD});S(W.final,{x:300,y:300});W.finalL=txt(svg,300,336,"built one token at a time, then stopped",{fs:12.5,fill:MUTE,a:"middle"});
 W.pk=dot(svg);
 hid(W.grP,W.smP,W.inp,W.mdl,W.a1,W.a2,W.ans,...W.aw,W.cap1,W.nt,W.ntL,W.tokNote,W.pan,W.sum,W.ex3,W.segs,W.segLab,W.ptr,W.gr,W.sm,W.pickN,...W.rd,W.cap5,W.st1,W.st2,...W.nodes,...W.loopA,W.final,W.finalL,W.pk);
 }
@@ -61,7 +61,7 @@ tl=>{out(tl,[W.segs,W.segLab,W.ptr,W.gr,W.sm,W.pickN,W.inp,W.mdl,W.a1],0,.4);
 W.rd.forEach((g,i)=>inn(tl,g,.6+i*1.9));inn(tl,W.cap5,6.6,{y0:540})},
 tl=>{out(tl,[...W.rd,W.cap5],0,.4);inn(tl,W.st1,.6);tl.fromTo(W.endP,{scale:.6,svgOrigin:"150 214"},{scale:1,duration:.4,ease:"back.out(2)"},1.4);inn(tl,W.st2,2.6);tl.to(W.limF,{attr:{width:480},duration:2.2,ease:"none"},3.2)},
 tl=>{out(tl,[W.st1,W.st2],0,.4);W.nodes.forEach((g,i)=>{inn(tl,g,.6+i*.5,{x:NODE[i][2],y0:NODE[i][3]})});W.loopA.forEach((p,i)=>draw(tl,p,.9+i*.5,.5));
-tl.set(W.pk,{x:300,y:100,autoAlpha:1},3.0);tl.to(W.pk,{x:500,y:300,duration:.8,ease:"power1.inOut"},3.0);tl.to(W.pk,{x:300,y:500,duration:.8,ease:"power1.inOut"},3.9);tl.to(W.pk,{x:100,y:300,duration:.8,ease:"power1.inOut"},4.8);tl.to(W.pk,{x:300,y:100,duration:.8,ease:"power1.inOut"},5.7);tl.to(W.pk,{autoAlpha:0,duration:.2},6.5);
+tl.set(W.pk,{x:300,y:100,autoAlpha:1},3.0);tl.to(W.pk,{x:530,y:300,duration:.8,ease:"power1.inOut"},3.0);tl.to(W.pk,{x:300,y:500,duration:.8,ease:"power1.inOut"},3.9);tl.to(W.pk,{x:70,y:300,duration:.8,ease:"power1.inOut"},4.8);tl.to(W.pk,{x:300,y:100,duration:.8,ease:"power1.inOut"},5.7);tl.to(W.pk,{autoAlpha:0,duration:.2},6.5);
 inn(tl,W.final,6.6,{x:300,y0:300});inn(tl,W.finalL,7.0)}
 ];
 const N=[
