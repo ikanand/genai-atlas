@@ -1,0 +1,50 @@
+{
+ "chapter": "03-calling-an-llm",
+ "topic": "Token cost control",
+ "title": "Token cost control",
+ "sub": "Count tokens, know the price per million, and set budgets before the bill surprises you.",
+ "minutes": 8,
+ "steps": 8,
+ "remember": [
+  "Providers price per million tokens, with separate prices for input and output",
+  "Cost of a call = input tokens x input price + output tokens x output price",
+  "You control cost with token budgets per request, cheaper models, caching and budgets per team"
+ ],
+ "where": [
+  "Provider pricing pages and monthly invoices",
+  "The usage field of every response",
+  "Gateways and dashboards that track spend per team or key"
+ ],
+ "watch": [
+  "Output tokens usually cost more than input tokens",
+  "A budget that only caps output misses a huge input",
+  "Prices change often, so read the current price page and never hard-code old numbers"
+ ],
+ "answer": "\"What: keeping token spend predictable. How: count tokens with the usage field, multiply by the per-million prices, cap input and output tokens per request, route easy work to smaller models, cache repeated prompt parts, and give each team a budget. With what: usage logs, a gateway and provider price lists. Why: cost scales with traffic and with prompt size. Risks: unbounded prompts, silent price changes and one team using the whole budget, so I alert at set thresholds.\"",
+ "quiz": "A call uses 1,000 input and 500 output tokens. What two things do you need to compute its cost?",
+ "papers": [
+  [
+   "OpenAI Help: What are tokens and how to count them",
+   "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
+   "what tokens are and how they are counted"
+  ],
+  [
+   "OpenAI API reference: Chat Completions",
+   "https://developers.openai.com/api/reference/resources/chat",
+   "the usage field and max_tokens limits"
+  ]
+ ],
+ "related": [
+  "Token",
+  "Response anatomy",
+  "Stateless calls and conversation history",
+  "Prompt caching",
+  "Cost tracking"
+ ],
+ "by": [
+  "Cost tracking",
+  "Cost optimization playbook",
+  "Prompt caching",
+  "Model choice criteria"
+ ]
+}

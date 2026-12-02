@@ -1,0 +1,47 @@
+{
+ "chapter": "03-calling-an-llm",
+ "topic": "Stateless calls and conversation history",
+ "title": "Stateless calls and conversation history",
+ "sub": "The model remembers nothing between calls, so your app sends the conversation again every time.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Each call stands alone: the model keeps nothing from the call before",
+  "Your app stores the conversation and resends it in the messages list",
+  "Input tokens grow with every turn, so long chats cost more and can hit the context window"
+ ],
+ "where": [
+  "Every chat app built on a plain chat API",
+  "Chat history stored in your own database or session",
+  "Code that trims or summarises old messages before a call"
+ ],
+ "watch": [
+  "Some providers offer server-side conversation state, which stores the history for you",
+  "Forgetting to resend the assistant replies makes the model contradict itself",
+  "Trimming the wrong messages can drop facts the user already gave"
+ ],
+ "answer": "\"What: the model keeps no memory between calls. How: my app stores the conversation and sends the relevant messages again with each request, trimming or summarising old ones. With what: a message list in my own store and the chat API. Why: the model only sees what is in the current request. Risks: cost and latency growing with history, hitting the context window, and trimming away something the user said, so I cap history length and keep the system rules and a summary.\"",
+ "quiz": "Why does turn 10 of a chat cost more input tokens than turn 1?",
+ "papers": [
+  [
+   "OpenAI: Conversation state",
+   "https://developers.openai.com/api/docs/guides/conversation-state",
+   "manual history versus server-side state"
+  ],
+  [
+   "OpenAI API reference: Chat Completions",
+   "https://developers.openai.com/api/reference/resources/chat",
+   "the messages list sent on each call"
+  ]
+ ],
+ "related": [
+  "Request anatomy",
+  "Response anatomy",
+  "Context window"
+ ],
+ "by": [
+  "Token cost control",
+  "Context management",
+  "Memory types"
+ ]
+}

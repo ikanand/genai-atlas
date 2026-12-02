@@ -1,0 +1,48 @@
+{
+ "chapter": "03-calling-an-llm",
+ "topic": "Response anatomy",
+ "title": "Response anatomy",
+ "sub": "What you get back: the reply, why it stopped, and how many tokens it used.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "The reply text sits in choices[0].message.content",
+  "finish_reason says why the model stopped: stop means it finished, length means it was cut off",
+  "usage counts input and output tokens, which is what you are billed for"
+ ],
+ "where": [
+  "Every chat call returns this JSON body",
+  "Logs and dashboards that track cost and truncated answers",
+  "Error handling code that checks finish_reason before showing text"
+ ],
+ "watch": [
+  "A reply with finish_reason length is cut off in the middle, so do not treat it as complete",
+  "Field names and finish_reason values differ between providers",
+  "The usage numbers come from the provider; your own count may differ a little"
+ ],
+ "answer": "\"What: the JSON a chat call returns. How: the reply is in choices, each with a message and a finish_reason, plus a usage block with input and output token counts, an id and the model name. With what: an OpenAI-compatible endpoint and an SDK. Why: the app needs the text, to know if it is complete, and what the call cost. Risks: showing a truncated answer as if it were whole, and trusting field names that differ between providers, so I check finish_reason and log usage and id on every call.\"",
+ "quiz": "What does finish_reason length tell your app about the reply?",
+ "papers": [
+  [
+   "OpenAI API reference: Chat Completions",
+   "https://developers.openai.com/api/reference/resources/chat",
+   "response fields: choices, message, finish_reason and usage"
+  ],
+  [
+   "OpenAI Help: What are tokens and how to count them",
+   "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
+   "what the usage token counts mean"
+  ]
+ ],
+ "related": [
+  "Request anatomy",
+  "Token",
+  "OpenAI-compatible APIs"
+ ],
+ "by": [
+  "Stateless calls and conversation history",
+  "Streaming",
+  "Token cost control",
+  "Validating output"
+ ]
+}
