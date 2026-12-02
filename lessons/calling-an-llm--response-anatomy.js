@@ -36,7 +36,7 @@ W.ub=UR.map((r,i)=>{const y=118+i*76;txt(W.us,60,y,r[0],{fs:14,wt:700});txt(W.us
 W.n4=nt("Providers bill by these counts.",392);W.n4b=nt("Cost control is covered in Token cost control.",416);
 /* 5 ids */
 W.ids=mk("g",{},svg);panel(W.ids,30,40,540,270,"IDs and metadata","tag");
-[["id","resp-123","a name for this call: quote it in logs and support tickets","hash"],["model","model-name","the model that really answered, may be a dated version of your name","brain"],["created","1700000000","when the reply was made, as a Unix timestamp (example)","clock"]].forEach((r,i)=>{const y=104+i*66;const ic=iconEl(r[3],20);ic.setAttribute("x",50);ic.setAttribute("y",y-14);W.ids.appendChild(ic);txt(W.ids,84,y,r[0],{fs:14,wt:700,fill:IB});txt(W.ids,170,y,r[1],{fs:14,wt:600});const t=txt(W.ids,84,y+22,r[2],{fs:12,fill:MUTE});t.style.whiteSpace="pre"});
+[["id","resp-123","a name for this call: quote it in logs and support tickets","hash"],["model","model-name","the model that answered; may be a dated version","brain"],["created","1700000000","when the reply was made, as a Unix timestamp (example)","clock"]].forEach((r,i)=>{const y=104+i*66;const ic=iconEl(r[3],20);ic.setAttribute("x",50);ic.setAttribute("y",y-14);W.ids.appendChild(ic);txt(W.ids,84,y,r[0],{fs:14,wt:700,fill:IB});txt(W.ids,170,y,r[1],{fs:14,wt:600});const t=txt(W.ids,84,y+22,r[2],{fs:12,fill:MUTE});t.style.whiteSpace="pre"});
 W.n5=nt("Extra fields vary by provider. Read the reference for yours.",350);
 /* 6 solved */
 W.h6=pill(svg,"Response JSON arrives",{fs:15,icon:"file-json",fill:BL,stroke:EDGE});S(W.h6,{x:300,y:60});

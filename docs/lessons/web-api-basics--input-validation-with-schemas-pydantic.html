@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Input validation with schemas (Pydantic) - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</div>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Web and API basics</span><span data-i="chevron-right"></span><b>Input validation with schemas (Pydantic)</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>261 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">02. Web and API basics / Lesson 3 of 5</div><h1>Input validation with schemas (Pydantic)</h1><p class="sub">Check that incoming data has the right shape and types before your code uses it.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>7 min</span><span class="chip c2"><span data-i="gauge"></span>Beginner</span><span class="chip c3"><span data-i="list-ordered"></span>7 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="Input validation with schemas (Pydantic) animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>Validate at the edge: check data where it enters, before your code uses it</li><li>A schema writes down the fields and types once; Pydantic checks data against it</li><li>Return an error that names the field; the same check works on model output</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Request bodies of web APIs (for example in Python web frameworks)</li><li>Checking JSON that a language model returns</li><li>Configuration files and tool-call arguments</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>Conversion ("7" becomes 7) can hide mistakes; use strict mode where that matters</li><li>Types are not enough: also limit sizes and ranges so huge inputs are refused</li><li>Do not echo secrets or raw internal details in error messages</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"Input validation checks that incoming data has the expected shape before business logic runs. I describe each payload as a schema, for example a Pydantic model with typed fields and constraints, and validate at the API boundary. Invalid data gets a 4xx answer that names the field and reason. The same schemas validate LLM output and tool-call arguments, with a retry that sends the error back to the model. Risk: a schema checks shape, not truth, so I still apply business rules and authorization."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">A body arrives at the chat endpoint with text set to a number. What should the server do?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://docs.pydantic.dev/latest/">Pydantic documentation</a> models, fields, validation errors and strict mode</li><li><a href="https://www.rfc-editor.org/rfc/rfc9110">RFC 9110: HTTP Semantics</a> defines 400 Bad Request and 422 Unprocessable Content</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>REST APIs</li><li>HTTP and status codes</li><li>Validating output</li><li>Structured outputs</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul><li>Validating output</li><li>Structured outputs</li><li>How tool calling works</li></ul></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"chapters": [{"name": "Start here", "total": 3, "done": 3, "cur": false}, {"name": "LLM basics", "total": 11, "done": 11, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 3, "cur": true}, {"name": "Calling an LLM", "total": 9, "done": 9, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 6, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 8, "cur": false}, {"name": "Model selection", "total": 5, "done": 3, "cur": false}, {"name": "Agents", "total": 18, "done": 7, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 12, "cur": false}, {"name": "Under the hood", "total": 10, "done": 3, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 6, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 6, "cur": false}, {"name": "Context engineering and memory", "total": 11, "done": 1, "cur": false}, {"name": "Evaluation", "total": 16, "done": 1, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 0, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 0, "cur": false}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 0, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 0, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 0, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}], "topics": [["REST APIs", "done"], ["HTTP and status codes", "done"], ["Input validation with schemas (Pydantic)", "cur"], ["Authentication with JWT", ""], ["OAuth 2.0", ""]], "nextUrl": null};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+/* Running example: a chat app talking to a chat server. URLs and values are examples. */
+function card(p,x,y,w,title,icon,lines,o={}){const lh=o.lh||18,fs=o.fs||12.5,h=38+lines.length*lh+18;const g=mk("g",{},p);panel(g,x,y,w,h,title,icon,{head:o.head});
+const els=lines.map((l,i)=>{const s=Array.isArray(l)?l:[l];const t=txt(g,x+16,y+38+10+lh*(i+.75),s[0],{fs,fill:s[1]||TXT});t.style.whiteSpace="pre";return t});
+g.els=els;g.h=h;g.band=(i0,i1,fill)=>{const r=mk("rect",{x:x+6,y:y+38+8+lh*i0,width:w-12,height:lh*(i1-i0+1),rx:4,fill},g);g.insertBefore(r,els[0]);return r};return g}
+const AM="#fde9d6",DK="#4b4339";
+const P=(g,x,y)=>{S(g,{x,y});g.px=x;g.py=y;return g};
+const ip=(tl,g,at)=>inn(tl,g,at,{x:g.px,y0:g.py});
+const nt=(t,y,o={})=>txt(svg,300,y,t,{fs:o.fs||13,fill:o.fill||MUTE,a:"middle",wt:o.wt||500});
+const bd=(t,fs)=>pill(svg,t,{fs:fs||14,icon:"x",fill:AM,stroke:BAD,tc:BAD,ic:BAD});
+const gp=(t,fs)=>pill(svg,t,{fs:fs||13.5,icon:"circle-check",fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD});
+const ln=(x1,y1,x2,y2)=>mk("line",{x1,y1,x2,y2,stroke:EDGE,"stroke-width":1.4,"stroke-dasharray":"4 5","stroke-opacity":.6},svg);
+const sm=(x,y,t,o={})=>txt(svg,x,y,t,{fs:o.fs||12.5,fill:o.fill||MUTE,a:o.a||"middle",wt:o.wt||500});
+const LG="#cfe5b4",LGT="#2c4a17",LY="#fff1c2",LR="#f6c9c2";
+const B1='{"text": "Hello", "chat_id": 7}',B2='{"text": 42, "chat_id": 7}',B3='{"chat_id": 7}';
+const bp=(t,x,y)=>P(pill(svg,t,{fs:12.5,fill:LY,stroke:"#b4561c"}),x,y);
+function buildWorld(){resetWorld();
+/* 0 problem */
+W.h0=[sm(160,64,"what the app sends"),sm(485,64,"what the server does")];
+const R0=[[B1,gp("works",13),120],[B2,bd("crashes later",13),210],[B3,bd("saves empty text",13),300]];
+W.b0=R0.map(r=>bp(r[0],160,r[2]));W.o0=R0.map(r=>P(r[1],485,r[2]));W.a0=R0.map(r=>arrow(svg,300,r[2],372,r[2]));
+W.n0=nt("A server on the internet receives whatever anyone sends.",390);W.n0b=nt("It needs to check the data before it uses it.",414,{fs:12.5});
+/* 1 edge */
+const st=(t,ic,x,f)=>P(pill(svg,t,{fs:14,icon:ic,fill:f}),x,190);
+W.s1=[st("Request","smartphone",75,BLUE),st("Check","shield-check",225,AMBER),st("Your code","code",375,LG),st("Database","database",525,LG)];
+W.sa=[arrow(svg,135,190,184,190),arrow(svg,268,190,312,190),arrow(svg,440,190,472,190)];
+W.bx=P(bd("rejected at the check",13),225,280);W.bxa=arrow(svg,225,212,225,258);
+W.pk=dot(svg,8);
+W.n1=nt("Check data where it enters, before your code or database sees it.",380);W.n1b=nt("Bad data is turned away early, with a clear message.",404,{fs:12.5});
+/* 2 schema */
+W.sc=card(svg,20,50,340,"A schema in Pydantic","shield-check",["class Message(BaseModel):","    text: str = Field(min_length=1)","    chat_id: int","    sent: bool = True"],{head:AMBER});
+W.sca=[sm(374,50+48+18*1.75,"text: required, not empty",{a:"start",fill:TXT}),sm(374,50+48+18*2.75,"chat_id: whole number",{a:"start",fill:TXT}),sm(374,50+48+18*3.75,"sent: optional, default true",{a:"start",fill:TXT})];
+W.ty=[P(pill(svg,"str: text",{fs:13,fill:LY}),100,260),P(pill(svg,"int: whole number",{fs:13,fill:LY}),265,260),P(pill(svg,"bool: true or false",{fs:13,fill:LY}),450,260)];
+W.n2=nt("A schema is a description of the shape data must have.",350);W.n2b=nt("Type hints (str, int, bool) say what each field may contain.",374,{fs:12.5});
+/* 3 results */
+W.tp=mk("g",{},svg);panel(W.tp,15,40,570,276,"Same schema, four incoming bodies","list-checks");
+const TR=[['{"text": "Hi", "chat_id": 7}',"valid, sent defaults to true",LG],['{"text": "Hi", "chat_id": "7"}','valid: "7" is converted to 7',LG],['{"text": "Hi", "chat_id": "seven"}',"invalid: not a whole number",LR],['{"chat_id": 7}',"invalid: text is missing",LR]];
+W.tr=TR.map((r,i)=>{const g=mk("g",{},W.tp);const y=96+i*62;mk("rect",{x:27,y:y-18,width:546,height:50,rx:8,fill:r[2],"fill-opacity":.7},g);txt(g,40,y+12,r[0],{fs:12.5,wt:700});txt(g,320,y+12,r[1],{fs:12.5});return g});
+W.n3=nt("Valid data becomes a Message object with the right types.",360);W.n3b=nt("Invalid data is not passed on; Pydantic lists what is wrong.",384,{fs:12.5});
+/* 4 errors */
+W.e1=card(svg,30,30,540,"Pydantic reports the problem","shield",["loc:  chat_id","msg:  Input should be a valid integer, unable to","      parse string as an integer","type: int_parsing"],{head:AMBER});
+W.e1b=W.e1.band(0,0,LR);
+W.e2=card(svg,30,240,540,"The server answers the app","arrow-down-left",["HTTP/1.1 422 Unprocessable Content","Content-Type: application/json","",'{"error": "chat_id: not a whole number"}'],{head:LR});
+W.e2b=W.e2.band(0,0,LR);W.ea=arrow(svg,300,164,300,234);
+W.n4=nt("The error names the field and the reason, so the app can fix it.",410);W.n4b=nt("It is a 4xx answer, as in HTTP and status codes.",434,{fs:12.5});
+/* 5 llm */
+W.l1=P(pill(svg,"Language model",{fs:13,icon:"brain",fill:DK,stroke:EDGE,tc:"#fffaf3",ic:"#fffaf3"}),95,86);W.la=arrow(svg,170,86,245,86);
+W.lr=card(svg,250,40,320,"Model reply (example)","message-square",['{"text": "Hello",','  "chat_id": "seven"}'],{head:LY});
+W.lb=arrow(svg,410,138,410,190);W.lc=P(pill(svg,"schema check",{fs:13,icon:"shield-check",fill:AMBER}),410,215);
+W.lx=P(bd("invalid: chat_id is text",13),200,320);W.lg=P(gp("valid: use it",13),500,320);
+W.lxa=arrow(svg,350,232,260,298);W.lga=arrow(svg,440,238,490,298);W.lrt=arrow(svg,100,302,100,114);
+W.lt=sm(112,215,"retry with the error",{a:"start"});
+W.n5=nt("A model's JSON can have the wrong shape, just like a user's.",400);W.n5b=nt("Covered in Validating output and Structured outputs.",424,{fs:12.5});
+/* 6 solved */
+W.t6=P(pill(svg,"Message schema",{fs:14,icon:"shield-check",fill:AMBER}),300,50);
+const R6=[[B1,gp("201: saved",13),110],[B2,bd("422: text is a number",12.5),190],[B3,bd("422: text is missing",12.5),270]];
+W.b6=R6.map(r=>bp(r[0],160,r[2]));W.o6=R6.map(r=>P(r[1],485,r[2]));W.a6=R6.map(r=>arrow(svg,300,r[2],372,r[2]));
+W.rc=[["bad data stops at the edge",345],["errors name the field",390],["the same check works on model output",435]].map(r=>P(gp(r[0],13),300,r[1]));
+W.rcz=P(pill(svg,"The server only handles valid messages",{fs:13,icon:"sparkles",fill:LG,stroke:GOOD,tc:LGT,ic:GOOD}),300,510);
+hid(Object.values(W).flat(2));
+}
+const STEPS=[
+tl=>{W.b0.forEach((b,i)=>{ip(tl,b,.4+i*1.4);draw(tl,W.a0[i],.8+i*1.4,.5);ip(tl,W.o0[i],1.5+i*1.4)});inn(tl,W.h0[0],.2);inn(tl,W.h0[1],.2);inn(tl,W.n0,5.2);inn(tl,W.n0b,5.8)},
+tl=>{out(tl,[...W.h0,...W.b0,...W.a0,...W.o0,W.n0,W.n0b],0,.4);W.s1.forEach((s,i)=>ip(tl,s,.6+i*.3));W.sa.forEach((a,i)=>draw(tl,a,1.0+i*.3,.4));travel(tl,W.pk,75,190,225,190,2.4,.7);tl.set(W.pk,{autoAlpha:1},3.2);travel(tl,W.pk,225,190,525,190,3.2,1.4);draw(tl,W.bxa,4.8,.4);ip(tl,W.bx,5.2);inn(tl,W.n1,6.2);inn(tl,W.n1b,6.8)},
+tl=>{out(tl,[...W.s1,...W.sa,W.bx,W.bxa,W.n1,W.n1b],0,.4);inn(tl,W.sc,.6);W.sca.forEach((a,i)=>inn(tl,a,1.8+i*.6));W.ty.forEach((t,i)=>ip(tl,t,3.8+i*.5));inn(tl,W.n2,5.8);inn(tl,W.n2b,6.4)},
+tl=>{out(tl,[W.sc,...W.sca,...W.ty,W.n2,W.n2b],0,.4);tl.to(W.tp,{autoAlpha:1,duration:.5},.5);W.tr.forEach((g,i)=>inn(tl,g,1.0+i*1.1));inn(tl,W.n3,5.8);inn(tl,W.n3b,6.4)},
+tl=>{out(tl,[W.tp,...W.tr,W.n3,W.n3b],0,.4);inn(tl,W.e1,.6);draw(tl,W.ea,2.4,.5);inn(tl,W.e2,3.0);inn(tl,W.n4,5.0);inn(tl,W.n4b,5.6)},
+tl=>{out(tl,[W.e1,W.e2,W.ea,W.n4,W.n4b],0,.4);ip(tl,W.l1,.6);draw(tl,W.la,1.0,.5);inn(tl,W.lr,1.6);draw(tl,W.lb,2.6,.4);ip(tl,W.lc,3.0);draw(tl,W.lxa,3.8,.4);ip(tl,W.lx,4.2);draw(tl,W.lrt,5.0,.6);inn(tl,W.lt,5.4);draw(tl,W.lga,5.8,.4);ip(tl,W.lg,6.2);inn(tl,W.n5,6.8);inn(tl,W.n5b,7.4)},
+tl=>{out(tl,[W.l1,W.la,W.lr,W.lb,W.lc,W.lx,W.lg,W.lxa,W.lga,W.lrt,W.lt,W.n5,W.n5b],0,.4);ip(tl,W.t6,.6);W.b6.forEach((b,i)=>{ip(tl,b,1.2+i*.9);draw(tl,W.a6[i],1.6+i*.9,.5);ip(tl,W.o6[i],2.2+i*.9)});W.rc.forEach((g,i)=>ip(tl,g,4.4+i*.5));ip(tl,W.rcz,6.6)}
+];
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"What happens when the chat server receives a bad message?",h:"The server gets whatever is sent",b:`<p>Our chat endpoint expects a JSON body with the message <b>text</b> and a <b>chat_id</b>. Three bodies arrive: one correct, one where the text is a number, one with no text at all.</p><p>Without a check, the second crashes later and the third saves an empty message.</p>`,k:"Never assume incoming data has the shape you expect.",f:"The outcomes shown are typical examples; what exactly breaks depends on the code."},
+{t:"Validate at the edge",tag:"STEP 1",q:"Where should the server check the data?",h:"Check at the entrance",b:`<p>Anyone can send anything to a public endpoint. So the server <b>validates</b> the data, meaning it checks the shape and types, at the <b>edge</b>: the point where data enters, before your own code or database sees it.</p><p>Bad data is turned away right there.</p>`,k:"Check at the entrance, then trust what is inside."},
+{t:"Schemas and types",tag:"STEP 2",q:"How do we describe the shape we expect?",h:"A schema describes the shape",b:`<p>A <b>schema</b> lists the fields the data must have and the type of each. <b>Pydantic</b> is a Python library where you write a class with typed fields, and it checks data against it.</p><p>Here <b>text</b> must be non-empty text, <b>chat_id</b> a whole number, and <b>sent</b> is optional.</p>`,k:"A schema is the shape written down once, in code."},
+{t:"Checking data",tag:"STEP 3",q:"What does the check do with real bodies?",h:"Valid passes, invalid stops",b:`<p>Pydantic checks each body against the schema. A correct body becomes a <b>Message</b> object, and missing optional fields get their default.</p><p>It can also <b>convert</b> when that is safe: the text "7" becomes the number 7. Text like "seven" cannot, so it is rejected.</p>`,k:"Valid data is clean and typed; invalid data never reaches your code.",f:"Converting text to numbers is Pydantic's default mode. A strict mode that refuses conversions also exists."},
+{t:"Validation errors",tag:"STEP 4",q:"What does the app hear back when data is rejected?",h:"A clear error, not a crash",b:`<p>Pydantic collects every problem: where it is (<b>loc</b>), what is wrong (<b>msg</b>) and a short error name (<b>type</b>).</p><p>The server turns that into a 4xx answer. Many frameworks use <b>422</b> or <b>400</b> for this.</p>`,k:"Tell the caller which field is wrong and why.",f:"The error wording differs between Pydantic versions, and the error body shape of the server is our own example."},
+{t:"Same idea for LLM output",tag:"STEP 5",q:"Does this only apply to user input?",h:"A model's output needs checking too",b:`<p>A language model that is asked for JSON can get the shape wrong, like our "chat_id": "seven". The same schema catches it.</p><p>The program can then send the error back and ask the model to try again.</p>`,k:"Any data crossing a boundary can be wrong, whoever sent it.",f:"The reply shown is an example. The full pattern is covered in Validating output and Structured outputs."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So what happens to the three bodies now?",h:"Only valid messages get in",b:`<p>The correct body is saved and answered with <b>201</b>. The body with a number as text and the body without text are turned away with a <b>422</b> that says what is wrong.</p><p>Nothing crashes later, and nothing empty is saved.</p>`,k:"Validate at the edge with a schema; trust the data after it."}];
+const LEARN=["Why to validate at the edge","What a schema and types are","How valid and invalid data are handled","What a validation error contains","That model output needs it too"];
+const LMAP=[0,1,2,3,4,5,5];
+const MQ=[["Check it against a schema at the entrance and reject bad data with a clear error",1,"Right. Fail early, name the field."],["Pass it on and let the database complain if it is wrong",0,"No. The mistake would surface late, far from its cause, or bad data would be saved."],["Trust it, because the app was written by us",0,"No. Anyone can send any bytes to a public endpoint."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>

@@ -1,0 +1,33 @@
+{
+ "chapter": "01-llm-basics",
+ "topic": "Test-time compute",
+ "title": "Test-time compute",
+ "sub": "Spending more compute while answering to get better results from the same model.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Test-time compute is the effort spent on each answer, not on training the model",
+  "Three ways to spend it: think longer, sample several times and vote, check with a verifier",
+  "Gains diminish while cost and delay keep growing"
+ ],
+ "where": [
+  "Reasoning models with adjustable thinking effort",
+  "Best-of-N sampling and majority voting in evaluation harnesses",
+  "Code and maths systems that run tests on candidate answers"
+ ],
+ "watch": [
+  "Cost grows roughly with the number of samples or thinking tokens",
+  "Voting fails if the most common answer is wrong",
+  "A verifier is only as reliable as its check"
+ ],
+ "answer": "\"Test-time compute means spending more compute per answer instead of training a bigger model: longer chains of thinking, several sampled answers combined by majority vote, or candidates scored by a verifier or search. It improves accuracy on hard tasks with diminishing returns, and it multiplies cost and sometimes latency. I use it selectively, measure the gain on my own test set, and pick the cheapest setting that is good enough.\"",
+ "quiz": "What is test-time compute?",
+ "papers": [
+  ["Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters", "https://arxiv.org/abs/2408.03314", "(2024): when extra answer-time compute beats a bigger model"],
+  ["Self-Consistency Improves Chain of Thought Reasoning in Language Models", "https://arxiv.org/abs/2203.11171", "(2022): sample several reasoning paths and take the most common answer"],
+  ["Large Language Monkeys: Scaling Inference Compute with Repeated Sampling", "https://arxiv.org/abs/2407.21787", "(2024): coverage grows with the number of samples"],
+  ["Let's Verify Step by Step", "https://arxiv.org/abs/2305.20050", "(2023): scoring each reasoning step with a verifier"]
+ ],
+ "related": ["Reasoning models", "Self-consistency", "Reasoning effort", "Scaling laws"],
+ "by": ["Reasoning effort", "Self-consistency", "Verifier engineering"]
+}
