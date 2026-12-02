@@ -15,7 +15,7 @@ function buildWorld(){resetWorld();
 W.msg=panel(svg,40,70,520,150,"A message from a colleague","message-square",{head:"#fde9d6"});
 ["“The agent hallucinated because RAG","missed the right passage and the","context window was full.”"].forEach((l,i)=>txt(W.msg,60,126+i*28,l,{fs:15.5,wt:600}));
 const J=["agent","hallucinated","RAG","context window"];W.jp=J.map((j,i)=>{const g=pill(svg,j,{fs:14,fill:"#fde9d6",stroke:BAD,tc:BAD});S(g,{x:[95,230,330,470][i],y:290});return g});
-W.jn=txt(svg,300,350,"Four words you may not know yet.",{fs:15,a:"middle",wt:600});
+W.jn=txt(svg,300,350,"Four words you may have forgotten.",{fs:15,a:"middle",wt:600});
 W.jn2=txt(svg,300,384,"A glossary gives each word a one-line meaning",{fs:14,fill:MUTE,a:"middle"});W.jn3=txt(svg,300,406,"and tells you which lesson teaches it.",{fs:14,fill:MUTE,a:"middle"});
 /* step 1: anatomy */
 W.an=termCard(svg,100,110,400,230,"Token","A small piece of text, often part of a word, that the model reads and writes.","Token","#dbe7ff");
@@ -54,7 +54,7 @@ tl=>{out(tl,[W.th[3].g],0,.4);tl.set(W.tt,{autoAlpha:1},0);prior(tl,4);inn(tl,W.
 tl=>{out(tl,[...W.ab,W.abh,...W.tt],0,.4);inn(tl,W.sl,.6);W.sr.forEach((g,i)=>inn(tl,g,1.8+i*.8));inn(tl,W.sn,5.4)}
 ];
 const N=[
-{t:"Problem",tag:"THE PROBLEM",q:"Why do AI messages feel like another language?",h:"A sentence full of unknown words",b:`<p>A colleague writes: <b>"The agent hallucinated because RAG missed the right passage and the context window was full."</b></p><p>Four words you may not know. Where do you look them up?</p>`,k:"Unknown words make a whole message unreadable."},
+{t:"Problem",tag:"THE PROBLEM",q:"Why do AI messages feel like another language?",h:"A sentence full of unknown words",b:`<p>A colleague writes: <b>"The agent hallucinated because RAG missed the right passage and the context window was full."</b></p><p>Four words you may have met in lessons but forgotten, or not met yet. Where do you look them up?</p>`,k:"Unknown words make a whole message unreadable."},
 {t:"One entry",tag:"STEP 1",q:"What does a glossary give me?",h:"Term, one line, and a lesson",b:`<p>Each entry has the <b>term</b>, one <b>plain line</b> saying what it means, and the <b>lesson</b> that teaches it by name.</p><p>The line is a reminder; the lesson shows how the idea works.</p>`,k:"A glossary entry points you to the lesson."},
 {t:"Talking",tag:"STEP 2",q:"Which words describe calling a model?",h:"Talking to a model",b:`<p>A <b>token</b> is a small piece of text. The <b>context window</b> is how many tokens fit in one call. <b>Temperature</b> and the <b>system prompt</b> shape how it answers.</p>`,k:"Tokens, context window, temperature, system prompt."},
 {t:"Finding",tag:"STEP 3",q:"Which words describe finding facts?",h:"Finding facts",b:`<p>An <b>embedding</b> is a list of numbers for meaning, which allows <b>semantic search</b>. <b>RAG</b> searches first, then the model answers from the results. <b>Reranking</b> puts the best results first.</p>`,k:"Embedding, semantic search, RAG, reranking."},

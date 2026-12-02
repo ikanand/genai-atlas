@@ -1,0 +1,42 @@
+{
+ "chapter": "00-welcome",
+ "topic": "How this course works",
+ "title": "How this course works",
+ "sub": "Levels, lessons, steps and where to start.",
+ "minutes": 5,
+ "steps": 7,
+ "remember": [
+  "Every lesson has a level: Beginner, Intermediate or Advanced",
+  "A lesson is a row of steps: one problem, then steps, then the same example solved",
+  "New to this: take the Beginner path, Part 1, Beginner lessons only"
+ ],
+ "where": [
+  "The level chip at the top of every lesson page",
+  "The course list on the left of every lesson page",
+  "The reference cards under every lesson"
+ ],
+ "watch": [
+  "Do not start with the Advanced lessons or the Reference part",
+  "Lessons only use earlier ideas, so jumping ahead may show unfamiliar words",
+  "Some lessons are still being written, so counts and pages change"
+ ],
+ "answer": "\"The course is a track of nine parts, split into chapters and lessons in teaching order, so each lesson only depends on earlier ones. Lessons are tagged Beginner, Intermediate or Advanced and each is a short animated sequence of steps built around one example. I would start with the Beginner lessons of Part 1, move on to building in Parts 1 to 5, and use the architect practice at the end to turn what I learned into design answers.\"",
+ "quiz": "Which path should a complete newcomer take first?",
+ "papers": [
+  [
+   "Course plan and outline (GenAI Atlas)",
+   "../plan.html",
+   "the full list of parts, chapters and lessons, with levels"
+  ]
+ ],
+ "related": [
+  "What is generative AI?",
+  "What an LLM is",
+  "Glossary"
+ ],
+ "by": [
+  "What an LLM is",
+  "The architect answer pattern",
+  "Glossary"
+ ]
+}

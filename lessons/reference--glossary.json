@@ -22,7 +22,13 @@
  ],
  "answer": "\"I keep a short glossary and learn each term with its mechanism, not just its definition. A token is a small piece of text the model reads and writes; the context window is how many tokens fit in one call. An embedding is a list of numbers for meaning, which makes search by meaning possible, and RAG is search followed by an answer written from the results. An agent is a model that chooses its own next steps with tools. Guardrails, evaluation and red teaming are how I check quality and safety. When a term is unfamiliar I find the lesson, learn the mechanism and then use the word.\"",
  "quiz": "A report says the RAG answer was a hallucination. What should you look up?",
- "papers": [],
+ "papers": [
+  [
+   "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "https://arxiv.org/abs/2005.11401",
+   "(2020): the paper that named RAG, pairing a generator with a searchable index"
+  ]
+ ],
  "related": [
   "The architect answer pattern",
   "AI jargon map"
