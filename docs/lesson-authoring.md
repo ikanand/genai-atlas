@@ -9,10 +9,10 @@ A lesson is two small files plus a shared shell. Output is one static HTML page 
 | `docs/lib/shell.css`, `docs/lib/engine.js` | Shared. **Do not edit** when writing a lesson. |
 | `scripts/build_lessons.py <id>` | Builds `docs/lessons/<id>.html` |
 
-`<id>` = `cNN-SS-slug`: NN = chapter number (from `data/curriculum.json`, e.g. `c02`), SS = lesson number within the chapter in curriculum order (`01`...), slug = kebab-case topic name. Examples: `c01-03-token`, `c02-01-openai-compatible-apis`.
+`<id>` = `<chapter-slug>--<topic-slug>`, where the chapter slug is the chapter id without its number and both slugs are kebab-case (`python3 scripts/lesson_id.py <chapter-id>` lists every id and whether it is built). Examples: `llm-basics--token`, `calling-an-llm--openai-compatible-apis`.
 
 ## `<id>.json`
-`chapter` (chapter id, e.g. `02-calling-an-llm`), `topic` (**exact** topic name from curriculum.json), `title`, `sub` (one line), `minutes`, `steps` (must equal N.length), `remember[]`, `where[]`, `watch[]`, `answer` (60-second architect answer, What/How/With what/Why/Risks, in quotes), `quiz` (question text), `papers[[title,url,desc]]` (only sources you verified; arXiv ids can be checked with `curl -s "https://export.arxiv.org/api/query?id_list=<id>"`), `related[]`, `by[]` (topics that build on this one). Copy `lessons/c01-03-token.json` as a template.
+`chapter` (chapter id, e.g. `02-calling-an-llm`), `topic` (**exact** topic name from curriculum.json), `title`, `sub` (one line), `minutes`, `steps` (must equal N.length), `remember[]`, `where[]`, `watch[]`, `answer` (60-second architect answer, What/How/With what/Why/Risks, in quotes), `quiz` (question text), `papers[[title,url,desc]]` (only sources you verified; arXiv ids can be checked with `curl -s "https://export.arxiv.org/api/query?id_list=<id>"`), `related[]`, `by[]` (topics that build on this one). Copy `lessons/llm-basics--token.json` as a template.
 
 ## `<id>.js` contract
 Plain script inserted inside the engine. Define: `function buildWorld()`, `const STEPS=[tl=>{...},...]`, `const N=[{t,tag,q,h,b,k,f?},...]`, `const LEARN=[...]`, `const LMAP=[...]` (one number per step: how many LEARN items are done), `const MQ=[[answer,isCorrect(0|1),feedback],...]` (3 options).
@@ -42,4 +42,4 @@ python3 scripts/sheet.py /tmp/shots-<id> desktop /tmp/<id>.png               # c
 Look for overlapping text, cut-off labels, content outside the frame, empty steps, leftovers from the previous step. Fix and repeat. Console errors must be none. Phone sheet: `python3 scripts/sheet.py /tmp/shots-<id> phone /tmp/<id>-phone.png`.
 
 ## Content rules
-Follow `.claude/skills/explain-concept/SKILL.md`. Vendor-neutral (product names only as examples). Never depend on a lesson that comes later in `data/curriculum.json`; mention later ideas as "covered in <lesson name>". Do not copy text from other sites. No AI attribution lines anywhere. Reference lessons to imitate: `lessons/c01-01-what-an-llm-is.*`, `c01-02-*`, `c01-03-*`.
+Follow `.claude/skills/explain-concept/SKILL.md`. Vendor-neutral (product names only as examples). Never depend on a lesson that comes later in `data/curriculum.json`; mention later ideas as "covered in <lesson name>". Do not copy text from other sites. No AI attribution lines anywhere. Reference lessons to imitate: `lessons/llm-basics--what-an-llm-is.*`, `llm-basics--how-an-llm-generates-text.*`, `llm-basics--token.*`.

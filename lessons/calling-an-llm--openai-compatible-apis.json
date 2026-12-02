@@ -1,0 +1,46 @@
+{
+ "chapter": "03-calling-an-llm",
+ "topic": "OpenAI-compatible APIs",
+ "title": "OpenAI-compatible APIs",
+ "sub": "One request format that many providers and local servers accept.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Chat Completions is a shared request and response shape: a model name and a list of messages",
+  "Switching provider is mostly a new base URL and model name",
+  "Local servers such as Ollama and vLLM can offer the same shape"
+ ],
+ "where": [
+  "SDKs that let you set a base URL",
+  "AI gateways that sit in front of many models",
+  "Running a model locally for development and testing"
+ ],
+ "watch": [
+  "Compatible does not mean identical: parameters, tools, JSON output and errors can differ",
+  "Newer OpenAI features such as the Responses API are not copied everywhere",
+  "Local servers may need a placeholder key even if they ignore it"
+ ],
+ "answer": "\"What: a request and response format, introduced by OpenAI's chat API, that many providers and local servers also accept. How: the app sends a model name and a list of messages to /v1/chat/completions on a configurable base URL. With what: any SDK that allows a base URL, or plain HTTP. Why: one codebase can move between providers and local servers by changing settings. Risks: details such as parameters, tool calling and errors still differ, so I test each target.\"",
+ "quiz": "What two settings usually change when you move the same app to another OpenAI-compatible provider?",
+ "papers": [
+  [
+   "OpenAI API reference: Chat Completions",
+   "https://developers.openai.com/api/reference/resources/chat",
+   "the request and response shape this lesson describes"
+  ],
+  [
+   "Ollama: OpenAI compatibility",
+   "https://docs.ollama.com/api/openai-compatibility",
+   "local base URL and the placeholder key"
+  ]
+ ],
+ "related": [
+  "What an LLM is",
+  "Token"
+ ],
+ "by": [
+  "Endpoint, keys and authentication",
+  "Request anatomy",
+  "Response anatomy"
+ ]
+}

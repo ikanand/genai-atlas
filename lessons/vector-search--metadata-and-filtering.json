@@ -1,0 +1,47 @@
+{
+ "chapter": "10-vector-search",
+ "topic": "Metadata and filtering",
+ "title": "Metadata and filtering",
+ "sub": "Plain fields stored next to each vector, so search can skip what is out of date or out of scope.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Metadata is a set of plain fields (source, date, version, language) stored with each vector",
+  "A filter keeps only records whose fields match; the vector search then ranks what is left",
+  "Pre-filter narrows first and keeps your result count; post-filter can leave you with too few"
+ ],
+ "where": [
+  "Searching only the current version of a policy or manual",
+  "Limiting a search to one product, language or customer",
+  "Security trimming, covered in the next lesson, is a filter on access fields"
+ ],
+ "watch": [
+  "Post-filtering can return fewer results than you asked for, even none",
+  "Very selective filters can make index search slow or less accurate in some engines",
+  "Fields you filter on usually need their own index; check your engine"
+ ],
+ "answer": "\"Metadata is plain fields such as source, date, version and language stored beside each vector. I add a filter on those fields so the vector search only ranks records that are allowed and current. I prefer filtering before or during the index search, not after, so the result count holds up. I index the fields I filter on and test very selective filters for speed and recall, because some engines behave differently there.\"",
+ "quiz": "Why can post-filtering return fewer results than you asked for?",
+ "papers": [
+  [
+   "ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data",
+   "https://arxiv.org/abs/2403.04871",
+   "(2024): filtered search inside graph indexes, and why filters make it harder"
+  ],
+  [
+   "Survey of Vector Database Management Systems",
+   "https://arxiv.org/abs/2310.14021",
+   "(2023): covers attribute filtering strategies in vector databases"
+  ]
+ ],
+ "related": [
+  "What a vector database is",
+  "HNSW",
+  "Hybrid search and RRF"
+ ],
+ "by": [
+  "Security trimming",
+  "What to store per chunk",
+  "Keeping the index fresh"
+ ]
+}

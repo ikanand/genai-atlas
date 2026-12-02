@@ -1,0 +1,48 @@
+{
+ "chapter": "10-vector-search",
+ "topic": "What a vector database is",
+ "title": "What a vector database is",
+ "sub": "A store that keeps vectors with their text and metadata and finds the nearest ones fast.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "A record is an id, a vector, the original text and metadata",
+  "A collection holds records with the same vector length; an index makes nearest-vector search fast",
+  "Upsert means insert, or replace when the id already exists"
+ ],
+ "where": [
+  "The store behind retrieval-augmented generation (RAG, covered later)",
+  "Semantic search over help articles, products or code",
+  "Recommendations: find items near one you liked"
+ ],
+ "watch": [
+  "Changed text needs a new vector, or search matches the old meaning",
+  "Vectors from different embedding models cannot be mixed in one collection",
+  "Without the index, search compares against every record"
+ ],
+ "answer": "\"A vector database stores records made of an id, an embedding, the source text and metadata, and answers nearest-neighbour queries over the embeddings. Records live in collections with a fixed vector size, and an index keeps search fast as the collection grows. It supports create, read, update, delete and upsert, so changed documents are re-embedded and replaced. I choose between a vector library, a dedicated database or a search engine with vector support based on what we already run, filter needs and scale, and I plan re-embedding if we change the model.\"",
+ "quiz": "What do you do when the text of an article changes?",
+ "papers": [
+  [
+   "Billion-scale similarity search with GPUs",
+   "https://arxiv.org/abs/1702.08734",
+   "(2017): the paper behind the Faiss library, an example of a vector library"
+  ],
+  [
+   "Dense Passage Retrieval for Open-Domain Question Answering",
+   "https://arxiv.org/abs/2004.04906",
+   "(2020): retrieval with learned dense vectors, the use case vector databases serve"
+  ]
+ ],
+ "related": [
+  "Semantic search",
+  "Embedding",
+  "Exact (flat) vs approximate search"
+ ],
+ "by": [
+  "Exact (flat) vs approximate search",
+  "Metadata and filtering",
+  "Choosing a vector store",
+  "RAG end to end"
+ ]
+}

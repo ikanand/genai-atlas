@@ -1,0 +1,53 @@
+{
+ "chapter": "08-mcp",
+ "topic": "Server features",
+ "title": "Server features",
+ "sub": "Tools, resources and prompts: three kinds of thing a server offers, each with a different decider.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "Tools are actions the model decides to call",
+  "Resources are data the app decides to attach",
+  "Prompts are templates the user decides to use",
+  "Tool annotations are hints, not security"
+ ],
+ "where": [
+  "tools/list and tools/call in every MCP client",
+  "A slash menu of server prompts in a chat app",
+  "Files or records exposed as resources with URIs"
+ ],
+ "watch": [
+  "Annotations such as readOnlyHint come from the server and may be wrong",
+  "A server that exposes everything as tools loses the app and user control that resources and prompts give",
+  "Many clients support tools first; check which features your host supports"
+ ],
+ "answer": "\"A server offers three feature types. Tools are actions with an input schema; the model chooses when to call them through tools/list and tools/call. Resources are data with URIs, read with resources/list and resources/read, and the application chooses what to attach. Prompts are reusable message templates the user selects through prompts/list and prompts/get. Tools can carry annotations like readOnlyHint and destructiveHint so a host can ask for confirmation, but I treat them as hints only, because the server supplies them and nothing checks them.\"",
+ "quiz": "Who decides when a tool, a resource and a prompt are used?",
+ "papers": [
+  [
+   "MCP specification: Tools",
+   "https://modelcontextprotocol.io/specification/latest/server/tools",
+   "tool listing, calls and annotations"
+  ],
+  [
+   "MCP specification: Resources",
+   "https://modelcontextprotocol.io/specification/latest/server/resources",
+   "resources/list, resources/read and templates"
+  ],
+  [
+   "MCP blog: Tool annotations",
+   "https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/",
+   "what the hints mean and why they are not a security layer"
+  ]
+ ],
+ "related": [
+  "Host, client and server",
+  "JSON-RPC 2.0 messages",
+  "How tool calling works"
+ ],
+ "by": [
+  "Client features",
+  "Notifications",
+  "Building an MCP server"
+ ]
+}

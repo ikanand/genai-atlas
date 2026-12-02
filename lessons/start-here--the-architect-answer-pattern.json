@@ -1,0 +1,40 @@
+{
+ "chapter": "00-start-here",
+ "topic": "The architect answer pattern",
+ "title": "The architect answer pattern",
+ "sub": "Five parts that turn a vague answer into one an expert trusts.",
+ "minutes": 6,
+ "steps": 7,
+ "remember": [
+  "Answer in five parts: What, How, With what, Why, Risks and operations",
+  "The How (the mechanism) is the part that shows real understanding",
+  "Name the option you did not choose and say why"
+ ],
+ "where": [
+  "Design interviews and architecture reviews",
+  "Design documents and decision records",
+  "Explaining an AI feature to a manager or a customer"
+ ],
+ "watch": [
+  "Naming tools without saying how they work is not an answer",
+  "A design with no trade-off or risk sounds unfinished",
+  "Keep it to about a minute; give detail when asked"
+ ],
+ "answer": "\"I answer every design question in five parts. What: one plain sentence saying what the system is for. How: the mechanism, step by step, because that shows I understand it and am not just naming tools. With what: the services or tools for each step, with one example each. Why: the option I chose, the option I did not choose, and the trade-off between them. Risks and operations: what can go wrong, such as wrong answers, stale data, leaks and cost, and how I would watch and limit each one.\"",
+ "quiz": "Which of the five parts shows that you understand how the system works?",
+ "papers": [
+  [
+   "Building effective AI agents",
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "an example of a design write-up that explains how the parts work and when not to use them"
+  ]
+ ],
+ "related": [
+  "AI jargon map",
+  "Glossary"
+ ],
+ "by": [
+  "AI jargon map",
+  "Glossary"
+ ]
+}

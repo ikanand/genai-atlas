@@ -1,0 +1,47 @@
+{
+ "chapter": "05-prompt-engineering",
+ "topic": "Few-shot examples",
+ "title": "Few-shot examples",
+ "sub": "Show the model a few solved cases so it copies the pattern.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Few-shot means the prompt contains a few worked examples before the real input",
+  "Examples set the output format and cover every label",
+  "Each example costs input tokens in every request, so use as few as work"
+ ],
+ "where": [
+  "Classifiers and taggers built on an LLM",
+  "Data extraction where the output layout must be exact",
+  "Style matching, such as writing in a house tone"
+ ],
+ "watch": [
+  "Lopsided or inconsistent examples push the output the same way",
+  "Examples that are too similar to each other teach little",
+  "Test on messages that are not in your examples, otherwise you only measure memory"
+ ],
+ "answer": "\"What: few-shot prompting puts a handful of input and output examples in the prompt. How: I pick one example per label, make them look like real data and write them all in exactly the output format I want back. With what: a block in the system prompt or earlier chat turns, and a small test set to tune the count, usually two to five. Why: it fixes format and edge cases without training a model. Risks: every example costs tokens on every call, and bad examples bias the answer, so I test on unseen inputs.\"",
+ "quiz": "Why must all few-shot examples use the same output format?",
+ "papers": [
+  [
+   "Language Models are Few-Shot Learners",
+   "https://arxiv.org/abs/2005.14165",
+   "(2020): shows large models can learn a task from a few examples in the prompt"
+  ],
+  [
+   "Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?",
+   "https://arxiv.org/abs/2202.12837",
+   "(2022): the format and label set of examples matter, not only whether each label is right"
+  ]
+ ],
+ "related": [
+  "System prompt",
+  "Token",
+  "Structured outputs"
+ ],
+ "by": [
+  "Chain-of-thought",
+  "Structured outputs",
+  "Prompt structure"
+ ]
+}

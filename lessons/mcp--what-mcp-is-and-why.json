@@ -1,0 +1,52 @@
+{
+ "chapter": "08-mcp",
+ "topic": "What MCP is and why",
+ "title": "What MCP is and why",
+ "sub": "One shared language so a tool works with many AI apps.",
+ "minutes": 6,
+ "steps": 7,
+ "remember": [
+  "Without a standard, N apps and M tools need N × M custom connectors",
+  "MCP is an open specification that turns that into N + M adapters",
+  "An MCP server is written once and works with any app that speaks MCP"
+ ],
+ "where": [
+  "AI apps and coding assistants that can connect to external tools",
+  "Public and company-built MCP servers for files, databases and ticket systems",
+  "The dated spec revisions on the MCP website"
+ ],
+ "watch": [
+  "MCP is the link between app and tool; the model still chooses the tool",
+  "The spec is revised, so check which revision your app and server support",
+  "A shared protocol removes repeated glue code, not the need for security review"
+ ],
+ "answer": "\"MCP is an open standard that lets an AI app talk to tools and data through one shared protocol. A tool is wrapped once as an MCP server, and any MCP-aware app connects to it as a client, so N apps and M tools need N + M adapters instead of N × M custom connectors. The model still decides which tool to use through tool calling; MCP carries the request. The spec is versioned by date, so I pin and check the revision both sides support, and I review each server's access like any integration.\"",
+ "quiz": "Why does a shared protocol reduce the work from N × M to N + M?",
+ "papers": [
+  [
+   "Introducing the Model Context Protocol (Anthropic, Nov 2024)",
+   "https://www.anthropic.com/news/model-context-protocol",
+   "the announcement: an open standard to connect AI systems to data and tools"
+  ],
+  [
+   "MCP specification, revision 2025-11-25: lifecycle",
+   "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle",
+   "official spec; the site lists the other dated revisions"
+  ],
+  [
+   "MCP specification 2026-07-28: key changes",
+   "https://modelcontextprotocol.io/specification/2026-07-28/changelog",
+   "what changed in the newest revision"
+  ]
+ ],
+ "related": [
+  "How tool calling works",
+  "Host, client and server",
+  "MCP vs REST"
+ ],
+ "by": [
+  "Host, client and server",
+  "MCP vs REST",
+  "Building an MCP server"
+ ]
+}

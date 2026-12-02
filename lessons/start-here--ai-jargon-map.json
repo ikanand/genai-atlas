@@ -1,0 +1,48 @@
+{
+ "chapter": "00-start-here",
+ "topic": "AI jargon map",
+ "title": "AI jargon map",
+ "sub": "Which word means what, and how the big terms overlap.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Prompt, context and harness engineering are nested: the prompt is inside the context, which sits inside the harness",
+  "A workflow follows steps your code chose; an agent chooses its own steps",
+  "Search finds, RAG finds and then answers, memory keeps things from earlier",
+  "A model is not a system, and a system is not a product"
+ ],
+ "where": [
+  "Job posts, vendor pages and conference talks that use these words differently",
+  "Planning meetings where one word hides three different designs",
+  "Reading any later lesson on this site"
+ ],
+ "watch": [
+  "People draw the lines between these terms differently; ask what they mean",
+  "Agent is used for anything from a chat window to a fully self-directed system",
+  "A strong model score does not mean the finished product works well"
+ ],
+ "answer": "\"When someone says agent, I ask who decides the steps. If our code fixes them, it is a workflow; if the model picks the next action, it is an agent. For the other terms I separate layers: the prompt is the instruction text, context is everything the model sees in one call, and the harness is the code around the model that runs loops, tools, limits and checks. RAG is search followed by an answer written from the results, and memory is information kept from earlier sessions. I also separate the model, the system around it and the product people use, because quality and risk live in the system, not only in the model.\"",
+ "quiz": "A colleague says we should build an agent. Which question clears up what they mean?",
+ "papers": [
+  [
+   "Building effective AI agents",
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "separates workflows (code decides the steps) from agents (the model decides)"
+  ],
+  [
+   "Effective context engineering for AI agents",
+   "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+   "describes context engineering as choosing what goes into the model's input"
+  ]
+ ],
+ "related": [
+  "Prompt vs context vs harness engineering",
+  "Workflow vs agent",
+  "What an agent is",
+  "RAG end to end",
+  "Memory types"
+ ],
+ "by": [
+  "Glossary"
+ ]
+}

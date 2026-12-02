@@ -1,0 +1,52 @@
+{
+ "chapter": "11-rag",
+ "topic": "Query rewriting",
+ "title": "Query rewriting",
+ "sub": "Fix the question before you search with it.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "The user's raw question is often a poor search query: vague, missing context, or worded differently from the documents",
+  "Rewrite makes it standalone, multi-query tries several wordings, HyDE searches with a draft answer, decomposition splits a two-part question",
+  "Every technique adds a model call and waiting time, so use the cheapest one that fixes a measured failure"
+ ],
+ "where": [
+  "Chat assistants where follow-up questions depend on earlier messages",
+  "Support bots whose users do not use the documents' vocabulary",
+  "Research assistants that get long, multi-part questions"
+ ],
+ "watch": [
+  "The rewrite can drop or change what the user meant, so log both versions",
+  "A HyDE draft answer can be wrong; use it only to search, never show it",
+  "More queries mean more cost and latency, and more chunks to merge and de-duplicate"
+ ],
+ "answer": "\"What: reformulate the user's question before retrieval so the search finds the right chunks. How: an LLM turns a chat follow-up into a standalone question, optionally writes several phrasings, a hypothetical answer (HyDE) or sub-questions, and each goes to search; results are merged and de-duplicated. With what: a small, fast model for the rewrite plus the existing retriever. Why: users ask short, context-dependent questions that do not match document wording. Risks: extra latency and cost, drift from the user's intent, and a made-up HyDE answer steering the search wrongly, so I measure retrieval before and after.\"",
+ "quiz": "A user asks 'What about sale items?' right after asking about jacket returns. Which technique fixes the search first?",
+ "papers": [
+  [
+   "Query Rewriting for Retrieval-Augmented Large Language Models",
+   "https://arxiv.org/abs/2305.14283",
+   "(2023): rewrite the query before retrieval, then read"
+  ],
+  [
+   "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+   "https://arxiv.org/abs/2212.10496",
+   "(2022): HyDE, search with a generated hypothetical document"
+  ],
+  [
+   "Measuring and Narrowing the Compositionality Gap in Language Models",
+   "https://arxiv.org/abs/2210.03350",
+   "(2022): self-ask, asking and answering sub-questions"
+  ]
+ ],
+ "related": [
+  "RAG end to end",
+  "Embedding",
+  "Hybrid search and RRF",
+  "Retrieval metrics"
+ ],
+ "by": [
+  "Agentic RAG",
+  "RAG failure modes"
+ ]
+}

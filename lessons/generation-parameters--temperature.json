@@ -1,0 +1,42 @@
+{
+ "chapter": "04-generation-parameters",
+ "topic": "Temperature",
+ "title": "Temperature",
+ "sub": "One dial that makes the model steady or adventurous.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "The model scores every token; the scores become chances",
+  "Temperature divides the scores first: low T sharpens the chances, high T flattens them",
+  "T near 0 is steady, higher T is varied; 0 is greedy but not guaranteed identical"
+ ],
+ "where": [
+  "The temperature field in every chat API request",
+  "Low values for extraction, support and code; higher values for brainstorming and creative writing",
+  "Playgrounds with a temperature slider"
+ ],
+ "watch": [
+  "High temperature raises the chance of odd or wrong tokens",
+  "Temperature 0 can still give slightly different output between runs",
+  "Allowed ranges differ by provider (often 0 to 1 or 0 to 2)"
+ ],
+ "answer": "\"Temperature rescales the model's raw scores, the logits, before the softmax that turns them into probabilities. Dividing by a value below 1 widens the gaps so the top token dominates and answers become consistent. Dividing by a value above 1 flattens the distribution so lower-ranked tokens get picked more often, which gives variety but more risk of odd output. Zero is treated as greedy decoding, though it is not guaranteed to be bit-identical across runs. I set it low for extraction and support, and higher for brainstorming.\"",
+ "quiz": "A support bot gives a different answer each time to the same question. Which way do you move temperature, and why?",
+ "papers": [
+  [
+   "The Curious Case of Neural Text Degeneration",
+   "https://arxiv.org/abs/1904.09751",
+   "(2019): compares pure sampling, temperature and truncation for text quality"
+  ]
+ ],
+ "related": [
+  "How an LLM generates text",
+  "How inputs shape the output",
+  "top_p (nucleus sampling)"
+ ],
+ "by": [
+  "top_p (nucleus sampling)",
+  "top_k",
+  "Choosing settings by task"
+ ]
+}

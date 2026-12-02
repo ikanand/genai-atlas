@@ -1,0 +1,46 @@
+{
+ "chapter": "04-generation-parameters",
+ "topic": "logprobs",
+ "title": "logprobs",
+ "sub": "See how probable each token was, and use it as a confidence score.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "A logprob is the logarithm of a token's probability: 0 or negative",
+  "e to the power logprob gives the probability",
+  "It measures confidence; it is not a randomness setting"
+ ],
+ "where": [
+  "Classifiers that need a confidence score",
+  "Routing uncertain answers to a human",
+  "The logprobs and top_logprobs options of some APIs, such as the OpenAI API"
+ ],
+ "watch": [
+  "Not every provider returns logprobs",
+  "A confident model can still be wrong",
+  "Probabilities need checking on your own labelled data"
+ ],
+ "answer": "\"logprobs return the log probability of each generated token, and optionally the top alternatives at each position. For a classifier I make the label a single token, read its probability as confidence, and route answers below a threshold to a person. I choose the threshold from a labelled test set, because stated confidence is not always well calibrated. logprobs describe the model's scores; they are not a randomness control like temperature.\"",
+ "quiz": "A classifier returns Negative with logprob -0.73. What is the confidence, and what would you do with it?",
+ "papers": [
+  [
+   "Language Models (Mostly) Know What They Know",
+   "https://arxiv.org/abs/2207.05221",
+   "(2022): shows model probabilities can be a useful signal of whether an answer is right"
+  ],
+  [
+   "On Calibration of Modern Neural Networks",
+   "https://arxiv.org/abs/1706.04599",
+   "(2017): why a network's stated confidence can differ from how often it is right"
+  ]
+ ],
+ "related": [
+  "Temperature",
+  "How an LLM generates text",
+  "Hallucination detection"
+ ],
+ "by": [
+  "Choosing settings by task",
+  "Showing sources and uncertainty"
+ ]
+}

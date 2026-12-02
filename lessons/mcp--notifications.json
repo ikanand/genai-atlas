@@ -1,0 +1,52 @@
+{
+ "chapter": "08-mcp",
+ "topic": "Notifications",
+ "title": "Notifications",
+ "sub": "Small one-way messages: list changes, progress and logs.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "A notification has no id and gets no reply",
+  "list_changed says the list changed; the client then asks again",
+  "Progress updates use a token the caller supplies",
+  "Logging messages have levels and are not meant for the model"
+ ],
+ "where": [
+  "A client refreshing its tool menu when a server adds a tool",
+  "A progress bar for a slow tool call",
+  "A log viewer in an MCP inspector"
+ ],
+ "watch": [
+  "The server must declare listChanged or logging before sending those notices",
+  "Delivery of notifications changed in revision 2026-07-28; check yours",
+  "Do not put secrets in log messages"
+ ],
+ "answer": "\"Notifications are JSON-RPC messages without an id, so there is no reply. A server that declared listChanged sends notifications/tools/list_changed, and the client calls tools/list again. A client that wants progress adds a progress token to its request, and the server sends notifications/progress with that token. Servers with the logging capability send notifications/message with a level, and the client can set a minimum level. Revision 2026-07-28 changes how change notices are delivered, so I check the revision my client and server speak.\"",
+ "quiz": "What does a client do after it receives notifications/tools/list_changed?",
+ "papers": [
+  [
+   "MCP specification: Tools (list changed)",
+   "https://modelcontextprotocol.io/specification/latest/server/tools",
+   "the listChanged capability and notification"
+  ],
+  [
+   "MCP specification: Logging and progress utilities",
+   "https://modelcontextprotocol.io/specification/2025-11-25/server/utilities/logging",
+   "logging levels and messages (revision 2025-11-25)"
+  ],
+  [
+   "MCP TypeScript SDK: supporting revision 2026-07-28",
+   "https://ts.sdk.modelcontextprotocol.io/v2/migration/support-2026-07-28",
+   "how list_changed moves to subscriptions/listen"
+  ]
+ ],
+ "related": [
+  "JSON-RPC 2.0 messages",
+  "Server features",
+  "Lifecycle and capability negotiation"
+ ],
+ "by": [
+  "Scaling MCP",
+  "MCP gateway"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "chapter": "07-agents",
+ "topic": "How tool calling works",
+ "title": "How tool calling works",
+ "sub": "The model asks, your code runs the tool, the result goes back.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A tool definition has a name, a description and an input schema",
+  "The model returns a structured call; it never runs the tool itself",
+  "Your code runs the tool and sends the result back as a new message"
+ ],
+ "where": [
+  "Function calling in chat completion APIs",
+  "Agents that search, read files or call business systems",
+  "Any app where the model must act on live data"
+ ],
+ "watch": [
+  "The model can ask for a wrong tool or bad input, so validate before running",
+  "A vague tool description leads to the wrong tool being picked",
+  "Tool results are text the model reads, so untrusted results can carry injected instructions"
+ ],
+ "answer": "\"I send the model the conversation plus a list of tool definitions, each with a name, a description and a JSON schema for its input. If the model decides a tool is needed, it returns a structured call instead of text, naming the tool and its arguments. My code validates the arguments, runs the tool, and appends the result as a tool message. I call the model again with the full history, and it either answers or asks for another call. Independent calls can come back together and run in parallel. The model never executes anything; my code stays in control of what is allowed.\"",
+ "quiz": "Who actually runs the tool when a model makes a tool call?",
+ "papers": [
+  [
+   "Toolformer: Language Models Can Teach Themselves to Use Tools",
+   "https://arxiv.org/abs/2302.04761",
+   "(2023): training a model to decide when and how to call tools"
+  ],
+  [
+   "ReAct: Synergizing Reasoning and Acting in Language Models",
+   "https://arxiv.org/abs/2210.03629",
+   "(2022): interleaving reasoning with actions that use tools"
+  ],
+  [
+   "Tool use with Claude (Claude Platform docs)",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+   "one provider's description of the tool-use round trip; other providers work similarly"
+  ]
+ ],
+ "related": [
+  "What an agent is",
+  "Request anatomy",
+  "Stateless calls and conversation history",
+  "Structured outputs"
+ ],
+ "by": [
+  "Workflow vs agent",
+  "ReAct",
+  "What MCP is and why",
+  "Least-privilege tools"
+ ]
+}

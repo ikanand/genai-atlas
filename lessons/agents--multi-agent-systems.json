@@ -1,0 +1,56 @@
+{
+ "chapter": "07-agents",
+ "topic": "Multi-agent systems",
+ "title": "Multi-agent systems",
+ "sub": "Several specialised agents working together: when it helps and when it only adds cost.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A role is a prompt, a tool set and its own context window",
+  "A hand-off is a message, so it must carry everything the worker needs",
+  "Multi-agent systems use many more tokens than one agent, so use them only when the task is worth it"
+ ],
+ "where": [
+  "Research tasks that split into independent questions",
+  "Large code changes spread over separate areas",
+  "Pipelines with a writer and a separate reviewer"
+ ],
+ "watch": [
+  "Two workers writing the same shared key overwrite each other",
+  "Vague task messages produce work that does not fit together",
+  "Strictly ordered tasks gain little from splitting"
+ ],
+ "answer": "\"Multi-agent systems split a task across specialised agents, usually a lead that plans and merges plus workers with their own prompts, tools and context windows. They help when sub-questions are independent and exceed one window, and they allow parallel speed. They cost many more tokens, and they add failure modes such as unclear hand-offs and clashing shared state. I start with one agent, add roles only when it fails or runs too slowly, write full task messages, give each worker its own output key, and measure cost against the value of the result.\"",
+ "quiz": "A task has five steps that each depend on the previous result. Is multi-agent a good fit?",
+ "papers": [
+  [
+   "How we built our multi-agent research system (Anthropic)",
+   "https://www.anthropic.com/engineering/multi-agent-research-system",
+   "(2025): agents use about 4x and multi-agent systems about 15x the tokens of chats in their data"
+  ],
+  [
+   "Why Do Multi-Agent LLM Systems Fail?",
+   "https://arxiv.org/abs/2503.13657",
+   "(2025): 14 failure modes in three groups, from 1600+ annotated traces"
+  ],
+  [
+   "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+   "https://arxiv.org/abs/2308.08155",
+   "(2023): a framework where agents solve tasks by talking to each other"
+  ],
+  [
+   "Building effective agents (Anthropic)",
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "(2024): the orchestrator-workers pattern and when to prefer simpler designs"
+  ]
+ ],
+ "related": [
+  "Agent patterns",
+  "Workflow vs agent",
+  "Human-in-the-loop"
+ ],
+ "by": [
+  "Subagents",
+  "Testing and debugging agents"
+ ]
+}

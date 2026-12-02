@@ -1,0 +1,58 @@
+{
+ "chapter": "08-mcp",
+ "topic": "Authorization (OAuth 2.1)",
+ "title": "Authorization (OAuth 2.1)",
+ "sub": "How a remote MCP server knows who calls and what they may do.",
+ "minutes": 9,
+ "steps": 8,
+ "remember": [
+  "The MCP server is the resource server; a separate authorization server issues tokens",
+  "A 401 reply plus protected resource metadata tells the client where to sign in",
+  "A token names its audience, and the server rejects tokens made for others",
+  "Scopes limit what a token can do"
+ ],
+ "where": [
+  "Remote MCP servers behind a company sign-in",
+  "Clients that open a browser window to sign in and then call tools",
+  "A 403 insufficient scope reply that triggers a request for more permission"
+ ],
+ "watch": [
+  "Never accept a token that was not issued for your server",
+  "Client registration advice changed between revisions: check yours",
+  "Authorization is optional, and local stdio servers do not use this flow"
+ ],
+ "answer": "\"A remote MCP server acts as an OAuth resource server and delegates sign-in to an authorization server. The client calls without a token, gets 401 with a pointer to the server's protected resource metadata, discovers the authorization server, and runs the authorization code flow with PKCE, naming the target server with the resource parameter. The server validates every token, including that its audience is itself, and enforces scopes with 403 when they are insufficient. Clients identify themselves with client ID metadata documents, dynamic registration or manual registration, depending on the revision.\"",
+ "quiz": "Why must the notes server reject a genuine token that was issued for a different server?",
+ "papers": [
+  [
+   "MCP specification: Authorization",
+   "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization",
+   "the flow, discovery, audience validation (revision 2025-11-25)"
+  ],
+  [
+   "MCP specification: Security best practices",
+   "https://modelcontextprotocol.io/specification/latest/basic/security_best_practices",
+   "token passthrough and audience rules"
+  ],
+  [
+   "RFC 9728: OAuth 2.0 Protected Resource Metadata",
+   "https://www.rfc-editor.org/rfc/rfc9728",
+   "how a server publishes where to sign in"
+  ],
+  [
+   "RFC 8707: Resource Indicators for OAuth 2.0",
+   "https://www.rfc-editor.org/rfc/rfc8707",
+   "the resource parameter that names the target server"
+  ]
+ ],
+ "related": [
+  "Transports",
+  "Endpoint, keys and authentication",
+  "Lifecycle and capability negotiation"
+ ],
+ "by": [
+  "MCP security risks",
+  "MCP gateway",
+  "Scaling MCP"
+ ]
+}

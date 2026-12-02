@@ -1,0 +1,46 @@
+{
+ "chapter": "05-prompt-engineering",
+ "topic": "Self-consistency",
+ "title": "Self-consistency",
+ "sub": "Ask the same question several times and trust the answer most runs agree on.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "Sample several chain-of-thought answers to the same question, then take the most common final answer",
+  "It needs a temperature above 0, otherwise every run is the same",
+  "It costs several times more tokens, and only works when final answers can be compared"
+ ],
+ "where": [
+  "Maths and logic questions with one short final answer",
+  "Classification where a wrong single run is costly",
+  "Reasoning evaluations, where it is a common stronger baseline"
+ ],
+ "watch": [
+  "Cost grows with the number of runs",
+  "A wrong answer can still be the most common one",
+  "Free-text answers cannot be counted directly, so they need an extra step to compare"
+ ],
+ "answer": "\"Self-consistency samples several chain-of-thought completions at a temperature above zero, extracts the final answer from each, and returns the most frequent one. It improves reasoning accuracy because different correct paths tend to agree while mistakes scatter. I use it for high-stakes, short-answer questions, run the samples in parallel to limit latency, and budget for the multiplied token cost. For free-text outputs I compare answers with a judge or skip it.\"",
+ "quiz": "Why does self-consistency need a temperature above 0?",
+ "papers": [
+  [
+   "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+   "https://arxiv.org/abs/2203.11171",
+   "(2022): sample diverse reasoning paths, then pick the most consistent answer"
+  ],
+  [
+   "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+   "https://arxiv.org/abs/2201.11903",
+   "(2022): the step-by-step prompting that self-consistency builds on"
+  ]
+ ],
+ "related": [
+  "Chain-of-thought",
+  "Temperature",
+  "Reasoning models"
+ ],
+ "by": [
+  "Test-time compute",
+  "Prompt optimization"
+ ]
+}

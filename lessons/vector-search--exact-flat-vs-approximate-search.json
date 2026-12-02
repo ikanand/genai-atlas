@@ -1,0 +1,48 @@
+{
+ "chapter": "10-vector-search",
+ "topic": "Exact (flat) vs approximate search",
+ "title": "Exact (flat) vs approximate search",
+ "sub": "Compare against every vector, or use an index that is fast and nearly exact.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Flat (brute force) search compares the query with every vector, so it is exact but slow at scale",
+  "An approximate index checks only part of the collection and may miss a true neighbour",
+  "Recall is the share of true nearest neighbours the search found"
+ ],
+ "where": [
+  "Every vector database offers an ANN index and often a flat index",
+  "Benchmarks plot recall against queries per second",
+  "Small collections and heavily filtered queries often use flat search"
+ ],
+ "watch": [
+  "Recall depends on your data and settings, so test on your own vectors",
+  "A fast index with low recall silently drops good answers",
+  "Latency numbers from one machine do not transfer to another"
+ ],
+ "answer": "\"Exact or flat search compares the query to every vector, so it returns the true nearest neighbours but its cost grows linearly with the collection. Approximate nearest neighbour indexes check only a fraction of vectors and are far faster, at the cost of some recall. I measure recall against a flat baseline on our own data and tune the search effort until latency and recall are both acceptable. For small or tightly filtered collections I keep flat search because it is simple and exact.\"",
+ "quiz": "What does recall measure in vector search?",
+ "papers": [
+  [
+   "ANN-Benchmarks: A Benchmarking Tool for Approximate Nearest Neighbor Algorithms",
+   "https://arxiv.org/abs/1807.05614",
+   "(2018): compares ANN algorithms by recall against queries per second"
+  ],
+  [
+   "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs",
+   "https://arxiv.org/abs/1603.09320",
+   "(2016): a widely used approximate index (next lesson)"
+  ]
+ ],
+ "related": [
+  "What a vector database is",
+  "HNSW",
+  "IVF and product quantization"
+ ],
+ "by": [
+  "HNSW",
+  "IVF and product quantization",
+  "On-disk indexes (DiskANN)",
+  "Metadata and filtering"
+ ]
+}

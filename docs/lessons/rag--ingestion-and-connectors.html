@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ingestion and connectors - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</div>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Retrieval (RAG)</span><span data-i="chevron-right"></span><b>Ingestion and connectors</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>261 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">11. Retrieval (RAG) / Lesson 2 of 16</div><h1>Ingestion and connectors</h1><p class="sub">How data gets from source systems into the index, and stays up to date.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>8 min</span><span class="chip c2"><span data-i="gauge"></span>Intermediate</span><span class="chip c3"><span data-i="list-ordered"></span>7 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="Ingestion and connectors animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>A connector reads one kind of source and returns a common record</li><li>Batch re-reads on a schedule; event-driven reacts to each change; many systems use both</li><li>A hash of the content tells you whether a document changed</li><li>An orchestrator runs the steps, retries failures and alerts a person</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Connecting a wiki, a file share and a ticket system to one assistant</li><li>Nightly sync jobs that rebuild or refresh a search index</li><li>Change data capture from a database into a search or vector index</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>A one-time copy goes stale the day after you make it</li><li>Events can be lost or repeated, so keep a batch sweep as a safety net</li><li>Last-modified times can change without the content changing</li><li>Retrying forever hides a broken source, so alert a person</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"What: ingestion pulls documents from source systems into the RAG index. How: one connector per source returns a common record; batch jobs sweep on a schedule while events (webhooks or database change feeds) trigger single-document updates; a stored content hash decides add, update, skip or delete; an orchestrator runs the jobs with retries and alerts. With what: connectors or drivers, a queue, an orchestrator and a vector index. Why: answers are only as fresh as the pipeline. Risks: missed events, duplicate runs, stale data and silent failures."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">Why compare content hashes instead of re-processing every document each night?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a> (2020): the paper that named RAG; its retrieval index is the thing ingestion has to build and keep current</li><li><a href="https://debezium.io/documentation/reference/stable/features.html">Debezium documentation: features</a> an open-source example of log-based change data capture, one way to turn database changes into events</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>RAG end to end</li><li>What a vector database is</li><li>Embedding</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul><li>Parsing, OCR and layout</li><li>Cleaning and deduplication</li><li>Keeping the index fresh</li></ul></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"chapters": [{"name": "Start here", "total": 3, "done": 3, "cur": false}, {"name": "LLM basics", "total": 11, "done": 6, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 0, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 5, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 6, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 7, "cur": false}, {"name": "Model selection", "total": 5, "done": 3, "cur": false}, {"name": "Agents", "total": 18, "done": 6, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 11, "cur": false}, {"name": "Under the hood", "total": 10, "done": 3, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 6, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 6, "cur": true}, {"name": "Context engineering and memory", "total": 11, "done": 0, "cur": false}, {"name": "Evaluation", "total": 16, "done": 0, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 0, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 0, "cur": false}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 0, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 0, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 0, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}], "topics": [["RAG end to end", "done"], ["Ingestion and connectors", "cur"], ["Parsing, OCR and layout", "done"], ["Cleaning and deduplication", ""], ["Chunking strategies", ""], ["Parent-child chunking", ""], ["Contextual retrieval", ""], ["Choosing an embedding model", ""], ["What to store per chunk", ""], ["Query rewriting", "done"], ["HyDE (hypothetical document embeddings)", ""], ["Grounded answers and citations", "done"], ["Keeping the index fresh", "done"], ["RAG failure modes", ""], ["GraphRAG", ""], ["Agentic RAG", ""]], "nextUrl": "rag--parsing-ocr-and-layout.html"};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+let ALL=[];const R=e=>(ALL.push(e),e);
+const T=(p,x,y,s,fs,o)=>{const e=txt(p,x,y,s,{fs:fs||13,a:"middle",...(o||{})});return p===svg?R(e):e};
+const L=(p,x,y,s,fs,o)=>{const e=txt(p,x,y,s,{fs:fs||13,...(o||{})});return p===svg?R(e):e};
+const G=()=>R(mk("g",{},svg));
+const CARD=(x,y,w,h,o)=>{const g=G();box(g,x,y,w,h,o);return g};
+const P=(s,x,y,o)=>{const g=R(pill(svg,s,o));S(g,{x,y});return g};
+const AR=(x1,y1,x2,y2,o)=>R(arrow(svg,x1,y1,x2,y2,o));
+const OK={fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD},NO={fill:AMBER,stroke:BAD,tc:BAD,ic:BAD},NT={fill:AMBER,stroke:"#b4561c",tc:"#7a3410"},MD={fill:"#4b4339",stroke:EDGE,tc:"#fffaf3",ic:"#fffaf3"};
+const PANEL=(x,y,w,h,ti,ic,o)=>R(panel(svg,x,y,w,h,ti,ic,o));
+const IC=(g,name,x,y,s)=>{const e=iconEl(name,s||18);e.setAttribute("x",x);e.setAttribute("y",y);e.setAttribute("color",TXT);g.appendChild(e);return e};
+const TILE=(x,y,w,h,label,sub,icon,fill)=>{const g=CARD(x,y,w,h,{fill:fill||PAPER});IC(g,icon,x+10,y+10,20);L(g,x+38,y+27,label,14,{wt:700});L(g,x+12,y+h-14,sub,12,{fill:MUTE});return g};
+const BAR=(g,x,y,w,h,fill)=>mk("rect",{x,y,width:w,height:h,rx:5,fill:fill||"#e8dfd2"},g);
+/* Running example: the leave policy wiki page changes from 25 to 28 days. Counts, hashes and times are examples. */
+function buildWorld(){resetWorld();ALL=[];
+/* 0 stale */
+W.src=CARD(40,110,240,134);IC(W.src,"file-text",56,124,18);L(W.src,82,138,"Wiki: Leave policy",14,{wt:700});L(W.src,58,184,"now says 28 days",17,{wt:700,fill:GOOD});L(W.src,58,222,"edited last week",12,{fill:MUTE});
+W.cp=AR(284,177,316,177,{dash:true});
+W.idx=CARD(320,110,240,134);IC(W.idx,"database",336,124,18);L(W.idx,362,138,"Index copy",14,{wt:700});L(W.idx,338,184,"still says 25 days",17,{wt:700,fill:BAD});L(W.idx,338,222,"copied once, in March",12,{fill:MUTE});
+W.a0=AR(440,246,440,298,{stroke:BAD});W.as=P("Assistant: 25 days",440,328,{fs:15,icon:"x",...NO});
+W.t0a=T(svg,300,420,"The wiki changed, but nobody told the index.",14,{fill:MUTE});W.t0b=T(svg,300,446,"Getting data in once is not enough.",14,{fill:MUTE});
+/* 1 connectors */
+const SRC=[["File share","PDF and Word files","folder",110],["Wiki","pages via web API","file-text",220],["Database","tickets in SQL","database",330]];
+W.s1=SRC.map(r=>TILE(30,r[3],170,70,r[0],r[1],r[2]));
+W.c1=SRC.map(r=>P("connector",285,r[3]+35,{fs:12,fill:BLUE}));
+W.ar1=SRC.map(r=>AR(200,r[3]+35,236,r[3]+35));W.ar1b=SRC.map(r=>AR(334,r[3]+35,378,r[3]+35));
+W.rec=CARD(380,150,190,230,{fill:GREENBG});L(W.rec,394,176,"one common record",12,{fill:MUTE,wt:600});
+[["id","wiki-104"],["text","(page text)"],["source","wiki"],["modified","Mar 3"]].forEach((f,i)=>{L(W.rec,394,218+i*36,f[0],13,{wt:700});L(W.rec,470,218+i*36,f[1],12,{fill:MUTE})});
+W.t1a=T(svg,300,450,"A connector logs in, lists the items and reads them.",13.5,{fill:MUTE});W.t1b=T(svg,300,476,"Every source ends up as the same record shape.",13.5,{fill:MUTE});
+/* 2 batch */
+W.bc=CARD(40,110,520,230);L(W.bc,60,140,"One nightly run (example numbers)",12,{fill:MUTE,wt:600});
+L(W.bc,60,180,"Documents read",14,{wt:700});BAR(W.bc,60,192,400,22);W.bf1=mk("rect",{x:60,y:192,width:0,height:22,rx:5,fill:"#e0b052"},W.bc);W.bn1=txt(W.bc,540,210,"0",{fs:16,wt:700,a:"end"});
+L(W.bc,60,262,"Actually changed",14,{wt:700});BAR(W.bc,60,274,400,22);W.bf2=mk("rect",{x:60,y:274,width:0,height:22,rx:5,fill:GOOD},W.bc);W.bn2=txt(W.bc,540,292,"0",{fs:16,wt:700,a:"end"});
+L(W.bc,60,324,"Run every night at 02:00",12,{fill:MUTE});
+W.late=P("edit at 09:00, indexed at 02:00: 17 hours stale",300,390,{fs:14,icon:"timer",...NO});
+W.t2=T(svg,300,440,"Simple and robust, but slow to notice and wasteful.",13.5,{fill:MUTE});
+/* 3 events */
+W.e=[["Wiki","page changed","file-text",30],["Queue","holds messages","list",225],["Ingest","reads that page","download",420]].map(r=>TILE(r[3],120,150,64,r[0],r[1],r[2]));
+W.ea=[AR(180,152,222,152),AR(375,152,417,152)];
+W.lane=mk("line",{x1:105,y1:222,x2:495,y2:222,stroke:"#b8afa3","stroke-width":2,"stroke-dasharray":"5 5"},svg);R(W.lane);
+W.pk=P("page changed",105,222,{fs:12,fill:"#fde68a",stroke:"#b4561c"});
+W.ec=CARD(40,262,520,120);L(W.ec,60,290,"Documents read for this one edit (example)",12,{fill:MUTE,wt:600});
+L(W.ec,60,326,"Batch",13,{wt:700});BAR(W.ec,130,312,330,16);mk("rect",{x:130,y:312,width:330,height:16,rx:5,fill:"#e0b052"},W.ec);L(W.ec,540,325,"10,000",14,{wt:700,a:"end"});
+L(W.ec,60,360,"Event",13,{wt:700});BAR(W.ec,130,346,330,16);mk("rect",{x:130,y:346,width:4,height:16,rx:2,fill:GOOD},W.ec);L(W.ec,540,359,"1",14,{wt:700,a:"end"});
+W.t3a=T(svg,300,430,"Events can be lost or repeated, so keep a slower",13.5,{fill:MUTE});W.t3b=T(svg,300,454,"batch sweep as a safety net.",13.5,{fill:MUTE});
+/* 4 hashes */
+W.hp=PANEL(30,100,540,296,"Compare stored and current fingerprints","hash");
+const HR=[["leave-policy","a41f","9c2e","re-process","#cfe5b4",GOOD],["expenses","77b0","77b0","skip","#e8dfd2",MUTE],["holiday-calendar","5d19","gone","remove","#fde9d6",BAD],["new-starter-guide","none","e3a8","add","#dbe7ff","#1d4ed8"]];
+L(W.hp,46,166,"document",12,{fill:MUTE,wt:600});L(W.hp,262,166,"stored",12,{fill:MUTE,wt:600});L(W.hp,340,166,"now",12,{fill:MUTE,wt:600});L(W.hp,430,166,"action",12,{fill:MUTE,wt:600});
+W.hr=HR.map((r,i)=>{const g=mk("g",{},svg);const y=210+i*50;mk("line",{x1:44,y1:y-26,x2:556,y2:y-26,stroke:"#e0d6c6","stroke-width":1.2},g);L(g,46,y+4,r[0],13,{wt:700});L(g,262,y+4,r[1],13,{fill:MUTE});L(g,340,y+4,r[2],13,{fill:r[2]==="gone"?BAD:TXT});mk("rect",{x:428,y:y-14,width:120,height:28,rx:14,fill:r[4],stroke:r[5],"stroke-width":1.6},g);txt(g,488,y+4,r[3],{fs:13,wt:700,a:"middle",fill:r[5]===MUTE?TXT:r[5]});return R(g)});
+W.t4a=T(svg,300,440,"A hash is computed from the content: same text, same hash.",13,{fill:MUTE});W.t4b=T(svg,300,464,"The hashes shown are made-up examples.",12.5,{fill:MUTE});
+/* 5 pipeline states */
+W.q=P("queued",70,150,{fs:14,fill:"#e8dfd2"});W.r=P("running",220,150,{fs:14,fill:BLUE});W.d=P("done",400,150,{fs:14,icon:"circle-check",...OK});W.f=P("failed",220,280,{fs:14,icon:"x",...NO});W.al=P("alert a person",440,280,{fs:14,icon:"bell",...NO});
+W.sa=[AR(108,150,178,150),AR(264,150,356,150),AR(250,172,250,256,{stroke:BAD}),AR(190,258,190,172),AR(264,280,366,280,{stroke:BAD})];
+W.sl=[T(svg,310,138,"success",12,{fill:MUTE}),T(svg,282,222,"error",12,{fill:BAD,a:"start"}),T(svg,180,222,"retry later",12,{fill:MUTE,a:"end"}),T(svg,316,268,"3 failures",12,{fill:BAD})];
+W.t5a=T(svg,300,370,"An orchestrator runs the steps in order, retries failures",13.5,{fill:MUTE});W.t5b=T(svg,300,394,"and keeps a log of every run.",13.5,{fill:MUTE});W.t5c=T(svg,300,436,"Make each job safe to run twice with the same result.",13.5,{fill:MUTE});
+/* 6 solved */
+const r6=(arr,y,o)=>arr.map((s,i)=>P(s,[100,300,500][i],y,{fs:13,...o}));
+W.k1=r6(["page edited","event sent","hash differs"],150,{icon:null});W.k2=r6(["re-process it","index updated","answer: 28 days"],330,{fill:"#cfe5b4",stroke:GOOD});
+W.k1a=[AR(160,150,240,150),AR(360,150,440,150)];W.k2a=[AR(166,330,234,330),AR(366,330,434,330)];W.kd=AR(500,180,500,300,{dash:true});
+W.rc=P("only 1 of 10,000 documents was read",300,450,{fs:13.5,icon:"sparkles",...OK});
+hid(ALL);}
+const STEPS=[
+tl=>{tl.to(W.src,{autoAlpha:1,duration:.5},.3);tl.to(W.idx,{autoAlpha:1,duration:.5},1.2);tl.to(W.cp,{autoAlpha:1,duration:.4},1.8);draw(tl,W.a0,2.8,.6);inn(tl,W.as,3.5,{y0:328});inn(tl,W.t0a,4.6);inn(tl,W.t0b,5.2)},
+tl=>{out(tl,[W.src,W.idx,W.cp,W.a0,W.as,W.t0a,W.t0b],0,.4);W.s1.forEach((g,i)=>{inn(tl,g,.5+i*.3);tl.to(W.c1[i],{autoAlpha:1,duration:.4},1.2+i*.3);tl.to(W.ar1[i],{autoAlpha:1,duration:.3},1+i*.3)});tl.to(W.rec,{autoAlpha:1,duration:.5},2.8);W.ar1b.forEach((a,i)=>tl.to(a,{autoAlpha:1,duration:.3},3.2+i*.2));inn(tl,W.t1a,4.4);inn(tl,W.t1b,5)},
+tl=>{out(tl,[...W.s1,...W.c1,...W.ar1,...W.ar1b,W.rec,W.t1a,W.t1b],0,.4);tl.to(W.bc,{autoAlpha:1,duration:.5},.5);tl.to(W.bf1,{attr:{width:400},duration:.9,ease:"power2.out"},1.2);count(tl,W.bn1,0,10000,1.2,.9,v=>Math.round(v).toLocaleString("en-US"));tl.to(W.bf2,{attr:{width:4},duration:.4},2.6);count(tl,W.bn2,0,12,2.6,.6,v=>Math.round(v));inn(tl,W.late,4,{y0:390});inn(tl,W.t2,5.2)},
+tl=>{out(tl,[W.bc,W.late,W.t2],0,.4);W.e.forEach((g,i)=>inn(tl,g,.5+i*.3));W.ea.forEach((a,i)=>tl.to(a,{autoAlpha:1,duration:.3},.9+i*.3));tl.to(W.lane,{autoAlpha:1,duration:.3},1.8);travel(tl,W.pk,105,222,495,222,2.2,1.6);tl.to(W.ec,{autoAlpha:1,duration:.5},4.2);inn(tl,W.t3a,5.4);inn(tl,W.t3b,5.9)},
+tl=>{out(tl,[...W.e,...W.ea,W.lane,W.ec,W.t3a,W.t3b],0,.4);tl.to(W.hp,{autoAlpha:1,duration:.5},.5);W.hr.forEach((g,i)=>tl.fromTo(g,{autoAlpha:0,x:20},{autoAlpha:1,x:0,duration:.5},1.2+i*.9));inn(tl,W.t4a,5.2);inn(tl,W.t4b,5.7)},
+tl=>{out(tl,[W.hp,...W.hr,W.t4a,W.t4b],0,.4);[W.q,W.r,W.d].forEach((p,i)=>inn(tl,p,.5+i*.3,{y0:150}));tl.to(W.sa[0],{autoAlpha:1,duration:.3},1);tl.to(W.sa[1],{autoAlpha:1,duration:.3},1.3);tl.to(W.sl[0],{autoAlpha:1,duration:.3},1.5);
+inn(tl,W.f,2.4,{y0:280});tl.to(W.sa[2],{autoAlpha:1,duration:.3},2.2);tl.to(W.sl[1],{autoAlpha:1,duration:.3},2.4);tl.to(W.sa[3],{autoAlpha:1,duration:.3},3.2);tl.to(W.sl[2],{autoAlpha:1,duration:.3},3.4);inn(tl,W.al,4.2,{y0:280});tl.to(W.sa[4],{autoAlpha:1,duration:.3},4);tl.to(W.sl[3],{autoAlpha:1,duration:.3},4.2);inn(tl,W.t5a,5);inn(tl,W.t5b,5.4);inn(tl,W.t5c,6.2)},
+tl=>{out(tl,[W.q,W.r,W.d,W.f,W.al,...W.sa,...W.sl,W.t5a,W.t5b,W.t5c],0,.4);W.k1.forEach((p,i)=>{inn(tl,p,.5+i*.5,{y0:150});if(i<2)tl.to(W.k1a[i],{autoAlpha:1,duration:.3},.8+i*.5)});tl.to(W.kd,{autoAlpha:1,duration:.5},2);W.k2.forEach((p,i)=>{inn(tl,p,2.6+i*.5,{y0:330});if(i<2)tl.to(W.k2a[i],{autoAlpha:1,duration:.3},2.9+i*.5)});inn(tl,W.rc,4.8,{y0:450})}
+];
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"Why is the assistant behind?",h:"The index is a copy that went stale",b:`<p>Last week the wiki page changed from 25 to 28 days of paid leave. Our index still holds the copy we made in March.</p><p>So the assistant answers <b>25 days</b>. Getting data in once is not enough: it must stay connected to where the data lives.</p>`,k:"A RAG index is only as fresh as its link to the sources.",f:"Dates and day counts are examples."},
+{t:"Connectors",tag:"STEP 1",q:"Where does the data come from?",h:"Connectors read each source system",b:`<p>Company knowledge sits in many <b>source systems</b>: a file share, a wiki, a database. Each one is read in a different way.</p><p>A <b>connector</b> is a small adapter that logs in, lists the items and reads them. It hands over one common record: id, text, source and last-modified time.</p>`,k:"Connectors hide each source's quirks behind one record shape.",f:"Real records carry more fields. We show four."},
+{t:"Batch",tag:"STEP 2",q:"How often should we read them?",h:"Batch: re-read everything on a schedule",b:`<p>The simplest way is a <b>batch</b> job: every night at 02:00, read all 10,000 documents. Only 12 of them changed.</p><p>It is simple and robust, but wasteful. An edit made at 09:00 waits 17 hours for the next run.</p>`,k:"Batch is simple, but slow to notice a change and it re-reads a lot of unchanged data.",f:"10,000 and 12 are example numbers. The 17 hours is 09:00 to 02:00 the next day."},
+{t:"Events",tag:"STEP 3",q:"Can we react to a change instead?",h:"Event-driven: react when something changes",b:`<p>Many sources can send an <b>event</b>, a small message saying "this page changed". It may come from a webhook (a web address the source calls) or from a database change feed.</p><p>A queue holds the messages, and the ingest step reads only that page. Events can be lost or repeated, so keep a slower batch sweep as a safety net.</p>`,k:"Events give freshness, a batch sweep gives safety. Many systems use both.",f:"Which sources can send events depends on the system. A plain file share often cannot."},
+{t:"Changes",tag:"STEP 4",q:"How do we know which documents changed?",h:"Change detection: compare fingerprints",b:`<p>Store a <b>hash</b> for each document: a short fingerprint computed from its content. Same content gives the same hash, so a different hash means it changed.</p><p>Compare stored and current: same means skip, different means re-process, gone means remove, new means add.</p>`,k:"Comparing hashes tells you what to add, update, skip or delete.",f:"The hashes are made-up examples. A last-modified time is cheaper, but it can change without the content changing."},
+{t:"Pipelines",tag:"STEP 5",q:"What if a step fails halfway?",h:"Pipelines and orchestration: run, retry, alert",b:`<p>Each document goes through a job: fetch, parse, embed, write. Jobs fail: a source is down, a file is damaged.</p><p>An <b>orchestrator</b> runs the steps in order, retries a failure a few times and alerts a person if it keeps failing. Each job should be safe to run twice.</p>`,k:"Make jobs repeatable, retry failures, and tell a human when retries run out.",f:"Three tries is an example. Choose it per source."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So how does the wiki edit reach the assistant?",h:"The edit reaches the index soon after",b:`<p>The wiki page is edited. The source sends an event, the hash differs, so only that page is re-processed and its index entry is replaced.</p><p>Asked again, the assistant answers <b>28 days</b>.</p>`,k:"Connectors, events, hashes and retries keep the index in step with the sources.",f:"Handling deletes and document versions in depth is covered in Keeping the index fresh."}];
+const LEARN=["Why a one-time copy goes stale","What a connector does","Batch ingestion","Event-driven ingestion","How hashes detect changes","How retries keep jobs reliable"];
+const LMAP=[0,1,2,3,4,5,6];
+const MQ=[["A different hash means the content changed, so only that document needs re-processing",1,"Right. Hashes let you skip everything that did not change."],["A hash tells you what the document means",0,"No. A hash is only a fingerprint of the exact content. It says nothing about meaning."],["Hashes make the documents smaller",0,"No. The hash is stored next to the document, it does not shrink it."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>

@@ -1,0 +1,48 @@
+{
+ "chapter": "11-rag",
+ "topic": "RAG end to end",
+ "title": "RAG end to end",
+ "sub": "Look up the right pieces of your documents first, then let the model answer from them.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "RAG means retrieval-augmented generation: retrieve relevant text, then generate an answer from it",
+  "Ingestion runs ahead of time: extract, clean, chunk, embed, index",
+  "At question time: embed the question, search, build a grounded prompt, answer with citations"
+ ],
+ "where": [
+  "Company assistants that answer from handbooks, wikis and tickets",
+  "Customer support bots that must quote the current policy",
+  "Search boxes that return an answer with sources instead of a list of links"
+ ],
+ "watch": [
+  "If retrieval misses the right chunk, the model cannot answer correctly however good it is",
+  "The question and the chunks must be embedded with the same model",
+  "The prompt must tell the model to answer only from the context, otherwise it may still guess"
+ ],
+ "answer": "\"What: RAG lets a model answer from our own documents. How: ahead of time we extract, clean, chunk and embed documents into a vector index; at question time we embed the question, retrieve the closest chunks, put them in a prompt with rules, and return the answer with citations. With what: a parser, an embedding model, a vector store and an LLM. Why: it needs no retraining, stays current when the index is updated, and every answer can be checked. Risks: missed retrieval, stale or restricted documents, and answers that go beyond the context.\"",
+ "quiz": "Why do we retrieve chunks instead of pasting the whole handbook into the prompt?",
+ "papers": [
+  [
+   "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "https://arxiv.org/abs/2005.11401",
+   "(2020): the paper that named RAG, combining a retriever with a text generator"
+  ],
+  [
+   "Lost in the Middle: How Language Models Use Long Contexts",
+   "https://arxiv.org/abs/2307.03172",
+   "(2023): models use information at the start and end of a long context better than in the middle"
+  ]
+ ],
+ "related": [
+  "Embedding",
+  "What a vector database is",
+  "Semantic search"
+ ],
+ "by": [
+  "Ingestion and connectors",
+  "Query rewriting",
+  "Grounded answers and citations",
+  "RAG failure modes"
+ ]
+}

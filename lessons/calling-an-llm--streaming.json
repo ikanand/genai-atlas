@@ -1,0 +1,46 @@
+{
+ "chapter": "03-calling-an-llm",
+ "topic": "Streaming",
+ "title": "Streaming",
+ "sub": "Show the answer while the model is still writing it.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "The model writes one token at a time, so the server can send each piece as soon as it exists",
+  "Server-sent events keep one HTTP connection open and push small messages from server to client",
+  "Closing the connection is how a client cancels"
+ ],
+ "where": [
+  "Chat boxes where the answer types itself out",
+  "The stream flag in a chat request",
+  "Streaming UI (Frontends chapter)"
+ ],
+ "watch": [
+  "A piece can be part of a word, so join pieces before you show or parse them",
+  "Details such as the stop reason and token usage arrive near the end of the stream",
+  "Proxies and gateways that buffer responses can break streaming"
+ ],
+ "answer": "\"What: streaming returns the answer in small pieces while the model generates it, instead of one block at the end. How: the request sets a stream flag, the server keeps the HTTP connection open and sends server-sent events, one per piece of text, and the client appends them to a buffer. With what: SSE for text answers in a browser, WebSockets when both sides must send at any time, such as live voice. Why: the user sees the first words in a fraction of a second and can stop early. Risks: partial words and partial JSON, buffering proxies, and handling dropped connections.\"",
+ "quiz": "Does streaming make the model finish the whole answer sooner?",
+ "papers": [
+  [
+   "HTML Standard: Server-sent events",
+   "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+   "the standard behind the text/event-stream format"
+  ],
+  [
+   "RFC 6455: The WebSocket Protocol",
+   "https://www.rfc-editor.org/rfc/rfc6455",
+   "two-way messages over one connection"
+  ]
+ ],
+ "related": [
+  "How an LLM generates text",
+  "Response anatomy",
+  "Streaming UI"
+ ],
+ "by": [
+  "Streaming UI",
+  "Rate limits, retries and timeouts"
+ ]
+}

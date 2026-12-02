@@ -1,0 +1,54 @@
+{
+ "chapter": "05-prompt-engineering",
+ "topic": "Prompt optimization",
+ "title": "Prompt optimization",
+ "sub": "Improve a prompt by measuring it on a fixed test set, not by feel.",
+ "minutes": 8,
+ "steps": 6,
+ "remember": [
+  "Build the eval set first: examples with the right answer, and a score",
+  "Change one thing at a time and keep a change only if the score rises",
+  "Automatic optimisers search for better prompts using the same score, and every version is stored like code"
+ ],
+ "where": [
+  "Tuning a classifier, extractor or summariser prompt before launch",
+  "Re-checking prompts when you switch to a new model",
+  "Optimiser tools such as DSPy that search prompts and examples against a metric"
+ ],
+ "watch": [
+  "A prompt tuned on the eval set may only memorise it, so keep some examples aside",
+  "A small eval set gives noisy scores",
+  "A higher score on the wrong metric makes the product worse"
+ ],
+ "answer": "\"I start with an eval set: real inputs with the expected output and a metric that matches the product goal. I score the current prompt, change one thing at a time, and keep a change only if the score rises, holding out part of the data to catch overfitting. When manual edits stall, I use an optimiser such as DSPy, which searches instructions and examples against the same metric. Every prompt version is stored with its score, so I can compare and roll back.\"",
+ "quiz": "Why build the eval set before you start changing the prompt?",
+ "papers": [
+  [
+   "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+   "https://arxiv.org/abs/2310.03714",
+   "(2023): a framework that optimises prompts and examples against a metric"
+  ],
+  [
+   "Large Language Models Are Human-Level Prompt Engineers",
+   "https://arxiv.org/abs/2211.01910",
+   "(2022): a model proposes prompt candidates and the best-scoring one is kept"
+  ],
+  [
+   "Large Language Models as Optimizers",
+   "https://arxiv.org/abs/2309.03409",
+   "(2023): prompts improved step by step using earlier prompts and their scores"
+  ]
+ ],
+ "related": [
+  "Meta-prompting",
+  "System prompt",
+  "Few-shot examples",
+  "Golden datasets",
+  "Prompt versioning"
+ ],
+ "by": [
+  "Golden datasets",
+  "Regression tests and eval gates",
+  "Prompt versioning"
+ ]
+}

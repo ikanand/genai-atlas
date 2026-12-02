@@ -1,0 +1,48 @@
+{
+ "chapter": "01-llm-basics",
+ "topic": "Context window",
+ "title": "Context window",
+ "sub": "How much text a model can handle in one call, prompt and answer together.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "The context window is the most tokens a model can handle in one call",
+  "Prompt and answer share it: window = prompt tokens + answer tokens",
+  "Longer prompts cost more, run slower and use the middle less well"
+ ],
+ "where": [
+  "Model docs list each model's window size in tokens",
+  "Errors like prompt too long when a request does not fit",
+  "Chat apps that forget or summarise the start of a long conversation"
+ ],
+ "watch": [
+  "The answer needs room too, so do not fill the whole window with the prompt",
+  "Information in the middle of a long prompt is used less reliably",
+  "You pay for every input token on every call, so long prompts add up"
+ ],
+ "answer": "\"The context window is the maximum number of tokens a model can process in one call, counting the prompt and the generated answer together. I check the model's window, count my prompt with its tokenizer and keep room for the answer. Larger windows are available, but long prompts cost more per call, add latency and make models use middle content less reliably, so I send only the relevant parts, using retrieval, summaries or trimmed history, and put key facts at the start or end.\"",
+ "quiz": "A prompt uses 7,800 tokens of an 8,000-token window. What happens to the answer?",
+ "papers": [
+  [
+   "Lost in the Middle: How Language Models Use Long Contexts",
+   "https://arxiv.org/abs/2307.03172",
+   "(2023): models use information at the start and end of a long prompt better than the middle"
+  ],
+  [
+   "Language Models are Few-Shot Learners",
+   "https://arxiv.org/abs/2005.14165",
+   "(2020): the GPT-3 paper, which describes a context window of 2,048 tokens"
+  ]
+ ],
+ "related": [
+  "Token",
+  "How an LLM generates text",
+  "Conversations longer than the window"
+ ],
+ "by": [
+  "Token cost control",
+  "Context management",
+  "Compaction",
+  "Prompt caching"
+ ]
+}

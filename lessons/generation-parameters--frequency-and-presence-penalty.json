@@ -1,0 +1,50 @@
+{
+ "chapter": "04-generation-parameters",
+ "topic": "Frequency and presence penalty",
+ "title": "Frequency and presence penalty",
+ "sub": "Two settings that make a model repeat itself less.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "A penalty subtracts from the score of tokens that already appeared",
+  "Frequency penalty grows with how many times a token was used",
+  "Presence penalty is a flat amount once a token has appeared at all"
+ ],
+ "where": [
+  "Chat and writing apps where answers loop or repeat phrases",
+  "Brainstorming lists where you want fresh items",
+  "The frequency_penalty and presence_penalty fields of some APIs, such as the OpenAI API (range -2 to 2)"
+ ],
+ "watch": [
+  "They punish needed repeats such as names, code and JSON keys",
+  "High values make the wording strange",
+  "Not every provider offers them, and ranges differ"
+ ],
+ "answer": "\"Frequency and presence penalties reduce repetition by subtracting from the score of tokens that already appeared in the text. Frequency scales with the number of earlier uses; presence is a single flat amount once a token has appeared. I use small values, such as 0.1 to 0.5, for open writing, and keep them at 0 for code, extraction and structured output where repeats are correct. I check whether the provider supports them, and test on real examples because too high a value makes text odd.\"",
+ "quiz": "A model repeats the same sentence. Which setting would you try and what is the risk?",
+ "papers": [
+  [
+   "The Curious Case of Neural Text Degeneration",
+   "https://arxiv.org/abs/1904.09751",
+   "(2019): shows why likely-token decoding gets repetitive and dull"
+  ],
+  [
+   "CTRL: A Conditional Transformer Language Model for Controllable Generation",
+   "https://arxiv.org/abs/1909.05858",
+   "(2019): introduces a penalty on already-generated tokens to reduce repetition"
+  ],
+  [
+   "OpenAI: Advanced usage, frequency and presence penalties",
+   "https://developers.openai.com/api/docs/guides/advanced-usage",
+   "how the two penalties are applied to the scores"
+  ]
+ ],
+ "related": [
+  "Temperature",
+  "top_p (nucleus sampling)",
+  "Choosing settings by task"
+ ],
+ "by": [
+  "Choosing settings by task"
+ ]
+}

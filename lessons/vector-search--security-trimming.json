@@ -1,0 +1,47 @@
+{
+ "chapter": "10-vector-search",
+ "topic": "Security trimming",
+ "title": "Security trimming",
+ "sub": "Filter every search by who is asking, so nobody retrieves what they may not read.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Each chunk stores the groups allowed to read it, copied from the source system",
+  "The app takes the user's identity and groups from the sign-in, never from the prompt",
+  "The filter runs inside the search, so forbidden chunks never reach the model"
+ ],
+ "where": [
+  "Company assistants that search HR, finance or legal documents",
+  "Search services that offer document-level access control",
+  "Multi-tenant products where each customer must only see their own data"
+ ],
+ "watch": [
+  "Telling the model not to reveal secrets is not access control",
+  "Permissions copied into the index go stale when the source changes",
+  "Check how your engine handles very long group lists"
+ ],
+ "answer": "\"I store the allowed groups on every chunk when I index it, and at query time I take the user's verified identity and groups from the sign-in token and filter the search by them. The filter runs in the search, so the model never sees forbidden text. I keep the index in sync by re-indexing on permission change events plus a periodic full check, and I log which filter was applied. The main risk is stale permissions.\"",
+ "quiz": "Why is a prompt that says do not reveal salary data not a security control?",
+ "papers": [
+  [
+   "OWASP Top 10 for LLM Applications: LLM08 Vector and Embedding Weaknesses",
+   "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
+   "lists access control failures in vector stores and recommends permission-aware stores"
+  ],
+  [
+   "Azure AI Search: Security filters for trimming results",
+   "https://learn.microsoft.com/azure/search/search-security-trimming-for-azure-search",
+   "one vendor's description of the filter-by-identity pattern"
+  ]
+ ],
+ "related": [
+  "Metadata and filtering",
+  "What a vector database is",
+  "Hybrid search and RRF"
+ ],
+ "by": [
+  "Data leakage and exfiltration",
+  "Secure AI architecture",
+  "Keeping the index fresh"
+ ]
+}

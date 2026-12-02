@@ -1,0 +1,46 @@
+{
+ "chapter": "06-model-selection",
+ "topic": "Open vs closed weights",
+ "title": "Open vs closed weights",
+ "sub": "Download and run a model yourself, or call one a provider runs.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Weights are the learned numbers of a model; open weights can be downloaded, closed weights stay with the provider",
+  "Managed APIs trade control for ease; self-hosting trades work and fixed cost for control and privacy",
+  "Open weights still have a licence, and the training data is often not shared"
+ ],
+ "where": [
+  "Deciding between a hosted API and your own GPU servers",
+  "Privacy reviews that ask where data is processed",
+  "Teams that need to fine-tune or pin an exact model version"
+ ],
+ "watch": [
+  "Self-hosting cost includes GPUs, staff time, scaling and monitoring, not just the machines",
+  "Licences differ per model, so read the terms for your use",
+  "A provider can change or retire a managed model version"
+ ],
+ "answer": "\"What: choose between calling a managed closed model and self-hosting an open-weights model. How: compare monthly cost at our expected volume, including the staff time to run servers, then check data rules, licence terms and how much customisation we need. With what: price lists, a GPU quote and the model licence. Why: a managed API is cheapest and fastest to start at low volume; open weights win when volume is high, data may not leave our network or we must tune or pin a version. Risks: underestimating operations work, licence limits and vendor changes, so I keep the model call behind one interface and re-check as volume grows.\"",
+ "quiz": "At low volume, why can a managed API be cheaper than self-hosting an open model?",
+ "papers": [
+  [
+   "On the Societal Impact of Open Foundation Models",
+   "https://arxiv.org/abs/2403.07918",
+   "(2024): defines open foundation models as those with broadly available weights and discusses benefits and risks such as customisability"
+  ],
+  [
+   "LoRA: Low-Rank Adaptation of Large Language Models",
+   "https://arxiv.org/abs/2106.09685",
+   "(2021): a cheap way to adapt a model whose weights you hold"
+  ]
+ ],
+ "related": [
+  "Model choice criteria",
+  "Token cost control",
+  "Context window"
+ ],
+ "by": [
+  "Small vs large routing",
+  "Prompt, RAG or fine-tune?"
+ ]
+}

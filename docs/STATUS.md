@@ -4,7 +4,7 @@ Last updated: 2026-12-01
 
 ## Done
 - Plan, layers and roadmap (`PLAN.md`).
-- Curriculum v5: 7 parts, 22 chapters, 218 lessons (`data/curriculum.json`). Basics and the API come first; agents before RAG; embeddings moved to "Under the hood".
+- Curriculum v4: 7 parts, 24 chapters, 261 lessons (added Web and API basics, Backend for AI apps and ~40 topics from the owner's topic lists; see `docs/coverage.md`) (`data/curriculum.json`). Basics and the API come first; agents before RAG; embeddings moved to "Under the hood".
 - Interactive plan and outline page (`docs/plan.html`).
 - Design direction, tokens, icons and motion guides (`design/`, `docs/*.md`).
 - Agent setup: `AGENTS.md`, `CLAUDE.md`, Copilot instructions, three skills.

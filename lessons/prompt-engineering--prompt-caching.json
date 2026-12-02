@@ -1,0 +1,47 @@
+{
+ "chapter": "05-prompt-engineering",
+ "topic": "Prompt caching",
+ "title": "Prompt caching",
+ "sub": "Reuse the already-processed start of a repeated prompt to save money and time.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "A cache hit needs the start of the prompt (the prefix) to match exactly, token for token",
+  "Cached input tokens are billed at a lower rate and are usually processed faster",
+  "Put stable content first (instructions, documents) and the changing question last"
+ ],
+ "where": [
+  "Chatbots that repeat a long system prompt on every call",
+  "Questions over the same long document",
+  "Agents that resend a long tool list and history on every step"
+ ],
+ "watch": [
+  "One changed token early in the prompt breaks the match for everything after it",
+  "Cache entries expire after a period without use",
+  "Short prompts may not be cached, and pricing, lifetime and minimum length differ by provider"
+ ],
+ "answer": "\"Prompt caching lets the provider reuse the processed prefix of a prompt when a later request starts with exactly the same tokens. Cached input tokens cost less and the first token arrives sooner. I lay out prompts with stable parts first: system instructions, tool definitions and reference documents, then the user's question last. I avoid timestamps or IDs near the top, keep traffic steady so entries do not expire, and read the usage data to confirm the hit rate. Rates, lifetime and minimum size depend on the provider.\"",
+ "quiz": "Why should the user's question go at the end of the prompt and not the start?",
+ "papers": [
+  [
+   "OpenAI: Prompt caching guide",
+   "https://platform.openai.com/docs/guides/prompt-caching",
+   "provider documentation for automatic prefix caching (check the current rules)"
+  ],
+  [
+   "Anthropic: Prompt caching guide",
+   "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+   "provider documentation for caching with explicit cache markers (check the current rules)"
+  ]
+ ],
+ "related": [
+  "Token",
+  "Context window",
+  "Token cost control"
+ ],
+ "by": [
+  "Prompt cache vs semantic cache",
+  "KV cache",
+  "Token cost control"
+ ]
+}

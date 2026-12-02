@@ -1,0 +1,56 @@
+{
+ "chapter": "07-agents",
+ "topic": "What an agent is",
+ "title": "What an agent is",
+ "sub": "A model, instructions and tools, running in a loop until the job is done.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "An agent is an LLM plus instructions plus tools, running in a loop",
+  "Each turn the model either asks for a tool or gives the final answer",
+  "Every agent needs a way to stop: a final answer or a limit"
+ ],
+ "where": [
+  "Coding assistants that read files, run tests and fix errors",
+  "Support bots that look up an order and then issue a refund",
+  "Research assistants that search, read and write a summary"
+ ],
+ "watch": [
+  "More freedom means more ways to go wrong, so start simple",
+  "Each loop turn is another model call, so cost and time grow with turns",
+  "A tool result is text the model trusts, so tools need care (see the Safety chapter)"
+ ],
+ "answer": "\"An agent is an LLM given instructions and a set of tools, run in a loop. On each turn the model reads the conversation so far and either requests a tool call or returns a final answer. The application runs the tool, appends the result and calls the model again. The loop ends when the model answers or when a limit such as a maximum number of turns is reached. I use an agent when the steps cannot be known in advance, and a plain call or a fixed workflow when they can.\"",
+ "quiz": "What makes an agent different from a single LLM call?",
+ "papers": [
+  [
+   "Building effective agents",
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "(Anthropic engineering blog): agents as LLMs using tools in a loop, and when to use them"
+  ],
+  [
+   "ReAct: Synergizing Reasoning and Acting in Language Models",
+   "https://arxiv.org/abs/2210.03629",
+   "(2022): the reason, act, observe loop behind most agents"
+  ],
+  [
+   "Toolformer: Language Models Can Teach Themselves to Use Tools",
+   "https://arxiv.org/abs/2302.04761",
+   "(2023): models that learn when to call tools"
+  ]
+ ],
+ "related": [
+  "How an LLM generates text",
+  "Knowledge cutoff",
+  "How tool calling works",
+  "Workflow vs agent"
+ ],
+ "by": [
+  "How tool calling works",
+  "Workflow vs agent",
+  "Agent patterns",
+  "ReAct",
+  "Loop control and limits",
+  "Human-in-the-loop"
+ ]
+}

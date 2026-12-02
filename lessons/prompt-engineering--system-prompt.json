@@ -1,0 +1,47 @@
+{
+ "chapter": "05-prompt-engineering",
+ "topic": "System prompt",
+ "title": "System prompt",
+ "sub": "Standing instructions that set the role, rules and output format.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "The system prompt is text from the developer, sent before the user's message in every request",
+  "A good one has a role, rules and an output format",
+  "It guides the model but is not a security boundary or a place for secrets"
+ ],
+ "where": [
+  "Every chat assistant or support bot has one behind the scenes",
+  "The system field or system role in an API request (Request anatomy)",
+  "Agent frameworks, where it holds the agent's job and limits"
+ ],
+ "watch": [
+  "The model may still ignore or be talked out of instructions, so check important rules in code",
+  "Long, conflicting instructions make answers worse, not better",
+  "Users can sometimes get a model to repeat its system prompt, so never include secrets"
+ ],
+ "answer": "\"What: the system prompt is the developer's standing instruction, sent first in every request. How: it states a role, the rules the answer must follow, and the output format, in plain, non-conflicting sentences. With what: a system message or system field in the chat API, stored and versioned like code. Why: it gives the model context it cannot know, such as our policy and tone, and makes answers consistent. Risks: it is guidance not enforcement, so I validate outputs and keep secrets and hard security checks outside it.\"",
+ "quiz": "Why must the system prompt be sent again in every request?",
+ "papers": [
+  [
+   "Language Models are Few-Shot Learners",
+   "https://arxiv.org/abs/2005.14165",
+   "(2020): shows that a model can be steered by text in its input alone, the idea behind prompting"
+  ],
+  [
+   "Training language models to follow instructions with human feedback",
+   "https://arxiv.org/abs/2203.02155",
+   "(2022): how models are trained to follow written instructions"
+  ]
+ ],
+ "related": [
+  "Request anatomy",
+  "Stateless calls and conversation history",
+  "Prompt structure"
+ ],
+ "by": [
+  "Few-shot examples",
+  "Prompt structure",
+  "Structured outputs"
+ ]
+}

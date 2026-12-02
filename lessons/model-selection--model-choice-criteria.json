@@ -1,0 +1,42 @@
+{
+ "chapter": "06-model-selection",
+ "topic": "Model choice criteria",
+ "title": "Model choice criteria",
+ "sub": "Filter by must-haves, then trade quality, cost and speed.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Quality on your own test set comes first, then cost, latency, context window, modalities and region",
+  "Limits such as context size and region are pass or fail; quality, cost and speed are trade-offs",
+  "Re-test when you change models or prompts, because results shift"
+ ],
+ "where": [
+  "Choosing a model for a new feature",
+  "Reading a provider's price list and model page",
+  "Procurement and security reviews that ask where data is processed"
+ ],
+ "watch": [
+  "A model that is best on average may be wrong for your data or your rules",
+  "Output tokens usually cost more than input tokens, so long answers raise the bill",
+  "Latency measured once on a quiet day may differ under load"
+ ],
+ "answer": "\"What: pick the model that meets our hard limits and gives enough quality at acceptable cost and speed. How: list must-haves first, such as context size, input types and the regions where data may be processed, and drop any model that fails. Then run the remaining models on our own test set and compare quality, cost per request and latency. With what: a small labelled test set, the providers' price lists and our own timing. Why: one public score hides these trade-offs. Risks: a test set that is too small or unlike real traffic, and prices or models that change, so I re-run the comparison on a schedule.\"",
+ "quiz": "A model scores best on quality but is not offered in the region your contract requires. What do you do?",
+ "papers": [
+  [
+   "Holistic Evaluation of Language Models",
+   "https://arxiv.org/abs/2211.09110",
+   "(2022): evaluates models on many scenarios and several metrics, not accuracy alone"
+  ]
+ ],
+ "related": [
+  "Context window",
+  "Token",
+  "Multimodality"
+ ],
+ "by": [
+  "Open vs closed weights",
+  "Benchmarks vs your own test set",
+  "Small vs large routing"
+ ]
+}

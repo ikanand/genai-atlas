@@ -1,0 +1,46 @@
+{
+ "chapter": "04-generation-parameters",
+ "topic": "Reasoning effort",
+ "title": "Reasoning effort",
+ "sub": "One dial for how long a reasoning model thinks before it answers.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "Reasoning models write thinking tokens before the final answer",
+  "Reasoning effort sets how much they think, with provider-specific levels",
+  "Many reasoning models fix or reject temperature and top_p; check the docs"
+ ],
+ "where": [
+  "The reasoning effort setting of some APIs, such as the OpenAI API",
+  "Thinking budgets and similar settings at other providers",
+  "Hard maths, coding and planning tasks"
+ ],
+ "watch": [
+  "More effort costs more and is slower",
+  "The output limit usually covers thinking tokens too",
+  "Which settings are accepted differs by provider and model"
+ ],
+ "answer": "\"A reasoning model spends thinking tokens working through a problem before it answers, and a reasoning effort setting controls how many. Low suits simple lookups and rewrites; higher suits multi-step maths, code and planning. Thinking tokens are usually billed as output tokens and add latency, and the output limit typically covers them, so I start low and raise effort only where my own tests still fail. Sampling settings such as temperature are often fixed or rejected on these models, so I check the provider's documentation.\"",
+ "quiz": "A reasoning model is slow and expensive on easy requests. What do you change and how do you decide?",
+ "papers": [
+  [
+   "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+   "https://arxiv.org/abs/2201.11903",
+   "(2022): writing intermediate steps improves answers on multi-step problems"
+  ],
+  [
+   "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+   "https://arxiv.org/abs/2408.03314",
+   "(2024): spending more computation at answer time can beat a bigger model on some tasks"
+  ]
+ ],
+ "related": [
+  "Reasoning models",
+  "Test-time compute",
+  "Temperature"
+ ],
+ "by": [
+  "Choosing settings by task",
+  "Chain-of-thought"
+ ]
+}

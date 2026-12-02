@@ -1,0 +1,43 @@
+{
+ "chapter": "03-calling-an-llm",
+ "topic": "Request anatomy",
+ "title": "Request anatomy",
+ "sub": "What you send: the model name, messages with roles, and settings.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "A request body holds model, messages and optional settings",
+  "Each message has a role (system, user, assistant) and content",
+  "Settings such as temperature and max_tokens steer the answer"
+ ],
+ "where": [
+  "The JSON body of every chat call",
+  "SDK calls such as chat.completions.create",
+  "Logs where you inspect what your app really sent"
+ ],
+ "watch": [
+  "Setting names and ranges differ between providers and models",
+  "The messages list is everything the model sees, so order matters",
+  "Some providers add roles or rename the length setting"
+ ],
+ "answer": "\"What: the request body of a chat call. How: JSON with a model name, an ordered list of messages with roles, and optional settings. With what: an OpenAI-compatible endpoint and an SDK or plain HTTP. Why: the model needs to know who speaks, what is asked and how to answer. Risks: wrong or unsupported parameter names, and sending more messages than needed, which costs tokens, so I check the provider's reference for each model.\"",
+ "quiz": "What do the system, user and assistant roles each stand for?",
+ "papers": [
+  [
+   "OpenAI API reference: Chat Completions",
+   "https://developers.openai.com/api/reference/resources/chat",
+   "request fields: model, messages and settings"
+  ]
+ ],
+ "related": [
+  "OpenAI-compatible APIs",
+  "Endpoint, keys and authentication",
+  "Token"
+ ],
+ "by": [
+  "Response anatomy",
+  "Stateless calls and conversation history",
+  "System prompt",
+  "Temperature"
+ ]
+}

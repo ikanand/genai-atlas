@@ -1,0 +1,46 @@
+{
+ "chapter": "07-agents",
+ "topic": "Computer use",
+ "title": "Computer use",
+ "sub": "Agents that operate a screen with screenshots, mouse and keyboard.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "The app sends screenshots; the model replies with click, type or key actions",
+  "The loop is look, act, look again, until the task is done",
+  "It is slower and less exact than an API, so use it when no API exists"
+ ],
+ "where": [
+  "Filling in legacy web portals that have no API",
+  "Testing a user interface by operating it",
+  "Desktop apps that cannot be scripted any other way"
+ ],
+ "watch": [
+  "Text on the screen can carry instructions (prompt injection)",
+  "Run it in an isolated virtual machine or container with minimal rights",
+  "Screenshot size and click coordinates must be scaled consistently"
+ ],
+ "answer": "\"Computer use lets an agent operate software through its screen: the app captures a screenshot, the model returns an action such as a click at coordinates or typed text, the app performs it, and the loop repeats. It works where there is no API but is slower, costs a screenshot per step and can misread the screen. I use an API tool first, run computer use in a dedicated VM or container with minimal privileges and no sensitive data, limit which sites it can reach, and require human confirmation for consequential actions because page content can inject instructions.\"",
+ "quiz": "Why must a computer-use agent run in an isolated environment?",
+ "papers": [
+  [
+   "Computer use tool (Anthropic docs)",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+   "screenshot, mouse and keyboard control, plus the recommended security precautions"
+  ],
+  [
+   "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+   "https://arxiv.org/abs/2404.07972",
+   "(2024): a benchmark of real computer tasks for agents"
+  ]
+ ],
+ "related": [
+  "How tool calling works",
+  "ReAct",
+  "Multimodality"
+ ],
+ "by": [
+  "Sandboxed execution",
+  "Prompt injection: direct and indirect"
+ ]
+}

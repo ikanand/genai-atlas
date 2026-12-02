@@ -1,0 +1,48 @@
+{
+ "chapter": "11-rag",
+ "topic": "Keeping the index fresh",
+ "title": "Keeping the index fresh",
+ "sub": "Update only what changed, delete what is gone, and switch versions safely.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "Source documents change, so a one-off index goes stale",
+  "Re-embed only changed documents: compare a hash (fingerprint) of each document with the one you stored",
+  "Delete old chunks by document ID before inserting new ones, and keep a version and status so searches only see complete versions"
+ ],
+ "where": [
+  "Help-center and policy search where articles are edited often",
+  "Wikis and shared drives with files added, renamed and deleted daily",
+  "Any RAG system that outlives its first demo"
+ ],
+ "watch": [
+  "Deleted source documents whose chunks stay searchable",
+  "Orphan chunks left behind when an edited document gets shorter",
+  "Searching a half-updated version, or forgetting that a new embedding model needs a whole new index"
+ ],
+ "answer": "\"What: keep the vector index in step with the source systems. How: a scheduled or event-driven job compares each document's hash with the stored one, re-chunks and re-embeds only new or changed documents, deletes all old chunks by document ID, writes the new chunks with a version and a pending status, then flips them to active and retires the old version. With what: chunk metadata (doc ID, version, status, hash), a change feed or a nightly crawl, and a job runner. Why: stale chunks give confident, outdated answers, and full rebuilds waste cost. Risks: orphans, missed deletes and half-updated reads, so I monitor index age and test deletes.\"",
+ "quiz": "A document was edited and now has 3 chunks instead of 4. If you only upsert the 3 new chunks, what goes wrong?",
+ "papers": [
+  [
+   "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "https://arxiv.org/abs/2005.11401",
+   "(2020): shows the retrieval index can be hot-swapped to update what the system knows, without retraining the model"
+  ],
+  [
+   "Seven Failure Points When Engineering a Retrieval Augmented Generation System",
+   "https://arxiv.org/abs/2401.05856",
+   "(2024): failure points found while building real RAG systems"
+  ]
+ ],
+ "related": [
+  "RAG end to end",
+  "Ingestion and connectors",
+  "What to store per chunk",
+  "Choosing an embedding model",
+  "Cleaning and deduplication"
+ ],
+ "by": [
+  "RAG failure modes",
+  "Grounded answers and citations"
+ ]
+}

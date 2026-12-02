@@ -1,0 +1,48 @@
+{
+ "chapter": "01-llm-basics",
+ "topic": "Knowledge cutoff",
+ "title": "Knowledge cutoff",
+ "sub": "The date the training data ends, and how to deal with what came after.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "The knowledge cutoff is the date the model's training data ends",
+  "Facts that change (versions, prices, news) can be out of date or unknown",
+  "Fix it by giving the model fresh facts: paste them, retrieve them or let it call a tool"
+ ],
+ "where": [
+  "Model docs and model cards that state a training data cutoff",
+  "Answers about the latest library or API version that turn out to be old",
+  "Chatbots that can search the web before answering"
+ ],
+ "watch": [
+  "The model sounds equally confident about stale facts",
+  "A model does not know today's date unless you tell it",
+  "Pasted facts only help for that one call; the model does not learn them"
+ ],
+ "answer": "\"Every model has a knowledge cutoff: it was trained on data up to a date and knows nothing after it, while it stays in use for a long time afterwards. For stable knowledge that is fine. For facts that change, I give the model the current date and ground it with retrieved documents or tool results in the prompt, instead of trusting memory, and I tell users which source an answer used.\"",
+ "quiz": "Which kind of question is most at risk of a stale answer from a model's memory?",
+ "papers": [
+  [
+   "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "https://arxiv.org/abs/2005.11401",
+   "(2020): give a model retrieved documents so it can use knowledge that is not stored in its weights"
+  ],
+  [
+   "Toolformer: Language Models Can Teach Themselves to Use Tools",
+   "https://arxiv.org/abs/2302.04761",
+   "(2023): models that call tools such as search to get facts they do not hold"
+  ]
+ ],
+ "related": [
+  "Pretraining",
+  "Hallucination",
+  "RAG end to end"
+ ],
+ "by": [
+  "Hallucination",
+  "RAG end to end",
+  "How tool calling works",
+  "Keeping the index fresh"
+ ]
+}

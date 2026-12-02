@@ -1,0 +1,53 @@
+{
+ "chapter": "08-mcp",
+ "topic": "Scaling MCP",
+ "title": "Scaling MCP",
+ "sub": "Many copies of an MCP server, and what to do about sessions.",
+ "minutes": 9,
+ "steps": 8,
+ "remember": [
+  "In the 2025 versions, a Streamable HTTP server may issue a session ID that the client sends on every later request",
+  "A copy that does not know the session ID must answer 404 and the client has to initialize again",
+  "Fix it with sticky routing by session ID or with a shared session store",
+  "The 2026-07-28 spec removes protocol sessions, so any copy can answer"
+ ],
+ "where": [
+  "Remote MCP servers behind a load balancer",
+  "Platforms that run many agents against one tool server",
+  "Load tests before launching a shared MCP server"
+ ],
+ "watch": [
+  "Sticky routing makes load uneven and loses sessions when a copy dies",
+  "A shared store adds a lookup per request and must scale itself",
+  "Test with many open sessions, not only many requests",
+  "Know which spec version your SDK and clients speak"
+ ],
+ "answer": "\"What: run many copies of an MCP server. How: in the 2025 spec versions a Streamable HTTP server can issue a session ID, so I either route by that ID to the same copy or keep session data in a shared store; with the 2026-07-28 spec, protocol sessions are gone and any copy can answer. With what: a load balancer, a cache or database for session and app state, and a load test with many open sessions. Why: sessions cost memory and break naive round-robin. Risks: uneven load, lost sessions on restarts, and a store that becomes the bottleneck.\"",
+ "quiz": "Why does a second copy of a stateful MCP server break some requests?",
+ "papers": [
+  [
+   "MCP specification 2025-06-18: Transports",
+   "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+   "session ID header and the 404 rule for unknown sessions"
+  ],
+  [
+   "MCP blog: The future of MCP transports",
+   "https://blog.modelcontextprotocol.io/posts/2025-12-19-mcp-transport-future/",
+   "why sticky sessions and session stores were needed and the plan to go stateless"
+  ],
+  [
+   "MCP blog: 2026-07-28 release candidate",
+   "https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/",
+   "removal of the handshake and session ID, new routing headers"
+  ]
+ ],
+ "related": [
+  "Transports",
+  "Lifecycle and capability negotiation",
+  "Building an MCP server"
+ ],
+ "by": [
+  "MCP gateway",
+  "Gateway limits and trade-offs"
+ ]
+}

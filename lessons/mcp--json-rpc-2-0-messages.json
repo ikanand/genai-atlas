@@ -1,0 +1,52 @@
+{
+ "chapter": "08-mcp",
+ "topic": "JSON-RPC 2.0 messages",
+ "title": "JSON-RPC 2.0 messages",
+ "sub": "Requests, responses, notifications and errors.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "A request has jsonrpc 2.0, an id, a method and params",
+  "A response repeats the id and holds a result or an error, never both",
+  "A notification has no id and gets no reply"
+ ],
+ "where": [
+  "Every message between an MCP client and server",
+  "Logs of MCP traffic when debugging",
+  "Error codes such as -32601 when a method is missing"
+ ],
+ "watch": [
+  "MCP requires ids to be strings or numbers, never null",
+  "A tool that runs and fails is usually reported inside the result, not as a protocol error",
+  "Never reply to a notification"
+ ],
+ "answer": "\"MCP messages are JSON-RPC 2.0. A request carries an id, a method and params; the response repeats the id and contains either a result or an error, so several requests can be in flight and matched afterwards. A notification has a method but no id and expects no reply. Failures use the standard error codes such as -32601 for an unknown method. I rely on the id to correlate answers and read the error code first when debugging.\"",
+ "quiz": "Why does a notification have no id?",
+ "papers": [
+  [
+   "MCP specification: base protocol",
+   "https://modelcontextprotocol.io/specification/2025-06-18/basic",
+   "requests, responses and notifications as MCP uses them (2025-06-18 revision)"
+  ],
+  [
+   "MCP specification 2025-11-25: lifecycle",
+   "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle",
+   "messages used in the opening handshake"
+  ],
+  [
+   "MCP specification 2026-07-28: key changes",
+   "https://modelcontextprotocol.io/specification/2026-07-28/changelog",
+   "changes to the newest revision"
+  ]
+ ],
+ "related": [
+  "MCP vs REST",
+  "Lifecycle and capability negotiation",
+  "Notifications"
+ ],
+ "by": [
+  "Lifecycle and capability negotiation",
+  "Transports",
+  "Notifications"
+ ]
+}

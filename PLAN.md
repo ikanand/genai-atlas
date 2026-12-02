@@ -8,7 +8,7 @@ Single source of truth for topics: `data/curriculum.json` → `python3 scripts/g
 
 | Layer | What | When |
 |---|---|---|
-| **1. Concepts** | 21 modules, 212 topics, 767 sub-topics, vendor-neutral. Explains What and How. | Now |
+| **1. Concepts** | 24 chapters, 261 lessons, 967 sub-topics, vendor-neutral. Explains What and How. | Now |
 | **2. In practice** | Provider pages (OpenAI, Anthropic, Microsoft Foundry, AWS Bedrock, Google Vertex, Databricks), framework pages, vector-store products, observability tools, feature comparisons (e.g. fine-tuning by provider), reference architectures. | After layer 1 |
 | **3. Tracks** | Data Engineering, ML and MLOps, cloud implementation guides (Azure, AWS, Databricks). | Later |
 
@@ -91,7 +91,7 @@ On top of that:
 4. **Later:** read-only MCP server with `list_modules`, `search_topics`, `get_topic`, `get_papers`, built from the same `curriculum.json` and MDX files.
 
 ## 3c. Hierarchy
-**Track → Part → Chapter → Lesson → steps.** The 22 former "modules" are now *chapters*, grouped into 7 *parts* (Use LLMs, Build with LLMs, How LLMs work, Knowledge and retrieval, Ship it, Safe and responsible AI, Go deeper). Sub-topics are the steps inside a lesson, not another navigation level. New subjects (Machine Learning, Data Engineering) are new tracks with the same shape.
+**Track → Part → Chapter → Lesson → steps.** The 24 former "modules" are now *chapters*, grouped into 7 *parts* (Use LLMs, Build with LLMs, How LLMs work, Knowledge and retrieval, Ship it, Safe and responsible AI, Go deeper). Sub-topics are the steps inside a lesson, not another navigation level. New subjects (Machine Learning, Data Engineering) are new tracks with the same shape.
 
 ## 3d. Future features (noted, not started)
 - **System design lessons** with Azure, AWS and GCP variants (`.claude/skills/system-design-lesson/SKILL.md`).

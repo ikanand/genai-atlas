@@ -1,0 +1,52 @@
+{
+ "chapter": "08-mcp",
+ "topic": "Host, client and server",
+ "title": "Host, client and server",
+ "sub": "The three roles in every MCP connection.",
+ "minutes": 6,
+ "steps": 7,
+ "remember": [
+  "The host is the AI app; it runs one client per server connection",
+  "A client holds a 1:1 connection to a single server",
+  "A server offers abilities such as tools to any host that connects"
+ ],
+ "where": [
+  "A chat app or code editor that lists several connected servers",
+  "A local file server started by the app",
+  "Settings screens where users add or remove servers"
+ ],
+ "watch": [
+  "Client here means the code inside the host, not the user's whole app",
+  "One server per client keeps connections isolated",
+  "The host still owns the model and the user's permissions"
+ ],
+ "answer": "\"In MCP the host is the AI application. It creates and manages one client per server, and each client keeps a one-to-one connection with a single server. Servers expose capabilities such as tools, and the host's model decides when to use them while the host enforces user consent. Because every connection is isolated, one server cannot read another server's traffic, and adding a server just means starting another client.\"",
+ "quiz": "Why does the host run one client per server instead of one shared client?",
+ "papers": [
+  [
+   "MCP specification 2025-11-25: lifecycle",
+   "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle",
+   "how a client and server begin a connection"
+  ],
+  [
+   "MCP specification 2025-11-25: transports",
+   "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports",
+   "how clients reach servers"
+  ],
+  [
+   "Introducing the Model Context Protocol (Anthropic, Nov 2024)",
+   "https://www.anthropic.com/news/model-context-protocol",
+   "apps as clients connecting to servers"
+  ]
+ ],
+ "related": [
+  "What MCP is and why",
+  "MCP vs REST",
+  "Lifecycle and capability negotiation"
+ ],
+ "by": [
+  "Lifecycle and capability negotiation",
+  "Transports",
+  "Server features"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "chapter": "08-mcp",
+ "topic": "MCP gateway",
+ "title": "MCP gateway",
+ "sub": "One door in front of many MCP servers, with the rules in one place.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A gateway is a proxy between agents and MCP servers",
+  "It handles sign-in, policy, rate limits, logging and routing in one place",
+  "It can merge many servers into one tool list",
+  "It adds a hop, so it adds some latency"
+ ],
+ "where": [
+  "Companies with many internal MCP servers",
+  "Platforms that give agents governed access to tools",
+  "Security and audit reviews of agent activity"
+ ],
+ "watch": [
+  "Do not forward the agent's token to servers; use a credential meant for each server",
+  "Gateways differ in which MCP features they support (covered in Gateway limits and trade-offs)",
+  "Do not log secrets from tool inputs",
+  "A gateway is a single point of failure unless you run copies of it"
+ ],
+ "answer": "\"What: an MCP gateway is a reverse proxy in front of MCP servers. How: agents connect to one endpoint; the gateway authenticates the token, applies a role policy per tool, enforces rate limits, writes an audit line per call and routes the call to the right server, often merging tool lists. With what: a gateway product or a proxy with MCP-aware policies, plus an identity provider and a log pipeline. Why: security, cost control and visibility without every server repeating the work. Risks: extra latency, an added point of failure, and feature gaps.\"",
+ "quiz": "Why put a gateway in front of three MCP servers instead of connecting the agent to each?",
+ "papers": [
+  [
+   "MCP security best practices",
+   "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices",
+   "token passthrough and confused deputy risks that apply to proxies"
+  ],
+  [
+   "Azure API Management: MCP server overview",
+   "https://learn.microsoft.com/azure/api-management/mcp-server-overview",
+   "one example of a gateway product with MCP support"
+  ],
+  [
+   "MCP Registry: About",
+   "https://modelcontextprotocol.io/registry/about",
+   "how servers can be listed and found"
+  ]
+ ],
+ "related": [
+  "Authorization (OAuth 2.1)",
+  "MCP security risks",
+  "Scaling MCP"
+ ],
+ "by": [
+  "Exposing REST APIs as MCP tools",
+  "MCP registries and catalogs",
+  "Gateway limits and trade-offs"
+ ]
+}

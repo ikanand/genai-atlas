@@ -1,0 +1,53 @@
+{
+ "chapter": "08-mcp",
+ "topic": "Exposing REST APIs as MCP tools",
+ "title": "Exposing REST APIs as MCP tools",
+ "sub": "Wrap an API you already have so agents can find and call it.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "An OpenAPI file lists operations, parameters and summaries",
+  "Each exposed operation becomes one tool with a name, description and input schema",
+  "Expose only useful and safe operations, not all of them",
+  "Tool descriptions are read by the model, so write them for it"
+ ],
+ "where": [
+  "Turning internal company APIs into agent tools",
+  "Gateways that can generate MCP servers from OpenAPI files",
+  "Wrappers around SaaS APIs"
+ ],
+ "watch": [
+  "Exporting every endpoint floods the model with tools and exposes risky actions",
+  "Vague descriptions cause wrong or missed tool calls",
+  "The wrapper needs its own credentials and input checks",
+  "Generated tools often need hand editing of names and descriptions"
+ ],
+ "answer": "\"What: wrap an existing REST API so each chosen operation is an MCP tool. How: read the OpenAPI file, map operation ID, summary and parameters to tool name, description and input schema, publish them in the tool list, and translate each tool call into the REST request. With what: an OpenAPI file and a generator or gateway feature, plus hand-written descriptions. Why: reuse the API without custom agent code. Risks: exposing destructive operations, too many tools, vague descriptions, and weak input checks.\"",
+ "quiz": "Why not turn every operation of a REST API into an MCP tool?",
+ "papers": [
+  [
+   "Anthropic: Writing effective tools for agents",
+   "https://www.anthropic.com/engineering/writing-tools-for-agents",
+   "choosing which tools to build and writing their descriptions"
+  ],
+  [
+   "Azure API Management: MCP server overview",
+   "https://learn.microsoft.com/azure/api-management/mcp-server-overview",
+   "an example of exposing REST API operations as MCP tools"
+  ],
+  [
+   "OpenAPI Specification",
+   "https://spec.openapis.org/oas/latest.html",
+   "the standard description format for REST APIs"
+  ]
+ ],
+ "related": [
+  "Server features",
+  "MCP vs REST",
+  "MCP gateway"
+ ],
+ "by": [
+  "MCP registries and catalogs",
+  "Gateway limits and trade-offs"
+ ]
+}

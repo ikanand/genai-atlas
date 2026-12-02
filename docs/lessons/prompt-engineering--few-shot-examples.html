@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Few-shot examples - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</div>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Prompt engineering</span><span data-i="chevron-right"></span><b>Few-shot examples</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>261 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">05. Prompt engineering / Lesson 2 of 9</div><h1>Few-shot examples</h1><p class="sub">Show the model a few solved cases so it copies the pattern.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>7 min</span><span class="chip c2"><span data-i="gauge"></span>Beginner</span><span class="chip c3"><span data-i="list-ordered"></span>6 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="Few-shot examples animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>Few-shot means the prompt contains a few worked examples before the real input</li><li>Examples set the output format and cover every label</li><li>Each example costs input tokens in every request, so use as few as work</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Classifiers and taggers built on an LLM</li><li>Data extraction where the output layout must be exact</li><li>Style matching, such as writing in a house tone</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>Lopsided or inconsistent examples push the output the same way</li><li>Examples that are too similar to each other teach little</li><li>Test on messages that are not in your examples, otherwise you only measure memory</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"What: few-shot prompting puts a handful of input and output examples in the prompt. How: I pick one example per label, make them look like real data and write them all in exactly the output format I want back. With what: a block in the system prompt or earlier chat turns, and a small test set to tune the count, usually two to five. Why: it fixes format and edge cases without training a model. Risks: every example costs tokens on every call, and bad examples bias the answer, so I test on unseen inputs."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">Why must all few-shot examples use the same output format?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://arxiv.org/abs/2005.14165">Language Models are Few-Shot Learners</a> (2020): shows large models can learn a task from a few examples in the prompt</li><li><a href="https://arxiv.org/abs/2202.12837">Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?</a> (2022): the format and label set of examples matter, not only whether each label is right</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>System prompt</li><li>Token</li><li>Structured outputs</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul><li>Chain-of-thought</li><li>Structured outputs</li><li>Prompt structure</li></ul></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"chapters": [{"name": "Start here", "total": 3, "done": 3, "cur": false}, {"name": "LLM basics", "total": 11, "done": 6, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 0, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 5, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 6, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 7, "cur": true}, {"name": "Model selection", "total": 5, "done": 3, "cur": false}, {"name": "Agents", "total": 18, "done": 6, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 11, "cur": false}, {"name": "Under the hood", "total": 10, "done": 3, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 6, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 6, "cur": false}, {"name": "Context engineering and memory", "total": 11, "done": 0, "cur": false}, {"name": "Evaluation", "total": 16, "done": 0, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 0, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 0, "cur": false}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 0, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 0, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 0, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}], "topics": [["System prompt", "done"], ["Few-shot examples", "cur"], ["Chain-of-thought", "done"], ["Structured outputs", ""], ["Prompt structure", ""], ["Self-consistency", "done"], ["Meta-prompting", "done"], ["Prompt caching", "done"], ["Prompt optimization", "done"]], "nextUrl": "prompt-engineering--chain-of-thought.html"};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+/* Running example: label shop messages as COMPLAINT, QUESTION or PRAISE. Real message: "The laces broke after two days." Model outputs and token counts shown are examples. */
+const reg=[];const G=()=>{const g=mk("g",{},svg);reg.push(g);return g};
+const LC={QUESTION:"#dbe7ff",PRAISE:"#cfe5b4",COMPLAINT:"#fde68a"};
+const ok=(g,t,x,y,f=13)=>{const p=pill(g,t,{fs:f,icon:"check",fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD});S(p,{x,y});return p};
+const no=(g,t,x,y,f=13)=>{const p=pill(g,t,{fs:f,icon:"x",fill:"#fde9d6",stroke:BAD,tc:BAD,ic:BAD});S(p,{x,y});return p};
+/* comparison panel with three example chips */
+function cmp(g,x,title,icon,head,chips){panel(g,x,70,250,282,title,icon,{head});chips.forEach((c,i)=>{const y=122+i*52;box(g,x+12,y,226,42,{fill:LC[c[2]]||"#fffaf3",flat:true,rx:8});txt(g,x+22,y+26,c[0],{fs:12.5});txt(g,x+228,y+26,c[1],{fs:12.5,wt:700,a:"end"})})}
+function buildWorld(){resetWorld();reg.length=0;
+/* step 0: three runs */
+W.p0=G();box(W.p0,40,56,520,84,{flat:true});txt(W.p0,56,80,"PROMPT",{fs:12,fill:MUTE,wt:700});txt(W.p0,56,106,"Label this message.",{fs:14});txt(W.p0,56,128,"Message: The laces broke after two days.",{fs:14,wt:700});
+const RUN=["Sounds like an unhappy customer!","Negative","This is a complaint about product quality."];
+W.runs=RUN.map((s,i)=>{const g=G();const y=166+i*78;box(g,40,y,520,62,{flat:true});txt(g,56,y+20,"RUN "+(i+1),{fs:12,fill:MUTE,wt:700});txt(g,56,y+46,s,{fs:14});no(g,"unusable",488,y+31);return g});
+W.need=G();const np=pill(W.need,"our code expects: COMPLAINT, QUESTION or PRAISE",{fs:13,icon:"code",fill:"#fde68a",stroke:"#b4561c",tc:"#7a3410",ic:"#b4561c"});S(np,{x:300,y:432});
+W.same=G();txt(W.same,300,478,"Same prompt, three runs, three styles.",{fs:13.5,fill:MUTE,a:"middle"});
+/* step 1: few-shot prompt */
+W.pn=G();panel(W.pn,40,40,520,350,"Prompt","message-square");
+W.task=G();txt(W.task,58,104,"Label each message as COMPLAINT, QUESTION or PRAISE.",{fs:13.5,wt:600});
+const EX=[["Where is my order?","QUESTION"],["Love the new colours!","PRAISE"],["My card was charged twice.","COMPLAINT"]];
+W.ex=EX.map((e,i)=>{const g=G();const y=118+i*58;box(g,56,y,488,48,{fill:LC[e[1]],flat:true,rx:8});txt(g,70,y+20,"Message: "+e[0],{fs:13.5});txt(g,70,y+39,"Label: "+e[1],{fs:13.5,wt:700});txt(g,530,y+28,"example "+(i+1),{fs:12,fill:MUTE,a:"end"});return g});
+W.real=G();box(W.real,56,296,488,70,{fill:PAPER,flat:true,rx:8,stroke:EDGE});txt(W.real,70,318,"Message: The laces broke after two days.",{fs:13.5,wt:700});txt(W.real,70,348,"Label:",{fs:13.5,wt:700});
+W.ans=G();mk("rect",{x:130,y:331,width:116,height:24,rx:6,fill:LC.COMPLAINT,stroke:GOOD,"stroke-width":2},W.ans);txt(W.ans,188,348,"COMPLAINT",{fs:13.5,wt:700,a:"middle"});
+W.d1=G();const d1=pill(W.d1,"each worked example is one shot",{fs:13,icon:"lightbulb",fill:"#fde68a",stroke:"#b4561c",tc:"#7a3410",ic:"#b4561c"});S(d1,{x:300,y:430});
+W.d2=G();txt(W.d2,300,478,"Zero-shot means no examples. Few-shot means a few.",{fs:13.5,fill:MUTE,a:"middle"});txt(W.d2,300,500,"The model continues the pattern it was shown.",{fs:13.5,fill:MUTE,a:"middle"});
+/* step 2: choosing */
+W.c2=G();cmp(W.c2,40,"Lopsided set","triangle-alert","#fde9d6",[["Love the colours!","PRAISE","PRAISE"],["Great fit, thanks!","PRAISE","PRAISE"],["Fast delivery, nice.","PRAISE","PRAISE"]]);cmp(W.c2,310,"Balanced set","circle-check","#e6f1dc",[["Where is my order?","QUESTION","QUESTION"],["Love the colours!","PRAISE","PRAISE"],["Charged twice","COMPLAINT","COMPLAINT"]]);
+W.c2r=G();no(W.c2r,"pulled to PRAISE",165,320);ok(W.c2r,"all labels covered",435,320);
+W.c2n=G();txt(W.c2n,300,396,"Cover every label, and pick examples that look",{fs:13.5,fill:MUTE,a:"middle"});txt(W.c2n,300,418,"like your real messages.",{fs:13.5,fill:MUTE,a:"middle"});
+/* step 3: how many */
+W.c3=G();panel(W.c3,40,60,520,270,"Prompt size (example numbers)","coins");
+const HOW=[["0 examples",0],["1 example",1],["3 examples",3],["8 examples",8]];
+W.hb=HOW.map((r,i)=>{const g=G();const y=130+i*50;txt(g,60,y+5,r[0],{fs:14,wt:700});mk("rect",{x:190,y:y-10,width:250,height:22,rx:6,fill:"#e8dfd2"},g);const f=mk("rect",{x:190,y:y-10,width:0,height:22,rx:6,fill:"#6aa5d6"},g);const t=txt(g,540,y+6,"0",{fs:15,wt:700,a:"end"});return{g,f,t,v:20+15*r[1]}});
+W.c3u=G();txt(W.c3u,300,354,"tokens, if each example is about 15 tokens",{fs:12.5,fill:MUTE,a:"middle"});
+W.c3n=G();txt(W.c3n,300,400,"Every example is sent, and billed, in every request.",{fs:13.5,fill:MUTE,a:"middle"});txt(W.c3n,300,424,"Start with about 3 and add more only if tests fail.",{fs:13.5,fill:MUTE,a:"middle"});
+/* step 4: format */
+W.c4=G();cmp(W.c4,40,"Mixed formats","triangle-alert","#fde9d6",[["Where is my order?","question",""],["Love the colours!","PRAISE!",""],["Charged twice","-> Complaint",""]]);cmp(W.c4,310,"Same format","circle-check","#e6f1dc",[["Where is my order?","QUESTION","QUESTION"],["Love the colours!","PRAISE","PRAISE"],["Charged twice","COMPLAINT","COMPLAINT"]]);
+W.c4r=G();no(W.c4r,"copies the mess",165,320);ok(W.c4r,"copies the format",435,320);
+W.c4n=G();txt(W.c4n,300,396,"The model copies the pattern it sees, so write",{fs:13.5,fill:MUTE,a:"middle"});txt(W.c4n,300,418,"every example in exactly the output format.",{fs:13.5,fill:MUTE,a:"middle"});
+/* step 5: solved */
+W.s5=G();txt(W.s5,56,60,"Same message, new prompt: three examples, same format",{fs:13.5,fill:MUTE});
+W.sr=[0,1,2].map(i=>{const g=G();const y=84+i*74;box(g,40,y,520,58,{fill:"#e6f1dc",stroke:GOOD,flat:true});txt(g,56,y+20,"RUN "+(i+1),{fs:12,fill:MUTE,wt:700});txt(g,56,y+45,"COMPLAINT",{fs:15,wt:700});ok(g,"valid label",470,y+29);return g});
+W.sc=G();box(W.sc,40,326,520,84,{fill:"#f4ece0",flat:true});txt(W.sc,56,350,"CODE",{fs:12,fill:MUTE,wt:700});txt(W.sc,56,376,'label in ["COMPLAINT","QUESTION","PRAISE"]',{fs:14});txt(W.sc,56,398,"accepted, no cleanup needed",{fs:13,fill:GOOD,wt:600});
+W.s5r=G();const rp=pill(W.s5r,"task + examples + message = steady output",{fs:13.5,icon:"sparkles",fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD});S(rp,{x:300,y:470});
+hid(reg);
+}
+const STEPS=[
+tl=>{inn(tl,W.p0,.2);W.runs.forEach((g,i)=>inn(tl,g,1.2+i*1.1));inn(tl,W.need,4.8,{x:0,y0:0});inn(tl,W.same,5.8)},
+tl=>{out(tl,[W.p0,...W.runs,W.need,W.same],0);inn(tl,W.pn,.5);inn(tl,W.task,.9);W.ex.forEach((g,i)=>inn(tl,g,1.4+i*.7));inn(tl,W.real,3.7);inn(tl,W.ans,4.7);inn(tl,W.d1,5.6,{x:0,y0:0});inn(tl,W.d2,6.3)},
+tl=>{out(tl,[W.pn,W.task,...W.ex,W.real,W.ans,W.d1,W.d2],0);inn(tl,W.c2,.6);inn(tl,W.c2r,2.4,{x:0,y0:0});inn(tl,W.c2n,3.4)},
+tl=>{out(tl,[W.c2,W.c2r,W.c2n],0);inn(tl,W.c3,.6);W.hb.forEach((r,i)=>{const at=1.2+i*.9;tl.to(r.g,{autoAlpha:1,duration:.4},at);tl.to(r.f,{attr:{width:250*r.v/140},duration:.7,ease:"power2.out"},at);count(tl,r.t,0,r.v,at,.7,v=>Math.round(v))});inn(tl,W.c3u,4.8);inn(tl,W.c3n,5.4)},
+tl=>{out(tl,[W.c3,...W.hb.map(r=>r.g),W.c3u,W.c3n],0);inn(tl,W.c4,.6);inn(tl,W.c4r,2.4,{x:0,y0:0});inn(tl,W.c4n,3.4)},
+tl=>{out(tl,[W.c4,W.c4r,W.c4n],0);inn(tl,W.s5,.5);W.sr.forEach((g,i)=>inn(tl,g,1.0+i*.7));inn(tl,W.sc,3.4);inn(tl,W.s5r,4.6,{x:0,y0:0})}
+];
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"Why can't our code use the answer?",h:"Free-form answers are hard to use",b:`<p>A shoe shop wants to label each customer message as COMPLAINT, QUESTION or PRAISE. We ask a model to label <b>"The laces broke after two days."</b></p><p>Three runs give three styles, and none is one of our labels. Code cannot rely on that.</p>`,k:"Instructions alone do not fix the exact shape of an answer.",f:"The three outputs are examples of how free-form answers can vary."},
+{t:"Examples",tag:"STEP 1",q:"How do we show the model exactly what we want?",h:"Add worked examples to the prompt",b:`<p>Put a few solved examples before the real message: a message and its correct label. Each example is called a <b>shot</b>.</p><p>With no examples it is <b>zero-shot</b>; with a few it is <b>few-shot</b>. The model continues the pattern and answers COMPLAINT.</p>`,k:"Few-shot: show the model what good output looks like."},
+{t:"Choosing",tag:"STEP 2",q:"Which examples should we pick?",h:"Cover every label",b:`<p>If all examples show PRAISE, the model can be pulled toward PRAISE. One example per label gives it the full set of options.</p><p>Pick examples that look like your real messages, including a tricky one if you have it.</p>`,k:"Cover every label and look like the real data.",f:"Illustration only: how strongly lopsided examples bias the answer depends on the model."},
+{t:"How many",tag:"STEP 3",q:"Is more always better?",h:"A few is usually enough",b:`<p>Every example is sent, and billed as input tokens (covered in Token), with every request. In our example each one adds about 15 tokens.</p><p>Start with around 3. Add more only if your tests still fail.</p>`,k:"More examples cost more on every call. Add them only when needed.",f:"The 15 tokens per example and the base of 20 are example numbers. Count your own with the provider's tokenizer."},
+{t:"Same format",tag:"STEP 4",q:"Does the way we write the examples matter?",h:"The examples set the output format",b:`<p>The model copies the pattern it sees. If one example says "question", another "PRAISE!" and a third "-> Complaint", the answer can be a mix too.</p><p>Write every example in exactly the format you want back.</p>`,k:"Be consistent: examples are a format template.",f:"Research on in-context examples (Min et al., 2022) found that the format and the set of labels shown matter a lot."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So what did the examples fix?",h:"Same message, usable answers",b:`<p>With three examples, one per label and all in the same format, the model answers COMPLAINT run after run.</p><p>Our code can check the label against the three allowed values and move on.</p>`,k:"Task + a few consistent examples + the new message."}];
+const LEARN=["What few-shot and zero-shot mean","How to choose examples","How many examples to use","Why format must be consistent"];
+const LMAP=[0,1,2,3,4,4];
+const MQ=[["Because the model copies the pattern in the examples, so their format becomes the output format",1,"Right. Inconsistent examples give inconsistent answers."],["Because more examples always make the model smarter",0,"No. Examples cost tokens in every request, and a few are usually enough."],["Because the examples are only for humans to read",0,"No. The model reads them as part of the prompt and imitates them."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>

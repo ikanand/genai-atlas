@@ -1,0 +1,50 @@
+{
+ "chapter": "07-agents",
+ "topic": "Workflow vs agent",
+ "title": "Workflow vs agent",
+ "sub": "Who chooses the next step: your code or the model?",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "A workflow follows code paths you define; the LLM does single steps inside them",
+  "An agent lets the LLM choose the next step and tool",
+  "Workflows are more predictable and cheaper; agents handle open-ended tasks"
+ ],
+ "where": [
+  "Document pipelines: extract, classify, summarise, store",
+  "Support assistants that must look things up and act",
+  "Coding assistants that decide which files to open and which tests to run"
+ ],
+ "watch": [
+  "Reaching for an agent when a fixed workflow would do adds cost, delay and risk",
+  "Agents are harder to test because the path differs on every run",
+  "A workflow can still fail on a case nobody planned a path for"
+ ],
+ "answer": "\"A workflow is code that orchestrates LLM calls and tools along predefined paths; an agent is an LLM that decides its own steps and tool use in a loop. I ask whether the steps are known in advance. If they are, I build a workflow, which is more predictable, cheaper, faster and easier to test. If the path depends on what the model finds along the way, I use an agent with tools and clear limits. I start with the simplest option, a single call, and add structure only when it earns its cost, and I often put an agent step inside a workflow.\"",
+ "quiz": "When would you choose a workflow over an agent?",
+ "papers": [
+  [
+   "Building effective agents",
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "(Anthropic engineering blog): defines workflows and agents and advises starting with the simplest solution"
+  ],
+  [
+   "ReAct: Synergizing Reasoning and Acting in Language Models",
+   "https://arxiv.org/abs/2210.03629",
+   "(2022): a model that chooses its own next action from what it observes"
+  ]
+ ],
+ "related": [
+  "What an agent is",
+  "How tool calling works",
+  "Agent patterns",
+  "Small vs large routing"
+ ],
+ "by": [
+  "Agent patterns",
+  "ReAct",
+  "Loop control and limits",
+  "Human-in-the-loop",
+  "Framework or plain SDK"
+ ]
+}

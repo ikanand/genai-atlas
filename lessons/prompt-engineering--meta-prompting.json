@@ -1,0 +1,45 @@
+{
+ "chapter": "05-prompt-engineering",
+ "topic": "Meta-prompting",
+ "title": "Meta-prompting",
+ "sub": "Use a model to write a prompt, test it, and rewrite it.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Meta-prompting means asking an LLM to write or improve a prompt",
+  "The model can also critique a prompt using cases where it failed",
+  "Test every generated prompt on real examples; a person still reviews the result"
+ ],
+ "where": [
+  "Drafting a first system prompt from a plain description of the goal",
+  "Rewriting a prompt after you collect failing cases",
+  "Prompt-improvement features in model playgrounds and prompt tools"
+ ],
+ "watch": [
+  "A generated prompt can sound good and still fail on your data",
+  "The writer model does not know your edge cases unless you show them",
+  "Without a test set you cannot tell whether version 2 is better"
+ ],
+ "answer": "\"Meta-prompting uses one model call to draft a prompt from a goal description, and a second call to critique it against failing examples and propose a revision. I treat the output as a draft: I run it on a small labelled set, keep only changes that raise the score, and have a person read the final prompt. It speeds up the first version and the revisions, but the test cases are what make it reliable.\"",
+ "quiz": "Why must you still test a prompt that a model wrote for you?",
+ "papers": [
+  [
+   "Large Language Models Are Human-Level Prompt Engineers",
+   "https://arxiv.org/abs/2211.01910",
+   "(2022): a model proposes instruction candidates and the best one is chosen by score"
+  ],
+  [
+   "Large Language Models as Optimizers",
+   "https://arxiv.org/abs/2309.03409",
+   "(2023): a model proposes new prompts based on earlier prompts and their scores"
+  ]
+ ],
+ "related": [
+  "System prompt",
+  "Prompt structure",
+  "Few-shot examples"
+ ],
+ "by": [
+  "Prompt optimization"
+ ]
+}

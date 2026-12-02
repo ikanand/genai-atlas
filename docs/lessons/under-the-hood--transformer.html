@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transformer - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</div>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Under the hood</span><span data-i="chevron-right"></span><b>Transformer</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>261 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">09. Under the hood / Lesson 6 of 10</div><h1>Transformer</h1><p class="sub">The block that lets tokens share information, repeated many times.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>9 min</span><span class="chip c2"><span data-i="gauge"></span>Intermediate</span><span class="chip c3"><span data-i="list-ordered"></span>8 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="Transformer animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>A Transformer is a stack of identical blocks; each block has attention and a feed-forward network</li><li>Attention shares information between tokens; feed-forward processes each token on its own</li><li>A shortcut (residual connection) and normalising keep deep stacks stable to train</li><li>Most LLMs today are decoder-only: a token looks only at itself and earlier tokens</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Every modern LLM, and many image, audio and embedding models</li><li>Model cards that list layers, hidden size and attention heads</li><li>Why a longer prompt costs more time and memory</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>Real models use thousands of numbers per token, not 4</li><li>Block details differ between models (for example where the normalise sits)</li><li>A decoder cannot use tokens that come later, so it reads the prompt left to right</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"A Transformer is a stack of identical blocks. Each block applies self-attention, so every token can gather information from other tokens, then a feed-forward network applied to each token separately. Each part is wrapped in a residual connection and a normalisation layer so deep stacks train stably. Inputs are token embeddings plus position information. LLMs are decoder-only: attention is masked so a token sees only earlier tokens, and the last vector is turned into scores over the vocabulary to pick the next token. Depth, width and head count set size and cost."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">What are the two main parts of a Transformer block, and what does each do?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> (2017): introduces the Transformer, with encoder and decoder stacks of 6 blocks</li><li><a href="https://arxiv.org/abs/1512.03385">Deep Residual Learning for Image Recognition</a> (2015): the residual connection (shortcut) used in every block</li><li><a href="https://arxiv.org/abs/1607.06450">Layer Normalization</a> (2016): the normalising step used in Transformer blocks</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>Attention</li><li>Positional encoding</li><li>Embedding</li><li>Token</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul><li>Attention</li><li>Positional encoding</li><li>Mixture of experts</li><li>Scaling laws</li><li>Pretraining</li></ul></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"chapters": [{"name": "Start here", "total": 3, "done": 3, "cur": false}, {"name": "LLM basics", "total": 11, "done": 6, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 0, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 5, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 6, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 7, "cur": false}, {"name": "Model selection", "total": 5, "done": 3, "cur": false}, {"name": "Agents", "total": 18, "done": 6, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 11, "cur": false}, {"name": "Under the hood", "total": 10, "done": 3, "cur": true}, {"name": "Vector databases and search", "total": 14, "done": 6, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 6, "cur": false}, {"name": "Context engineering and memory", "total": 11, "done": 0, "cur": false}, {"name": "Evaluation", "total": 16, "done": 0, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 0, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 0, "cur": false}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 0, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 0, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 0, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}], "topics": [["Tokenizer (BPE)", "done"], ["Vector", "done"], ["Embedding", ""], ["Similarity and distance", ""], ["Semantic search", ""], ["Transformer", "cur"], ["Attention", ""], ["Positional encoding", ""], ["Mixture of experts", ""], ["Scaling laws", ""]], "nextUrl": null};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+/* Running example: "The king ate an orange because he was". All numbers are made-up examples that show the idea. */
+const TK=["The","king","ate","an","orange","because","he","was"];
+const cx=i=>55+70*i;
+const EV=[[.2,.1,.1,.6],[.8,.2,.7,.1],[.1,.9,.2,.3],[.1,.1,.1,.5],[.2,.7,.9,.2],[.3,.4,.2,.8],[.5,.1,.3,.2],[.2,.5,.4,.4]];
+const AW=i=>i===6?{6:.15,1:.6,4:.25}:i===0?{0:1}:{[i]:.7,[i-1]:.3};
+const ATT=EV.map((_,i)=>{const w=AW(i);return [0,1,2,3].map(k=>Object.keys(w).reduce((s,j)=>s+w[j]*EV[j][k],0))});
+const FF=v=>v.map((x,k)=>Math.min(1,Math.max(0,.8*x+.2*v[(k+1)%4]+.05)));
+const FF1=ATT.map(FF),OUTV=FF1.map(FF).map(FF);
+const mixc=v=>{const a=[243,233,218],b=[106,165,214];return "rgb("+a.map((x,k)=>Math.round(x+(b[k]-x)*Math.max(0,Math.min(1,v)))).join(",")+")"};
+const SUMV=EV[6].map((x,k)=>x+ATT[6][k]);
+const mean=SUMV.reduce((a,b)=>a+b,0)/4,sd=Math.sqrt(SUMV.reduce((a,b)=>a+(b-mean)**2,0)/4+1e-5);
+const NRM=SUMV.map(x=>(x-mean)/sd);
+const PR=[["hungry",38,"#3f7a22"],["full",21,"#1d4ed8"],["happy",14,"#b45309"],["tired",10,"#7c3aed"],["all other tokens",17,"#8b8378"]];
+function buildWorld(){resetWorld();const ALL=[];const R=e=>{ALL.push(e);return e};
+const strip=(vals,i,top,hl)=>{const g=R(mk("g",{},svg));vals.forEach((v,k)=>mk("rect",{x:k*16,y:0,width:14,height:14,rx:3,fill:mixc(v),stroke:EDGE,"stroke-width":1},g));if(hl)mk("rect",{x:-4,y:-4,width:70,height:22,rx:6,fill:"none",stroke:GOOD,"stroke-width":2.2},g);S(g,{x:cx(i)-31,y:top});return g};
+W.chips=TK.map((t,i)=>{const g=R(mk("g",{},svg));mk("rect",{x:-32,y:-17,width:64,height:34,rx:9,fill:i===6?"#fde68a":PAPER,stroke:EDGE,"stroke-width":1.8},g);txt(g,0,5,t,{fs:13,wt:700,a:"middle"});S(g,{x:cx(i),y:120});return g});
+/* step 0 */
+W.link=R(mk("path",{d:"M475 103 C475 36 125 36 125 103",fill:"none",stroke:BAD,"stroke-width":2.2,"stroke-dasharray":"6 5"},svg));
+W.linkL=R(pill(svg,"link missing",{fs:13,fill:AMBER,stroke:BAD,tc:BAD}));S(W.linkL,{x:300,y:58});
+W.heA=R(arrow(svg,475,140,475,170,{stroke:BAD}));
+W.heQ=R(pill(svg,"he alone does not say who",{fs:13,icon:"x",fill:"#fde9d6",stroke:BAD,tc:BAD,ic:BAD}));S(W.heQ,{x:400,y:185});
+W.nxA=R(arrow(svg,545,140,545,306,{dash:1}));
+W.nx=R(pill(svg,"next token: not known yet",{fs:14,fill:PAPER}));S(W.nx,{x:440,y:330});
+W.n0a=R(txt(svg,300,440,"To guess the next token, the model must first work out",{fs:14,fill:MUTE,a:"middle"}));
+W.n0b=R(txt(svg,300,466,"that he means the king. Tokens must share information.",{fs:14,fill:MUTE,a:"middle"}));
+/* step 1 */
+W.rowEV=EV.map((v,i)=>strip(v,i,74));
+W.cap1a=R(txt(svg,300,106,"8 token vectors in: 4 numbers each (example)",{fs:12.5,fill:MUTE,a:"middle"}));
+W.a1a=R(arrow(svg,300,114,300,140));
+W.tbx=R(mk("g",{},svg));box(W.tbx,100,140,400,86,{fill:DARK});txt(W.tbx,300,178,"Transformer",{fs:21,wt:700,fill:"#fffaf3",a:"middle"});txt(W.tbx,300,206,"a stack of identical blocks",{fs:13,fill:"#d9ccb8",a:"middle"});
+W.a1b=R(arrow(svg,300,226,300,258));
+W.rowOUT=OUTV.map((v,i)=>strip(v,i,262));
+W.cap1b=R(txt(svg,300,294,"8 token vectors out: same shape",{fs:12.5,fill:MUTE,a:"middle"}));
+W.a1c=R(arrow(svg,300,302,300,330));
+W.scp=R(pill(svg,"scores for every possible next token",{fs:14,fill:GREENBG,stroke:GOOD,tc:"#2c4a17"}));S(W.scp,{x:300,y:352});
+W.n1a=R(txt(svg,300,420,"Same shape in and out: 8 tokens, 4 numbers each.",{fs:13.5,fill:MUTE,a:"middle"}));
+W.n1b=R(txt(svg,300,446,"Real models use thousands of numbers per token.",{fs:13.5,fill:MUTE,a:"middle"}));
+W.n1c=R(txt(svg,300,472,"Next we open the box, one part at a time.",{fs:13.5,fill:MUTE,a:"middle",wt:600}));
+/* step 2: attention */
+W.arK=R(mk("path",{d:"M475 92 C475 190 125 190 125 92",fill:"none",stroke:GOOD,"stroke-width":2.6},svg));
+W.arO=R(mk("path",{d:"M475 92 C475 160 335 160 335 92",fill:"none",stroke:"#1d4ed8","stroke-width":2.6},svg));
+W.lK=R(pill(svg,"60%",{fs:13,fill:GREENBG,stroke:GOOD,tc:"#2c4a17"}));S(W.lK,{x:125,y:116});
+W.lO=R(pill(svg,"25%",{fs:13,fill:BLUE,stroke:"#1d4ed8"}));S(W.lO,{x:335,y:116});
+W.rowATT=ATT.map((v,i)=>strip(v,i,262,i===6));
+W.cap2=R(txt(svg,300,300,"after attention: same shape; he changed most (example)",{fs:12.5,fill:MUTE,a:"middle"}));
+W.hk=R(pill(svg,"he now carries king",{fs:14,icon:"link",fill:GREENBG,stroke:GOOD,tc:"#2c4a17",ic:GOOD}));S(W.hk,{x:300,y:350});
+W.n2a=R(txt(svg,300,420,"The percentages say how much he takes from each token.",{fs:13,fill:MUTE,a:"middle"}));
+W.n2b=R(txt(svg,300,444,"The rest, 15%, stays with he itself. Example numbers.",{fs:13,fill:MUTE,a:"middle"}));
+W.n2c=R(txt(svg,300,476,"All tokens do this at once. How the percentages are",{fs:13,fill:MUTE,a:"middle"}));
+W.n2d=R(txt(svg,300,498,"found is covered in the Attention lesson.",{fs:13,fill:MUTE,a:"middle"}));
+/* step 3: feed-forward */
+W.ff=R(mk("g",{},svg));box(W.ff,24,128,552,56,{fill:BLUE});txt(W.ff,300,162,"Feed-forward: one small network, used on each token alone",{fs:13.5,wt:700,a:"middle"});
+W.ffA=TK.map((_,i)=>R(arrow(svg,cx(i),96,cx(i),126)));
+W.ffB=TK.map((_,i)=>R(arrow(svg,cx(i),186,cx(i),222)));
+W.rowFF=FF1.map((v,i)=>strip(v,i,228,i===6));
+W.cap3=R(txt(svg,300,262,"each token changed on its own (example numbers)",{fs:12.5,fill:MUTE,a:"middle"}));
+W.p3a=R(pill(svg,"Attention: tokens talk to each other",{fs:14,fill:AMBER,stroke:"#b4561c",tc:"#7a3410"}));S(W.p3a,{x:300,y:330});
+W.p3b=R(pill(svg,"Feed-forward: each token thinks on its own",{fs:14,fill:GREENBG,stroke:GOOD,tc:"#2c4a17"}));S(W.p3b,{x:300,y:378});
+W.n3=R(txt(svg,300,440,"A block needs both: first share, then process.",{fs:13.5,fill:MUTE,a:"middle",wt:600}));
+/* step 4: shortcut + normalise */
+const fp=(t,x,o={})=>{const p=R(pill(svg,t,{fs:13,...o}));S(p,{x,y:150});p._x=x;return p};
+W.fIn=fp("in",60);W.fAt=fp("Attention",190,{fill:AMBER,stroke:"#b4561c",tc:"#7a3410"});W.fPl=fp("+",310,{w:6,fs:16});W.fNm=fp("Normalise",430,{fill:BLUE});W.fOut=fp("out",540);
+W.fa=[[79,142],[236,294],[326,382],[476,519]].map(([a,b])=>R(arrow(svg,a,150,b,150)));
+W.byp=R(mk("path",{d:"M60 135 L60 106 L310 106 L310 133",fill:"none",stroke:GOOD,"stroke-width":2.2,"marker-end":"url(#ar)"},svg));
+W.bypL=R(txt(svg,185,97,"shortcut: add the original back",{fs:12.5,fill:GOOD,a:"middle",wt:600}));
+W.thd=R(txt(svg,30,212,"the numbers of the token he (example)",{fs:13,fill:MUTE,wt:600}));
+const rows=[["in",EV[6],246,"#fffaf3"],["attention output",ATT[6],284,"#fffaf3"],["in + attention output",SUMV,332,"#fde9d6"],["normalised",NRM,378,"#e6f1dc"]];
+W.trows=rows.map(([l,v,y,f])=>{const g=R(mk("g",{},svg));mk("rect",{x:24,y:y-18,width:552,height:34,rx:8,fill:f,stroke:EDGE,"stroke-width":1.4},g);txt(g,36,y+4,l,{fs:13.5,wt:700});v.forEach((x,k)=>txt(g,390+k*60+(k?0:0),y+5,x.toFixed(2),{fs:15,wt:600,a:"end"}));return g});
+W.tsum=R(mk("line",{x1:380,y1:305,x2:570,y2:305,stroke:EDGE,"stroke-width":1.6},svg));
+W.n4a=R(txt(svg,300,440,"The shortcut keeps what the token already knew.",{fs:13.5,fill:MUTE,a:"middle"}));
+W.n4b=R(txt(svg,300,466,"Normalising rescales the numbers to a steady range.",{fs:13.5,fill:MUTE,a:"middle"}));
+W.n4c=R(txt(svg,300,492,"Both keep deep stacks stable to train.",{fs:13.5,fill:MUTE,a:"middle",wt:600}));
+/* step 5: stack */
+const BY=[120,190,260,340];
+W.blk=BY.map((y,i)=>{const g=R(mk("g",{},svg));box(g,120,y,360,52,{fill:BLUE});txt(g,142,y+22,i===3?"Block N":"Block "+(i+1),{fs:15,wt:700});txt(g,142,y+41,"attention + feed-forward",{fs:12.5,fill:MUTE});return g});
+W.bA=[[96,118],[172,188],[242,258],[392,422]].map(([a,b])=>R(arrow(svg,300,a,300,b)));
+W.bdots=R(txt(svg,300,330,"...",{fs:20,wt:700,a:"middle",fill:MUTE}));
+W.pk=R(dot(svg,7));
+W.cap5=R(txt(svg,300,458,"same shape out: 8 tokens, 4 numbers each (example)",{fs:12.5,fill:MUTE,a:"middle"}));
+W.n5a=R(txt(svg,300,494,"Same shape in and out, so blocks can be stacked.",{fs:13.5,fill:MUTE,a:"middle"}));
+W.n5b=R(txt(svg,300,520,"Each block refines every token a little more.",{fs:13.5,fill:MUTE,a:"middle",wt:600}));
+/* step 6: encoder vs decoder */
+const gridP=(px,title,icon,allow,l1,l2)=>{const p=R(panel(svg,px,76,270,300,title,icon));const names=TK.slice(0,5);names.forEach((nm,r)=>{txt(p,px+14,76+66+r*30+20,nm,{fs:12,fill:MUTE});for(let c=0;c<5;c++){const ok=allow(r,c);mk("rect",{x:px+72+c*30,y:76+66+r*30,width:28,height:28,rx:5,fill:ok?"#bcd3f5":"none",stroke:ok?EDGE:"#d8cdbd","stroke-width":ok?1.4:1.2,"stroke-dasharray":ok?"":"3 3"},p)}});txt(p,px+14,76+246,l1,{fs:12.5,wt:600});txt(p,px+14,76+268,l2,{fs:12.5,fill:MUTE});return p};
+W.pE=gridP(20,"Encoder","book-open",()=>true,"each token may look at","every token, before and after");
+W.pD=gridP(310,"Decoder","pen-line",(r,c)=>c<=r,"each token may look only at","itself and the tokens before it");
+W.u1=R(pill(svg,"reads a whole input",{fs:13,fill:BLUE,stroke:"#1d4ed8"}));S(W.u1,{x:155,y:410});
+W.u2=R(pill(svg,"writes the next token",{fs:13,fill:GREENBG,stroke:GOOD,tc:"#2c4a17"}));S(W.u2,{x:445,y:410});
+W.u3=R(pill(svg,"Most LLMs today are decoder-only",{fs:14,fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17"}));S(W.u3,{x:300,y:470});
+W.u4=R(txt(svg,300,522,"A decoder never looks ahead: when it writes,",{fs:13,fill:MUTE,a:"middle"}));
+W.u5=R(txt(svg,300,544,"the later tokens do not exist yet.",{fs:13,fill:MUTE,a:"middle"}));
+/* step 7: solved */
+W.tb2=R(mk("g",{},svg));box(W.tb2,100,126,400,50,{fill:DARK});txt(W.tb2,300,158,"Transformer: N blocks",{fs:17,wt:700,fill:"#fffaf3",a:"middle"});
+W.s7a=R(arrow(svg,300,92,300,122));W.s7b=R(arrow(svg,300,176,300,204));
+W.rowO2=OUTV.map((v,i)=>strip(v,i,208,i===7));
+W.s7c=R(arrow(svg,545,228,545,262));
+W.pan=R(panel(svg,40,264,520,290,"Scores for the next token (example)","bar-chart-3",{head:GREENBG}));
+W.bars=PR.map((r,i)=>{const y=330+i*42;const g=mk("g",{},W.pan);txt(g,58,y+5,r[0],{fs:13.5,wt:700});mk("rect",{x:200,y:y-9,width:270,height:18,rx:5,fill:"#e8dfd2"},g);const f=mk("rect",{x:200,y:y-9,width:0,height:18,rx:5,fill:r[2]},g);const t=txt(g,540,y+5,"0%",{fs:14,wt:700,a:"end"});return{f,t,v:r[1]}});
+W.n7=R(txt(svg,300,580,"Example scores. A real vocabulary has about 100,000 tokens.",{fs:12.5,fill:MUTE,a:"middle"}));
+hid(...ALL);
+}
+const STEPS=[
+tl=>{W.chips.forEach((c,i)=>tl.to(c,{autoAlpha:1,duration:.4},.2+i*.08));draw(tl,W.link,1.2,.9);inn(tl,W.linkL,1.9,{x:300,y0:58});tl.to(W.heA,{autoAlpha:1,duration:.4},2.6);inn(tl,W.heQ,2.9,{x:400,y0:185});tl.to(W.nxA,{autoAlpha:1,duration:.4},4.0);inn(tl,W.nx,4.4,{x:440,y0:330});inn(tl,W.n0a,5.4);inn(tl,W.n0b,5.9)},
+tl=>{out(tl,[W.link,W.linkL,W.heA,W.heQ,W.nxA,W.nx,W.n0a,W.n0b],0,.4);W.chips.forEach(c=>tl.to(c,{y:44,duration:.7,ease:"power2.inOut"},.3));
+W.rowEV.forEach((g,i)=>inn(tl,g,1.0+i*.06,{x:cx(i)-31,y0:74}));inn(tl,W.cap1a,1.6);inn(tl,W.a1a,1.9);inn(tl,W.tbx,2.3);inn(tl,W.a1b,3.2);
+W.rowOUT.forEach((g,i)=>inn(tl,g,3.6+i*.06,{x:cx(i)-31,y0:262}));inn(tl,W.cap1b,4.3);inn(tl,W.a1c,4.7);inn(tl,W.scp,5.1,{x:300,y0:352});inn(tl,W.n1a,5.9);inn(tl,W.n1b,6.4);inn(tl,W.n1c,6.9)},
+tl=>{out(tl,[W.cap1a,W.a1a,W.tbx,W.a1b,W.rowOUT,W.cap1b,W.a1c,W.scp,W.n1a,W.n1b,W.n1c].flat(),0,.4);
+draw(tl,W.arK,.8,1.0);inn(tl,W.lK,1.6,{x:125,y0:116});draw(tl,W.arO,2.2,.9);inn(tl,W.lO,2.9,{x:335,y0:116});
+W.rowATT.forEach((g,i)=>inn(tl,g,3.6+i*.06,{x:cx(i)-31,y0:262}));inn(tl,W.cap2,4.3);inn(tl,W.hk,4.9,{x:300,y0:350});inn(tl,W.n2a,5.7);inn(tl,W.n2b,6.1);inn(tl,W.n2c,6.7);inn(tl,W.n2d,7.0)},
+tl=>{out(tl,[W.arK,W.arO,W.lK,W.lO,W.cap2,W.hk,W.n2a,W.n2b,W.n2c,W.n2d,W.rowEV].flat(),0,.4);
+W.rowATT.forEach(g=>tl.to(g,{y:74,duration:.7,ease:"power2.inOut"},.4));
+inn(tl,W.ff,1.3);W.ffA.forEach((a,i)=>inn(tl,a,1.7+i*.05));W.ffB.forEach((a,i)=>inn(tl,a,2.5+i*.05));
+W.rowFF.forEach((g,i)=>inn(tl,g,3.1+i*.06,{x:cx(i)-31,y0:228}));inn(tl,W.cap3,3.8);inn(tl,W.p3a,4.6,{x:300,y0:330});inn(tl,W.p3b,5.4,{x:300,y0:378});inn(tl,W.n3,6.4)},
+tl=>{out(tl,[W.ff,W.ffA,W.ffB,W.rowATT,W.rowFF,W.cap3,W.p3a,W.p3b,W.n3].flat(),0,.4);
+[W.fIn,W.fAt,W.fPl,W.fNm,W.fOut].forEach((p,i)=>inn(tl,p,.7+i*.25,{x:p._x,y0:150}));
+W.fa.forEach((a,i)=>inn(tl,a,.9+i*.25));draw(tl,W.byp,2.0,.8);inn(tl,W.bypL,2.6);
+inn(tl,W.thd,3.0);inn(tl,W.trows[0],3.4);inn(tl,W.trows[1],4.0);tl.to(W.tsum,{autoAlpha:1,duration:.3},4.8);inn(tl,W.trows[2],5.0);inn(tl,W.trows[3],5.8);inn(tl,W.n4a,6.6);inn(tl,W.n4b,7.0);inn(tl,W.n4c,7.4)},
+tl=>{out(tl,[W.fIn,W.fAt,W.fPl,W.fNm,W.fOut,W.fa,W.byp,W.bypL,W.thd,W.trows,W.tsum,W.n4a,W.n4b,W.n4c].flat(),0,.4);
+W.rowEV.forEach((g,i)=>inn(tl,g,.6+i*.05,{x:cx(i)-31,y0:74}));W.blk.forEach((b,i)=>inn(tl,b,1.0+i*.3));W.bA.forEach((a,i)=>inn(tl,a,1.2+i*.3));inn(tl,W.bdots,1.9);
+travel(tl,W.pk,300,100,300,420,2.4,2.8);
+W.rowOUT.forEach((g,i)=>inn(tl,g,5.0+i*.05,{x:cx(i)-31,y0:426}));inn(tl,W.cap5,5.6);inn(tl,W.n5a,6.2);inn(tl,W.n5b,6.7)},
+tl=>{out(tl,[W.rowEV,W.blk,W.bA,W.bdots,W.rowOUT,W.cap5,W.n5a,W.n5b].flat(),0,.4);
+inn(tl,W.pE,.7);inn(tl,W.pD,1.8);inn(tl,W.u1,3.2,{x:155,y0:410});inn(tl,W.u2,3.7,{x:445,y0:410});inn(tl,W.u3,4.8,{x:300,y0:470});inn(tl,W.u4,5.8);inn(tl,W.u5,6.1)},
+tl=>{out(tl,[W.pE,W.pD,W.u1,W.u2,W.u3,W.u4,W.u5],0,.4);
+W.rowEV.forEach((g,i)=>inn(tl,g,.6+i*.05,{x:cx(i)-31,y0:74}));inn(tl,W.s7a,1.0);inn(tl,W.tb2,1.4);inn(tl,W.s7b,2.0);W.rowO2.forEach((g,i)=>inn(tl,g,2.4+i*.05,{x:cx(i)-31,y0:208}));inn(tl,W.s7c,3.2);
+tl.to(W.pan,{autoAlpha:1,duration:.5},3.6);W.bars.forEach((b,i)=>{const at=4.2+i*.4;tl.to(b.f,{attr:{width:270*b.v/40},duration:.6,ease:"power2.out"},at);count(tl,b.t,0,b.v,at,.6,v=>Math.round(v)+"%")});inn(tl,W.n7,6.8)}
+];
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"What does a model need in order to use a whole sentence?",h:"Tokens must share information",b:`<p>Our sentence is <b>"The king ate an orange because he was"</b>. To guess the next token, the model must know that <b>he</b> means the king.</p><p>But each token starts as its own list of numbers, and the word "he" alone does not say who it is.</p>`,k:"A model needs a way for tokens to share information."},
+{t:"Black box",tag:"STEP 1",q:"What goes into the Transformer and what comes out?",h:"Tokens in, tokens out, same shape",b:`<p>The <b>Transformer</b> is the neural network design behind LLMs. It takes the 8 token vectors (each a list of numbers, as in the Embedding lesson) and returns 8 vectors of the same shape.</p><p>From the last vector, the model scores every possible next token.</p>`,k:"Same shape in and out. Inside, a repeated block does the work.",f:"We use 4 numbers per token so you can see them. Real models use thousands."},
+{t:"Attention",tag:"STEP 2",q:"How does he learn about the king?",h:"Attention: tokens look at other tokens",b:`<p><b>Attention</b> lets each token take information from other tokens. Here <b>he</b> takes 60% from king and 25% from orange, and keeps 15% of itself.</p><p>The vector for he changes and now carries king. Every token does this at the same time.</p>`,k:"Attention is where tokens share information.",f:"Percentages and vectors are made-up examples. The Attention lesson shows how real weights are found."},
+{t:"Feed-forward",tag:"STEP 3",q:"What happens to each token after it has gathered information?",h:"Feed-forward: each token is processed alone",b:`<p>Next comes a <b>feed-forward network</b>, a small network that works on one token at a time. The same network is applied to every token.</p><p>Attention lets tokens talk. Feed-forward lets each token work on what it has gathered.</p>`,k:"A block = attention (share), then feed-forward (process).",f:"The numbers here are made up. The feed-forward network is a small learned function, not a fixed formula."},
+{t:"Shortcut + normalise",tag:"STEP 4",q:"How can many blocks be stacked without breaking training?",h:"A shortcut and a normalise step",b:`<p>Each part adds its result to its input, a <b>residual connection</b> (a shortcut). Then <b>normalising</b> rescales the numbers so they stay in a steady range.</p><p>The table shows it for he: the sum keeps the old numbers, and normalising rescales the new ones.</p>`,k:"Shortcut: keep what you had. Normalise: keep numbers steady.",f:"The sum and the rescaled numbers are computed from the example vectors. Real blocks differ in details, such as where the normalise sits."},
+{t:"Stack",tag:"STEP 5",q:"How does one block become a whole model?",h:"Stack blocks on top of each other",b:`<p>A block takes 8 vectors and returns 8 vectors, so the output of one block can be the input of the next.</p><p>The Transformer is many identical blocks in a row, each with its own learned numbers. Each block refines every token a little more.</p>`,k:"A Transformer is one block design, repeated.",f:"The original paper stacked 6 blocks. Large models today stack dozens."},
+{t:"Encoder vs decoder",tag:"STEP 6",q:"Which tokens may a token look at?",h:"Encoder reads, decoder writes",b:`<p>An <b>encoder</b> lets every token look at every token, which suits reading a whole input. A <b>decoder</b> lets a token look only at itself and the tokens before it, which suits writing one token at a time.</p><p>Most LLMs today use only the decoder.</p>`,k:"A decoder never looks ahead, because later tokens do not exist yet.",f:"The original paper used both parts for translation. Many models use only an encoder or only a decoder."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So how does the model finish our sentence?",h:"From 8 tokens to a next-token guess",b:`<p>The 8 tokens go through the stack. In every block, attention lets <b>he</b> pick up <b>king</b>, and feed-forward processes each token.</p><p>The last vector scores every possible next token. Here "hungry" scores highest.</p>`,k:"Tokens in, blocks of attention and feed-forward, scores for the next token out.",f:"The scores are examples, not output of a real model."}];
+const LEARN=["What goes in and what comes out","What attention does in a block","What the feed-forward network does","Why blocks have a shortcut and normalise","How blocks are stacked","Encoder versus decoder","How the stack ends in a next-token guess"];
+const LMAP=[0,1,2,3,4,5,6,7];
+const MQ=[["Attention shares information between tokens, and feed-forward processes each token alone",1,"Right. Each block does both, one after the other."],["Attention processes each token alone and feed-forward shares information",0,"No, it is the other way round."],["Both only copy the input to the output",0,"No. Both change the vectors; the shortcut is what keeps the input."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>

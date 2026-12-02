@@ -1,0 +1,47 @@
+{
+ "chapter": "10-vector-search",
+ "topic": "Reranking",
+ "title": "Reranking",
+ "sub": "Fetch many candidates fast, then re-score a few with a stronger model so the best come first.",
+ "minutes": 8,
+ "steps": 6,
+ "remember": [
+  "A bi-encoder embeds query and text separately, so search is fast but coarse",
+  "A cross-encoder reads query and text together, so it is more accurate but slower",
+  "Retrieve tens of candidates fast, rerank them, send only the top few to the LLM"
+ ],
+ "where": [
+  "RAG systems where the right passage is found but ranked too low",
+  "Hosted rerank APIs and semantic rankers in search services",
+  "Open reranker models run on your own servers"
+ ],
+ "watch": [
+  "Reranking adds latency: roughly one model pass per candidate",
+  "It can only reorder what retrieval found; a missed passage stays missed",
+  "Too many candidates raises cost without much gain; measure it"
+ ],
+ "answer": "\"I retrieve a generous candidate set, say tens of passages, with fast vector or hybrid search, then rerank them with a cross-encoder or a hosted rerank service that reads the query and each passage together. I pass only the top few to the LLM. This improves precision at the cost of extra latency and compute, so I pick the candidate count by measuring quality and latency on my own test set.\"",
+ "quiz": "Why not use a cross-encoder to search the whole collection directly?",
+ "papers": [
+  [
+   "Passage Re-ranking with BERT",
+   "https://arxiv.org/abs/1901.04085",
+   "(2019): re-ranks retrieved passages by feeding query and passage into BERT together"
+  ],
+  [
+   "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+   "https://arxiv.org/abs/1908.10084",
+   "(2019): the bi-encoder idea, embedding sentences separately for fast comparison"
+  ]
+ ],
+ "related": [
+  "Embedding",
+  "Similarity and distance",
+  "Hybrid search and RRF"
+ ],
+ "by": [
+  "Text similarity toolkit",
+  "RAG end to end",
+  "Retrieval metrics"
+ ]
+}

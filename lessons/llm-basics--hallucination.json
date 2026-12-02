@@ -1,0 +1,48 @@
+{
+ "chapter": "01-llm-basics",
+ "topic": "Hallucination",
+ "title": "Hallucination",
+ "sub": "A fluent answer that is false: why it happens and how to reduce it.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "A hallucination is a fluent answer that is false or not supported by the sources",
+  "It happens because the model writes likely-sounding text and nothing checks the facts",
+  "Reduce it with sources, permission to say not found, citations and checks; it never reaches zero"
+ ],
+ "where": [
+  "Made-up citations, links, quotes or function names in answers",
+  "Summaries that add facts the source does not contain",
+  "Evaluation suites that measure faithfulness to the provided context"
+ ],
+ "watch": [
+  "Confident wording says nothing about whether the answer is true",
+  "Agreement between several tries is a hint, not proof",
+  "Never use a citation, number or link you have not verified"
+ ],
+ "answer": "\"A hallucination is output that sounds fluent but is false or unsupported. It arises because the model predicts plausible next tokens and has no built-in fact check, so gaps in its memory are filled with likely-sounding text. I reduce it by grounding answers in retrieved sources, instructing the model to say when the sources do not contain the answer, requiring quotes or citations, and verifying outputs with automated checks and human review where the risk is high. I treat it as a risk to manage, not a bug that can be fully removed.\"",
+ "quiz": "Which change lowers hallucination risk the most: a more confident prompt, or giving the model sources and allowing not found?",
+ "papers": [
+  [
+   "A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions",
+   "https://arxiv.org/abs/2311.05232",
+   "(2023): defines hallucination, separates factuality from faithfulness, and reviews detection and mitigation"
+  ],
+  [
+   "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "https://arxiv.org/abs/2005.11401",
+   "(2020): grounding generation in retrieved documents"
+  ]
+ ],
+ "related": [
+  "How an LLM generates text",
+  "Knowledge cutoff",
+  "Hallucination detection"
+ ],
+ "by": [
+  "Hallucination detection",
+  "Grounded answers and citations",
+  "RAG failure modes",
+  "Showing sources and uncertainty"
+ ]
+}

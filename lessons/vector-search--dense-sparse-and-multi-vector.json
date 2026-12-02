@@ -1,0 +1,57 @@
+{
+ "chapter": "10-vector-search",
+ "topic": "Dense, sparse and multi-vector",
+ "title": "Dense, sparse and multi-vector",
+ "sub": "Three ways to turn text into vectors for search, and what each one is good at.",
+ "minutes": 9,
+ "steps": 6,
+ "remember": [
+  "Dense: one vector per text, with hundreds of numbers, matching by meaning",
+  "Sparse (for example SPLADE): one slot per vocabulary word, mostly zero, with learned weights and related words added",
+  "Multi-vector (for example ColBERT): one vector per token, matched token by token"
+ ],
+ "where": [
+  "Dense vectors are the default in most vector databases",
+  "Learned sparse vectors sit in an inverted index next to or instead of BM25",
+  "Multi-vector retrieval appears in late-interaction search systems"
+ ],
+ "watch": [
+  "Multi-vector indexes are much larger because each text stores many vectors",
+  "Dense vectors can blur rare exact strings such as part numbers",
+  "Sparse and multi-vector support differs between vector stores; check yours"
+ ],
+ "answer": "\"A dense model gives one vector per text and matches by meaning. A learned sparse model such as SPLADE gives a mostly empty vector with one weight per vocabulary word, adds related words, and runs in an inverted index so exact words still count. A multi-vector model such as ColBERT keeps one vector per token and sums the best match for each query token, which is more precise but needs a much bigger index. I start with dense, add keyword or sparse for exact terms, and consider multi-vector when precision justifies the storage.\"",
+ "quiz": "What does a learned sparse model add that plain keyword search lacks?",
+ "papers": [
+  [
+   "SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking",
+   "https://arxiv.org/abs/2107.05720",
+   "(2021): learned sparse vectors with word expansion"
+  ],
+  [
+   "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+   "https://arxiv.org/abs/2004.12832",
+   "(2020): one vector per token and the MaxSim score"
+  ],
+  [
+   "ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction",
+   "https://arxiv.org/abs/2112.01488",
+   "(2021): compresses multi-vector indexes"
+  ],
+  [
+   "Dense Passage Retrieval for Open-Domain Question Answering",
+   "https://arxiv.org/abs/2004.04906",
+   "(2020): dense retrieval with one vector per passage"
+  ]
+ ],
+ "related": [
+  "Embedding",
+  "Keyword search: inverted index, TF-IDF, BM25",
+  "Hybrid search and RRF"
+ ],
+ "by": [
+  "Text similarity toolkit",
+  "Choosing a vector store",
+  "Choosing an embedding model"
+ ]
+}

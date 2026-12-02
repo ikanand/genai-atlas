@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meta-prompting - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</div>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Prompt engineering</span><span data-i="chevron-right"></span><b>Meta-prompting</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>261 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">05. Prompt engineering / Lesson 7 of 9</div><h1>Meta-prompting</h1><p class="sub">Use a model to write a prompt, test it, and rewrite it.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>7 min</span><span class="chip c2"><span data-i="gauge"></span>Intermediate</span><span class="chip c3"><span data-i="list-ordered"></span>6 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="Meta-prompting animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>Meta-prompting means asking an LLM to write or improve a prompt</li><li>The model can also critique a prompt using cases where it failed</li><li>Test every generated prompt on real examples; a person still reviews the result</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Drafting a first system prompt from a plain description of the goal</li><li>Rewriting a prompt after you collect failing cases</li><li>Prompt-improvement features in model playgrounds and prompt tools</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>A generated prompt can sound good and still fail on your data</li><li>The writer model does not know your edge cases unless you show them</li><li>Without a test set you cannot tell whether version 2 is better</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"Meta-prompting uses one model call to draft a prompt from a goal description, and a second call to critique it against failing examples and propose a revision. I treat the output as a draft: I run it on a small labelled set, keep only changes that raise the score, and have a person read the final prompt. It speeds up the first version and the revisions, but the test cases are what make it reliable."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">Why must you still test a prompt that a model wrote for you?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://arxiv.org/abs/2211.01910">Large Language Models Are Human-Level Prompt Engineers</a> (2022): a model proposes instruction candidates and the best one is chosen by score</li><li><a href="https://arxiv.org/abs/2309.03409">Large Language Models as Optimizers</a> (2023): a model proposes new prompts based on earlier prompts and their scores</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>System prompt</li><li>Prompt structure</li><li>Few-shot examples</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul><li>Prompt optimization</li></ul></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"chapters": [{"name": "Start here", "total": 3, "done": 3, "cur": false}, {"name": "LLM basics", "total": 11, "done": 6, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 0, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 5, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 6, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 7, "cur": true}, {"name": "Model selection", "total": 5, "done": 3, "cur": false}, {"name": "Agents", "total": 18, "done": 6, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 11, "cur": false}, {"name": "Under the hood", "total": 10, "done": 3, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 6, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 6, "cur": false}, {"name": "Context engineering and memory", "total": 11, "done": 0, "cur": false}, {"name": "Evaluation", "total": 16, "done": 0, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 0, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 0, "cur": false}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 0, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 0, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 0, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}], "topics": [["System prompt", "done"], ["Few-shot examples", "done"], ["Chain-of-thought", "done"], ["Structured outputs", ""], ["Prompt structure", ""], ["Self-consistency", "done"], ["Meta-prompting", "cur"], ["Prompt caching", "done"], ["Prompt optimization", "done"]], "nextUrl": "prompt-engineering--prompt-caching.html"};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+/* Running example: sort support tickets into billing, bug or other. Model outputs and test results are examples. */
+const TKT=[["Card charged twice","billing","billing",1,1],["App crashes on login","bug","bug",1,1],["How do I delete my account","other","billing",0,1]];
+function lines(g,x,y0,arr,o={}){return arr.map((s,i)=>txt(g,x,y0+i*24,s,{fs:o.fs||13.5,wt:o.wt||500,fill:o.fill}))}
+function buildWorld(){resetWorld();
+/* step 0 */
+W.tk=pill(svg,"Ticket: My card was charged twice",{fs:14,icon:"message-square",fill:"#fde68a",stroke:"#b4561c"});S(W.tk,{x:300,y:44});
+W.p0=mk("g",{},svg);box(W.p0,40,86,520,70);txt(W.p0,56,108,"Hand-written prompt",{fs:12,fill:MUTE,wt:600});txt(W.p0,56,138,"Sort this ticket.",{fs:17,wt:700});
+W.m0=pill(svg,"LLM",{fs:16,w:46,icon:"brain",fill:DARK,stroke:EDGE,tc:"#fffaf3",ic:"#fffaf3"});S(W.m0,{x:300,y:216});
+W.a0=arrow(svg,300,158,300,192);W.a0b=arrow(svg,300,240,300,276);
+W.o0=mk("g",{},svg);box(W.o0,40,280,520,76);txt(W.o0,56,302,"Output",{fs:12,fill:MUTE,wt:600});txt(W.o0,56,334,"That sounds stressful. Please check your card.",{fs:14.5,wt:600});
+W.x0=pill(svg,"not one of our labels, so code cannot use it",{fs:13,icon:"x",fill:AMBER,stroke:BAD,tc:BAD,ic:BAD});S(W.x0,{x:300,y:400});
+W.n0=txt(svg,300,452,"Guessing better wording by hand is slow and hit or miss.",{fs:13.5,fill:MUTE,a:"middle"});
+/* step 1 */
+W.goal=mk("g",{},svg);box(W.goal,40,30,520,76);txt(W.goal,56,52,"Your goal, in plain words",{fs:12,fill:MUTE,wt:600});txt(W.goal,56,84,"Label each ticket billing, bug or other",{fs:15.5,wt:700});
+W.wr=pill(svg,"Prompt-writer LLM",{fs:15,icon:"brain",fill:DARK,stroke:EDGE,tc:"#fffaf3",ic:"#fffaf3"});S(W.wr,{x:300,y:160});
+W.a1=arrow(svg,300,108,300,136);W.a1b=arrow(svg,300,184,300,214);
+W.v1=mk("g",{},svg);box(W.v1,40,218,520,140);txt(W.v1,56,242,"Draft prompt v1, written by the LLM",{fs:12,fill:MUTE,wt:600});
+lines(W.v1,56,278,["You sort support tickets for a shop.","Labels: billing, bug, other.","Answer with the label only."],{fs:15,wt:600});
+W.n1=txt(svg,300,396,"The writer is an ordinary model that we ask to write a prompt.",{fs:13.5,fill:MUTE,a:"middle"});
+W.n1b=txt(svg,300,420,"It gives us a first draft in seconds. The draft is not yet proven.",{fs:13.5,fill:MUTE,a:"middle"});
+/* step 2/4 table */
+W.tbl=panel(svg,40,60,520,300,"Test tickets (3 examples)","table-2");
+txt(W.tbl,56,128,"ticket",{fs:12,fill:MUTE,wt:600});txt(W.tbl,270,128,"expected",{fs:12,fill:MUTE,wt:600});txt(W.tbl,405,128,"prompt v1",{fs:12,fill:MUTE,wt:600,a:"middle"});txt(W.tbl,505,128,"prompt v2",{fs:12,fill:MUTE,wt:600,a:"middle"});
+TKT.forEach((r,i)=>{const y=176+i*60;mk("line",{x1:50,y1:y-32,x2:550,y2:y-32,stroke:"#d8cfc0","stroke-width":1.2},W.tbl);txt(W.tbl,56,y+4,r[0],{fs:12,wt:600});txt(W.tbl,270,y+4,r[1],{fs:13.5,wt:700})});
+const cell=(g,x,y,lab,ok)=>{const p=pill(g,lab,{fs:12,icon:ok?"check":"x",fill:ok?"#cfe5b4":AMBER,stroke:ok?GOOD:BAD,tc:ok?"#2c4a17":BAD,ic:ok?GOOD:BAD,w:46});S(p,{x,y});return p};
+W.c1=mk("g",{},svg);TKT.forEach((r,i)=>cell(W.c1,405,176+i*60,r[2],r[3]));
+W.c2=mk("g",{},svg);TKT.forEach((r,i)=>cell(W.c2,505,176+i*60,r[1],1));
+W.s1=txt(svg,300,400,"Version 1 gets 2 of 3 right.",{fs:15,wt:700,a:"middle",fill:BAD});
+W.s1b=txt(svg,300,426,"The third ticket should be other, but v1 said billing.",{fs:13.5,fill:MUTE,a:"middle"});
+W.s2=txt(svg,300,400,"Version 2 gets 3 of 3 right.",{fs:15,wt:700,a:"middle",fill:GOOD});
+W.s2b=txt(svg,300,426,"Only 3 tickets: a real test needs many more.",{fs:13.5,fill:MUTE,a:"middle"});
+/* step 3 critique */
+W.feed=mk("g",{},svg);box(W.feed,40,20,520,66);txt(W.feed,56,42,"We give the LLM: prompt v1 and the failed ticket",{fs:12,fill:MUTE,wt:600});txt(W.feed,56,70,"Ticket: How do I delete my account. Wanted: other",{fs:13.5,wt:600});
+W.cr=pill(svg,"Critic LLM",{fs:15,icon:"brain",fill:DARK,stroke:EDGE,tc:"#fffaf3",ic:"#fffaf3"});S(W.cr,{x:300,y:130});
+W.a3=arrow(svg,300,88,300,106);W.a3b=arrow(svg,300,154,300,176);
+W.nt=mk("g",{},svg);box(W.nt,40,180,520,110);txt(W.nt,56,202,"What it found",{fs:12,fill:MUTE,wt:600});
+lines(W.nt,56,234,["The labels are not defined.","There is no rule for unsure cases."],{fs:15,wt:600});
+W.a3c=arrow(svg,300,292,300,320);
+W.v2=mk("g",{},svg);box(W.v2,40,324,520,200);txt(W.v2,56,348,"Rewritten prompt v2",{fs:12,fill:MUTE,wt:600});
+lines(W.v2,56,380,["You sort support tickets for a shop.","Labels: billing, bug, other."],{fs:14,wt:500});
+W.v2n=mk("g",{},W.v2);mk("rect",{x:50,y:432,width:500,height:78,rx:8,fill:"#e6f1dc"},W.v2n);
+lines(W.v2n,60,456,["billing: charges, refunds, invoices.","bug: the product does not work.","other, or when unsure: other. Label only."],{fs:13,wt:600,fill:"#2c4a17"});
+/* step 5 loop */
+const LP=[["write","pen-line",300,120],["test","gauge",490,250],["critique","search",300,380],["rewrite","repeat",110,250]];
+W.lp=LP.map(p=>{const g=pill(svg,p[0],{fs:16,icon:p[1],fill:p[0]==="test"?"#cfe5b4":BLUE,stroke:EDGE});S(g,{x:p[2],y:p[3]});return g});
+W.la=[arrow(svg,350,134,450,224),arrow(svg,458,278,350,364),arrow(svg,250,366,150,276),arrow(svg,130,222,250,134)];
+W.lc=txt(svg,300,254,"repeat until tests pass",{fs:12.5,fill:MUTE,a:"middle",wt:600});
+W.rt=pill(svg,"Card charged twice",{fs:14,icon:"message-square",fill:"#fde68a",stroke:"#b4561c"});S(W.rt,{x:150,y:470});
+W.ra=arrow(svg,260,470,360,470);
+W.rb=pill(svg,"billing",{fs:16,icon:"check",fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD});S(W.rb,{x:440,y:470});
+W.rn=txt(svg,300,520,"A person still reads the final prompt.",{fs:13,fill:MUTE,a:"middle"});W.rn2=txt(svg,300,544,"Scoring on many tests is covered in Prompt optimization.",{fs:12.5,fill:MUTE,a:"middle"});
+hid(W.tk,W.p0,W.m0,W.a0,W.a0b,W.o0,W.x0,W.n0,W.goal,W.wr,W.a1,W.a1b,W.v1,W.n1,W.n1b,W.tbl,W.c1,W.c2,W.s1,W.s1b,W.s2,W.s2b,W.feed,W.cr,W.a3,W.a3b,W.nt,W.a3c,W.v2,...W.lp,...W.la,W.lc,W.rt,W.ra,W.rb,W.rn,W.rn2);
+}
+const STEPS=[
+tl=>{inn(tl,W.tk,.3,{x:300,y0:44});inn(tl,W.p0,1.0);tl.to(W.m0,{autoAlpha:1,duration:.4},2.0);tl.to(W.a0,{autoAlpha:1,duration:.4},2.0);tl.to(W.a0b,{autoAlpha:1,duration:.4},2.6);inn(tl,W.o0,3.2);inn(tl,W.x0,4.6,{x:300,y0:400});inn(tl,W.n0,5.6)},
+tl=>{out(tl,[W.tk,W.p0,W.m0,W.a0,W.a0b,W.o0,W.x0,W.n0],0,.4);inn(tl,W.goal,.6);tl.to(W.a1,{autoAlpha:1,duration:.4},1.6);inn(tl,W.wr,1.8,{x:300,y0:160});tl.to(W.a1b,{autoAlpha:1,duration:.4},2.8);inn(tl,W.v1,3.2);inn(tl,W.n1,5.2);inn(tl,W.n1b,5.9)},
+tl=>{out(tl,[W.goal,W.wr,W.a1,W.a1b,W.v1,W.n1,W.n1b],0,.4);tl.to(W.tbl,{autoAlpha:1,duration:.5},.6);tl.to(W.c1,{autoAlpha:1,duration:.6},1.8);inn(tl,W.s1,3.6,{y0:0});inn(tl,W.s1b,4.4)},
+tl=>{out(tl,[W.tbl,W.c1,W.s1,W.s1b],0,.4);inn(tl,W.feed,.6);tl.to(W.a3,{autoAlpha:1,duration:.4},1.4);inn(tl,W.cr,1.6,{x:300,y0:130});tl.to(W.a3b,{autoAlpha:1,duration:.4},2.4);inn(tl,W.nt,2.8);tl.to(W.a3c,{autoAlpha:1,duration:.4},4.2);inn(tl,W.v2,4.6)},
+tl=>{out(tl,[W.feed,W.cr,W.a3,W.a3b,W.nt,W.a3c,W.v2],0,.4);tl.to(W.tbl,{autoAlpha:1,duration:.5},.6);tl.to(W.c1,{autoAlpha:1,duration:.3},.6);tl.to(W.c2,{autoAlpha:1,duration:.6},1.8);inn(tl,W.s2,3.4,{y0:0});inn(tl,W.s2b,4.2)},
+tl=>{out(tl,[W.tbl,W.c1,W.c2,W.s2,W.s2b],0,.4);W.lp.forEach((g,i)=>inn(tl,g,.6+i*.5,{x:[300,490,300,110][i],y0:[120,250,380,250][i]}));W.la.forEach((a,i)=>tl.to(a,{autoAlpha:1,duration:.4},1.0+i*.5));inn(tl,W.lc,3.0);
+inn(tl,W.rt,3.8,{x:150,y0:470});tl.to(W.ra,{autoAlpha:1,duration:.4},4.6);inn(tl,W.rb,4.9,{x:440,y0:470});inn(tl,W.rn,5.8);inn(tl,W.rn2,6.3)}
+];
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"What happens with a vague prompt?",h:"A guessed prompt gives an unusable answer",b:`<p>We want to sort support tickets into <b>billing</b>, <b>bug</b> or <b>other</b>. Our hand-written prompt is just "Sort this ticket."</p><p>For "My card was charged twice" the model replies with a friendly sentence, not a label.</p>`,k:"Writing good prompts by hand takes many tries."},
+{t:"LLM writes",tag:"STEP 1",q:"Who can write a better prompt for us?",h:"Ask a model to write the prompt",b:`<p>Describe the goal in plain words and give it to a model. This is <b>meta-prompting</b>: a prompt whose job is to produce another prompt.</p><p>The model returns a draft with a role, the labels and an output rule.</p>`,k:"A model can turn a goal into a first prompt draft.",f:"The draft is an example. A different model or run would write different words."},
+{t:"Test it",tag:"STEP 2",q:"Is the draft any good?",h:"Run it on test tickets",b:`<p>We run prompt v1 on three tickets where we know the right label. Two are right.</p><p>"How do I delete my account" should be <b>other</b>, but v1 says billing.</p>`,k:"A draft is only a guess until you test it.",f:"Results are examples. Three tickets are only enough to show the idea."},
+{t:"Critique",tag:"STEP 3",q:"How do we fix the failure?",h:"Ask a model to critique and rewrite",b:`<p>Give a model the prompt and the failed ticket. It can see that the labels are not defined and that unsure cases have no rule.</p><p>It writes <b>prompt v2</b> with both fixes.</p>`,k:"Failed cases tell the model what to fix.",f:"Review the rewrite yourself. A model may add rules you do not want."},
+{t:"Retest",tag:"STEP 4",q:"Did the rewrite help?",h:"Run the tests again",b:`<p>Prompt v2 gets all three tickets right, including the one v1 missed.</p><p>We keep v2 because the test shows it is better, not because it sounds better.</p>`,k:"Keep a change only if the test score improves.",f:"Three tickets prove little. Building a real test set is covered in Prompt optimization."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So how did we get our label?",h:"A loop of write, test, critique, rewrite",b:`<p>"My card was charged twice" now gets the answer <b>billing</b>. The model wrote the drafts, and our tests checked them.</p><p>A person still reads the final prompt before it goes live.</p>`,k:"Models draft and revise. Tests and people decide."}];
+const LEARN=["Why hand-written prompts are slow","How a model writes a prompt","Why we test the draft","How a model critiques","The write, test, critique loop"];
+const LMAP=[0,1,2,3,4,5];
+const MQ=[["The prompt can sound good and still fail on real tickets",1,"Right. Only tests on real examples show whether it works."],["Because a model always writes a worse prompt than a person",0,"No. Model drafts are often good. They just need checking."],["Because tests make the prompt longer",0,"No. Tests do not change the prompt. They measure it."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>

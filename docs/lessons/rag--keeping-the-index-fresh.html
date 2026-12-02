@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keeping the index fresh - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</div>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Retrieval (RAG)</span><span data-i="chevron-right"></span><b>Keeping the index fresh</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>261 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">11. Retrieval (RAG) / Lesson 13 of 16</div><h1>Keeping the index fresh</h1><p class="sub">Update only what changed, delete what is gone, and switch versions safely.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>8 min</span><span class="chip c2"><span data-i="gauge"></span>Intermediate</span><span class="chip c3"><span data-i="list-ordered"></span>7 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="Keeping the index fresh animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>Source documents change, so a one-off index goes stale</li><li>Re-embed only changed documents: compare a hash (fingerprint) of each document with the one you stored</li><li>Delete old chunks by document ID before inserting new ones, and keep a version and status so searches only see complete versions</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Help-center and policy search where articles are edited often</li><li>Wikis and shared drives with files added, renamed and deleted daily</li><li>Any RAG system that outlives its first demo</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>Deleted source documents whose chunks stay searchable</li><li>Orphan chunks left behind when an edited document gets shorter</li><li>Searching a half-updated version, or forgetting that a new embedding model needs a whole new index</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"What: keep the vector index in step with the source systems. How: a scheduled or event-driven job compares each document's hash with the stored one, re-chunks and re-embeds only new or changed documents, deletes all old chunks by document ID, writes the new chunks with a version and a pending status, then flips them to active and retires the old version. With what: chunk metadata (doc ID, version, status, hash), a change feed or a nightly crawl, and a job runner. Why: stale chunks give confident, outdated answers, and full rebuilds waste cost. Risks: orphans, missed deletes and half-updated reads, so I monitor index age and test deletes."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">A document was edited and now has 3 chunks instead of 4. If you only upsert the 3 new chunks, what goes wrong?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a> (2020): shows the retrieval index can be hot-swapped to update what the system knows, without retraining the model</li><li><a href="https://arxiv.org/abs/2401.05856">Seven Failure Points When Engineering a Retrieval Augmented Generation System</a> (2024): failure points found while building real RAG systems</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>RAG end to end</li><li>Ingestion and connectors</li><li>What to store per chunk</li><li>Choosing an embedding model</li><li>Cleaning and deduplication</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul><li>RAG failure modes</li><li>Grounded answers and citations</li></ul></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"chapters": [{"name": "Start here", "total": 3, "done": 3, "cur": false}, {"name": "LLM basics", "total": 11, "done": 6, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 0, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 5, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 6, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 7, "cur": false}, {"name": "Model selection", "total": 5, "done": 3, "cur": false}, {"name": "Agents", "total": 18, "done": 6, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 11, "cur": false}, {"name": "Under the hood", "total": 10, "done": 3, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 6, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 6, "cur": true}, {"name": "Context engineering and memory", "total": 11, "done": 0, "cur": false}, {"name": "Evaluation", "total": 16, "done": 0, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 0, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 0, "cur": false}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 0, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 0, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 0, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}], "topics": [["RAG end to end", "done"], ["Ingestion and connectors", "done"], ["Parsing, OCR and layout", "done"], ["Cleaning and deduplication", ""], ["Chunking strategies", ""], ["Parent-child chunking", ""], ["Contextual retrieval", ""], ["Choosing an embedding model", ""], ["What to store per chunk", ""], ["Query rewriting", "done"], ["HyDE (hypothetical document embeddings)", ""], ["Grounded answers and citations", "done"], ["Keeping the index fresh", "cur"], ["RAG failure modes", ""], ["GraphRAG", ""], ["Agentic RAG", ""]], "nextUrl": null};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+/* Running example: a help-center article about refunds is edited. The article, hashes and counts are made up for teaching. */
+const ck=(p,x,y,w,h,s,o={})=>{const g=mk("g",{},p);mk("rect",{x,y,width:w,height:h,rx:9,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.6,...(o.dash?{"stroke-dasharray":"5 4"}:{})},g);txt(g,x+w/2,y+h/2+5,s,{fs:o.fs||13,a:"middle",wt:o.wt||600,fill:o.tc||TXT});return g};
+const GB="#cfe5b4",BADBG="#fde9d6",ORG="#b4561c",YEL="#fde68a",GREY="#ece4d6";
+const mp=(t,x,y,o)=>{const p=pill(svg,t,o);S(p,{x,y});return p};
+function buildWorld(){resetWorld();
+/* 0 problem */
+W.sp=panel(svg,30,30,260,170,"Source: help article","file-text");txt(W.sp,48,104,"Refund requests:",{fs:14,wt:700});txt(W.sp,48,128,"25 days",{fs:20,wt:700,fill:GOOD});txt(W.sp,48,170,"edited today (v2)",{fs:12,fill:MUTE});
+W.ip=panel(svg,310,30,260,170,"Index used by search","database");txt(W.ip,328,104,"Refund requests:",{fs:14,wt:700});txt(W.ip,328,128,"20 days",{fs:20,wt:700,fill:BAD});txt(W.ip,328,170,"built last week (v1)",{fs:12,fill:MUTE});
+W.gap=arrow(svg,150,204,150,204);W.gx=mp("not copied over",300,222,{fs:13,icon:"x",fill:BADBG,stroke:BAD,tc:BAD,ic:BAD});
+W.q0=ck(svg,60,270,480,40,"How many days do I have to request a refund?",{fs:13,fill:AMBER,stroke:ORG});
+W.a0=arrow(svg,300,312,300,342);W.ans0=mp("20 days (out of date)",300,368,{fs:15,icon:"x",fill:BADBG,stroke:BAD,tc:BAD,ic:BAD});
+W.n0=txt(svg,300,426,"The article changed, but the index still holds the old chunk.",{fs:13,fill:MUTE,a:"middle"});W.n0b=txt(svg,300,448,"The answer is confident and wrong.",{fs:13,fill:MUTE,a:"middle"});
+/* 1 rebuild all */
+W.gp=panel(svg,40,28,520,300,"Rebuild everything every night","refresh-cw");
+W.cells=[];W.grid=mk("g",{},svg);for(let r=0;r<10;r++)for(let c=0;c<10;c++){W.cells.push(mk("rect",{x:70+c*29,y:90+r*29,width:23,height:23,rx:4,fill:PAPER,stroke:EDGE,"stroke-width":1.2},W.grid))}
+W.chg=W.cells[34];
+W.rl=txt(svg,400,128,"chunks re-embedded",{fs:12,fill:MUTE});W.rn=txt(svg,400,172,"0",{fs:36,wt:700,fill:BLUE==="x"?TXT:"#2f5fb3"});
+W.cl=txt(svg,400,224,"chunks that changed",{fs:12,fill:MUTE});W.cn=txt(svg,400,268,"1",{fs:36,wt:700,fill:ORG});
+W.n1=txt(svg,300,372,"Example: 100 chunks. Real indexes hold millions,",{fs:13,fill:MUTE,a:"middle"});W.n1b=txt(svg,300,394,"so the waste (time and embedding cost) grows with size.",{fs:13,fill:MUTE,a:"middle"});
+/* 2 incremental */
+W.tp=panel(svg,30,26,540,284,"Compare fingerprints (hashes)","hash");
+txt(W.tp,50,84,"document",{fs:12,fill:MUTE,wt:600});txt(W.tp,170,84,"stored hash",{fs:12,fill:MUTE,wt:600});txt(W.tp,290,84,"new hash",{fs:12,fill:MUTE,wt:600});txt(W.tp,410,84,"action",{fs:12,fill:MUTE,wt:600});
+const TR=[["Doc A","a41f","a41f","skip",GREY,EDGE],["Doc B (refunds)","7c02","e9d3","re-embed",YEL,ORG],["Doc C","55b8","55b8","skip",GREY,EDGE],["Doc D (new)","none","0d6e","add",GB,GOOD]];
+W.tr=TR.map((r,i)=>{const g=mk("g",{},svg);const y=96+i*50;mk("rect",{x:42,y,width:516,height:42,rx:8,fill:"#fffdf8",stroke:EDGE,"stroke-width":1.2},g);txt(g,50,y+26,r[0],{fs:12.5,wt:700});txt(g,170,y+26,r[1],{fs:13});txt(g,290,y+26,r[2],{fs:13,wt:700,fill:r[3]==="skip"?MUTE:TXT});const p=pill(g,r[3],{fs:12.5,fill:r[4],stroke:r[5]});S(p,{x:455,y:y+21});return g});
+W.n2=txt(svg,300,350,"A hash is a short fingerprint of the text: same text, same hash.",{fs:13,fill:MUTE,a:"middle"});W.n2b=txt(svg,300,372,"Only the changed and new documents are re-embedded.",{fs:13,fill:MUTE,a:"middle"});W.n2c=txt(svg,300,394,"Ways to detect changes: see Ingestion and connectors. Hashes are examples.",{fs:12,fill:MUTE,a:"middle"});
+/* 3 deletes and orphans */
+W.l3=txt(svg,50,40,"Index before the edit: document B had 4 chunks",{fs:12.5,fill:MUTE,wt:600});
+W.old=[0,1,2,3].map(i=>ck(svg,50+i*130,52,110,42,"B"+(i+1),{fill:BLUE}));
+W.a3=arrow(svg,300,98,300,134);W.t3=txt(svg,312,122,"edited: now 3 chunks",{fs:12,fill:MUTE});
+W.new=[0,1,2].map(i=>ck(svg,50+i*130,140,110,42,"B"+(i+1)+" (new)",{fill:GB,stroke:GOOD}));
+W.orph=ck(svg,440,140,110,42,"B4 (old)",{fill:BADBG,stroke:BAD,tc:BAD,dash:1});
+W.p3=mp("old B4 is still searchable",300,222,{fs:13,icon:"x",fill:BADBG,stroke:BAD,tc:BAD,ic:BAD});
+W.f3=mp("fix: delete by document ID, then insert",300,284,{fs:14,icon:"trash-2",fill:GB,stroke:GOOD,tc:"#2c4a17",ic:GOOD});
+W.n3=txt(svg,300,340,"Every chunk stores its document ID, so one delete removes them all.",{fs:12.5,fill:MUTE,a:"middle"});W.n3b=txt(svg,300,362,"The same delete is needed when a document is removed at the source.",{fs:12.5,fill:MUTE,a:"middle"});
+/* 4 versions */
+W.l4=txt(svg,300,40,"Each version has a status. Search only sees active.",{fs:13,fill:MUTE,a:"middle",wt:600});
+W.v1=ck(svg,40,70,330,60,"v1: Refund requests 20 days",{fill:BLUE});W.v2=ck(svg,40,160,330,60,"v2: Refund requests 25 days",{fill:GB,stroke:GOOD});
+W.s1a=mp("active",470,100,{fs:14,icon:"circle-check",fill:GB,stroke:GOOD,tc:"#2c4a17",ic:GOOD});W.s1b=mp("retired",470,100,{fs:14,icon:"archive",fill:GREY,stroke:EDGE,tc:MUTE,ic:MUTE});
+W.s2a=mp("pending",470,190,{fs:14,icon:"loader",fill:YEL,stroke:ORG});W.s2b=mp("active",470,190,{fs:14,icon:"circle-check",fill:GB,stroke:GOOD,tc:"#2c4a17",ic:GOOD});
+W.sw=mp("switch when v2 is complete",300,268,{fs:14,icon:"arrow-left-right",fill:AMBER,stroke:ORG,tc:"#7a3410",ic:ORG});
+W.n4=txt(svg,300,322,"Searches never see a half-written version.",{fs:13,fill:MUTE,a:"middle"});W.n4b=txt(svg,300,344,"The old version stays a while so you can roll back.",{fs:13,fill:MUTE,a:"middle"});
+W.n4c=txt(svg,300,366,"A new embedding model needs a whole new index built the same way.",{fs:12,fill:MUTE,a:"middle"});
+/* 5 scheduling */
+W.bp=panel(svg,30,26,540,262,"Longest wait before a fix shows up","timer");
+const BR=[["Weekly batch",330,"up to 7 days","#c9a56a"],["Nightly batch",230,"up to 24 hours","#d9a24a"],["Hourly batch",120,"up to 1 hour","#7fae6a"],["On change",36,"minutes","#3f7a22"]];
+W.br=BR.map((r,i)=>{const g=mk("g",{},svg);const y=86+i*48;txt(g,48,y+4,r[0],{fs:13,wt:700});mk("rect",{x:48,y:y+14,width:r[1],height:16,rx:5,fill:r[3],stroke:EDGE,"stroke-width":1.2},g);txt(g,56+r[1]+4,y+28,r[2],{fs:12.5,fill:TXT});return g});
+W.n5=txt(svg,300,332,"Bar lengths are not to scale. The wait is the schedule gap",{fs:12.5,fill:MUTE,a:"middle"});W.n5b=txt(svg,300,354,"plus processing time, and event-driven timing varies by setup.",{fs:12.5,fill:MUTE,a:"middle"});
+W.n5c=txt(svg,300,382,"Faster means more runs and more plumbing to run.",{fs:13,fill:MUTE,a:"middle"});W.n5d=txt(svg,300,404,"A price list needs minutes; a style guide can wait.",{fs:13,fill:MUTE,a:"middle"});
+/* 6 recap */
+W.rc=[["File edited at the source","file-text"],["Hash differs: change spotted","hash"],["Old chunks deleted by document ID","trash-2"],["New chunks written as v2, pending","database"],["v2 switched to active, v1 retired","circle-check"]].map((r,i)=>{const g=mk("g",{},svg);const y=24+i*52;mk("rect",{x:60,y,width:480,height:42,rx:10,fill:GREENBG,stroke:GOOD,"stroke-width":1.6},g);const e=iconEl(r[1],20);e.setAttribute("x",76);e.setAttribute("y",y+11);e.setAttribute("color",GOOD);g.appendChild(e);txt(g,110,y+27,r[0],{fs:13.5,wt:700});return g});
+W.rq=ck(svg,60,300,480,38,"How many days do I have to request a refund?",{fs:12.5,fill:AMBER,stroke:ORG});
+W.rar=arrow(svg,300,340,300,364);W.rans=mp("25 days (current)",300,390,{fs:15,icon:"circle-check",fill:GB,stroke:GOOD,tc:"#2c4a17",ic:GOOD});
+W.rn=txt(svg,300,444,"Only what changed was touched, and search stayed correct.",{fs:13,fill:MUTE,a:"middle"});
+hid(W.sp,W.ip,W.gx,W.q0,W.a0,W.ans0,W.n0,W.n0b,W.gp,W.grid,W.rl,W.rn,W.cl,W.cn,W.n1,W.n1b,W.tp,W.tr,W.n2,W.n2b,W.n2c,W.l3,W.old,W.a3,W.t3,W.new,W.orph,W.p3,W.f3,W.n3,W.n3b,W.l4,W.v1,W.v2,W.s1a,W.s1b,W.s2a,W.s2b,W.sw,W.n4,W.n4b,W.n4c,W.bp,W.br,W.n5,W.n5b,W.n5c,W.n5d,W.rc,W.rq,W.rar,W.rans,W.rn,W.gap);
+}
+const STEPS=[
+tl=>{tl.to(W.sp,{autoAlpha:1,duration:.5},.3);tl.to(W.ip,{autoAlpha:1,duration:.5},1.4);inn(tl,W.gx,2.6,{x:300,y0:222});inn(tl,W.q0,3.4);inn(tl,W.a0,4.2);inn(tl,W.ans0,4.6,{x:300,y0:368});inn(tl,W.n0,5.6);inn(tl,W.n0b,5.9)},
+tl=>{out(tl,[W.sp,W.ip,W.gx,W.q0,W.a0,W.ans0,W.n0,W.n0b],0,.4);tl.to(W.gp,{autoAlpha:1,duration:.5},.5);tl.to(W.grid,{autoAlpha:1,duration:.3},.8);tl.set(W.chg,{attr:{fill:YEL,stroke:ORG}},1.4);inn(tl,W.cl,1.4);inn(tl,W.cn,1.4);
+inn(tl,W.rl,2.4);tl.to(W.cells,{attr:{fill:"#cfe0ff"},duration:.2,stagger:.03},2.6);tl.set(W.chg,{attr:{fill:YEL}},5.9);W.cells.forEach(c=>0);inn(tl,W.rn,2.4);count(tl,W.rn,0,100,2.6,3.0,v=>Math.round(v));inn(tl,W.n1,6.0);inn(tl,W.n1b,6.3)},
+tl=>{out(tl,[W.gp,W.grid,W.rl,W.rn,W.cl,W.cn,W.n1,W.n1b],0,.4);tl.to(W.tp,{autoAlpha:1,duration:.5},.5);W.tr.forEach((g,i)=>inn(tl,g,1.0+i*.9));inn(tl,W.n2,4.8);inn(tl,W.n2b,5.2);inn(tl,W.n2c,5.6)},
+tl=>{out(tl,[W.tp,W.tr,W.n2,W.n2b,W.n2c].flat(),0,.4);inn(tl,W.l3,.6);W.old.forEach((g,i)=>inn(tl,g,.9+i*.2));inn(tl,W.a3,2.2);inn(tl,W.t3,2.4);W.new.forEach((g,i)=>inn(tl,g,3.0+i*.2));inn(tl,W.orph,3.8);inn(tl,W.p3,4.4,{x:300,y0:222});inn(tl,W.f3,5.4,{x:300,y0:284});inn(tl,W.n3,6.2);inn(tl,W.n3b,6.5)},
+tl=>{out(tl,[W.l3,W.old,W.a3,W.t3,W.new,W.orph,W.p3,W.f3,W.n3,W.n3b].flat(),0,.4);inn(tl,W.l4,.6);inn(tl,W.v1,1.0);inn(tl,W.s1a,1.2,{x:470,y0:100});inn(tl,W.v2,2.2);inn(tl,W.s2a,2.4,{x:470,y0:190});
+tl.to(W.s2a,{autoAlpha:0,duration:.3},4.2);tl.to(W.s1a,{autoAlpha:0,duration:.3},4.2);inn(tl,W.sw,3.6,{x:300,y0:268});tl.to(W.s2b,{autoAlpha:1,duration:.4},4.4);tl.to(W.s1b,{autoAlpha:1,duration:.4},4.4);inn(tl,W.n4,5.4);inn(tl,W.n4b,5.8);inn(tl,W.n4c,6.2)},
+tl=>{out(tl,[W.l4,W.v1,W.v2,W.s1a,W.s1b,W.s2a,W.s2b,W.sw,W.n4,W.n4b,W.n4c],0,.4);tl.to(W.bp,{autoAlpha:1,duration:.5},.5);W.br.forEach((g,i)=>inn(tl,g,1.0+i*.7));inn(tl,W.n5,4.2);inn(tl,W.n5b,4.5);inn(tl,W.n5c,5.2);inn(tl,W.n5d,5.5)},
+tl=>{out(tl,[W.bp,W.br,W.n5,W.n5b,W.n5c,W.n5d].flat(),0,.4);W.rc.forEach((g,i)=>inn(tl,g,.6+i*.6));inn(tl,W.rq,3.8);inn(tl,W.rar,4.4);inn(tl,W.rans,4.8,{x:300,y0:390});inn(tl,W.rn,5.8)}
+];
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"Why is the answer out of date?",h:"The article changed, the index did not",b:`<p>Last week we indexed a help article that said refunds can be requested within 20 days. Today it was edited to 25 days.</p><p>The index still holds the old chunk, so a user asking about refunds gets 20 days.</p>`,k:"An index is a copy. A copy goes stale when the source changes.",f:"The article and its numbers are made up for this lesson."},
+{t:"Rebuild all",tag:"STEP 1",q:"Why not rebuild the whole index every night?",h:"Re-embedding everything wastes work",b:`<p>You can, and it works. But one chunk changed and 100 were processed again: split, embedded and written.</p><p>Embedding every chunk costs time and money, and the waste grows with the size of the index.</p>`,k:"Rebuilding all is simple but wasteful.",f:"100 chunks is a small example; real indexes are far bigger."},
+{t:"Incremental",tag:"STEP 2",q:"How do we find only what changed?",h:"Compare fingerprints, process the difference",b:`<p>Store a <b>hash</b> for each document: a short fingerprint of its text. Each run, compute the new hash and compare.</p><p>Same hash means skip. Different means re-embed. No stored hash means a new document, so add it.</p>`,k:"Incremental indexing = process only new and changed documents.",f:"Hash values are examples. Other change signals exist, covered in Ingestion and connectors."},
+{t:"Deletes",tag:"STEP 3",q:"What about text that disappears?",h:"Delete old chunks by document ID",b:`<p>Document B had 4 chunks and now has 3. If we only write the 3 new ones, the old fourth chunk stays and is still searchable.</p><p>So every chunk stores its document ID. First delete all chunks with that ID, then insert the new ones. The same delete handles removed documents.</p>`,k:"Update means delete by document ID, then insert."},
+{t:"Versioning",tag:"STEP 4",q:"What if a search runs in the middle of an update?",h:"Give each version a status",b:`<p>Write the new version as <b>pending</b>, which search ignores. When it is complete, flip it to <b>active</b> and mark the old one <b>retired</b>.</p><p>Searches only ever see a complete version, and the retired one allows a rollback.</p>`,k:"Switch versions only when the new one is complete.",f:"Exact mechanics depend on your vector store; the idea is the same."},
+{t:"Schedule",tag:"STEP 5",q:"How often should this run?",h:"Match the schedule to how fresh you need it",b:`<p>A weekly job can leave a fix hidden for up to 7 days. A nightly one, up to a day. A job triggered by each change can take minutes.</p><p>Faster costs more to run. A price list needs minutes; a style guide can wait.</p>`,k:"Worst-case staleness is the gap between runs plus processing time.",f:"Bars are not to scale; times are typical, not guaranteed."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So what happened to the refund article?",h:"Only the change was processed",b:`<p>The job spotted the new hash, deleted the old chunks, wrote the new ones as v2 and switched them live.</p><p>A user asking about refunds now gets 25 days, and no other document was touched.</p>`,k:"Detect, delete, write, switch."}];
+const LEARN=["Why an index goes stale","Why full rebuilds waste work","Incremental indexing with hashes","Deleting by document ID","Version status and switching","Choosing a schedule"];
+const LMAP=[0,1,2,3,4,5,6];
+const MQ=[["The old fourth chunk stays in the index and can still be retrieved",1,"Right. Delete all chunks by document ID first, then insert the new ones."],["Search stops working until the next rebuild",0,"No. Search keeps working, which is the danger: it keeps returning old text."],["The new chunks are stored twice",0,"No. The problem is the leftover old chunk, not duplicates of the new ones."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exact (flat) vs approximate search - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</div>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Vector databases and search</span><span data-i="chevron-right"></span><b>Exact (flat) vs approximate search</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>261 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">10. Vector databases and search / Lesson 2 of 14</div><h1>Exact (flat) vs approximate search</h1><p class="sub">Compare against every vector, or use an index that is fast and nearly exact.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>7 min</span><span class="chip c2"><span data-i="gauge"></span>Intermediate</span><span class="chip c3"><span data-i="list-ordered"></span>7 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="Exact (flat) vs approximate search animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>Flat (brute force) search compares the query with every vector, so it is exact but slow at scale</li><li>An approximate index checks only part of the collection and may miss a true neighbour</li><li>Recall is the share of true nearest neighbours the search found</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Every vector database offers an ANN index and often a flat index</li><li>Benchmarks plot recall against queries per second</li><li>Small collections and heavily filtered queries often use flat search</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>Recall depends on your data and settings, so test on your own vectors</li><li>A fast index with low recall silently drops good answers</li><li>Latency numbers from one machine do not transfer to another</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"Exact or flat search compares the query to every vector, so it returns the true nearest neighbours but its cost grows linearly with the collection. Approximate nearest neighbour indexes check only a fraction of vectors and are far faster, at the cost of some recall. I measure recall against a flat baseline on our own data and tune the search effort until latency and recall are both acceptable. For small or tightly filtered collections I keep flat search because it is simple and exact."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">What does recall measure in vector search?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://arxiv.org/abs/1807.05614">ANN-Benchmarks: A Benchmarking Tool for Approximate Nearest Neighbor Algorithms</a> (2018): compares ANN algorithms by recall against queries per second</li><li><a href="https://arxiv.org/abs/1603.09320">Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs</a> (2016): a widely used approximate index (next lesson)</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>What a vector database is</li><li>HNSW</li><li>IVF and product quantization</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul><li>HNSW</li><li>IVF and product quantization</li><li>On-disk indexes (DiskANN)</li><li>Metadata and filtering</li></ul></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"chapters": [{"name": "Start here", "total": 3, "done": 3, "cur": false}, {"name": "LLM basics", "total": 11, "done": 6, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 0, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 5, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 6, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 7, "cur": false}, {"name": "Model selection", "total": 5, "done": 3, "cur": false}, {"name": "Agents", "total": 18, "done": 6, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 11, "cur": false}, {"name": "Under the hood", "total": 10, "done": 3, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 6, "cur": true}, {"name": "Retrieval (RAG)", "total": 16, "done": 6, "cur": false}, {"name": "Context engineering and memory", "total": 11, "done": 0, "cur": false}, {"name": "Evaluation", "total": 16, "done": 0, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 0, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 0, "cur": false}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 0, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 0, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 0, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}], "topics": [["What a vector database is", "done"], ["Exact (flat) vs approximate search", "cur"], ["HNSW", ""], ["IVF and product quantization", ""], ["On-disk indexes (DiskANN)", ""], ["Keyword search: inverted index, TF-IDF, BM25", ""], ["Hybrid search and RRF", ""], ["Metadata and filtering", "done"], ["Security trimming", "done"], ["Reranking", "done"], ["Dense, sparse and multi-vector", "done"], ["Vectors inside Postgres (pgvector)", ""], ["Text similarity toolkit", ""], ["Choosing a vector store", ""]], "nextUrl": null};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+/* Running example: one query against a collection. The map is 96 vectors drawn as dots in 2D (real vectors have hundreds of dimensions). Scale numbers (1,000,000 vectors, 768 numbers) are examples. */
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const PTS=[];for(let r=0;r<8;r++)for(let c=0;c<12;c++)PTS.push([50+c*45.4+(rnd()-.5)*22,140+r*34+(rnd()-.5)*18]);
+const QP=[280,250];
+const cellOf=p=>[Math.floor((p[0]-40)/130),Math.floor((p[1]-125)/135)];
+const DS=PTS.map((p,i)=>[Math.hypot(p[0]-QP[0],p[1]-QP[1]),i]).sort((a,b)=>a[0]-b[0]);
+const TRUE=DS.slice(0,5).map(d=>d[1]);
+const qc=cellOf(QP),cx=40+130*qc[0]+65,CELLS=[qc,[qc[0]+(QP[0]>cx?1:-1),qc[1]]];
+const inC=i=>{const c=cellOf(PTS[i]);return CELLS.some(k=>k[0]==c[0]&&k[1]==c[1])};
+const CHK=PTS.map((p,i)=>i).filter(inC);
+const FOUND=DS.filter(d=>inC(d[1])).slice(0,5).map(d=>d[1]);
+const HIT=FOUND.filter(i=>TRUE.includes(i)).length,MISS=TRUE.filter(i=>!FOUND.includes(i));
+const NV=1e6,DIM=768,MULT=NV*DIM;
+let ALL=[];const reg=(...e)=>{ALL.push(...e.flat());return e[0]};
+const only=(tl,...keep)=>{const k=keep.flat();out(tl,ALL.filter(e=>!k.includes(e)),0,.4)};
+const P=(t,x,y,o)=>{const g=pill(svg,t,o);S(g,{x,y});return reg(g)};
+const T=(x,y,s,o)=>reg(txt(svg,x,y,s,o));
+const G=()=>reg(mk("g",{},svg));
+const GREY="#cdbfae",BL="#6aa5d6";
+function buildWorld(){resetWorld();ALL=[];
+W.dg=G();W.dots=PTS.map(p=>mk("circle",{cx:p[0],cy:p[1],r:5,fill:GREY,stroke:EDGE,"stroke-width":1.2},W.dg));
+W.q=G();mk("circle",{cx:QP[0],cy:QP[1],r:9,fill:"#e0b052",stroke:EDGE,"stroke-width":2.2},W.q);W.ql=T(QP[0]+16,QP[1]-14,"query",{fs:13,wt:700});
+W.cellLines=G();[1,2,3].forEach(i=>mk("line",{x1:40+130*i,y1:125,x2:40+130*i,y2:395,stroke:BLUE,"stroke-width":2,"stroke-dasharray":"5 4"},W.cellLines));mk("line",{x1:40,y1:260,x2:560,y2:260,stroke:BLUE,"stroke-width":2,"stroke-dasharray":"5 4"},W.cellLines);
+W.rings=TRUE.map(i=>reg(mk("circle",{cx:PTS[i][0],cy:PTS[i][1],r:11,fill:"none",stroke:GOOD,"stroke-width":3},svg)));
+W.fring=FOUND.map(i=>reg(mk("circle",{cx:PTS[i][0],cy:PTS[i][1],r:11,fill:"none",stroke:GOOD,"stroke-width":3},svg)));
+W.mring=MISS.map(i=>reg(mk("circle",{cx:PTS[i][0],cy:PTS[i][1],r:11,fill:"none",stroke:BAD,"stroke-width":3,"stroke-dasharray":"4 3"},svg)));
+/* step 0 */
+W.q0=P("1,000,000 vectors, 768 numbers each",300,60,{fs:15,icon:"database",fill:GREENBG,stroke:GOOD,tc:"#2c4a17",ic:GOOD});
+W.n0=T(300,430,"Each dot stands for one vector. We show 96 of them.",{fs:13,fill:MUTE,a:"middle"});
+W.n0b=T(300,452,"To find the nearest to the query, how many do we look at?",{fs:13,fill:MUTE,a:"middle"});
+/* step 1 */
+W.cnt=P("compared 0 of 96",300,60,{fs:15,icon:"scan-search",fill:BLUE,stroke:EDGE,w:200});W.cntT=W.cnt.querySelector("text");
+W.n1=T(300,430,"Brute force: compare the query with every vector, sort, keep the top 5.",{fs:13,fill:MUTE,a:"middle"});
+W.n1b=T(300,452,"Exact, but the work grows with the collection size.",{fs:13,fill:MUTE,a:"middle"});
+W.work=G();box(W.work,40,480,520,86,{fill:"#fff3d1"});txt(W.work,56,508,"At the example scale, one query costs",{fs:13,fill:MUTE,wt:600});W.workT=txt(W.work,56,544,"0",{fs:24,wt:700});txt(W.work,300,544,"multiplications",{fs:14,fill:MUTE});
+/* step 2 */
+W.cnt2=P("compared 24 of 96",300,60,{fs:15,icon:"zap",fill:BLUE,stroke:EDGE,w:200});
+W.n2=T(300,430,"An index sends the query to the part of the space where it lives,",{fs:13,fill:MUTE,a:"middle"});
+W.n2b=T(300,452,"so it only compares with the vectors in that area (how: next lessons).",{fs:13,fill:MUTE,a:"middle"});
+W.n2c=T(300,474,"A quarter of the work. The answer is an approximation.",{fs:13,fill:MUTE,a:"middle"});
+/* step 3 recall */
+W.lst=G();[["Exact: true top 5",TRUE,0],["Index: found top 5",FOUND,1]].forEach(([t,L,k])=>{const x=40+k*270;panel(W.lst,x,110,250,250,t,k?"zap":"scan-search",{head:k?BLUE:GREENBG});L.forEach((id,j)=>{const ok=TRUE.includes(id);const y=170+j*34;mk("rect",{x:x+12,y:y-16,width:226,height:28,rx:6,fill:ok?"#e6f1dc":"#fde9d6"},W.lst);txt(W.lst,x+24,y+3,"vector "+id,{fs:14,wt:700});txt(W.lst,x+226,y+3,ok?"in both":"not exact",{fs:12,a:"end",fill:ok?GOOD:BAD,wt:600})});});
+W.lst2=G();txt(W.lst2,300,384,"The exact list also has vector "+MISS[0]+", which the index never looked at.",{fs:13,fill:BAD,a:"middle",wt:600});
+W.rec=P("recall = "+HIT+" of 5 = "+Math.round(HIT/5*100)+"%",300,440,{fs:18,icon:"target",fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD});
+W.n3=T(300,490,"Recall: the share of the true nearest neighbours that the search found.",{fs:13,fill:MUTE,a:"middle"});
+W.n3b=T(300,512,"This is why it is called approximate nearest neighbour (ANN) search.",{fs:13,fill:MUTE,a:"middle"});
+/* step 4 dial */
+W.dial=G();panel(W.dial,40,110,520,290,"Search effort setting (example numbers)","sliders-horizontal");
+txt(W.dial,60,170,"effort",{fs:12,fill:MUTE,wt:600});txt(W.dial,170,170,"vectors compared",{fs:12,fill:MUTE,wt:600});txt(W.dial,400,170,"recall",{fs:12,fill:MUTE,wt:600});
+const DR=[["low","0.1%",.80,"#e0b052"],["medium","1%",.95,"#6aa5d6"],["high","10%",.99,"#7fae6a"]];
+W.dr=DR.map((r,i)=>{const g=mk("g",{},W.dial);const y=210+i*60;txt(g,60,y+5,r[0],{fs:15,wt:700});txt(g,170,y+5,r[1],{fs:15,wt:700});mk("rect",{x:300,y:y-12,width:170,height:22,rx:6,fill:"#e8dfd2"},g);const f=mk("rect",{x:300,y:y-12,width:0,height:22,rx:6,fill:r[3]},g);const t=txt(g,550,y+5,"0",{fs:15,wt:700,a:"end"});return{g,f,t,v:r[2]}});
+W.n4=T(300,440,"More effort finds more of the true neighbours but costs more time.",{fs:13,fill:MUTE,a:"middle"});
+W.n4b=T(300,462,"You choose the setting by measuring recall on your own data.",{fs:13,fill:MUTE,a:"middle"});
+/* step 5 when exact */
+W.when=G();[["Exact is fine","Up to roughly tens of thousands of vectors","(example, measure yours), or when you must be certain.","#e6f1dc","circle-check"],["Approximate","Millions of vectors, or tight latency:","a small recall loss buys a large speedup.","#dbe7ff","zap"],["Filters","If a filter keeps only a few hundred records,","comparing all of them exactly can be enough.","#fff3d1","filter"]].forEach((o,i)=>{const y=110+i*120;box(W.when,40,y,520,100,{fill:o[3]});const ic=iconEl(o[4],20);ic.setAttribute("x",58);ic.setAttribute("y",y+16);W.when.appendChild(ic);txt(W.when,92,y+34,o[0],{fs:16,wt:700});txt(W.when,60,y+62,o[1],{fs:13});txt(W.when,60,y+82,o[2],{fs:13,fill:MUTE})});
+W.n5=T(300,500,"Many databases offer both: a flat index for exact, and an ANN index.",{fs:13,fill:MUTE,a:"middle"});
+/* step 6 solved */
+W.sv=G();panel(W.sv,40,110,520,250,"The same query at 1,000,000 vectors (example)","gauge");
+txt(W.sv,60,176,"Exact (flat)",{fs:14,wt:700});txt(W.sv,60,236,"With an index",{fs:14,wt:700});
+mk("rect",{x:60,y:188,width:480,height:22,rx:6,fill:"#e0b052"},W.sv);txt(W.sv,550,226,"",{});
+W.svE=txt(W.sv,60,224,"",{fs:12});
+W.svBar=mk("rect",{x:60,y:248,width:0,height:22,rx:6,fill:"#7fae6a"},W.sv);
+txt(W.sv,60,206,"",{});W.eT=txt(W.sv,548,176,"1,000,000 compared, recall 100%",{fs:13,a:"end",fill:MUTE});W.iT=txt(W.sv,548,236,"about 10,000 compared, recall about 95%",{fs:13,a:"end",fill:MUTE});
+W.svNote=txt(W.sv,60,310,"Index numbers are illustrative: real values depend on the index and settings.",{fs:12.5,fill:MUTE});
+W.svNote2=txt(W.sv,60,334,"The bar is drawn to scale: 1% of the work.",{fs:12.5,fill:MUTE});
+W.n6=T(300,410,"Same question, same dataset: nearly the same answer for a hundredth of the work.",{fs:13,fill:MUTE,a:"middle"});
+hid(ALL);
+}
+const paint=(idx,col)=>idx.forEach(i=>W.dots[i].setAttribute("fill",col));
+const reset=(tl,at)=>tl.call(()=>paint(PTS.map((p,i)=>i),GREY),null,at);
+const dotsOn=(tl,idx,col,at,dur)=>{const o={v:0};tl.to(o,{v:idx.length,duration:dur,ease:"none",onUpdate:()=>paint(idx.slice(0,Math.round(o.v)),col)},at)};
+const STEPS=[
+tl=>{only(tl,[W.dg,W.q,W.ql,W.q0,W.n0,W.n0b]);reset(tl,0);tl.fromTo(W.dg,{autoAlpha:0},{autoAlpha:1,duration:.5},.3);inn(tl,W.q0,.4,{x:300,y0:60});tl.to(W.q,{autoAlpha:1,duration:.4},1.4);tl.to(W.ql,{autoAlpha:1,duration:.4},1.4);inn(tl,W.n0,2.6);inn(tl,W.n0b,3.4)},
+tl=>{only(tl,[W.dg,W.q,W.ql,W.cnt,W.rings,W.n1,W.n1b,W.work]);tl.set(W.dg,{autoAlpha:1},0);tl.set(W.q,{autoAlpha:1},0);tl.set(W.ql,{autoAlpha:1},0);reset(tl,0);inn(tl,W.cnt,.3,{x:300,y0:60});
+dotsOn(tl,PTS.map((p,i)=>i).sort((a,b)=>PTS[a][0]-PTS[b][0]||PTS[a][1]-PTS[b][1]),BL,.8,2.9);count(tl,W.cntT,0,96,.8,2.9,v=>"compared "+Math.round(v)+" of 96");
+W.rings.forEach((r,i)=>tl.to(r,{autoAlpha:1,duration:.3},4.0+i*.15));inn(tl,W.n1,4.2);inn(tl,W.n1b,4.8);tl.to(W.work,{autoAlpha:1,duration:.4},5.2);count(tl,W.workT,0,MULT,5.4,1.2,v=>Math.round(v).toLocaleString("en-US"))},
+tl=>{only(tl,[W.dg,W.q,W.ql,W.cnt2,W.cellLines,W.fring,W.mring,W.n2,W.n2b,W.n2c]);tl.set(W.dg,{autoAlpha:1},0);tl.set(W.q,{autoAlpha:1},0);tl.set(W.ql,{autoAlpha:1},0);reset(tl,.1);inn(tl,W.cnt2,.3,{x:300,y0:60});tl.to(W.cellLines,{autoAlpha:1,duration:.5},.8);
+dotsOn(tl,CHK,BL,1.6,1.2);W.fring.forEach((r,i)=>tl.to(r,{autoAlpha:1,duration:.3},3.6+i*.15));inn(tl,W.n2,3.4);inn(tl,W.n2b,4.0);inn(tl,W.n2c,4.6);tl.to(W.mring,{autoAlpha:1,duration:.4},5.2)},
+tl=>{only(tl,[W.lst,W.lst2,W.rec,W.n3,W.n3b]);tl.to(W.lst,{autoAlpha:1,duration:.5},.5);inn(tl,W.lst2,2.0);inn(tl,W.rec,3.0,{x:300,y0:440});inn(tl,W.n3,4.2);inn(tl,W.n3b,4.8)},
+tl=>{only(tl,[W.dial,W.n4,W.n4b]);tl.to(W.dial,{autoAlpha:1,duration:.5},.5);W.dr.forEach((r,i)=>{const at=1.2+i*.9;tl.to(r.f,{attr:{width:170*r.v},duration:.7,ease:"power2.out"},at);count(tl,r.t,0,r.v*100,at,.7,v=>Math.round(v)+"%")});inn(tl,W.n4,4.2);inn(tl,W.n4b,4.8)},
+tl=>{only(tl,[W.when,W.n5]);tl.to(W.when,{autoAlpha:1,duration:.5},.5);inn(tl,W.n5,3.0)},
+tl=>{only(tl,[W.sv,W.n6]);tl.to(W.sv,{autoAlpha:1,duration:.5},.5);tl.fromTo(W.svBar,{attr:{width:0}},{attr:{width:4.8},duration:.8},1.6);inn(tl,W.n6,3.0)}
+];
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"How do we find the nearest vector in a huge collection?",h:"One query, a million vectors",b:`<p>A collection holds 1,000,000 vectors of 768 numbers each. A user query arrives and we want its 5 nearest vectors.</p><p>The picture shows 96 vectors as dots. How many must we look at?</p>`,k:"Nearest-vector search must stay fast as the collection grows.",f:"Dots are a 2D picture. Real vectors have hundreds of dimensions."},
+{t:"Exact",tag:"STEP 1",q:"What is the obvious way?",h:"Compare against every vector",b:`<p><b>Brute force</b>, also called <b>flat</b> search, compares the query with all 96 dots and keeps the 5 closest. The answer is always exact.</p><p>At 1,000,000 vectors of 768 numbers, one query needs about <b>${MULT.toLocaleString("en-US")}</b> multiplications.</p>`,k:"Flat search is exact, but its cost grows with every vector added.",f:"The scale numbers are examples: 1,000,000 x 768."},
+{t:"Index",tag:"STEP 2",q:"Can we skip most of them?",h:"An index looks only near the query",b:`<p>An <b>index</b> splits the space into areas. For our query it compares only the ${CHK.length} dots in the nearby areas, not all 96.</p><p>It does a quarter of the work. The price: it may overlook a good vector.</p>`,k:"Approximate search trades a little accuracy for a lot of speed.",f:"The grid is a simple stand-in. Real indexes (HNSW, IVF) are the next lessons."},
+{t:"Recall",tag:"STEP 3",q:"How do we measure what it missed?",h:"Recall counts the true neighbours found",b:`<p>Compare the index's top 5 with the exact top 5. It found <b>${HIT} of 5</b>, so <b>recall</b> is ${Math.round(HIT/5*100)}%.</p><p>Vector ${MISS[0]} was a true neighbour but sat in an area we skipped.</p>`,k:"Recall = true neighbours found divided by true neighbours wanted.",f:"Computed from the dots shown, with true distances in the picture."},
+{t:"Speed dial",tag:"STEP 4",q:"Can we get more recall?",h:"Spend more effort, get more recall",b:`<p>Every index has a setting for how much to search. Looking at more of the collection raises recall but costs time.</p><p>You pick the point that is good enough for your users by testing on your own data.</p>`,k:"Recall and speed are a dial, not a fixed fact.",f:"The three rows are example numbers to show the shape, not a measurement."},
+{t:"When exact",tag:"STEP 5",q:"Do we always need an index?",h:"Small or filtered data can stay exact",b:`<p>On a small collection, flat search is fast and exact, and nothing can be missed.</p><p>If a filter leaves only a few hundred records, comparing all of them can also be enough.</p>`,k:"Use exact search when it is fast enough; use an index when it is not.",f:"No universal size limit exists. Measure latency on your hardware."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"What did we gain?",h:"Almost the same answer for far less work",b:`<p>At the example scale, flat search compares 1,000,000 vectors. An index compares about 10,000, one hundredth, at roughly 95% recall.</p><p>The next lessons show how indexes decide where to look.</p>`,k:"Approximate search: nearly exact answers at a fraction of the cost.",f:"Index numbers are illustrative, not from a benchmark. Real values depend on index, data and settings."}];
+const LEARN=["Why scanning everything is slow","What flat (exact) search is","What an index skips","What recall means","Recall versus speed","When exact is enough"];
+const LMAP=[0,1,2,3,4,5,6];
+const MQ=[["Share of the true nearest neighbours that the search returned",1,"Right. Found true neighbours divided by wanted ones."],["Share of the collection that was searched",0,"No. That is the effort; recall is about answer quality."],["How many milliseconds a query takes",0,"No. That is latency; recall measures accuracy."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>

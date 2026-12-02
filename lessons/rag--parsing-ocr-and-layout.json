@@ -1,0 +1,48 @@
+{
+ "chapter": "11-rag",
+ "topic": "Parsing, OCR and layout",
+ "title": "Parsing, OCR and layout",
+ "sub": "Pull text, tables and headings out of PDFs and scans without losing structure.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A digital PDF has a text layer you can read directly; a scan is only a picture and needs OCR",
+  "A layout model labels regions: title, paragraph, table, footer",
+  "Keep tables as tables, with their header, so numbers keep their labels",
+  "Keep the heading path with the text"
+ ],
+ "where": [
+  "Turning policy PDFs and contracts into searchable text",
+  "Reading scanned invoices and forms",
+  "Extracting tables from reports before chunking"
+ ],
+ "watch": [
+  "Plain text extraction flattens tables and can scramble multi-column pages",
+  "OCR makes mistakes, such as 28 read as 2B, so keep its confidence",
+  "Headers, footers and page numbers should not become content (covered in Cleaning and deduplication)",
+  "Always spot-check parsed output on your own documents"
+ ],
+ "answer": "\"What: parsing turns documents into clean structured text. How: read the text layer of digital PDFs, run OCR on scans, use a layout model to label titles, paragraphs, tables and footers, rebuild tables as rows and columns, and keep the heading path. With what: a PDF parser, an OCR engine and a layout model, or a document-conversion library that bundles them. Why: the retriever can only find what the parser keeps; a flattened table gives wrong answers. Risks: OCR errors, scrambled reading order, lost tables and cost on large scanned archives.\"",
+ "quiz": "Why is plain text extraction a poor choice for a page with a leave table?",
+ "papers": [
+  [
+   "LayoutLM: Pre-training of Text and Layout for Document Image Understanding",
+   "https://arxiv.org/abs/1912.13318",
+   "(2019): a model that uses both the words and their positions on the page"
+  ],
+  [
+   "Docling Technical Report",
+   "https://arxiv.org/abs/2408.09869",
+   "(2024): an open-source document conversion tool using layout analysis and table structure recognition"
+  ]
+ ],
+ "related": [
+  "RAG end to end",
+  "Ingestion and connectors",
+  "Embedding"
+ ],
+ "by": [
+  "Cleaning and deduplication",
+  "Chunking strategies"
+ ]
+}

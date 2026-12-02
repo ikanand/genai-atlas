@@ -1,0 +1,47 @@
+{
+ "chapter": "05-prompt-engineering",
+ "topic": "Chain-of-thought",
+ "title": "Chain-of-thought",
+ "sub": "Let the model write its working before the answer.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "Chain-of-thought means the model writes its reasoning steps before the final answer",
+  "Written steps become part of the text the model reads, so later pieces can use them",
+  "It helps on multi-step problems and costs extra output tokens"
+ ],
+ "where": [
+  "Maths, logic and planning questions",
+  "Agent loops that think before they act",
+  "Reasoning models, which do this internally"
+ ],
+ "watch": [
+  "Steps can contain mistakes and a wrong chain can still end in a confident answer",
+  "It is slower and costs more output tokens, so skip it for simple lookups",
+  "With reasoning models an extra think step by step is often unnecessary: check provider guidance"
+ ],
+ "answer": "\"What: chain-of-thought prompting asks the model to write intermediate reasoning before the final answer. How: add an instruction such as think step by step, or show worked examples whose answers contain the working, and ask for the final answer on its own line so code can parse it. Why: the model writes one piece at a time, so written steps give later pieces something to build on, which helps multi-step tasks. Trade-offs: more output tokens, higher latency and cost, and steps can still be wrong. With reasoning models I rely on their built-in thinking and follow the provider's guidance.\"",
+ "quiz": "Why can writing steps before the answer make the answer better?",
+ "papers": [
+  [
+   "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+   "https://arxiv.org/abs/2201.11903",
+   "(2022): examples that include reasoning steps improve results on arithmetic, commonsense and symbolic tasks in large models"
+  ],
+  [
+   "Large Language Models are Zero-Shot Reasoners",
+   "https://arxiv.org/abs/2205.11916",
+   "(2022): the single sentence let's think step by step already improves reasoning, with no examples"
+  ]
+ ],
+ "related": [
+  "Few-shot examples",
+  "Reasoning models",
+  "Test-time compute"
+ ],
+ "by": [
+  "Self-consistency",
+  "Reasoning effort",
+  "ReAct"
+ ]
+}

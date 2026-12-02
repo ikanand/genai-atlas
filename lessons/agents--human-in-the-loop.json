@@ -1,0 +1,47 @@
+{
+ "chapter": "07-agents",
+ "topic": "Human-in-the-loop",
+ "title": "Human-in-the-loop",
+ "sub": "Where a person approves, reviews or takes over, so risky agents stay safe.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "An approval gate pauses a risky tool call until a person says yes",
+  "Decide by risk in code: reads run free, writes, money and deletes ask",
+  "Review queues and interrupt-and-resume mean nobody has to wait live"
+ ],
+ "where": [
+  "Refunds, emails and deletions in support agents",
+  "Code agents that ask before running commands or editing files",
+  "Any workflow that must keep an audit trail of who approved what"
+ ],
+ "watch": [
+  "Asking too often trains people to click approve without reading",
+  "A gate written only in the prompt can be ignored; enforce it in code",
+  "A paused run needs saved state, or the wait loses all progress"
+ ],
+ "answer": "\"Human-in-the-loop means the agent can propose but a person decides for risky steps. I classify tools by the cost of a mistake, run reads automatically, and put an approval gate in code between the model's tool call and its execution for writes, money and deletes. Rejections return to the agent as feedback so it can retry. Uncertain items go to a review queue instead of blocking, and the loop saves a checkpoint so it can pause for hours and resume at the same step. I keep prompts short and specific so reviewers do not rubber-stamp.\"",
+ "quiz": "Which tool calls should require human approval, and where is that rule enforced?",
+ "papers": [
+  [
+   "Building effective agents (Anthropic)",
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "(2024): agents can pause for human feedback at checkpoints or when blocked, and should be tested with guardrails"
+  ],
+  [
+   "Computer use tool (Anthropic docs)",
+   "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+   "advises asking a human to confirm consequential actions before they run"
+  ]
+ ],
+ "related": [
+  "How tool calling works",
+  "Loop control and limits",
+  "Workflow vs agent"
+ ],
+ "by": [
+  "Multi-agent systems",
+  "Computer use",
+  "Testing and debugging agents"
+ ]
+}

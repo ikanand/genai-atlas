@@ -1,0 +1,53 @@
+{
+ "chapter": "11-rag",
+ "topic": "Grounded answers and citations",
+ "title": "Grounded answers and citations",
+ "sub": "Make the model answer from your documents, say when it cannot, and show its sources.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "Grounding means the prompt tells the model to answer only from the retrieved context",
+  "Allow 'I don't know' as a valid answer, or the model will guess",
+  "Cite each claim with a marker that points to a chunk and its source, then check the citations in code or with a second model call"
+ ],
+ "where": [
+  "Internal knowledge assistants where staff must verify an answer",
+  "Customer support bots that link to the help article they used",
+  "Legal, medical and finance tools where every claim needs a source"
+ ],
+ "watch": [
+  "A model can cite a chunk that does not support the claim, or a number that was never given",
+  "Grounded means faithful to the context, not correct: an outdated chunk gives a cited, wrong answer",
+  "Instructions reduce guessing but do not remove it, so test with questions the documents cannot answer"
+ ],
+ "answer": "\"What: make answers come from retrieved chunks and show where each claim came from. How: the prompt says to answer only from the numbered context, to reply 'I don't know' when it is not there, and to cite chunk numbers; after generation I check that every cited number exists and that the chunk supports the claim. With what: chunk metadata (source, page, version) for the citation, plus a code check and optionally a judge model. Why: users and auditors can verify answers and wrong ones are easier to catch. Risks: false citations, outdated sources and leftover guessing, so I evaluate on unanswerable questions too.\"",
+ "quiz": "The model answers '20 days [2]' and chunk [2] really says 20 days, but the policy changed last year. What went wrong?",
+ "papers": [
+  [
+   "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "https://arxiv.org/abs/2005.11401",
+   "(2020): the original RAG paper, generation conditioned on retrieved passages"
+  ],
+  [
+   "Enabling Large Language Models to Generate Text with Citations",
+   "https://arxiv.org/abs/2305.14627",
+   "(2023): ALCE, a benchmark for answers with citations and how to measure them"
+  ],
+  [
+   "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+   "https://arxiv.org/abs/2310.11511",
+   "(2023): a model that retrieves on demand and critiques its own output"
+  ]
+ ],
+ "related": [
+  "RAG end to end",
+  "What to store per chunk",
+  "Prompt structure",
+  "Hallucination detection"
+ ],
+ "by": [
+  "Keeping the index fresh",
+  "RAG failure modes",
+  "Answer metrics"
+ ]
+}

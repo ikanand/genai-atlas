@@ -1,0 +1,49 @@
+{
+ "chapter": "11-rag",
+ "topic": "Ingestion and connectors",
+ "title": "Ingestion and connectors",
+ "sub": "How data gets from source systems into the index, and stays up to date.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A connector reads one kind of source and returns a common record",
+  "Batch re-reads on a schedule; event-driven reacts to each change; many systems use both",
+  "A hash of the content tells you whether a document changed",
+  "An orchestrator runs the steps, retries failures and alerts a person"
+ ],
+ "where": [
+  "Connecting a wiki, a file share and a ticket system to one assistant",
+  "Nightly sync jobs that rebuild or refresh a search index",
+  "Change data capture from a database into a search or vector index"
+ ],
+ "watch": [
+  "A one-time copy goes stale the day after you make it",
+  "Events can be lost or repeated, so keep a batch sweep as a safety net",
+  "Last-modified times can change without the content changing",
+  "Retrying forever hides a broken source, so alert a person"
+ ],
+ "answer": "\"What: ingestion pulls documents from source systems into the RAG index. How: one connector per source returns a common record; batch jobs sweep on a schedule while events (webhooks or database change feeds) trigger single-document updates; a stored content hash decides add, update, skip or delete; an orchestrator runs the jobs with retries and alerts. With what: connectors or drivers, a queue, an orchestrator and a vector index. Why: answers are only as fresh as the pipeline. Risks: missed events, duplicate runs, stale data and silent failures.\"",
+ "quiz": "Why compare content hashes instead of re-processing every document each night?",
+ "papers": [
+  [
+   "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "https://arxiv.org/abs/2005.11401",
+   "(2020): the paper that named RAG; its retrieval index is the thing ingestion has to build and keep current"
+  ],
+  [
+   "Debezium documentation: features",
+   "https://debezium.io/documentation/reference/stable/features.html",
+   "an open-source example of log-based change data capture, one way to turn database changes into events"
+  ]
+ ],
+ "related": [
+  "RAG end to end",
+  "What a vector database is",
+  "Embedding"
+ ],
+ "by": [
+  "Parsing, OCR and layout",
+  "Cleaning and deduplication",
+  "Keeping the index fresh"
+ ]
+}

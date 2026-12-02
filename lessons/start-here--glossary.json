@@ -1,0 +1,31 @@
+{
+ "chapter": "00-start-here",
+ "topic": "Glossary",
+ "title": "Glossary",
+ "sub": "Plain one-line meanings of the main terms, grouped by theme, each with the lesson that teaches it.",
+ "minutes": 6,
+ "steps": 8,
+ "remember": [
+  "Every glossary entry is a term, one plain line and the lesson that teaches it",
+  "Terms come in themes: talking to a model, finding facts, agents and tools, quality and safety",
+  "Many abbreviations are just short names for ideas you meet in a lesson"
+ ],
+ "where": [
+  "Reading any lesson, paper or vendor page that uses a word you do not know",
+  "Team chats and meetings full of abbreviations",
+  "Preparing for a design interview"
+ ],
+ "watch": [
+  "One-line meanings leave out detail; open the lesson for the full picture",
+  "Different sources use some terms slightly differently",
+  "New terms keep appearing; check the date on what you read"
+ ],
+ "answer": "\"I keep a short glossary and learn each term with its mechanism, not just its definition. A token is a small piece of text the model reads and writes; the context window is how many tokens fit in one call. An embedding is a list of numbers for meaning, which makes search by meaning possible, and RAG is search followed by an answer written from the results. An agent is a model that chooses its own next steps with tools. Guardrails, evaluation and red teaming are how I check quality and safety. When a term is unfamiliar I find the lesson, learn the mechanism and then use the word.\"",
+ "quiz": "A report says the RAG answer was a hallucination. What should you look up?",
+ "papers": [],
+ "related": [
+  "The architect answer pattern",
+  "AI jargon map"
+ ],
+ "by": []
+}

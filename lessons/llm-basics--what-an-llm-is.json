@@ -1,0 +1,52 @@
+{
+ "chapter": "01-llm-basics",
+ "topic": "What an LLM is",
+ "title": "What an LLM is",
+ "sub": "A program that takes text in and gives text back.",
+ "minutes": 6,
+ "steps": 8,
+ "remember": [
+  "An LLM is a program: text in, text out",
+  "It learned patterns from a snapshot of text, then was frozen",
+  "Base models continue text; chat models follow instructions"
+ ],
+ "where": [
+  "Chatbots and writing assistants",
+  "Code assistants in your editor",
+  "Summaries, translation and classification inside apps"
+ ],
+ "watch": [
+  "It only knows text up to its snapshot (see Knowledge cutoff)",
+  "It can sound sure and be wrong (see Hallucination)",
+  "It does not remember earlier chats by itself (see Stateless calls)"
+ ],
+ "answer": "\"A large language model is a neural network trained on a large snapshot of text to predict the next token. Once training ends its parameters are frozen: it takes text in and produces text out. A base model only continues text; post-training turns it into a chat model that follows instructions. It is strong at language tasks such as drafting, summarising and classifying, but it has a knowledge cutoff, can hallucinate, and keeps no memory between calls, so we add retrieval, tools and our own state around it.\"",
+ "quiz": "What is the difference between a base model and a chat model?",
+ "papers": [
+  [
+   "Language Models are Few-Shot Learners",
+   "https://arxiv.org/abs/2005.14165",
+   "(2020): GPT-3, a large base model"
+  ],
+  [
+   "Training language models to follow instructions with human feedback",
+   "https://arxiv.org/abs/2203.02155",
+   "(2022): from base model to chat model"
+  ],
+  [
+   "The Llama 3 Herd of Models",
+   "https://arxiv.org/abs/2407.21783",
+   "(2024): sizes up to 405 billion parameters, 15 trillion training tokens"
+  ]
+ ],
+ "related": [
+  "How an LLM generates text",
+  "Token",
+  "Knowledge cutoff"
+ ],
+ "by": [
+  "Pretraining",
+  "Post-training",
+  "OpenAI-compatible APIs"
+ ]
+}

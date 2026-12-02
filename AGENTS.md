@@ -18,6 +18,7 @@ reference: designedtoscale.app) plus reference sections (trade-offs, risks, arch
 | `data/curriculum.json` | **Single source of truth** for modules, topics, sub-topics, levels, papers, scenarios, radar. |
 | `CURRICULUM.md` | Generated from the JSON. Never edit by hand. |
 | `PLAN.md` | Product plan: layers, page template, site structure, roadmap. |
+| `docs/coverage.md` | Checks every item of the owner's external topic lists against a lesson. |
 | `docs/STATUS.md` | What is done, in progress and next. Update it when you finish work. |
 | `docs/lesson-authoring.md` | How to write and build a lesson, step by step. |
 | `docs/design-system.md` | Colours, type, layout, components. Tokens live in `design/`. |
@@ -46,6 +47,7 @@ reference: designedtoscale.app) plus reference sections (trade-offs, risks, arch
 ## 4. Commands
 ```bash
 python3 scripts/gen_curriculum.py          # after any change to data/curriculum.json
+python3 scripts/lesson_id.py [chapter-id]  # lesson ids and which are built
 python3 scripts/build_lessons.py <id>      # lessons/<id>.json+js -> docs/lessons/<id>.html (see docs/lesson-authoring.md)
 FAST=1 node scripts/check_lesson.mjs docs/lessons/<id>.html 1   # screenshots to ./.shots/
 python3 -m http.server -d docs 8000        # view prototypes at http://localhost:8000

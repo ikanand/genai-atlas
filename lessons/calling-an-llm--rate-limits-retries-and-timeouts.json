@@ -1,0 +1,53 @@
+{
+ "chapter": "03-calling-an-llm",
+ "topic": "Rate limits, retries and timeouts",
+ "title": "Rate limits, retries and timeouts",
+ "sub": "What to do when the API says slow down, or says nothing at all.",
+ "minutes": 8,
+ "steps": 8,
+ "remember": [
+  "A 429 status means too many requests: wait and try again",
+  "Wait longer after each failure (exponential backoff) and add a random amount (jitter)",
+  "Set a timeout, queue work to stay under the limit, and keep a fallback"
+ ],
+ "where": [
+  "Batch jobs that send many requests at once",
+  "Any app that calls a hosted model API",
+  "AI gateways that share one limit across many servers"
+ ],
+ "watch": [
+  "Retry only errors that can go away: 429 and server errors, not 400 or 401",
+  "Without a cap on tries and wait time, retries can run for a very long time",
+  "A retry after a timeout can cost twice if the first request is still running"
+ ],
+ "answer": "\"What: a policy for calls that fail because of limits or slowness. How: on 429 and server errors, retry with exponential backoff and jitter, honour a Retry-After header when present, give each call a timeout, cap the number of tries, and smooth bursts with a queue and a rate limiter. With what: an HTTP client or SDK with retry settings, a queue, and a backup model or provider. Why: bursts and shared capacity are normal, and uncontrolled retries make an overload worse. Risks: retry storms, double billing after a timeout, and a fallback model that answers differently.\"",
+ "quiz": "Why add a random amount (jitter) to the retry wait?",
+ "papers": [
+  [
+   "Exponential Backoff And Jitter (AWS Architecture Blog)",
+   "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+   "why random waits stop retries from arriving in waves"
+  ],
+  [
+   "RFC 6585: Additional HTTP Status Codes",
+   "https://www.rfc-editor.org/rfc/rfc6585",
+   "defines status 429, Too Many Requests"
+  ],
+  [
+   "RFC 9110: HTTP Semantics",
+   "https://www.rfc-editor.org/rfc/rfc9110",
+   "defines the Retry-After header"
+  ]
+ ],
+ "related": [
+  "Response anatomy",
+  "Streaming",
+  "Model routing and fallbacks"
+ ],
+ "by": [
+  "Token cost control",
+  "AI gateway",
+  "Model routing and fallbacks",
+  "Quotas and capacity"
+ ]
+}

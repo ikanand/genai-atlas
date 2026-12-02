@@ -1,0 +1,51 @@
+{
+ "chapter": "06-model-selection",
+ "topic": "Benchmarks vs your own test set",
+ "title": "Benchmarks vs your own test set",
+ "sub": "Public scores show general ability; only your examples show fit.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "A benchmark is a fixed set of questions with known answers, used to compare models",
+  "Contamination means test questions leaked into training data and inflate the score",
+  "Build a small test set from your own real examples, including awkward cases"
+ ],
+ "where": [
+  "Reading model announcements and leaderboards",
+  "Choosing between candidate models for a feature",
+  "Re-testing after a provider updates a model"
+ ],
+ "watch": [
+  "A high public score may not carry over to your data",
+  "Benchmarks can leak into training data, and this is hard to check for closed models",
+  "A test set that is too small or too clean gives a false sense of safety"
+ ],
+ "answer": "\"What: use public benchmarks to shortlist models, and our own test set to choose. How: collect real examples with correct answers written by a person, include awkward cases, keep them separate from prompt examples, then run every candidate and compare scores. With what: a few dozen to a few hundred labelled examples and a script that runs them. Why: public scores measure general ability and can be inflated by contamination, so they do not predict fit for our task. Risks: a small or unrepresentative set, so I refresh it with real failures and re-run it when the model or prompt changes.\"",
+ "quiz": "A model tops a public leaderboard but scores lower than another on your own test set. Which do you pick, and why?",
+ "papers": [
+  [
+   "Measuring Massive Multitask Language Understanding",
+   "https://arxiv.org/abs/2009.03300",
+   "(2020): the MMLU benchmark, multiple-choice questions across 57 tasks"
+  ],
+  [
+   "Investigating Data Contamination in Modern Benchmarks for Large Language Models",
+   "https://arxiv.org/abs/2311.09783",
+   "(2023): methods to detect benchmark leakage, including for closed models"
+  ],
+  [
+   "Holistic Evaluation of Language Models",
+   "https://arxiv.org/abs/2211.09110",
+   "(2022): why one accuracy number is not enough, and how to evaluate many scenarios and metrics"
+  ]
+ ],
+ "related": [
+  "Model choice criteria",
+  "Hallucination",
+  "Pretraining"
+ ],
+ "by": [
+  "Small vs large routing",
+  "Prompt, RAG or fine-tune?"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "chapter": "04-generation-parameters",
+ "topic": "top_p (nucleus sampling)",
+ "title": "top_p (nucleus sampling)",
+ "sub": "Cut the unlikely tail, keep the likely tokens.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Sort tokens by chance and keep the smallest set that adds up to p",
+  "The kept set is rescaled to 100%, then one token is sampled from it",
+  "The set size adapts: large when the model is unsure, small when it is confident"
+ ],
+ "where": [
+  "The top_p field in many chat API requests",
+  "Used instead of, or beside, temperature to trim odd tokens",
+  "Open-source generation libraries and local servers"
+ ],
+ "watch": [
+  "Many providers advise changing temperature or top_p, not both",
+  "top_p = 1.0 means no cut at all",
+  "A very low p can make output repetitive, like a low temperature"
+ ],
+ "answer": "\"top_p, or nucleus sampling, sorts the vocabulary by probability and keeps the smallest set of tokens whose cumulative probability reaches p. The kept probabilities are renormalised and the next token is sampled from that set only. Because the cut is by probability mass, not by a fixed count, the set is small when the model is confident and large when it is unsure. It removes the unreliable tail that a high temperature would otherwise let through. I usually tune either temperature or top_p, not both.\"",
+ "quiz": "When the model is very confident in one token, how many tokens does top_p = 0.9 keep, and why?",
+ "papers": [
+  [
+   "The Curious Case of Neural Text Degeneration",
+   "https://arxiv.org/abs/1904.09751",
+   "(2019): introduces nucleus (top-p) sampling"
+  ]
+ ],
+ "related": [
+  "Temperature",
+  "top_k",
+  "How an LLM generates text"
+ ],
+ "by": [
+  "top_k",
+  "Frequency and presence penalty",
+  "Choosing settings by task"
+ ]
+}

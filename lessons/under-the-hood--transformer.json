@@ -1,0 +1,56 @@
+{
+ "chapter": "09-under-the-hood",
+ "topic": "Transformer",
+ "title": "Transformer",
+ "sub": "The block that lets tokens share information, repeated many times.",
+ "minutes": 9,
+ "steps": 8,
+ "remember": [
+  "A Transformer is a stack of identical blocks; each block has attention and a feed-forward network",
+  "Attention shares information between tokens; feed-forward processes each token on its own",
+  "A shortcut (residual connection) and normalising keep deep stacks stable to train",
+  "Most LLMs today are decoder-only: a token looks only at itself and earlier tokens"
+ ],
+ "where": [
+  "Every modern LLM, and many image, audio and embedding models",
+  "Model cards that list layers, hidden size and attention heads",
+  "Why a longer prompt costs more time and memory"
+ ],
+ "watch": [
+  "Real models use thousands of numbers per token, not 4",
+  "Block details differ between models (for example where the normalise sits)",
+  "A decoder cannot use tokens that come later, so it reads the prompt left to right"
+ ],
+ "answer": "\"A Transformer is a stack of identical blocks. Each block applies self-attention, so every token can gather information from other tokens, then a feed-forward network applied to each token separately. Each part is wrapped in a residual connection and a normalisation layer so deep stacks train stably. Inputs are token embeddings plus position information. LLMs are decoder-only: attention is masked so a token sees only earlier tokens, and the last vector is turned into scores over the vocabulary to pick the next token. Depth, width and head count set size and cost.\"",
+ "quiz": "What are the two main parts of a Transformer block, and what does each do?",
+ "papers": [
+  [
+   "Attention Is All You Need",
+   "https://arxiv.org/abs/1706.03762",
+   "(2017): introduces the Transformer, with encoder and decoder stacks of 6 blocks"
+  ],
+  [
+   "Deep Residual Learning for Image Recognition",
+   "https://arxiv.org/abs/1512.03385",
+   "(2015): the residual connection (shortcut) used in every block"
+  ],
+  [
+   "Layer Normalization",
+   "https://arxiv.org/abs/1607.06450",
+   "(2016): the normalising step used in Transformer blocks"
+  ]
+ ],
+ "related": [
+  "Attention",
+  "Positional encoding",
+  "Embedding",
+  "Token"
+ ],
+ "by": [
+  "Attention",
+  "Positional encoding",
+  "Mixture of experts",
+  "Scaling laws",
+  "Pretraining"
+ ]
+}

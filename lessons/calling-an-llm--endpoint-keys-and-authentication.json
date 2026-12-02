@@ -1,0 +1,46 @@
+{
+ "chapter": "03-calling-an-llm",
+ "topic": "Endpoint, keys and authentication",
+ "title": "Endpoint, keys and authentication",
+ "sub": "Where you send requests and how you prove who you are.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Base URL plus a path gives the endpoint",
+  "An API key goes in a header, usually Authorization: Bearer",
+  "Keys belong on the server, never in front-end code or a repository"
+ ],
+ "where": [
+  "Environment variables and secret stores in your backend",
+  "The Authorization header in every call",
+  "Managed identities and service roles on cloud platforms"
+ ],
+ "watch": [
+  "A leaked key means someone else spends your money, so rotate it at once",
+  "Some providers use a different header name for the key",
+  "Browser and phone apps must call your backend, not the provider directly"
+ ],
+ "answer": "\"What: the endpoint is where requests go and authentication proves who sends them. How: a base URL plus a path, and a key or token in the Authorization header. With what: a secret store on the server, or a cloud identity that gets short-lived tokens. Why: the provider must identify and bill the caller, and I must stop others using my access. Risks: leaked keys, keys in front-end code, and long-lived credentials, so I keep keys server-side, rotate them and prefer identities.\"",
+ "quiz": "Why must an API key never be placed in the code of a browser or phone app?",
+ "papers": [
+  [
+   "OpenAI API reference: Chat Completions",
+   "https://developers.openai.com/api/reference/resources/chat",
+   "an example of a provider endpoint"
+  ],
+  [
+   "Ollama: OpenAI compatibility",
+   "https://docs.ollama.com/api/openai-compatibility",
+   "shows a local base URL and that a placeholder key is required by clients but ignored"
+  ]
+ ],
+ "related": [
+  "OpenAI-compatible APIs",
+  "Request anatomy"
+ ],
+ "by": [
+  "Request anatomy",
+  "Rate limits, retries and timeouts",
+  "Token cost control"
+ ]
+}

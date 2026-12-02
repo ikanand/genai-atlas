@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rate limits, retries and timeouts - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</div>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Calling an LLM</span><span data-i="chevron-right"></span><b>Rate limits, retries and timeouts</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>261 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">03. Calling an LLM / Lesson 7 of 9</div><h1>Rate limits, retries and timeouts</h1><p class="sub">What to do when the API says slow down, or says nothing at all.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>8 min</span><span class="chip c2"><span data-i="gauge"></span>Beginner</span><span class="chip c3"><span data-i="list-ordered"></span>8 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="Rate limits, retries and timeouts animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>A 429 status means too many requests: wait and try again</li><li>Wait longer after each failure (exponential backoff) and add a random amount (jitter)</li><li>Set a timeout, queue work to stay under the limit, and keep a fallback</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Batch jobs that send many requests at once</li><li>Any app that calls a hosted model API</li><li>AI gateways that share one limit across many servers</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>Retry only errors that can go away: 429 and server errors, not 400 or 401</li><li>Without a cap on tries and wait time, retries can run for a very long time</li><li>A retry after a timeout can cost twice if the first request is still running</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"What: a policy for calls that fail because of limits or slowness. How: on 429 and server errors, retry with exponential backoff and jitter, honour a Retry-After header when present, give each call a timeout, cap the number of tries, and smooth bursts with a queue and a rate limiter. With what: an HTTP client or SDK with retry settings, a queue, and a backup model or provider. Why: bursts and shared capacity are normal, and uncontrolled retries make an overload worse. Risks: retry storms, double billing after a timeout, and a fallback model that answers differently."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">Why add a random amount (jitter) to the retry wait?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">Exponential Backoff And Jitter (AWS Architecture Blog)</a> why random waits stop retries from arriving in waves</li><li><a href="https://www.rfc-editor.org/rfc/rfc6585">RFC 6585: Additional HTTP Status Codes</a> defines status 429, Too Many Requests</li><li><a href="https://www.rfc-editor.org/rfc/rfc9110">RFC 9110: HTTP Semantics</a> defines the Retry-After header</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>Response anatomy</li><li>Streaming</li><li>Model routing and fallbacks</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul><li>Token cost control</li><li>AI gateway</li><li>Model routing and fallbacks</li><li>Quotas and capacity</li></ul></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"chapters": [{"name": "Start here", "total": 3, "done": 3, "cur": false}, {"name": "LLM basics", "total": 11, "done": 6, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 0, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 5, "cur": true}, {"name": "Inputs that shape the output", "total": 10, "done": 6, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 7, "cur": false}, {"name": "Model selection", "total": 5, "done": 3, "cur": false}, {"name": "Agents", "total": 18, "done": 6, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 11, "cur": false}, {"name": "Under the hood", "total": 10, "done": 3, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 6, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 6, "cur": false}, {"name": "Context engineering and memory", "total": 11, "done": 0, "cur": false}, {"name": "Evaluation", "total": 16, "done": 0, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 0, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 0, "cur": false}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 0, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 0, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 0, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}], "topics": [["OpenAI-compatible APIs", "done"], ["Endpoint, keys and authentication", "done"], ["Request anatomy", "done"], ["Response anatomy", ""], ["Stateless calls and conversation history", ""], ["Streaming", "done"], ["Rate limits, retries and timeouts", "cur"], ["Token cost control", ""], ["Validating output", ""]], "nextUrl": null};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+/* Running example: an app sends 6 requests at once. Limits, waits and times are examples. */
+const OKB="#cfe5b4";
+function reqPill(i,y){const g=pill(svg,"R"+(i+1),{fs:14,fill:"#fde68a",stroke:EDGE});S(g,{x:90,y});return g}
+function buildWorld(){resetWorld();
+/* step 0: burst */
+W.ap=mk("g",{},svg);box(W.ap,230,90,140,330);txt(W.ap,300,124,"API",{fs:17,wt:700,a:"middle"});txt(W.ap,300,150,"limit",{fs:12.5,fill:MUTE,a:"middle"});txt(W.ap,300,170,"3 per second",{fs:13,wt:700,a:"middle"});
+W.rq=[0,1,2,3,4,5].map(i=>reqPill(i,140+i*50));
+W.ra=[0,1,2,3,4,5].map(i=>arrow(svg,125,140+i*50,226,140+i*50));
+W.rs=[0,1,2,3,4,5].map(i=>{const ok=i<3;const g=pill(svg,ok?"200 OK":"429",{fs:14,icon:ok?"check":"x",fill:ok?OKB:"#fde9d6",stroke:ok?GOOD:BAD,tc:ok?"#2c4a17":BAD,ic:ok?GOOD:BAD});S(g,{x:480,y:140+i*50});return g});
+W.n0a=txt(svg,300,462,"Six requests at the same moment: the API rejects the extra ones.",{fs:13,fill:MUTE,a:"middle",wt:600});
+W.n0b=txt(svg,300,488,"Example limit: 3 requests per second. Real limits are per minute",{fs:12.5,fill:MUTE,a:"middle"});
+W.n0c=txt(svg,300,508,"or per day, counted in requests and in tokens.",{fs:12.5,fill:MUTE,a:"middle"});
+/* step 1: 429 */
+W.h4=mk("g",{},svg);box(W.h4,60,90,480,106);txt(W.h4,84,128,"HTTP 429 Too Many Requests",{fs:17,wt:700,fill:BAD});txt(W.h4,84,158,"Retry-After: 2",{fs:15,wt:600});txt(W.h4,84,181,"wait 2 seconds before trying again (if the server says so)",{fs:12,fill:MUTE});
+W.tp=panel(svg,40,218,520,222,"Retry or not?","list-checks");
+const TR=[["429","Too many requests",1],["500, 503","Server trouble",1],["400","Bad request",0],["401","Wrong or missing key",0]];
+W.tr=TR.map((r,i)=>{const y=290+i*40;const g=mk("g",{},W.tp);txt(g,60,y+5,r[0],{fs:14,wt:700});txt(g,150,y+5,r[1],{fs:14});const p=pill(g,r[2]?"retry":"do not retry",{fs:13,fill:r[2]?OKB:"#fde9d6",stroke:r[2]?GOOD:BAD,tc:r[2]?"#2c4a17":BAD});S(p,{x:470,y});return g});
+W.n1a=txt(svg,300,476,"Retry only errors that can go away on their own.",{fs:13,fill:MUTE,a:"middle",wt:600});
+W.n1b=txt(svg,300,500,"The same request will never fix a 400 or a 401.",{fs:12.5,fill:MUTE,a:"middle"});
+W.n1c=txt(svg,300,522,"Not every provider sends a Retry-After header.",{fs:12.5,fill:MUTE,a:"middle"});
+/* step 2: backoff */
+W.bp=panel(svg,40,100,520,230,"Wait before each retry (example)","timer");
+W.bo=[1,2,4,8].map((v,i)=>{const y=172+i*42;txt(W.bp,58,y+5,"retry "+(i+1),{fs:14,wt:700});mk("rect",{x:150,y:y-9,width:300,height:18,rx:5,fill:"#e8dfd2"},W.bp);const f=mk("rect",{x:150,y:y-9,width:0,height:18,rx:5,fill:"#1d4ed8"},W.bp);const t=txt(W.bp,540,y+5,"0 s",{fs:14,wt:700,a:"end"});return{f,t,v}});
+W.bq=pill(svg,"the wait doubles after every failure",{fs:14,icon:"repeat",fill:AMBER,stroke:"#b4561c",tc:"#7a3410",ic:"#7a3410"});S(W.bq,{x:300,y:375});
+W.n2a=txt(svg,300,420,"Retrying at once adds load to a service that is already too busy.",{fs:12.5,fill:MUTE,a:"middle"});
+W.n2b=txt(svg,300,443,"Also set a cap: a maximum number of tries and a longest wait.",{fs:12.5,fill:MUTE,a:"middle"});
+W.n2c=txt(svg,300,466,"1, 2, 4, 8 seconds is a common starting point, not a rule.",{fs:12.5,fill:MUTE,a:"middle"});
+/* step 3: jitter */
+const JA=[300,300,300,300,300,300,300,300],JB=[190,225,255,285,315,350,390,430];
+W.ja=panel(svg,40,100,520,165,"Without jitter: 8 clients","users");
+W.jb=panel(svg,40,290,520,165,"With jitter: 8 clients","users");
+W.jd=[];
+JA.forEach((x,k)=>{W.jd.push(mk("circle",{cx:x,cy:228-k*11,r:5,fill:BAD,stroke:"#fff","stroke-width":1.5},svg))});
+JB.forEach((x,k)=>{W.jd.push(mk("circle",{cx:x,cy:418,r:5,fill:GOOD,stroke:"#fff","stroke-width":1.5},svg))});
+W.ax=mk("g",{},svg);[240,430].forEach(y=>mk("line",{x1:70,y1:y,x2:530,y2:y,stroke:EDGE,"stroke-width":1.5},W.ax));[240,430].forEach(y=>{mk("line",{x1:300,y1:y-5,x2:300,y2:y+5,stroke:EDGE,"stroke-width":1.5},W.ax);txt(W.ax,300+8,y+16,"1 s",{fs:11.5,fill:MUTE})});
+W.jl1=txt(svg,300,260,"all 8 retry at exactly the same moment",{fs:12.5,fill:BAD,a:"middle",wt:600});
+W.jl2=txt(svg,300,450,"each adds a random extra wait, so retries spread out",{fs:12.5,fill:"#2c4a17",a:"middle",wt:600});
+W.n3a=txt(svg,300,490,"Jitter: a small random amount added to each wait.",{fs:13,fill:MUTE,a:"middle",wt:600});
+W.n3b=txt(svg,300,514,"Without it, clients that failed together retry together.",{fs:12.5,fill:MUTE,a:"middle"});
+/* step 4: timeout */
+W.tmp=panel(svg,40,100,520,225,"One request, two outcomes","timer");
+txt(W.tmp,60,168,"Normal: answer after 6 s",{fs:13.5,wt:700});mk("rect",{x:60,y:180,width:480,height:22,rx:6,fill:"#e8dfd2"},W.tmp);W.tf1=mk("rect",{x:60,y:180,width:0,height:22,rx:6,fill:"#3f7a22"},W.tmp);
+txt(W.tmp,60,248,"Hung: no answer at all",{fs:13.5,wt:700});mk("rect",{x:60,y:262,width:480,height:22,rx:6,fill:"#e8dfd2"},W.tmp);W.tf2=mk("rect",{x:60,y:262,width:0,height:22,rx:6,fill:BAD},W.tmp);
+W.to=pill(svg,"timeout: give up at 30 s",{fs:13,icon:"x",fill:"#fde9d6",stroke:BAD,tc:BAD,ic:BAD});S(W.to,{x:420,y:242});
+txt(W.tmp,60,312,"Bar length: 30 seconds in total (example).",{fs:12,fill:MUTE});
+W.tq=pill(svg,"then: retry with backoff, or fall back",{fs:14,icon:"refresh-cw",fill:AMBER,stroke:"#b4561c",tc:"#7a3410",ic:"#7a3410"});S(W.tq,{x:300,y:372});
+W.n4a=txt(svg,300,418,"Without a timeout a hung call blocks the user and your worker.",{fs:12.5,fill:MUTE,a:"middle"});
+W.n4b=txt(svg,300,441,"Set it longer than your slowest normal answer.",{fs:12.5,fill:MUTE,a:"middle"});
+W.n4c=txt(svg,300,464,"The first request may still be running, so a retry can cost twice.",{fs:12.5,fill:MUTE,a:"middle"});
+/* step 5: queue */
+W.qp=panel(svg,30,100,130,300,"Queue","layers");
+W.qr=[0,1,2,3,4,5].map(i=>{const g=pill(svg,"R"+(i+1),{fs:13,fill:"#fde68a",stroke:EDGE});S(g,{x:95,y:170+i*38});return g});
+W.lim=pill(svg,"3 per second",{fs:13,icon:"gauge",fill:AMBER,stroke:"#b4561c",tc:"#7a3410",ic:"#7a3410"});S(W.lim,{x:277,y:250});
+W.qa1=arrow(svg,162,250,206,250);W.qa2=arrow(svg,348,250,388,250);
+W.sp=panel(svg,392,100,180,300,"API receives","server");
+W.sl=mk("g",{},svg);txt(W.sl,410,170,"second 1",{fs:12.5,fill:MUTE,wt:600});txt(W.sl,410,282,"second 2",{fs:12.5,fill:MUTE,wt:600});
+W.slot=i=>({x:[432,482,532][i%3],y:i<3?208:320});
+W.qok=pill(svg,"all 6 accepted, none rejected",{fs:13.5,icon:"check",fill:OKB,stroke:GOOD,tc:"#2c4a17",ic:GOOD});S(W.qok,{x:300,y:445});
+W.n5a=txt(svg,300,488,"The queue holds extra requests and releases them at the allowed pace.",{fs:12.5,fill:MUTE,a:"middle"});
+W.n5b=txt(svg,300,511,"Many servers must share one limit: covered in AI gateway.",{fs:12.5,fill:MUTE,a:"middle"});
+/* step 6: fallback */
+W.f1=pill(svg,"Primary model: 3 tries failed",{fs:15,icon:"x",fill:"#fde9d6",stroke:BAD,tc:BAD,ic:BAD});S(W.f1,{x:300,y:105});
+W.f2=pill(svg,"Backup model or provider",{fs:15,icon:"brain",fill:OKB,stroke:GOOD,tc:"#2c4a17",ic:GOOD});S(W.f2,{x:300,y:215});
+W.f3=pill(svg,"Still failing: show a clear message",{fs:15,icon:"message-square",fill:AMBER,stroke:"#b4561c",tc:"#7a3410",ic:"#7a3410"});S(W.f3,{x:300,y:325});
+W.fa1=arrow(svg,300,130,300,190);W.fa2=arrow(svg,300,240,300,300);
+W.fl1=txt(svg,318,165,"switch",{fs:12.5,fill:MUTE});W.fl2=txt(svg,318,275,"if that fails too",{fs:12.5,fill:MUTE});
+W.n6a=txt(svg,300,392,"A backup may answer a little differently: test it first.",{fs:12.5,fill:MUTE,a:"middle"});
+W.n6b=txt(svg,300,415,"Full routing and fallbacks: covered in Model routing and fallbacks.",{fs:12.5,fill:MUTE,a:"middle"});
+W.n6c=pill(svg,"the user still gets an answer or a clear message",{fs:13.5,icon:"circle-check",fill:OKB,stroke:GOOD,tc:"#2c4a17",ic:GOOD});S(W.n6c,{x:300,y:470});
+/* step 7: recap */
+W.rp=panel(svg,40,90,520,260,"Story of request R4 (example numbers)","history");
+const RS=[["0.0 s","send: 429, too many requests",BAD],["wait 1.2 s","1 s plus a random extra",MUTE],["1.2 s","retry: 429 again",BAD],["wait 2.3 s","2 s plus a random extra",MUTE],["3.5 s","retry: 200 OK, answer received","#3f7a22"]];
+W.rw=RS.map((r,i)=>{const y=156+i*40;const g=mk("g",{},W.rp);txt(g,60,y+5,r[0],{fs:14,wt:700,fill:r[2]});txt(g,190,y+5,r[1],{fs:14,wt:r[2]==MUTE?500:700,fill:r[2]==MUTE?TXT:r[2]});return g});
+const GU=[["Timeout","gives up on a hung call"],["Queue","stays under the limit"],["Fallback","another model if all fails"]];
+W.gu=GU.map((r,i)=>{const g=mk("g",{},svg);box(g,40+i*180,380,160,76,{flat:1});txt(g,120+i*180,410,r[0],{fs:14.5,wt:700,a:"middle"});txt(g,120+i*180,432,r[1],{fs:11.5,fill:MUTE,a:"middle"});return g});
+W.rf=pill(svg,"slow down, wait longer, spread out, stay safe",{fs:13.5,icon:"sparkles",fill:OKB,stroke:GOOD,tc:"#2c4a17",ic:GOOD});S(W.rf,{x:300,y:510});
+hid(W.ap,...W.rq,...W.ra,...W.rs,W.n0a,W.n0b,W.n0c,W.h4,W.tp,W.n1a,W.n1b,W.n1c,W.bp,W.bq,W.n2a,W.n2b,W.n2c,W.ja,W.jb,...W.jd,W.ax,W.jl1,W.jl2,W.n3a,W.n3b,W.tmp,W.to,W.tq,W.n4a,W.n4b,W.n4c,W.qp,...W.qr,W.lim,W.qa1,W.qa2,W.sp,W.sl,W.qok,W.n5a,W.n5b,W.f1,W.f2,W.f3,W.fa1,W.fa2,W.fl1,W.fl2,W.n6a,W.n6b,W.n6c,W.rp,...W.gu,W.rf);
+}
+const STEPS=[
+tl=>{W.rq.forEach((g,i)=>inn(tl,g,.3+i*.1,{x:90,y0:140+i*50}));tl.to(W.ap,{autoAlpha:1,duration:.5},.4);W.ra.forEach((a,i)=>draw(tl,a,1.2,.6));
+W.rs.forEach((g,i)=>inn(tl,g,2.4+i*.35,{x:480,y0:140+i*50}));inn(tl,W.n0a,5.0);inn(tl,W.n0b,5.6);inn(tl,W.n0c,5.9)},
+tl=>{out(tl,[W.ap,...W.rq,...W.ra,...W.rs,W.n0a,W.n0b,W.n0c],0);tl.to(W.h4,{autoAlpha:1,duration:.5},.6);tl.to(W.tp,{autoAlpha:1,duration:.5},2.2);W.tr.forEach((g,i)=>inn(tl,g,2.6+i*.6));inn(tl,W.n1a,5.4);inn(tl,W.n1b,5.9);inn(tl,W.n1c,6.3)},
+tl=>{out(tl,[W.h4,W.tp,...W.tr,W.n1a,W.n1b,W.n1c],0);tl.to(W.bp,{autoAlpha:1,duration:.5},.5);W.bo.forEach((b,i)=>{const at=1.2+i*.8;tl.to(b.f,{attr:{width:300*b.v/8},duration:.7,ease:"power2.out"},at);count(tl,b.t,0,b.v,at,.7,v=>Math.round(v)+" s")});
+inn(tl,W.bq,4.8,{x:300,y0:375});inn(tl,W.n2a,5.4);inn(tl,W.n2b,5.9);inn(tl,W.n2c,6.4)},
+tl=>{out(tl,[W.bp,W.bq,W.n2a,W.n2b,W.n2c],0);tl.to(W.ja,{autoAlpha:1,duration:.5},.5);tl.to(W.ax,{autoAlpha:1,duration:.4},.5);
+for(let k=0;k<8;k++)tl.to(W.jd[k],{autoAlpha:1,duration:.3},1.0+k*.1);inn(tl,W.jl1,2.2);
+tl.to(W.jb,{autoAlpha:1,duration:.5},3.0);for(let k=8;k<16;k++)tl.to(W.jd[k],{autoAlpha:1,duration:.3},3.6+(k-8)*.2);inn(tl,W.jl2,5.4);inn(tl,W.n3a,6.0);inn(tl,W.n3b,6.5)},
+tl=>{out(tl,[W.ja,W.jb,...W.jd,W.ax,W.jl1,W.jl2,W.n3a,W.n3b],0);tl.to(W.tmp,{autoAlpha:1,duration:.5},.5);tl.to(W.tf1,{attr:{width:96},duration:.8,ease:"power2.out"},1.2);
+tl.to(W.tf2,{attr:{width:480},duration:2.4,ease:"none"},2.4);inn(tl,W.to,4.9,{x:420,y0:242});inn(tl,W.tq,5.8,{x:300,y0:372});inn(tl,W.n4a,6.4);inn(tl,W.n4b,6.9);inn(tl,W.n4c,7.4)},
+tl=>{out(tl,[W.tmp,W.to,W.tq,W.n4a,W.n4b,W.n4c],0);tl.to([W.qp,W.sp,W.sl],{autoAlpha:1,duration:.5},.4);W.qr.forEach((g,i)=>inn(tl,g,.8+i*.12,{x:95,y0:170+i*38}));
+tl.to([W.lim,W.qa1,W.qa2],{autoAlpha:1,duration:.5},1.8);
+[0,1,2].forEach(i=>{const t=W.slot(i);tl.to(W.qr[i],{x:t.x,y:t.y,duration:.8,ease:"power2.inOut"},2.8+i*.15)});
+[3,4,5].forEach(i=>{const t=W.slot(i);tl.to(W.qr[i],{x:t.x,y:t.y,duration:.8,ease:"power2.inOut"},4.4+(i-3)*.15)});
+inn(tl,W.qok,5.8,{x:300,y0:445});inn(tl,W.n5a,6.3);inn(tl,W.n5b,6.8)},
+tl=>{out(tl,[W.qp,...W.qr,W.lim,W.qa1,W.qa2,W.sp,W.sl,W.qok,W.n5a,W.n5b],0);inn(tl,W.f1,.6,{x:300,y0:105});draw(tl,W.fa1,1.6,.5);inn(tl,W.fl1,1.8);inn(tl,W.f2,2.3,{x:300,y0:215});draw(tl,W.fa2,3.4,.5);inn(tl,W.fl2,3.6);inn(tl,W.f3,4.1,{x:300,y0:325});inn(tl,W.n6a,5.0);inn(tl,W.n6b,5.5);inn(tl,W.n6c,6.2,{x:300,y0:470})},
+tl=>{out(tl,[W.f1,W.f2,W.f3,W.fa1,W.fa2,W.fl1,W.fl2,W.n6a,W.n6b,W.n6c],0);tl.to(W.rp,{autoAlpha:1,duration:.5},.5);W.rw.forEach((g,i)=>inn(tl,g,1.0+i*.7));W.gu.forEach((g,i)=>inn(tl,g,4.8+i*.5));inn(tl,W.rf,6.6,{x:300,y0:510})}
+];
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"What happens if my app sends many requests at once?",h:"The API rejects the extra requests",b:`<p>Our app sends 6 requests to a model API at the same moment. The provider only allows 3 per second, a <b>rate limit</b>.</p><p>Three succeed. The other three come back as errors with the code 429.</p>`,k:"A rate limit caps how many requests you may send in a time window.",f:"The limit of 3 per second is an example. Real limits depend on provider, model and account."},
+{t:"429",tag:"STEP 1",q:"What does 429 mean, and what should I do?",h:"429 means slow down, not give up",b:`<p>An <b>HTTP status code</b> is a number that says how a request went. 429 means "too many requests", and a <b>Retry-After</b> header may say how long to wait.</p><p>Errors that may pass, like 429 and server trouble, are worth retrying. A 400 or 401 is your own mistake, so retrying cannot help.</p>`,k:"Retry the errors that can go away. Fix the ones that cannot."},
+{t:"Backoff",tag:"STEP 2",q:"How long should I wait before retrying?",h:"Wait longer after every failure",b:`<p>Retrying at once only adds load. <b>Exponential backoff</b> doubles the wait after each failure: 1 second, then 2, 4, 8.</p><p>Always set a cap, a maximum number of tries and a longest wait, so retries do not run forever.</p>`,k:"Double the wait each time, and stop after a cap.",f:"1, 2, 4, 8 seconds is a common starting point. Use the provider's Retry-After value when it is given."},
+{t:"Jitter",tag:"STEP 3",q:"What if many clients fail together?",h:"Add a random bit to every wait",b:`<p>If 8 clients fail at the same moment and all wait exactly 1 second, they all retry at the same moment too, and fail again.</p><p><b>Jitter</b> is a small random amount added to each wait. Retries spread out, so the API can cope.</p>`,k:"Backoff spaces out retries over time. Jitter spaces out the clients.",f:"Dot positions are an example of 8 clients."},
+{t:"Timeouts",tag:"STEP 4",q:"What if the API never answers?",h:"Give up after a set time",b:`<p>Sometimes a request just hangs. A <b>timeout</b> is the longest you are willing to wait for an answer; after it, you treat the call as failed.</p><p>Then retry with backoff, or fall back. Set it longer than your slowest normal answer.</p>`,k:"A timeout turns a hung call into a failure you can handle.",f:"30 s and 6 s are examples. The first request may still be running at the provider, so a retry can cost twice."},
+{t:"Queue",tag:"STEP 5",q:"Can I avoid the 429s in the first place?",h:"A queue keeps you under the limit",b:`<p>A <b>queue</b> is a waiting line. Instead of sending everything at once, requests wait in the queue and a limiter lets 3 through per second.</p><p>All 6 requests succeed, a little later, and none are rejected.</p>`,k:"Smooth the traffic yourself instead of being rejected by the API.",f:"With many app servers the limit must be shared between them. That is covered in AI gateway."},
+{t:"Fallback",tag:"STEP 6",q:"What if retrying still fails?",h:"Have a plan B",b:`<p>After the last try, switch to a backup: a different model, or another provider. If that fails too, show the user a clear message, not a frozen screen.</p><p>A backup may answer a little differently, so test it before you depend on it.</p>`,k:"A fallback keeps the user served when the first choice is down.",f:"Choosing and switching models is covered in Model routing and fallbacks."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So what happens to the rejected request now?",h:"R4 waits and then succeeds",b:`<p>R4 got a 429, waited about 1.2 s, got a 429 again, waited about 2.3 s, and then succeeded. The waits double and carry a random extra.</p><p>A timeout, a queue and a fallback guard the other cases.</p>`,k:"Slow down, wait longer each time, spread out, and keep a backup.",f:"All times in the story are example numbers."}];
+const LEARN=["What a rate limit is","What a 429 means and what to retry","How exponential backoff works","Why jitter matters","How a timeout helps","How a queue avoids 429s","What a fallback is"];
+const LMAP=[0,1,2,3,4,5,6,7];
+const MQ=[["So clients that failed together do not all retry at the same moment",1,"Right. The random extra wait spreads the retries out."],["So the retries are slower for no reason",0,"No. Jitter has a purpose: avoiding waves of simultaneous retries."],["So the API can tell which client is which",0,"No. Jitter has nothing to do with identifying clients."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>

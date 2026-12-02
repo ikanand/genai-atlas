@@ -1,0 +1,47 @@
+{
+ "chapter": "08-mcp",
+ "topic": "Client features",
+ "title": "Client features",
+ "sub": "How a server asks the client for a model, folders or the user.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Sampling lets a server borrow the host's model",
+  "Roots list the folders the server may work in, as guidance",
+  "Elicitation lets a server ask the user for input",
+  "The client declares which of these it supports"
+ ],
+ "where": [
+  "A server that needs a summary but has no model of its own",
+  "A coding assistant that limits a server to the open project",
+  "A server asking for a missing option mid-task"
+ ],
+ "watch": [
+  "Roots are advisory: do not treat them as a security boundary",
+  "Never collect secrets through a form request",
+  "Roots and sampling are deprecated in revision 2026-07-28; check which revision your host speaks"
+ ],
+ "answer": "\"Client features are requests that flow from server to client. Sampling asks the host to run a model request, so the server needs no model key and the user can review it. Roots tell the server which folders or locations it should stay in; they are guidance, not enforcement. Elicitation asks the user for missing input through a form and supports accept, decline and cancel. The client declares each capability at initialization, and the server uses only what was declared. Newer revisions deprecate roots and sampling, so I pin the revision I target.\"",
+ "quiz": "Which client feature lets a server use the host's model without holding a key?",
+ "papers": [
+  [
+   "MCP docs: Client concepts",
+   "https://modelcontextprotocol.io/docs/learn/client-concepts",
+   "sampling, roots and elicitation explained"
+  ],
+  [
+   "MCP specification: latest",
+   "https://modelcontextprotocol.io/specification/latest",
+   "the revision index; pick the revision you build for"
+  ]
+ ],
+ "related": [
+  "Server features",
+  "Lifecycle and capability negotiation",
+  "Human-in-the-loop"
+ ],
+ "by": [
+  "Notifications",
+  "MCP security risks"
+ ]
+}

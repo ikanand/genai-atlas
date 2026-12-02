@@ -1,0 +1,52 @@
+{
+ "chapter": "08-mcp",
+ "topic": "MCP vs REST",
+ "title": "MCP vs REST",
+ "sub": "Self-describing messages versus fixed addresses.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "REST is verbs on URLs; MCP is named methods in messages on one connection",
+  "MCP servers describe their tools at runtime with tools/list",
+  "REST is still the simpler choice for fixed calls with no model involved"
+ ],
+ "where": [
+  "An MCP server that wraps an existing REST API",
+  "Apps that list connected tools to the model at start-up",
+  "Plain REST calls inside the server behind an MCP tool"
+ ],
+ "watch": [
+  "Statefulness depends on the spec revision: handshake up to 2025-11-25, stateless in 2026-07-28",
+  "MCP does not replace REST; it often wraps it",
+  "Runtime discovery means tool descriptions become model input, so review them"
+ ],
+ "answer": "\"REST exposes resources at URLs and a developer codes each call. MCP keeps a channel and sends JSON-RPC messages with named methods, and a server describes its tools at runtime through tools/list, so a model-driven app can discover and use them without new code. I pick REST for fixed calls from one app and MCP when many apps or models must discover shared tools, often with an MCP server wrapping the REST API. I also check which spec revision both sides use, because newer revisions dropped the session handshake.\"",
+ "quiz": "When is plain REST a better choice than MCP?",
+ "papers": [
+  [
+   "MCP specification 2025-11-25: lifecycle",
+   "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle",
+   "the handshake in the classic model"
+  ],
+  [
+   "MCP specification 2026-07-28: key changes",
+   "https://modelcontextprotocol.io/specification/2026-07-28/changelog",
+   "stateless requests and removal of the handshake"
+  ],
+  [
+   "The 2026-07-28 MCP Specification Release Candidate",
+   "https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/",
+   "official post on the stateless design"
+  ]
+ ],
+ "related": [
+  "What MCP is and why",
+  "JSON-RPC 2.0 messages",
+  "Exposing REST APIs as MCP tools"
+ ],
+ "by": [
+  "JSON-RPC 2.0 messages",
+  "Lifecycle and capability negotiation",
+  "Exposing REST APIs as MCP tools"
+ ]
+}

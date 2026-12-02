@@ -1,0 +1,47 @@
+{
+ "chapter": "09-under-the-hood",
+ "topic": "Vector",
+ "title": "Vector",
+ "sub": "A list of numbers that places something as a point in space.",
+ "minutes": 6,
+ "steps": 7,
+ "remember": [
+  "A vector is an ordered list of numbers",
+  "The number of entries is its number of dimensions",
+  "Length is the distance from the origin; direction is where it points"
+ ],
+ "where": [
+  "Every embedding is a vector of hundreds or thousands of numbers",
+  "Vector databases store and search them",
+  "Model weights and activations are made of vectors and larger grids of numbers"
+ ],
+ "watch": [
+  "Two vectors can only be compared if they have the same number of dimensions",
+  "The position of each number matters: swapping two numbers changes the vector",
+  "A picture shows only two or three dimensions; real vectors have many more"
+ ],
+ "answer": "\"A vector is an ordered list of numbers. Each number is a coordinate, so a vector with n numbers is a point in an n-dimensional space. It has a length, its distance from the origin, and a direction. In GenAI work, models turn text into vectors of a few hundred to a few thousand dimensions so that closeness between points can be measured. Vectors can only be compared when they come from the same model and have the same dimension.\"",
+ "quiz": "What is a vector?",
+ "papers": [
+  [
+   "Efficient Estimation of Word Representations in Vector Space",
+   "https://arxiv.org/abs/1301.3781",
+   "(2013): words represented as vectors learned from text"
+  ],
+  [
+   "Distributed Representations of Words and Phrases and their Compositionality",
+   "https://arxiv.org/abs/1310.4546",
+   "(2013): follow-up on word vectors and how they combine"
+  ]
+ ],
+ "related": [
+  "Embedding",
+  "Similarity and distance",
+  "Tokenizer (BPE)"
+ ],
+ "by": [
+  "Embedding",
+  "Similarity and distance",
+  "Semantic search"
+ ]
+}

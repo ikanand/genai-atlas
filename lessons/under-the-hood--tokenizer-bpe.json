@@ -1,0 +1,52 @@
+{
+ "chapter": "09-under-the-hood",
+ "topic": "Tokenizer (BPE)",
+ "title": "Tokenizer (BPE)",
+ "sub": "How a tokenizer learns its pieces by merging the most common pairs.",
+ "minutes": 8,
+ "steps": 8,
+ "remember": [
+  "Byte-pair encoding starts from single characters (or bytes) and repeatedly merges the most frequent pair",
+  "The merge rules, in order, are the tokenizer: replay them to split any text",
+  "Vocabulary size is chosen up front; a few rows are special tokens"
+ ],
+ "where": [
+  "Every LLM and embedding model runs a tokenizer before anything else",
+  "Token counts that decide cost and context limits (Token lesson)",
+  "Why a model sees odd splits in numbers, code and other languages"
+ ],
+ "watch": [
+  "Tokenizers are model-specific: do not reuse one for another model",
+  "Numbers, code and rare languages can split into many small pieces",
+  "Changing the tokenizer means the model must be trained again"
+ ],
+ "answer": "\"Byte-pair encoding builds a vocabulary from a training text. It starts with single bytes or characters, counts every neighbouring pair, merges the most frequent pair into a new piece, records that merge as a rule, and repeats until the vocabulary reaches a chosen size, often tens of thousands to around a hundred thousand. To tokenize new text, replay the merge rules in order, so any input can be split and nothing is out of vocabulary. Each piece maps to an ID, and a few special tokens mark things like the end of a text. The tokenizer is tied to the model, and it explains why numbers, code and some languages cost more tokens.\"",
+ "quiz": "How does a trained BPE tokenizer split a word it has never seen?",
+ "papers": [
+  [
+   "Neural Machine Translation of Rare Words with Subword Units",
+   "https://arxiv.org/abs/1508.07909",
+   "(2015): byte-pair encoding applied to words, the idea behind most tokenizers"
+  ],
+  [
+   "SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing",
+   "https://arxiv.org/abs/1808.06226",
+   "(2018): a widely used tokenizer toolkit that works on raw text"
+  ],
+  [
+   "Language Model Tokenizers Introduce Unfairness Between Languages",
+   "https://arxiv.org/abs/2305.15425",
+   "(2023): the same text needs different token counts in different languages"
+  ]
+ ],
+ "related": [
+  "Token",
+  "Embedding",
+  "Context window"
+ ],
+ "by": [
+  "Embedding",
+  "Context window",
+  "Token cost control"
+ ]
+}

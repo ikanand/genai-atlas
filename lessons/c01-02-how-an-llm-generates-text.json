@@ -1,8 +1,0 @@
-{"chapter":"01-llm-basics","topic":"How an LLM generates text","title":"How an LLM generates text","sub":"One piece at a time: score every option, pick one, repeat.","minutes":7,"steps":7,
-"remember":["The model's one job: predict the next token","It scores every token in its vocabulary, then one is picked","The answer is built one token at a time, until an end token or a length limit"],
-"where":["Streaming chat answers that appear piece by piece","The temperature and top_p settings (Inputs chapter)","finish_reason in API responses (Calling an LLM chapter)"],
-"watch":["Same prompt can give different answers when picking is random","A long answer needs many passes, so it costs time and money","The model has no plan for the whole answer: it commits one piece at a time"],
-"answer":"\"A language model is autoregressive. Given the tokens so far it computes a probability for every token in its vocabulary. A decoding step then picks one, greedily or by sampling, appends it to the text, and runs the model again. This repeats until the model emits an end-of-sequence token or a maximum length is reached. Sampling settings such as temperature and top_p change how the pick is made, which is why answers can differ between runs.\"",
-"quiz":"Why can the same prompt give two different answers?",
-"papers":[["The Curious Case of Neural Text Degeneration","https://arxiv.org/abs/1904.09751","(2019): why the way you pick the next token matters"],["Language Models are Few-Shot Learners","https://arxiv.org/abs/2005.14165","(2020): next-token prediction at scale"]],
-"related":["What an LLM is","Token","Temperature and sampling"],"by":["Streaming","Generation parameters","Reasoning models"]}

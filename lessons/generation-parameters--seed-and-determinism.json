@@ -1,0 +1,51 @@
+{
+ "chapter": "04-generation-parameters",
+ "topic": "Seed and determinism",
+ "title": "Seed and determinism",
+ "sub": "Make sampling repeatable, and know why it is still not exact.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "A seed fixes the random rolls used to pick tokens",
+  "Same seed and settings gives mostly the same output, not a guarantee",
+  "Test rules and meaning, not exact text"
+ ],
+ "where": [
+  "Automated tests and evaluations of prompts",
+  "Debugging a surprising answer",
+  "The seed field and the fingerprint in the OpenAI API response (some providers have no seed)"
+ ],
+ "watch": [
+  "Temperature 0 is still not fully deterministic",
+  "A model or server change can alter output even with the same seed",
+  "Not every provider offers a seed"
+ ],
+ "answer": "\"A seed fixes the random numbers used when sampling the next token, so the same request with the same seed and settings usually returns the same text. It is best effort: near-tied scores, floating-point differences, request batching and model updates can still change a token, even at temperature 0. In tests I set a seed and a low temperature, log the response fingerprint where the API gives one, and assert rules on shape and meaning instead of exact strings.\"",
+ "quiz": "Why can two requests with the same seed and temperature 0 still return different text?",
+ "papers": [
+  [
+   "Non-Determinism of \"Deterministic\" LLM Settings",
+   "https://arxiv.org/abs/2408.04667",
+   "(2024): measures run-to-run variation at temperature 0"
+  ],
+  [
+   "Defeating Nondeterminism in LLM Inference",
+   "https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/",
+   "(2025): argues batch-size effects in inference kernels are a main cause of varying outputs"
+  ],
+  [
+   "OpenAI Cookbook: Reproducible outputs with the seed parameter",
+   "https://developers.openai.com/cookbook/examples/reproducible_outputs_with_the_seed_parameter",
+   "seed, system_fingerprint and why outputs are mostly identical"
+  ]
+ ],
+ "related": [
+  "Temperature",
+  "How an LLM generates text",
+  "Regression tests and eval gates"
+ ],
+ "by": [
+  "Choosing settings by task",
+  "Regression tests and eval gates"
+ ]
+}
