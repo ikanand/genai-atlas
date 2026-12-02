@@ -1,0 +1,50 @@
+{
+ "chapter": "07-agents",
+ "topic": "The agent loop",
+ "title": "The agent loop",
+ "sub": "Observe the history, decide, act, repeat until the model answers.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Each turn the model reads the whole history, then asks for a tool or answers",
+  "Your code runs the tool and adds the result to the history",
+  "A reply with no tool request ends the loop; add a turn limit as a safety net"
+ ],
+ "where": [
+  "Support bots that look up an order, then track the parcel",
+  "Coding assistants that run a command, read the error, and run again",
+  "Research assistants that search, read a page, and search again"
+ ],
+ "watch": [
+  "The history grows every turn, so later turns cost more and run slower",
+  "The model can repeat a call, pick the wrong tool or never stop",
+  "A tool result is text the model trusts, so wrong or hostile results mislead it"
+ ],
+ "answer": "\"What: the agent loop is how an agent works. How: each turn I send the model the whole history; it replies with either a tool request or a final answer. If it asks for a tool, my code runs it, appends the result and calls the model again. With what: a model API with tool support and a small loop in my own code. Why: the model cannot fetch data or act by itself, so the loop lets it gather facts before answering. Risks: repeated calls, wrong tools and runaway cost, so I set a turn limit and log every turn.\"",
+ "quiz": "What happens between two turns of an agent loop?",
+ "papers": [
+  [
+   "Building effective agents",
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "(Anthropic engineering blog): agents as models using tools in a loop, with stopping conditions"
+  ],
+  [
+   "ReAct: Synergizing Reasoning and Acting in Language Models",
+   "https://arxiv.org/abs/2210.03629",
+   "(2022): interleaving reasoning with tool actions and observations"
+  ]
+ ],
+ "related": [
+  "What an agent is",
+  "How tool calling works",
+  "ReAct",
+  "Loop control and limits"
+ ],
+ "by": [
+  "ReAct",
+  "Loop control and limits",
+  "State and checkpoints",
+  "Agent patterns",
+  "Planning"
+ ]
+}

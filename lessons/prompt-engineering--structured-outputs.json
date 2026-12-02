@@ -1,0 +1,47 @@
+{
+ "chapter": "05-prompt-engineering",
+ "topic": "Structured outputs",
+ "title": "Structured outputs",
+ "sub": "Force the answer to match a JSON schema so code can rely on it.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "JSON mode guarantees valid JSON; a schema also fixes field names, types and required fields",
+  "Constrained decoding blocks tokens that would break the schema while the model writes",
+  "A correct shape can still hold wrong values, so validate and retry a limited number of times"
+ ],
+ "where": [
+  "Turning messages, emails or documents into records for a database",
+  "Classifiers whose label must be one of a fixed list",
+  "Tool calls, where arguments must match the tool's parameters"
+ ],
+ "watch": [
+  "Not every provider supports every schema feature, so check the documentation",
+  "Putting the model in a rigid format can lower quality on reasoning tasks; test it",
+  "Retries cost tokens and time, so cap them and plan a fallback"
+ ],
+ "answer": "\"What: structured outputs make the model return data in an exact shape, so code can use it. How: I send a JSON schema with the request, and the provider or the serving engine uses constrained decoding to block tokens that would break it. With what: a schema generated from my own types, such as Pydantic models, plus a validation step for business rules. Why: free text breaks parsers, and a fixed shape removes a whole class of failures. Risks: values can still be wrong, schemas support only part of the JSON Schema language, and strict formats can hurt reasoning, so I validate, cap retries and test.\"",
+ "quiz": "A schema guarantees the shape of the reply. Why do you still validate it in code?",
+ "papers": [
+  [
+   "Efficient Guided Generation for Large Language Models",
+   "https://arxiv.org/abs/2307.09702",
+   "(2023): how to make a model follow a pattern or grammar by limiting which tokens are allowed at each step"
+  ],
+  [
+   "Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models",
+   "https://arxiv.org/abs/2408.02442",
+   "(2024): measures how strict output formats can affect quality on different tasks"
+  ]
+ ],
+ "related": [
+  "Few-shot examples",
+  "Validating output",
+  "Input validation with schemas (Pydantic)"
+ ],
+ "by": [
+  "How tool calling works",
+  "Prompt structure",
+  "Validating output"
+ ]
+}

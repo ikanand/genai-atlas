@@ -1,0 +1,40 @@
+{
+ "chapter": "02-web-api-basics",
+ "topic": "REST APIs",
+ "title": "REST APIs",
+ "sub": "Resources, URLs and verbs: how programs talk to each other over HTTP.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "A URL names a resource (a noun); the verb says the action",
+  "GET reads, POST adds, PUT replaces, DELETE removes",
+  "Bodies are usually JSON, and every request stands on its own (stateless)"
+ ],
+ "where": [
+  "Almost every web or mobile app talking to a server",
+  "LLM provider APIs, which take a JSON body in a POST request",
+  "Webhooks and third-party integrations"
+ ],
+ "watch": [
+  "Many APIs called REST only follow the rules loosely",
+  "POST is not safe to repeat blindly: a retry can create a duplicate",
+  "Never put secrets in a URL; use headers or the body"
+ ],
+ "answer": "\"A REST API exposes resources at URLs and uses HTTP verbs for the action: GET to read, POST to create, PUT or PATCH to change, DELETE to remove. Data travels as JSON in the request and response bodies. Each request is stateless, so any server instance can answer it and clients can retry. I add validation, authentication and proper status codes on top, and document it with an OpenAPI description.\"",
+ "quiz": "What does a URL name, and what does the verb add?",
+ "papers": [
+  ["Architectural Styles and the Design of Network-based Software Architectures (Fielding)", "https://ics.uci.edu/~fielding/pubs/dissertation/top.htm", "(2000): the doctoral thesis that defined REST"],
+  ["RFC 9110: HTTP Semantics", "https://www.rfc-editor.org/rfc/rfc9110", "the standard meaning of methods, headers and status codes"],
+  ["RFC 8259: The JSON Data Interchange Format", "https://www.rfc-editor.org/rfc/rfc8259", "the JSON standard"]
+ ],
+ "related": [
+  "HTTP and status codes",
+  "Input validation with schemas (Pydantic)",
+  "Request anatomy"
+ ],
+ "by": [
+  "HTTP and status codes",
+  "OpenAI-compatible APIs",
+  "Exposing REST APIs as MCP tools"
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "chapter": "12-context-memory",
+ "topic": "Agent skills",
+ "title": "Agent skills",
+ "sub": "Packaged know-how an agent loads only when a task needs it.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "A skill is a folder with a SKILL.md file and optional scripts, references and assets",
+  "Only the name and description load at start; the body loads when the skill matches",
+  "Extra files and scripts cost tokens only when they are used"
+ ],
+ "where": [
+  "Team formats and checklists an agent should follow",
+  "Document and report building with helper scripts",
+  "Sharing the same know-how across several agent products"
+ ],
+ "watch": [
+  "A vague description means the skill never triggers",
+  "Skills that bundle scripts can run code, so review them like any code you install",
+  "Cramming everything into SKILL.md brings back the cost skills avoid"
+ ],
+ "answer": "\"An agent skill is a folder with a SKILL.md file, a name and description header plus instructions, and optional scripts, references and assets. The agent loads only names and descriptions at start, reads the full body when a task matches, and opens extra files or runs scripts only when needed, so know-how costs tokens only when used. I write precise descriptions, keep bodies short with details in referenced files, review bundled scripts as code, and version skills like source.\"",
+ "quiz": "Why do skills put the description in a separate header instead of loading the whole skill at start?",
+ "papers": [
+  ["Agent Skills specification", "https://agentskills.io/specification", "the open format: SKILL.md header fields and optional folders"],
+  ["Equipping agents for the real world with Agent Skills (Anthropic)", "https://claude.com/blog/equipping-agents-for-the-real-world-with-agent-skills", "(2025): the idea and the progressive disclosure design"],
+  ["Agent Skills repository", "https://github.com/agentskills/agentskills", "the specification and reference tools"]
+ ],
+ "related": ["Skill vs agent", "Context management", "Just-in-time retrieval"],
+ "by": ["Skill vs agent", "Agent context files"]
+}

@@ -1,0 +1,52 @@
+{
+ "chapter": "13-evaluation",
+ "topic": "Trajectory evaluation",
+ "title": "Trajectory evaluation",
+ "sub": "Grade the whole path an agent took, not only its last message.",
+ "minutes": 9,
+ "steps": 8,
+ "remember": [
+  "A trajectory is the ordered list of steps an agent took: tool calls, their results and the final reply",
+  "Grade the path against a reference trajectory or against rules such as check the policy before you refund",
+  "Score efficiency too: extra steps and repeated calls cost time and money"
+ ],
+ "where": [
+  "Support, coding and research agents that call several tools in a row",
+  "Agent benchmarks that check what the agent did, for example the final database state, and not only what it said",
+  "Release checks for agents, where a changed prompt or model can quietly change the path"
+ ],
+ "watch": [
+  "There can be more than one valid path, so exact matching can punish good runs; prefer rules for order-sensitive steps",
+  "A right answer reached by a risky path is a pass that will fail later",
+  "A reference trajectory is written by people and can be wrong or out of date"
+ ],
+ "answer": "\"I grade an agent on two things: the outcome and the trajectory. The outcome check says whether the task ended in the right state. The trajectory check compares each step with a reference path or with rules, such as the policy must be checked before the refund, and counts steps and tool calls for efficiency. I run both on a golden set of tasks, flag runs that pass by a risky path, and watch step counts so loops and repeated calls show up before they cost money. Because several paths can be valid, I use rules for the steps that must be ordered and allow freedom elsewhere.\"",
+ "quiz": "An agent gives the correct final answer but skipped a required safety check. Did it pass?",
+ "papers": [
+  [
+   "tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+   "https://arxiv.org/abs/2406.12045",
+   "(2024): agent tasks in realistic domains where policies must be followed over many tool calls"
+  ],
+  [
+   "AgentBench: Evaluating LLMs as Agents",
+   "https://arxiv.org/abs/2308.03688",
+   "(2023): a benchmark that tests models as agents across several interactive environments"
+  ],
+  [
+   "Agent-as-a-Judge: Evaluate Agents with Agents",
+   "https://arxiv.org/abs/2410.10934",
+   "(2024): uses an agent to give feedback on the intermediate steps of another agent, not only the end result"
+  ]
+ ],
+ "related": [
+  "What an agent is",
+  "How tool calling works",
+  "Tool call accuracy",
+  "Golden datasets"
+ ],
+ "by": [
+  "Tool call accuracy",
+  "Regression tests and eval gates"
+ ]
+}

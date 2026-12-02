@@ -1,0 +1,32 @@
+{
+ "chapter": "01-llm-basics",
+ "topic": "Pretraining",
+ "title": "Pretraining",
+ "sub": "How a model learns language and facts by predicting the next token.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Pretraining sets the parameters by predicting the next token on a huge amount of text",
+  "The text itself is the answer key, so no human labelling is needed",
+  "The result is a base model: it has knowledge but does not follow instructions"
+ ],
+ "where": [
+  "Every model name that ends in base, or that is described as pretrained",
+  "Open-weight releases that ship a base model next to a chat model",
+  "Model cards describing the training data and cutoff"
+ ],
+ "watch": [
+  "What the model knows is limited to the training data and its cutoff date",
+  "Training data may contain errors, bias and copyrighted or private text",
+  "Pretraining from scratch is out of reach for most teams"
+ ],
+ "answer": "\"Pretraining trains a transformer to predict the next token over trillions of tokens of cleaned web, book and code text, adjusting billions of parameters by gradient descent. It needs large data sets, thousands of GPUs and weeks of compute, and produces a base model that has knowledge but does not follow instructions. I treat it as something the model provider did, and choose a base or chat model from it. Risks are data quality, knowledge cutoff and bias baked into the weights.\"",
+ "quiz": "How does a base model get its knowledge?",
+ "papers": [
+  ["Language Models are Few-Shot Learners", "https://arxiv.org/abs/2005.14165", "(2020): GPT-3, a large model pretrained on next-token prediction"],
+  ["Scaling Laws for Neural Language Models", "https://arxiv.org/abs/2001.08361", "(2020): loss falls predictably with more parameters, data and compute"],
+  ["Training Compute-Optimal Large Language Models", "https://arxiv.org/abs/2203.15556", "(2022): how to balance model size and training tokens"]
+ ],
+ "related": ["How an LLM generates text", "Token", "Post-training"],
+ "by": ["Post-training", "Knowledge cutoff", "Open vs closed weights"]
+}
