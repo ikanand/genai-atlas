@@ -23,9 +23,21 @@
  "answer": "\"OAuth 2.0 lets an app act for a user without the user's password. The user logs in at the authorization server and consents to scopes; the app receives a one-time code and swaps it for an access token and often a refresh token. The access token is short-lived and goes to the resource server; the refresh token renews it. Public clients such as mobile apps add PKCE. Risks: broad scopes, leaked refresh tokens and mistaking OAuth for login.\"",
  "quiz": "How does an app get access to Alice's data without ever seeing her password?",
  "papers": [
-  ["RFC 6749: The OAuth 2.0 Authorization Framework", "https://www.rfc-editor.org/rfc/rfc6749", "the OAuth 2.0 standard: roles, grants, tokens and scopes"],
-  ["RFC 7636: Proof Key for Code Exchange (PKCE)", "https://www.rfc-editor.org/rfc/rfc7636", "protects the code flow for apps that cannot keep a secret"],
-  ["RFC 6750: Bearer Token Usage", "https://www.rfc-editor.org/rfc/rfc6750", "how an access token is sent to the API"]
+  [
+   "RFC 6749: The OAuth 2.0 Authorization Framework",
+   "https://www.rfc-editor.org/rfc/rfc6749",
+   "the OAuth 2.0 standard: roles, grants, tokens and scopes"
+  ],
+  [
+   "RFC 7636: Proof Key for Code Exchange (PKCE)",
+   "https://www.rfc-editor.org/rfc/rfc7636",
+   "protects the code flow for apps that cannot keep a secret"
+  ],
+  [
+   "RFC 6750: Bearer Token Usage",
+   "https://www.rfc-editor.org/rfc/rfc6750",
+   "how an access token is sent to the API"
+  ]
  ],
  "related": [
   "Authentication with JWT",

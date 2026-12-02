@@ -13,7 +13,15 @@ $("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
 
 /* ---- course tree (META is injected by the build script) ---- */
 const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+const C=window.ATLAS_COURSE; /* central course data (docs/lib/course.js); falls back to the META baked into this page */
+if(C){
+  const done=m=>m.topics.filter(t=>t[1]).length;
+  $("mods").innerHTML=C.chapters.map((m,i)=>{const cur=m.topics.some(t=>t[1]===META.id);return `<li><div class="mrow" data-toggle="1" style="cursor:pointer"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(m.n).padStart(2,"0")}. ${m.name}</span><em>${done(m)}/${m.topics.length}</em></div><ul class="tops"${cur?"":" hidden"}>${m.topics.map(t=>{const c=t[1]===META.id,ic=c?"circle-play":t[1]?"circle-check":"circle";const lab=t[1]&&!c?`<a href="${t[1]}.html" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0];return `<li class="${c?"cur":t[1]?"done":""}">${ih(ic,13)}${lab}</li>`}).join("")}</ul></li>`}).join("");
+  $("mods").addEventListener("click",e=>{const r=e.target.closest("[data-toggle]");if(r){const u=r.nextElementSibling;u.hidden=!u.hidden}});
+  const k=C.order.indexOf(META.id);META.nextUrl=k>=0&&k<C.order.length-1?C.order[k+1]+".html":META.nextUrl;
+}else{
 $("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[2]&&t[1]!=="cur"?`<a href="${t[2]}" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+}
 
 /* ---- scene primitives ---- */
 const svg=$("scene");

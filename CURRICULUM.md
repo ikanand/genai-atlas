@@ -1,18 +1,17 @@
 # GenAI Curriculum (generated from data/curriculum.json, do not edit by hand)
 
-7 parts · 24 chapters · 261 lessons · 967 sub-topics · 40 key papers. Levels: 🟢 Beginner · 🟡 Intermediate · 🔴 Advanced. ⚠️ = verify sources before writing.
+9 parts · 26 chapters · 263 lessons · 975 sub-topics · 40 key papers. Levels: 🟢 Beginner · 🟡 Intermediate · 🔴 Advanced. ⚠️ = verify sources before writing.
 
 Hierarchy: **Part → Chapter → Lesson** (a lesson is one topic; its sub-topics are the steps inside it).
 
 # Part 1. Use LLMs: Learn what an LLM is, call it well, and steer it
 
-## 00. Start here: How to learn and how to answer
+## 00. Welcome: What generative AI is and how to use this course
 
 | Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
-| **The architect answer pattern** | Answer every question as What, How, With what, Why, Risks and operations; the How is what shows real understanding. | · What: one line<br>· How: the mechanism<br>· With what: services and tools<br>· Why: trade-offs and the option not chosen<br>· Risks and operations | 🟢 Beginner |
-| **AI jargon map** | Prompt, context and harness engineering, agentic vs agent, RAG vs search: what each term covers and where they overlap. | · Prompt vs context vs harness engineering<br>· Agent vs agentic workflow<br>· RAG vs search vs memory<br>· Model vs system vs product | 🟢 Beginner |
-| **Glossary** | One-line plain definitions of every term on the site, linked to its page. | · One-line definitions<br>· Links to topic pages<br>· Common abbreviations | 🟢 Beginner |
+| **What is generative AI?** | The difference between AI, machine learning and generative AI, with everyday examples. | · AI, machine learning and deep learning<br>· What 'generative' means<br>· Things generative AI does well<br>· Where you already use it | 🟢 Beginner |
+| **How this course works** | Levels, lessons, steps and where to start. | · Beginner, Intermediate, Advanced<br>· How a lesson is built<br>· Suggested paths<br>· Course map | 🟢 Beginner |
 
 ## 01. LLM basics: What an LLM is and what it can and can't do
 
@@ -30,7 +29,7 @@ Hierarchy: **Part → Chapter → Lesson** (a lesson is one topic; its sub-topic
 | **Test-time compute** | Spending more compute when answering (longer thinking, several tries) to get better results. | · Longer thinking<br>· Multiple samples<br>· Search and verification | 🟡 Intermediate |
 | **Multimodality** | One model that takes or produces images, audio or video as well as text. | · Images in, text out<br>· Audio and speech<br>· Generating images<br>· Documents and screenshots | 🟡 Intermediate |
 
-## 02. Web and API basics: The web plumbing every AI app sits on
+## 02. Web and API basics: The web plumbing every AI app sits on (skip if you already know HTTP)
 
 | Lesson | What it is | Sub-topics | Level |
 |---|---|---|---|
@@ -214,6 +213,7 @@ Hierarchy: **Part → Chapter → Lesson** (a lesson is one topic; its sub-topic
 | **Subagents** | Hand a subtask to a child agent with its own clean context and return only the result. | · Clean context<br>· Returning results<br>· Parallel subagents | 🟡 Intermediate |
 | **Just-in-time retrieval** | Fetch data at the moment it is needed instead of loading everything up front. | · Fetch on demand<br>· Tools for lookup<br>· vs preloading | 🟡 Intermediate |
 | **Structured note-taking** | The agent writes notes and to-do lists to files to keep state over long tasks. | · To-do files<br>· Progress notes<br>· Resuming work | 🟡 Intermediate |
+| **AI jargon map** | Prompt, context and harness engineering, agentic vs agent, RAG vs search: what each term covers and where they overlap. | · Prompt vs context vs harness engineering<br>· Agent vs agentic workflow<br>· RAG vs search vs memory<br>· Model vs system vs product | 🟢 Beginner |
 
 # Part 5. Ship it: Evaluate, deploy, build the front end, operate
 
@@ -398,6 +398,22 @@ Hierarchy: **Part → Chapter → Lesson** (a lesson is one topic; its sub-topic
 | **Verifier engineering** | Building checkers (tests, graders, reward models) that score outputs for RL and selection. | · Tests<br>· Graders<br>· Reward models | 🔴 Advanced |
 | **WebMCP** | Draft W3C community proposal letting web pages expose tools to in-browser agents; Chrome preview. | · Declarative API<br>· Imperative API<br>· Browser support | 🔴 Advanced |
 | **Forkable agent runs** ⚠️ | Snapshotting agent state so runs can be branched, replayed or explored in parallel. | · Snapshots<br>· Branching<br>· Replay | 🔴 Advanced |
+
+# Part 8. Architect practice: Turn what you learned into clear design answers
+
+## 24. Architect practice: Answering design questions clearly
+
+| Lesson | What it is | Sub-topics | Level |
+|---|---|---|---|
+| **The architect answer pattern** | Answer every question as What, How, With what, Why, Risks and operations; the How is what shows real understanding. | · What: one line<br>· How: the mechanism<br>· With what: services and tools<br>· Why: trade-offs and the option not chosen<br>· Risks and operations | 🟢 Beginner |
+
+# Part 9. Reference: Look-up pages
+
+## 25. Reference: Look-up pages
+
+| Lesson | What it is | Sub-topics | Level |
+|---|---|---|---|
+| **Glossary** | One-line plain definitions of every term on the site, linked to its page. | · One-line definitions<br>· Links to topic pages<br>· Common abbreviations | 🟢 Beginner |
 
 ## Key papers
 

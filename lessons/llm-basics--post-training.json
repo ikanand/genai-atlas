@@ -23,11 +23,38 @@
  "answer": "\"Post-training takes a pretrained base model and makes it a usable assistant. Instruction tuning trains it on instruction and answer pairs, preference tuning such as RLHF or DPO moves it toward answers people rank higher, and safety training teaches it to decline harmful requests. I pick the chat or instruct variant for applications and keep my own guardrails and tests, because post-training lowers risk but does not remove it.\"",
  "quiz": "What does post-training add that pretraining does not?",
  "papers": [
-  ["Training language models to follow instructions with human feedback", "https://arxiv.org/abs/2203.02155", "(2022): InstructGPT, instruction tuning plus RLHF"],
-  ["Finetuned Language Models Are Zero-Shot Learners", "https://arxiv.org/abs/2109.01652", "(2021): tuning on instructions improves following new ones"],
-  ["Direct Preference Optimization: Your Language Model is Secretly a Reward Model", "https://arxiv.org/abs/2305.18290", "(2023): preference tuning without a separate reward model"],
-  ["Constitutional AI: Harmlessness from AI Feedback", "https://arxiv.org/abs/2212.08073", "(2022): safety training using AI feedback guided by written principles"]
+  [
+   "Training language models to follow instructions with human feedback",
+   "https://arxiv.org/abs/2203.02155",
+   "(2022): InstructGPT, instruction tuning plus RLHF"
+  ],
+  [
+   "Finetuned Language Models Are Zero-Shot Learners",
+   "https://arxiv.org/abs/2109.01652",
+   "(2021): tuning on instructions improves following new ones"
+  ],
+  [
+   "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+   "https://arxiv.org/abs/2305.18290",
+   "(2023): preference tuning without a separate reward model"
+  ],
+  [
+   "Constitutional AI: Harmlessness from AI Feedback",
+   "https://arxiv.org/abs/2212.08073",
+   "(2022): safety training using AI feedback guided by written principles"
+  ]
  ],
- "related": ["Pretraining", "SFT", "RLHF", "DPO"],
- "by": ["Reasoning models", "SFT", "RLHF", "DPO", "Guardrails"]
+ "related": [
+  "Pretraining",
+  "SFT",
+  "RLHF",
+  "DPO"
+ ],
+ "by": [
+  "Reasoning models",
+  "SFT",
+  "RLHF",
+  "DPO",
+  "Guardrails"
+ ]
 }

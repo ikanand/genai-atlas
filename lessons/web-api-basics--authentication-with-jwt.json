@@ -23,9 +23,21 @@
  "answer": "\"A JWT is a signed token with a header, a payload of claims such as subject and expiry, and a signature. After login the server issues it, the client sends it as a Bearer token in the Authorization header, and the server verifies the signature and expiry on every request without a session table. I keep access tokens short-lived, use a refresh token to get new ones, store tokens out of reach of page scripts, and never put secrets in the payload. Risk: a stolen token works until it expires.\"",
  "quiz": "Someone edits the payload of a JWT. Why does the server still notice?",
  "papers": [
-  ["RFC 7519: JSON Web Token (JWT)", "https://www.rfc-editor.org/rfc/rfc7519", "the JWT standard: claims such as sub and exp"],
-  ["RFC 8725: JSON Web Token Best Current Practices", "https://www.rfc-editor.org/rfc/rfc8725", "common mistakes and how to avoid them"],
-  ["RFC 6750: Bearer Token Usage", "https://www.rfc-editor.org/rfc/rfc6750", "how a token is sent in the Authorization header"]
+  [
+   "RFC 7519: JSON Web Token (JWT)",
+   "https://www.rfc-editor.org/rfc/rfc7519",
+   "the JWT standard: claims such as sub and exp"
+  ],
+  [
+   "RFC 8725: JSON Web Token Best Current Practices",
+   "https://www.rfc-editor.org/rfc/rfc8725",
+   "common mistakes and how to avoid them"
+  ],
+  [
+   "RFC 6750: Bearer Token Usage",
+   "https://www.rfc-editor.org/rfc/rfc6750",
+   "how a token is sent in the Authorization header"
+  ]
  ],
  "related": [
   "REST APIs",

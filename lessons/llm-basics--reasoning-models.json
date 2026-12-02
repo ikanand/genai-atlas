@@ -23,10 +23,32 @@
  "answer": "\"A reasoning model is trained, typically with reinforcement learning on problems with checkable answers, to produce a chain of thinking before its answer. That improves accuracy on maths, code and multi-step planning, at the cost of extra output tokens and latency. I use one where the task is hard and correctness matters, a standard model for simple tasks, and I verify important results because the thinking can still go wrong.\"",
  "quiz": "What is the main trade-off of using a reasoning model?",
  "papers": [
-  ["Chain-of-Thought Prompting Elicits Reasoning in Large Language Models", "https://arxiv.org/abs/2201.11903", "(2022): writing intermediate steps improves multi-step answers"],
-  ["DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning", "https://arxiv.org/abs/2501.12948", "(2025): an openly described way to train reasoning with rewards"],
-  ["Let's Verify Step by Step", "https://arxiv.org/abs/2305.20050", "(2023): checking each reasoning step, not only the final answer"]
+  [
+   "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+   "https://arxiv.org/abs/2201.11903",
+   "(2022): writing intermediate steps improves multi-step answers"
+  ],
+  [
+   "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+   "https://arxiv.org/abs/2501.12948",
+   "(2025): an openly described way to train reasoning with rewards"
+  ],
+  [
+   "Let's Verify Step by Step",
+   "https://arxiv.org/abs/2305.20050",
+   "(2023): checking each reasoning step, not only the final answer"
+  ]
  ],
- "related": ["Post-training", "Test-time compute", "Chain-of-thought", "Reasoning effort"],
- "by": ["Test-time compute", "Reasoning effort", "RLVR", "GRPO"]
+ "related": [
+  "Post-training",
+  "Test-time compute",
+  "Chain-of-thought",
+  "Reasoning effort"
+ ],
+ "by": [
+  "Test-time compute",
+  "Reasoning effort",
+  "RLVR",
+  "GRPO"
+ ]
 }

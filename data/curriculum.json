@@ -12,7 +12,7 @@
    "name": "Use LLMs",
    "tag": "Learn what an LLM is, call it well, and steer it",
    "chapters": [
-    "00-start-here",
+    "00-welcome",
     "01-llm-basics",
     "02-web-api-basics",
     "03-calling-an-llm",
@@ -79,48 +79,52 @@
     "22-knowledge-engineering",
     "23-frontier"
    ]
+  },
+  {
+   "id": "08-architect-practice",
+   "name": "Architect practice",
+   "tag": "Turn what you learned into clear design answers",
+   "chapters": [
+    "24-architect-practice"
+   ]
+  },
+  {
+   "id": "09-reference",
+   "name": "Reference",
+   "tag": "Look-up pages",
+   "chapters": [
+    "25-reference"
+   ]
   }
  ],
  "chapters": [
   {
-   "id": "00-start-here",
-   "name": "Start here",
-   "tag": "How to learn and how to answer",
+   "id": "00-welcome",
+   "name": "Welcome",
+   "tag": "What generative AI is and how to use this course",
    "topics": [
     [
-     "The architect answer pattern",
-     "Answer every question as What, How, With what, Why, Risks and operations; the How is what shows real understanding.",
+     "What is generative AI?",
+     "The difference between AI, machine learning and generative AI, with everyday examples.",
      "b",
      null,
      [
-      "What: one line",
-      "How: the mechanism",
-      "With what: services and tools",
-      "Why: trade-offs and the option not chosen",
-      "Risks and operations"
+      "AI, machine learning and deep learning",
+      "What 'generative' means",
+      "Things generative AI does well",
+      "Where you already use it"
      ]
     ],
     [
-     "AI jargon map",
-     "Prompt, context and harness engineering, agentic vs agent, RAG vs search: what each term covers and where they overlap.",
+     "How this course works",
+     "Levels, lessons, steps and where to start.",
      "b",
      null,
      [
-      "Prompt vs context vs harness engineering",
-      "Agent vs agentic workflow",
-      "RAG vs search vs memory",
-      "Model vs system vs product"
-     ]
-    ],
-    [
-     "Glossary",
-     "One-line plain definitions of every term on the site, linked to its page.",
-     "b",
-     null,
-     [
-      "One-line definitions",
-      "Links to topic pages",
-      "Common abbreviations"
+      "Beginner, Intermediate, Advanced",
+      "How a lesson is built",
+      "Suggested paths",
+      "Course map"
      ]
     ]
    ]
@@ -264,7 +268,7 @@
   {
    "id": "02-web-api-basics",
    "name": "Web and API basics",
-   "tag": "The web plumbing every AI app sits on",
+   "tag": "The web plumbing every AI app sits on (skip if you already know HTTP)",
    "topics": [
     [
      "REST APIs",
@@ -1799,6 +1803,18 @@
       "Progress notes",
       "Resuming work"
      ]
+    ],
+    [
+     "AI jargon map",
+     "Prompt, context and harness engineering, agentic vs agent, RAG vs search: what each term covers and where they overlap.",
+     "b",
+     null,
+     [
+      "Prompt vs context vs harness engineering",
+      "Agent vs agentic workflow",
+      "RAG vs search vs memory",
+      "Model vs system vs product"
+     ]
     ]
    ]
   },
@@ -3301,6 +3317,44 @@
       "Snapshots",
       "Branching",
       "Replay"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "24-architect-practice",
+   "name": "Architect practice",
+   "tag": "Answering design questions clearly",
+   "topics": [
+    [
+     "The architect answer pattern",
+     "Answer every question as What, How, With what, Why, Risks and operations; the How is what shows real understanding.",
+     "b",
+     null,
+     [
+      "What: one line",
+      "How: the mechanism",
+      "With what: services and tools",
+      "Why: trade-offs and the option not chosen",
+      "Risks and operations"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "25-reference",
+   "name": "Reference",
+   "tag": "Look-up pages",
+   "topics": [
+    [
+     "Glossary",
+     "One-line plain definitions of every term on the site, linked to its page.",
+     "b",
+     null,
+     [
+      "One-line definitions",
+      "Links to topic pages",
+      "Common abbreviations"
      ]
     ]
    ]

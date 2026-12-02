@@ -23,9 +23,21 @@
  "answer": "\"A REST API exposes resources at URLs and uses HTTP verbs for the action: GET to read, POST to create, PUT or PATCH to change, DELETE to remove. Data travels as JSON in the request and response bodies. Each request is stateless, so any server instance can answer it and clients can retry. I add validation, authentication and proper status codes on top, and document it with an OpenAPI description.\"",
  "quiz": "What does a URL name, and what does the verb add?",
  "papers": [
-  ["Architectural Styles and the Design of Network-based Software Architectures (Fielding)", "https://ics.uci.edu/~fielding/pubs/dissertation/top.htm", "(2000): the doctoral thesis that defined REST"],
-  ["RFC 9110: HTTP Semantics", "https://www.rfc-editor.org/rfc/rfc9110", "the standard meaning of methods, headers and status codes"],
-  ["RFC 8259: The JSON Data Interchange Format", "https://www.rfc-editor.org/rfc/rfc8259", "the JSON standard"]
+  [
+   "Architectural Styles and the Design of Network-based Software Architectures (Fielding)",
+   "https://ics.uci.edu/~fielding/pubs/dissertation/top.htm",
+   "(2000): the doctoral thesis that defined REST"
+  ],
+  [
+   "RFC 9110: HTTP Semantics",
+   "https://www.rfc-editor.org/rfc/rfc9110",
+   "the standard meaning of methods, headers and status codes"
+  ],
+  [
+   "RFC 8259: The JSON Data Interchange Format",
+   "https://www.rfc-editor.org/rfc/rfc8259",
+   "the JSON standard"
+  ]
  ],
  "related": [
   "HTTP and status codes",

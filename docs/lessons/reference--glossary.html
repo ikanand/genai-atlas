@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The architect answer pattern - GenAI Atlas</title>
+<title>Glossary - GenAI Atlas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -109,17 +109,17 @@ a{color:var(--acc)}
 </style></head><body>
 <header class="top pad">
 <a class="brand" href="../index.html" style="color:inherit;text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</a>
-<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Start here</span><span data-i="chevron-right"></span><b>The architect answer pattern</b></div>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Reference</span><span data-i="chevron-right"></span><b>Glossary</b></div>
 <button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
 </header>
 <div class="room pad">
-<details class="card side" id="side" open><summary><span>Course</span><small>261 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<details class="card side" id="side" open><summary><span>Course</span><small>263 topics</small></summary><ul class="mods" id="mods"></ul></details>
 <main class="card main">
-<div class="head"><div><div class="eyebrow">00. Start here / Lesson 1 of 3</div><h1>The architect answer pattern</h1><p class="sub">Five parts that turn a vague answer into one an expert trusts.</p></div>
-<div class="meta"><span class="chip c1"><span data-i="clock"></span>6 min</span><span class="chip c2"><span data-i="gauge"></span>Beginner</span><span class="chip c3"><span data-i="list-ordered"></span>7 steps</span></div></div>
+<div class="head"><div><div class="eyebrow">25. Reference / Lesson 1 of 1</div><h1>Glossary</h1><p class="sub">Plain one-line meanings of the main terms, grouped by theme, each with the lesson that teaches it.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>6 min</span><span class="chip c2"><span data-i="gauge"></span>Beginner</span><span class="chip c3"><span data-i="list-ordered"></span>8 steps</span></div></div>
 <div class="stagewrap" id="wrap">
 <div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
-<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="The architect answer pattern animated lesson"></svg></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="Glossary animated lesson"></svg></div>
 <div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
 </div>
 <div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
@@ -135,20 +135,21 @@ a{color:var(--acc)}
 </aside>
 </div>
 <div class="below pad">
-<div class="card sec"><h3>Remember</h3><ul><li>Answer in five parts: What, How, With what, Why, Risks and operations</li><li>The How (the mechanism) is the part that shows real understanding</li><li>Name the option you did not choose and say why</li></ul></div>
-<div class="card sec"><h3>Where you meet it</h3><ul><li>Design interviews and architecture reviews</li><li>Design documents and decision records</li><li>Explaining an AI feature to a manager or a customer</li></ul></div>
-<div class="card sec"><h3>Watch out</h3><ul><li>Naming tools without saying how they work is not an answer</li><li>A design with no trade-off or risk sounds unfinished</li><li>Keep it to about a minute; give detail when asked</li></ul></div>
+<div class="card sec"><h3>Remember</h3><ul><li>Every glossary entry is a term, one plain line and the lesson that teaches it</li><li>Terms come in themes: talking to a model, finding facts, agents and tools, quality and safety</li><li>Many abbreviations are just short names for ideas you meet in a lesson</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Reading any lesson, paper or vendor page that uses a word you do not know</li><li>Team chats and meetings full of abbreviations</li><li>Preparing for a design interview</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>One-line meanings leave out detail; open the lesson for the full picture</li><li>Different sources use some terms slightly differently</li><li>New terms keep appearing; check the date on what you read</li></ul></div>
 <div class="wide">
-<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"I answer every design question in five parts. What: one plain sentence saying what the system is for. How: the mechanism, step by step, because that shows I understand it and am not just naming tools. With what: the services or tools for each step, with one example each. Why: the option I chose, the option I did not choose, and the trade-off between them. Risks and operations: what can go wrong, such as wrong answers, stale data, leaks and cost, and how I would watch and limit each one."</p></div>
-<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">Which of the five parts shows that you understand how the system works?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"I keep a short glossary and learn each term with its mechanism, not just its definition. A token is a small piece of text the model reads and writes; the context window is how many tokens fit in one call. An embedding is a list of numbers for meaning, which makes search by meaning possible, and RAG is search followed by an answer written from the results. An agent is a model that chooses its own next steps with tools. Guardrails, evaluation and red teaming are how I check quality and safety. When a term is unfamiliar I find the lesson, learn the mechanism and then use the word."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">A report says the RAG answer was a hallucination. What should you look up?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
 </div>
-<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective AI agents</a> an example of a design write-up that explains how the parts work and when not to use them</li></ul></div>
-<div class="card sec"><h3>Related</h3><ul><li>AI jargon map</li><li>Glossary</li></ul></div>
-<div class="card sec"><h3>Referenced by</h3><ul><li>AI jargon map</li><li>Glossary</li></ul></div>
+<div class="card sec"><h3>Papers and sources</h3><ul></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>The architect answer pattern</li><li>AI jargon map</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul></ul></div>
 </div>
+<script src="../lib/course.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script>const META={"chapters": [{"name": "Start here", "total": 3, "done": 3, "cur": true}, {"name": "LLM basics", "total": 11, "done": 11, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 5, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 9, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 6, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 8, "cur": false}, {"name": "Model selection", "total": 5, "done": 3, "cur": false}, {"name": "Agents", "total": 18, "done": 7, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 12, "cur": false}, {"name": "Under the hood", "total": 10, "done": 3, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 6, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 6, "cur": false}, {"name": "Context engineering and memory", "total": 11, "done": 1, "cur": false}, {"name": "Evaluation", "total": 16, "done": 0, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 0, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 0, "cur": false}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 0, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 0, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 0, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}], "topics": [["The architect answer pattern", "cur", "start-here--the-architect-answer-pattern.html"], ["AI jargon map", "done", "start-here--ai-jargon-map.html"], ["Glossary", "done", "start-here--glossary.html"]], "nextUrl": "start-here--ai-jargon-map.html"};
+<script>const META={"id": "reference--glossary", "chapters": [{"name": "Welcome", "total": 2, "done": 0, "cur": false}, {"name": "LLM basics", "total": 11, "done": 11, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 5, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 9, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 6, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 8, "cur": false}, {"name": "Model selection", "total": 5, "done": 3, "cur": false}, {"name": "Agents", "total": 18, "done": 7, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 12, "cur": false}, {"name": "Under the hood", "total": 10, "done": 3, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 6, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 6, "cur": false}, {"name": "Context engineering and memory", "total": 12, "done": 2, "cur": false}, {"name": "Evaluation", "total": 16, "done": 0, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 0, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 0, "cur": false}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 0, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 0, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 0, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}, {"name": "Architect practice", "total": 1, "done": 1, "cur": false}, {"name": "Reference", "total": 1, "done": 1, "cur": true}], "topics": [["Glossary", "cur", "reference--glossary.html"]], "nextUrl": null};
 /* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
    A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
    Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
@@ -164,7 +165,15 @@ $("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
 
 /* ---- course tree (META is injected by the build script) ---- */
 const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+const C=window.ATLAS_COURSE; /* central course data (docs/lib/course.js); falls back to the META baked into this page */
+if(C){
+  const done=m=>m.topics.filter(t=>t[1]).length;
+  $("mods").innerHTML=C.chapters.map((m,i)=>{const cur=m.topics.some(t=>t[1]===META.id);return `<li><div class="mrow" data-toggle="1" style="cursor:pointer"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(m.n).padStart(2,"0")}. ${m.name}</span><em>${done(m)}/${m.topics.length}</em></div><ul class="tops"${cur?"":" hidden"}>${m.topics.map(t=>{const c=t[1]===META.id,ic=c?"circle-play":t[1]?"circle-check":"circle";const lab=t[1]&&!c?`<a href="${t[1]}.html" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0];return `<li class="${c?"cur":t[1]?"done":""}">${ih(ic,13)}${lab}</li>`}).join("")}</ul></li>`}).join("");
+  $("mods").addEventListener("click",e=>{const r=e.target.closest("[data-toggle]");if(r){const u=r.nextElementSibling;u.hidden=!u.hidden}});
+  const k=C.order.indexOf(META.id);META.nextUrl=k>=0&&k<C.order.length-1?C.order[k+1]+".html":META.nextUrl;
+}else{
 $("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[2]&&t[1]!=="cur"?`<a href="${t[2]}" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+}
 
 /* ---- scene primitives ---- */
 const svg=$("scene");
@@ -198,79 +207,73 @@ const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
 /* a packet that travels from (x1,y1) to (x2,y2) */
 const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
 
-/* Running example: "Design an assistant that answers staff questions from our own documents." Wording of options is illustrative. */
-const PARTS=["What","How","With what","Why","Risks"];
+/* Running example: one jargon-heavy sentence from a colleague. Definitions are short on purpose; each links to a lesson by name. */
+const THEMES=[
+{n:"Talking to a model",c:"#dbe7ff",cards:[["Token","A small piece of text, often part of a word, that the model reads and writes.","Token"],["Context window","The most tokens a model can handle in one call, question and answer together.","Context window"],["Temperature","A setting: low gives steadier answers, high gives more varied ones.","Temperature"],["System prompt","Standing instructions that tell the model how to behave in every reply.","System prompt"]]},
+{n:"Finding facts",c:"#e6f1dc",cards:[["Embedding","A list of numbers that stands for the meaning of a piece of text.","Embedding"],["Semantic search","Finding text by its meaning, not by matching the exact words.","Semantic search"],["RAG","Search first, then give the best passages to the model so it answers from them.","RAG end to end"],["Reranking","A second pass that re-orders search results so the best come first.","Reranking"]]},
+{n:"Agents and tools",c:"#fdf3c9",cards:[["Agent","A model that chooses its own next steps and uses tools until the job is done.","What an agent is"],["Tool calling","The model asks your code to run a function and gets the result back.","How tool calling works"],["MCP","A shared standard for connecting models to tools and data.","What MCP is and why"],["Human in the loop","A person approves risky steps before they run.","Human-in-the-loop"]]},
+{n:"Quality and safety",c:"#fde9d6",cards:[["Hallucination","A fluent answer that is false or not backed by sources.","Hallucination"],["Guardrails","Checks that block or fix unsafe inputs and outputs.","Guardrails"],["Evaluation","Testing answers against a fixed set of questions so changes can be measured.","Why evaluate"],["Red teaming","Attacking your own system on purpose to find weak spots first.","Red teaming"]]}];
+const ABBR=[["LLM","large language model","What an LLM is"],["RAG","retrieval-augmented generation","RAG end to end"],["MCP","Model Context Protocol","What MCP is and why"],["RLHF","reinforcement learning from human feedback","RLHF"],["PII","personally identifiable information","PII redaction"],["API","application programming interface","OpenAI-compatible APIs"]];
+const wrap=(s,n)=>{const w=s.split(" ");const L=[];let c="";w.forEach(x=>{if((c+" "+x).trim().length>n){L.push(c);c=x}else c=(c+" "+x).trim()});L.push(c);return L};
+const CX=[25,310],CY=[84,300],CW=265,CH=200;
+function termCard(parent,x,y,w,h,term,def,link,head){const g=mk("g",{},parent);box(g,x,y,w,h);mk("rect",{x,y,width:w,height:40,rx:12,fill:head,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+26,width:w-2,height:14,fill:head},g);mk("line",{x1:x,y1:y+40,x2:x+w,y2:y+40,stroke:EDGE,"stroke-width":1.8},g);
+txt(g,x+14,y+27,term,{fs:16,wt:700});wrap(def,31).forEach((l,i)=>txt(g,x+14,y+68+i*20,l,{fs:13,fill:TXT}));
+const p=pill(g,link,{fs:12.5,icon:"book-open",fill:"#dbe7ff",w:link.length*7.5});S(p,{x:x+14+p.pw/2,y:y+h-24});return g}
 function buildWorld(){resetWorld();
-/* question card (always shown after step 0 starts) */
-W.q=panel(svg,40,20,520,92,"The question","message-square",{head:"#fde9d6"});txt(W.q,60,76,"Design an assistant that answers staff",{fs:15,wt:700});txt(W.q,60,98,"questions from our own documents.",{fs:15,wt:700});
-/* step 0: weak answer */
-W.weak=panel(svg,40,150,520,150,"A weak answer","message-circle",{head:"#e8dfd2"});txt(W.weak,60,220,"“We would use an AI model",{fs:17,wt:600});txt(W.weak,60,246,"and a database.”",{fs:17,wt:600});txt(W.weak,60,282,"Which model? Doing what with the database?",{fs:12.5,fill:MUTE}).textContent="No steps, no reasons, no limits.";
-W.wx=pill(svg,"nothing to check",{fs:15,icon:"x",fill:"#fde9d6",stroke:BAD,tc:BAD,ic:BAD});S(W.wx,{x:300,y:350});
-W.wn=txt(svg,300,400,"The listener cannot tell if you understand",{fs:14,fill:MUTE,a:"middle"});W.wn2=txt(svg,300,424,"how it works. They can only guess.",{fs:14,fill:MUTE,a:"middle"});
-W.wn3=pill(svg,"fix: always answer in the same five parts",{fs:14,icon:"list-checks",fill:AMBER,stroke:"#b4561c",tc:"#7a3410",ic:"#7a3410"});S(W.wn3,{x:300,y:480});
-/* tracker */
-W.tr=PARTS.map((p,i)=>{const g=pill(svg,p,{fs:13.5,fill:PAPER});S(g,{x:[62,170,290,412,528][i],y:562});return g});
-/* step 1: what */
-W.p1=panel(svg,40,140,520,230,"What: one line","target",{head:BLUE});
-txt(W.p1,62,214,"A chat assistant that answers",{fs:19,wt:700});txt(W.p1,62,242,"staff questions from our own",{fs:19,wt:700});txt(W.p1,62,270,"documents, with sources.",{fs:19,wt:700});
-W.wc=txt(W.p1,62,330,"0",{fs:26,wt:700,fill:GOOD});txt(W.p1,100,330,"words (aim for 20 or fewer)",{fs:14,fill:MUTE});
-W.p1n=txt(svg,300,410,"Plain words. Say what it is for, not how.",{fs:14,fill:MUTE,a:"middle"});
-/* step 2: how */
-const BX=[["1 Find","search",["Search our files","for passages","that match the","question."]],["2 Give","package",["Hand the best","passages and the","question to the","model."]],["3 Write","pen-line",["The model writes","an answer and","names the passage","it used."]]];
-W.hw=BX.map((b,i)=>{const g=panel(svg,40+i*185,140,150,190,b[0],b[1],{head:i==0?AMBER:i==1?BLUE:GREENBG});b[2].forEach((s,j)=>txt(g,52+i*185,206+j*24,s,{fs:12}));return g});
-W.ha=[0,1].map(i=>arrow(svg,193+i*185,235,222+i*185,235));
-W.pk=dot(svg,9);
-W.hq=pill(svg,"a passage is a short piece of a document",{fs:13,fill:PAPER});S(W.hq,{x:300,y:375});
-W.hn=txt(svg,300,425,"Example question: “How many days of leave do I get?”",{fs:13,fill:MUTE,a:"middle"});
-W.hn2=pill(svg,"the How is the part that shows understanding",{fs:14,icon:"lightbulb",fill:GREENBG,stroke:GOOD,tc:"#2c4a17",ic:GOOD});S(W.hn2,{x:300,y:480});
-/* step 3: with what */
-W.t3=panel(svg,40,140,520,290,"With what (examples only)","wrench",{head:AMBER});
-const TW=[["Find","a search index over the documents"],["Write","a language model, hosted or self-run"],["Protect","a login, so people see only their files"]];
-W.tw=TW.map((r,i)=>{const g=mk("g",{},svg);const y=222+i*68;const p=pill(g,r[0],{fs:15,fill:"#dbe7ff"});S(p,{x:112,y:y});txt(g,176,y+5,r[1],{fs:13.5,wt:600});return g});
-W.t3n=txt(svg,300,470,"Name the kind of tool first, then one example.",{fs:14,fill:MUTE,a:"middle"});W.t3n2=txt(svg,300,494,"Product names are examples, not advice.",{fs:13,fill:MUTE,a:"middle"});
-/* step 4: why */
-W.t4=panel(svg,40,130,520,320,"Why this option","scale",{head:"#e4dcf7"});
-W.cA=pill(svg,"Search first",{fs:13,fill:GREENBG,stroke:GOOD,tc:"#2c4a17"});S(W.cA,{x:340,y:215});
-W.cB=pill(svg,"Retrain",{fs:13,fill:"#fde9d6",stroke:"#b4561c",tc:"#7a3410"});S(W.cB,{x:486,y:215});
-W.cA2=txt(svg,340,194,"CHOSEN",{fs:11.5,fill:GOOD,wt:700,a:"middle"});W.cB2=txt(svg,486,194,"NOT CHOSEN",{fs:11.5,fill:"#b4561c",wt:700,a:"middle"});
-const WR=[["A file changes","re-index it","train again"],["Show the source","yes","hard"],["Effort to start","lower","higher"]];
-W.wr=WR.map((r,i)=>{const g=mk("g",{},svg);const y=262+i*58;txt(g,60,y,r[0],{fs:13.5,wt:700});mk("rect",{x:278,y:y-22,width:124,height:34,rx:8,fill:GREENBG,stroke:GOOD,"stroke-width":1.4},g);txt(g,340,y,r[1],{fs:13,a:"middle"});mk("rect",{x:424,y:y-22,width:124,height:34,rx:8,fill:"#fde9d6",stroke:"#b4561c","stroke-width":1.4},g);txt(g,486,y,r[2],{fs:13,a:"middle"});return g});
-W.t4n=txt(svg,300,490,"Say which option you did not choose, and why.",{fs:14,fill:MUTE,a:"middle",wt:600});W.t4n2=txt(svg,300,514,"General tendencies; your case may differ.",{fs:12.5,fill:MUTE,a:"middle"});
-/* step 5: risks */
-const RK=[["wrong answers","show sources, test questions"],["old documents","re-index when files change"],["private data leaks","filter by who is asking"],["cost grows","track cost per request"]];
-W.rk=RK.map((r,i)=>{const g=mk("g",{},svg);const y=186+i*76;const a=pill(g,r[0],{fs:13.5,icon:"triangle-alert",fill:"#fde9d6",stroke:BAD,tc:BAD,ic:BAD});S(a,{x:40+a.pw/2,y});arrow(g,50+a.pw,y,282,y);const b=pill(g,r[1],{fs:13.5,fill:GREENBG,stroke:GOOD,tc:"#2c4a17"});S(b,{x:292+b.pw/2,y});return g});
-W.rkh=txt(svg,50,142,"RISK",{fs:12,fill:MUTE,wt:700});W.rkh2=txt(svg,292,142,"HOW WE LIMIT OR WATCH IT",{fs:12,fill:MUTE,wt:700});
-W.rkn=txt(svg,300,510,"Operations means watching it after launch.",{fs:14,fill:MUTE,a:"middle"});
-/* step 6: recap */
-W.rc=panel(svg,30,130,540,330,"Our answer in five lines","check-check",{head:GREENBG});
-const RC=[["What","Chat assistant over our documents"],["How","find passages, give, write with source"],["With what","search index + language model + login"],["Why","search keeps answers fresh; no retraining"],["Risks","wrong answers, old files, leaks, cost"]];
-W.rcr=RC.map((r,i)=>{const g=mk("g",{},svg);const y=204+i*50;txt(g,52,y,r[0],{fs:14,wt:700,fill:GOOD});txt(g,160,y,r[1],{fs:12.5});if(i<4)mk("line",{x1:50,y1:y+18,x2:550,y2:y+18,stroke:"#e8dfd2","stroke-width":1.5},g);return g});
-W.rcp=pill(svg,"five parts, about a minute spoken",{fs:15,icon:"timer",fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD});S(W.rcp,{x:300,y:502});
-hid(W.q,W.weak,W.wx,W.wn,W.wn2,W.wn3,...W.tr,W.p1,W.p1n,...W.hw,...W.ha,W.pk,W.hq,W.hn,W.hn2,W.t3,...W.tw,W.t3n,W.t3n2,W.t4,W.cA,W.cB,W.cA2,W.cB2,...W.wr,W.t4n,W.t4n2,...W.rk,W.rkh,W.rkh2,W.rkn,W.rc,...W.rcr,W.rcp);
+/* step 0 */
+W.msg=panel(svg,40,70,520,150,"A message from a colleague","message-square",{head:"#fde9d6"});
+["“The agent hallucinated because RAG","missed the right passage and the","context window was full.”"].forEach((l,i)=>txt(W.msg,60,126+i*28,l,{fs:15.5,wt:600}));
+const J=["agent","hallucinated","RAG","context window"];W.jp=J.map((j,i)=>{const g=pill(svg,j,{fs:14,fill:"#fde9d6",stroke:BAD,tc:BAD});S(g,{x:[95,230,330,470][i],y:290});return g});
+W.jn=txt(svg,300,350,"Four words you may not know yet.",{fs:15,a:"middle",wt:600});
+W.jn2=txt(svg,300,384,"A glossary gives each word a one-line meaning",{fs:14,fill:MUTE,a:"middle"});W.jn3=txt(svg,300,406,"and tells you which lesson teaches it.",{fs:14,fill:MUTE,a:"middle"});
+/* step 1: anatomy */
+W.an=termCard(svg,100,110,400,230,"Token","A small piece of text, often part of a word, that the model reads and writes.","Token","#dbe7ff");
+W.an1=pill(svg,"1  the term",{fs:13,fill:AMBER,stroke:"#b4561c",tc:"#7a3410"});S(W.an1,{x:300,y:392});
+W.an2=pill(svg,"2  one plain line",{fs:13,fill:AMBER,stroke:"#b4561c",tc:"#7a3410"});S(W.an2,{x:300,y:432});
+W.an3=pill(svg,"3  the lesson that teaches it",{fs:13,fill:AMBER,stroke:"#b4561c",tc:"#7a3410"});S(W.an3,{x:300,y:472});
+W.anx=txt(svg,300,520,"The line is a reminder. The lesson shows how it works.",{fs:13.5,fill:MUTE,a:"middle"});
+/* steps 2-5: themes */
+W.th=THEMES.map((t,k)=>{const g=mk("g",{},svg);const hd=txt(g,25,62,`Theme ${k+1} of 4: ${t.n}`,{fs:15,wt:700});const cards=t.cards.map((c,i)=>{const cg=termCard(g,CX[i%2],CY[Math.floor(i/2)]-6+0,CW,CH,c[0],c[1],c[2],t.c);return cg});
+return{g,hd,cards}});
+/* tracker (themes 1-4) */
+W.tt=THEMES.map((t,i)=>{const g=pill(svg,["Talking","Finding","Agents","Safety"][i],{fs:13,fill:PAPER});S(g,{x:[110,230,355,480][i],y:566});return g});
+/* step 6: abbreviations */
+W.ab=ABBR.map((a,i)=>{const g=mk("g",{},svg);const x=25+(i%2)*285,y=100+Math.floor(i/2)*136;box(g,x,y,275,116);txt(g,x+14,y+34,a[0],{fs:22,wt:700,fill:GOOD});txt(g,x+14,y+58,a[1].length>30?a[1].slice(0,a[1].lastIndexOf(" ",30)):a[1],{fs:12,fill:MUTE});if(a[1].length>30)txt(g,x+14,y+74,a[1].slice(a[1].lastIndexOf(" ",30)+1),{fs:12,fill:MUTE});
+const p=pill(g,a[2],{fs:12,icon:"book-open",fill:"#dbe7ff",w:a[2].length*7.2});S(p,{x:x+14+p.pw/2,y:y+98});return g});
+W.abh=txt(svg,300,66,"Abbreviations: the short name, the long name, the lesson",{fs:14,wt:700,a:"middle"});
+/* step 7: solved */
+W.sl=panel(svg,40,70,520,110,"In plain words","message-square-text",{head:GREENBG});
+["The assistant made things up because the search","step missed the right passage and there was no","room left in the model's input."].forEach((l,i)=>txt(W.sl,56,122+i*22,l,{fs:13.5,wt:600}));
+const SL=[["agent","What an agent is"],["hallucinated","Hallucination"],["RAG","RAG end to end"],["context window","Context window"]];
+W.sr=SL.map((r,i)=>{const g=mk("g",{},svg);const y=232+i*66;const a=pill(g,r[0],{fs:14,icon:"check",fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD,w:150});S(a,{x:40+a.pw/2,y});arrow(g,40+a.pw+8,y,300,y);const b=pill(g,r[1],{fs:13,icon:"book-open",fill:"#dbe7ff",w:r[1].length*7.8});S(b,{x:310+b.pw/2,y});return g});
+W.sn=txt(svg,300,534,"Each unknown word now points to a lesson.",{fs:14,fill:MUTE,a:"middle"});
+const all=[W.msg,...W.jp,W.jn,W.jn2,W.jn3,W.an,W.an1,W.an2,W.an3,W.anx,...W.th.map(t=>t.g),...W.tt,...W.ab,W.abh,W.sl,...W.sr,W.sn];hid(...all);
 }
-const lit=(tl,i,at)=>{tl.to(W.tr[i].firstChild,{attr:{fill:"#cfe5b4",stroke:GOOD},duration:.4},at)};
+const lit=(tl,i,at)=>{tl.to(W.tt[i].firstChild,{attr:{fill:"#cfe5b4",stroke:GOOD},duration:.4},at)};
+const showTheme=(tl,k)=>{const t=W.th[k];tl.to(t.g,{autoAlpha:1,duration:.1},.5);tl.set([t.hd,...t.cards],{autoAlpha:0},.5);inn(tl,t.hd,.6);t.cards.forEach((c,i)=>tl.fromTo(c,{autoAlpha:0,y:16,scale:.97,svgOrigin:`${CX[i%2]+CW/2} ${CY[Math.floor(i/2)]+CH/2}`},{autoAlpha:1,y:0,scale:1,duration:.55,ease:"power2.out"},1.2+i*1.0));lit(tl,k,5.6)};
+const prior=(tl,k)=>{for(let j=0;j<k;j++)tl.set(W.tt[j].firstChild,{attr:{fill:"#cfe5b4",stroke:GOOD}},0)};
 const STEPS=[
-tl=>{inn(tl,W.q,.3,{y0:0});inn(tl,W.weak,1.2);inn(tl,W.wx,2.8,{x:300,y0:350});inn(tl,W.wn,3.8);inn(tl,W.wn2,4.1);inn(tl,W.wn3,5.4,{x:300,y0:480})},
-tl=>{out(tl,[W.weak,W.wx,W.wn,W.wn2,W.wn3],0,.4);tl.to(W.tr,{autoAlpha:1,duration:.5},.4);tl.to(W.p1,{autoAlpha:1,duration:.5},.8);count(tl,W.wc,0,13,1.8,1.2,v=>Math.round(v));lit(tl,0,3.2);inn(tl,W.p1n,3.4)},
-tl=>{out(tl,[W.p1,W.p1n],0,.4);tl.set(W.tr[0].firstChild,{attr:{fill:"#cfe5b4",stroke:GOOD}},0);W.hw.forEach((g,i)=>inn(tl,g,.6+i*.9));W.ha.forEach((a,i)=>tl.to(a,{autoAlpha:1,duration:.4},1.2+i*.9));
-tl.set(W.pk,{x:70,y:235,autoAlpha:1},3.6);tl.to(W.pk,{x:300,y:235,duration:.9,ease:"power2.inOut"},3.6);tl.to(W.pk,{x:520,y:235,duration:.9,ease:"power2.inOut"},4.6);tl.to(W.pk,{autoAlpha:0,duration:.2},5.5);
-inn(tl,W.hq,3.4,{x:300,y0:375});inn(tl,W.hn,5.3);inn(tl,W.hn2,6.2,{x:300,y0:480});lit(tl,1,6.4)},
-tl=>{out(tl,[...W.hw,...W.ha,W.hq,W.hn,W.hn2,W.pk],0,.4);tl.set(W.tr.slice(0,2).map(g=>g.firstChild),{attr:{fill:"#cfe5b4",stroke:GOOD}},0);tl.to(W.t3,{autoAlpha:1,duration:.5},.6);W.tw.forEach((g,i)=>inn(tl,g,1.2+i*.8));inn(tl,W.t3n,4.2);inn(tl,W.t3n2,4.6);lit(tl,2,3.8)},
-tl=>{out(tl,[W.t3,...W.tw,W.t3n,W.t3n2],0,.4);tl.set(W.tr.slice(0,3).map(g=>g.firstChild),{attr:{fill:"#cfe5b4",stroke:GOOD}},0);tl.to(W.t4,{autoAlpha:1,duration:.5},.6);inn(tl,W.cA,1.2,{x:340,y0:215});inn(tl,W.cB,1.6,{x:486,y0:215});inn(tl,W.cA2,1.2);inn(tl,W.cB2,1.6);W.wr.forEach((g,i)=>inn(tl,g,2.4+i*.9));inn(tl,W.t4n,5.6);inn(tl,W.t4n2,6.0);lit(tl,3,5.8)},
-tl=>{out(tl,[W.t4,W.cA,W.cB,W.cA2,W.cB2,...W.wr,W.t4n,W.t4n2],0,.4);tl.set(W.tr.slice(0,4).map(g=>g.firstChild),{attr:{fill:"#cfe5b4",stroke:GOOD}},0);inn(tl,W.rkh,.6);inn(tl,W.rkh2,.6);W.rk.forEach((g,i)=>inn(tl,g,1.0+i*1.0));inn(tl,W.rkn,5.4);lit(tl,4,5.6)},
-tl=>{out(tl,[...W.rk,W.rkh,W.rkh2,W.rkn],0,.4);tl.set(W.tr.map(g=>g.firstChild),{attr:{fill:"#cfe5b4",stroke:GOOD}},0);tl.to(W.rc,{autoAlpha:1,duration:.5},.6);W.rcr.forEach((g,i)=>inn(tl,g,1.2+i*.7));inn(tl,W.rcp,5.2,{x:300,y0:502})}
+tl=>{inn(tl,W.msg,.3);W.jp.forEach((g,i)=>inn(tl,g,2.6+i*.4,{x:[95,230,330,470][i],y0:290}));inn(tl,W.jn,4.8);inn(tl,W.jn2,5.6);inn(tl,W.jn3,5.9)},
+tl=>{out(tl,[W.msg,...W.jp,W.jn,W.jn2,W.jn3],0,.4);tl.to(W.an,{autoAlpha:1,duration:.5},.6);inn(tl,W.an1,1.8,{x:300,y0:392});inn(tl,W.an2,2.8,{x:300,y0:432});inn(tl,W.an3,3.8,{x:300,y0:472});inn(tl,W.anx,5.0)},
+tl=>{out(tl,[W.an,W.an1,W.an2,W.an3,W.anx],0,.4);tl.to(W.tt,{autoAlpha:1,duration:.4},.6);showTheme(tl,0)},
+tl=>{out(tl,[W.th[0].g],0,.4);tl.set(W.tt,{autoAlpha:1},0);prior(tl,1);showTheme(tl,1)},
+tl=>{out(tl,[W.th[1].g],0,.4);tl.set(W.tt,{autoAlpha:1},0);prior(tl,2);showTheme(tl,2)},
+tl=>{out(tl,[W.th[2].g],0,.4);tl.set(W.tt,{autoAlpha:1},0);prior(tl,3);showTheme(tl,3)},
+tl=>{out(tl,[W.th[3].g],0,.4);tl.set(W.tt,{autoAlpha:1},0);prior(tl,4);inn(tl,W.abh,.6);W.ab.forEach((g,i)=>inn(tl,g,1.0+i*.7))},
+tl=>{out(tl,[...W.ab,W.abh,...W.tt],0,.4);inn(tl,W.sl,.6);W.sr.forEach((g,i)=>inn(tl,g,1.8+i*.8));inn(tl,W.sn,5.4)}
 ];
 const N=[
-{t:"Problem",tag:"THE PROBLEM",q:"What goes wrong with a vague answer?",h:"“Use an AI model and a database”",b:`<p>Imagine you are asked to <b>design an assistant that answers staff questions from our own documents</b>. A common first answer is to name a model and a database.</p><p>The listener cannot tell whether you understand how it works. What should you say instead?</p>`,k:"Naming tools is not an answer. Show the steps, the reasons and the limits."},
-{t:"What",tag:"STEP 1",q:"Where do I start?",h:"What: one plain line",b:`<p>Start with <b>What</b>: one sentence that says what the system is for, with no jargon.</p><p>Ours is 13 words: a chat assistant that answers staff questions from our own documents, with sources.</p>`,k:"Say what it is for, in one line."},
-{t:"How",tag:"STEP 2",q:"How does it actually work?",h:"How: the mechanism, step by step",b:`<p>Now open the box. First <b>find</b> passages (short pieces of a document) that match the question. Then <b>give</b> the best ones, with the question, to the model. Then the model <b>writes</b> the answer and names its source.</p>`,k:"The How shows real understanding. Do not skip it.",f:"Simplified to three steps; real systems add more. This pattern is covered in RAG end to end."},
-{t:"With what",tag:"STEP 3",q:"Which tools do the steps use?",h:"With what: a tool for each step",b:`<p>For each step in the How, name the kind of tool: a <b>search index</b> to find passages, a <b>language model</b> to write, a <b>login</b> so people only see their own files.</p><p>Give one example product if asked, but say what it does first.</p>`,k:"Kind of tool first, then one example."},
-{t:"Why",tag:"STEP 4",q:"Why this design and not another?",h:"Why: the option you did not choose",b:`<p>Compare with one other way: <b>retraining the model</b> on our documents. When a file changes, search only needs to re-index it, and it can name the source.</p><p>Retraining is slower and harder to trace. Say that trade-off out loud.</p>`,k:"Every choice gives something up. Name it.",f:"These are general tendencies, not rules. Fine-tuning is covered in When to fine-tune."},
-{t:"Risks",tag:"STEP 5",q:"What can go wrong after launch?",h:"Risks and operations",b:`<p>List what can fail and how you would limit it: <b>wrong answers</b>, <b>old documents</b>, <b>private data leaking</b> and <b>cost growing</b>.</p><p><b>Operations</b> means how you watch the system once people use it.</p>`,k:"Every design has risks. Name them and your guard for each."},
-{t:"Solved",tag:"PROBLEM SOLVED",q:"So what is the answer to the first question?",h:"Five lines instead of a vague guess",b:`<p>Same question, now answered in five parts: <b>What, How, With what, Why, Risks</b>.</p><p>The listener can check each part, so they can trust the whole. Use the same five parts for any design question.</p>`,k:"What, How, With what, Why, Risks and operations."}];
-const LEARN=["Why vague answers fail","What: one line","How: the mechanism","With what: tools","Why: the other option","Risks and operations"];
-const LMAP=[0,1,2,3,4,5,6];
-const MQ=[["How: the steps of the mechanism",1,"Right. Explaining the steps shows you understand, not only that you know tool names."],["With what: the list of tools",0,"Not quite. Tool names alone can be memorised; the steps of the How cannot."],["What: the one-line summary",0,"Not quite. The What is short and plain; the How is where understanding shows."]];
+{t:"Problem",tag:"THE PROBLEM",q:"Why do AI messages feel like another language?",h:"A sentence full of unknown words",b:`<p>A colleague writes: <b>"The agent hallucinated because RAG missed the right passage and the context window was full."</b></p><p>Four words you may not know. Where do you look them up?</p>`,k:"Unknown words make a whole message unreadable."},
+{t:"One entry",tag:"STEP 1",q:"What does a glossary give me?",h:"Term, one line, and a lesson",b:`<p>Each entry has the <b>term</b>, one <b>plain line</b> saying what it means, and the <b>lesson</b> that teaches it by name.</p><p>The line is a reminder; the lesson shows how the idea works.</p>`,k:"A glossary entry points you to the lesson."},
+{t:"Talking",tag:"STEP 2",q:"Which words describe calling a model?",h:"Talking to a model",b:`<p>A <b>token</b> is a small piece of text. The <b>context window</b> is how many tokens fit in one call. <b>Temperature</b> and the <b>system prompt</b> shape how it answers.</p>`,k:"Tokens, context window, temperature, system prompt."},
+{t:"Finding",tag:"STEP 3",q:"Which words describe finding facts?",h:"Finding facts",b:`<p>An <b>embedding</b> is a list of numbers for meaning, which allows <b>semantic search</b>. <b>RAG</b> searches first, then the model answers from the results. <b>Reranking</b> puts the best results first.</p>`,k:"Embedding, semantic search, RAG, reranking."},
+{t:"Agents",tag:"STEP 4",q:"Which words describe agents and tools?",h:"Agents and tools",b:`<p>An <b>agent</b> chooses its own steps. <b>Tool calling</b> lets it ask your code to run a function. <b>MCP</b> is a shared standard for tools and data. A <b>human in the loop</b> approves risky steps.</p>`,k:"Agent, tool calling, MCP, human in the loop."},
+{t:"Safety",tag:"STEP 5",q:"Which words describe quality and safety?",h:"Quality and safety",b:`<p>A <b>hallucination</b> is a fluent answer that is false. <b>Guardrails</b> block unsafe input and output. <b>Evaluation</b> tests answers on fixed questions. <b>Red teaming</b> attacks your own system first.</p>`,k:"Hallucination, guardrails, evaluation, red teaming."},
+{t:"Short names",tag:"STEP 6",q:"What do the abbreviations stand for?",h:"Common abbreviations",b:`<p>Many terms arrive as letters: <b>LLM</b>, <b>RAG</b>, <b>MCP</b>, <b>RLHF</b>, <b>PII</b> and <b>API</b>. Each is the short name of an idea with its own lesson.</p>`,k:"Abbreviations are short names for ideas you can look up."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So what did the colleague say?",h:"The message, in plain words",b:`<p>The assistant made things up (<b>hallucinated</b>) because the search step (<b>RAG</b>) missed the right passage and there was no room left in the model's input (the <b>context window</b>).</p><p>The <b>agent</b> is the assistant that chose those steps. Each word now points to a lesson.</p>`,k:"Look up a word, find its lesson, then use it.",f:"The plain-words version simplifies; the lessons give the real causes."}];
+const LEARN=["Why jargon blocks reading","How a glossary entry works","Talking-to-a-model terms","Finding-facts terms","Agent and tool terms","Quality and safety terms","Common abbreviations"];
+const LMAP=[0,1,2,3,4,5,6,7];
+const MQ=[["The lessons on RAG, Hallucination, Context window and What an agent is",1,"Right. Each unfamiliar word points to the lesson that teaches it."],["Only the abbreviation list",0,"Not quite. Abbreviations are short names; the lessons explain the ideas."],["Nothing, the sentence has no real meaning",0,"Not quite. It describes a real failure; the words just need decoding."]];
 
 
 /* ---- player ---- */

@@ -23,8 +23,16 @@
  "answer": "\"Input validation checks that incoming data has the expected shape before business logic runs. I describe each payload as a schema, for example a Pydantic model with typed fields and constraints, and validate at the API boundary. Invalid data gets a 4xx answer that names the field and reason. The same schemas validate LLM output and tool-call arguments, with a retry that sends the error back to the model. Risk: a schema checks shape, not truth, so I still apply business rules and authorization.\"",
  "quiz": "A body arrives at the chat endpoint with text set to a number. What should the server do?",
  "papers": [
-  ["Pydantic documentation", "https://docs.pydantic.dev/latest/", "models, fields, validation errors and strict mode"],
-  ["RFC 9110: HTTP Semantics", "https://www.rfc-editor.org/rfc/rfc9110", "defines 400 Bad Request and 422 Unprocessable Content"]
+  [
+   "Pydantic documentation",
+   "https://docs.pydantic.dev/latest/",
+   "models, fields, validation errors and strict mode"
+  ],
+  [
+   "RFC 9110: HTTP Semantics",
+   "https://www.rfc-editor.org/rfc/rfc9110",
+   "defines 400 Bad Request and 422 Unprocessable Content"
+  ]
  ],
  "related": [
   "REST APIs",

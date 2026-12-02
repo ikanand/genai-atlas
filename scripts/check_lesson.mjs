@@ -9,13 +9,14 @@ import { extname, join, resolve, dirname, basename } from "node:path";
 const file = resolve(process.argv[2] || "docs/lesson-embedding.html");
 const wait = Number(process.argv[3] || 9) * 1000;
 const FAST = process.env.FAST === "1"; // jump each step to its end state (fast, for layout checks)
-const root = dirname(file);
+const root = basename(dirname(file)) === "lessons" ? dirname(dirname(file)) : dirname(file); // serve docs/ so ../lib/course.js resolves
+const rel = file.slice(root.length + 1);
 const types = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".js": "text/javascript", ".css": "text/css" };
 const server = createServer(async (req, res) => {
-  try { const p = join(root, decodeURIComponent(req.url.split("?")[0])); res.writeHead(200, { "content-type": types[extname(p)] || "application/octet-stream" }); res.end(await readFile(p)); }
+  try { const p = join(root, decodeURIComponent(req.url.split("?")[0])); const buf = await readFile(p); res.writeHead(200, { "content-type": types[extname(p)] || "application/octet-stream" }); res.end(buf); }
   catch { res.writeHead(404); res.end(); }
 }).listen(0);
-const url = `http://localhost:${server.address().port}/${basename(file)}`;
+const url = `http://localhost:${server.address().port}/${rel}`;
 const SHOTS = process.env.SHOTS || ".shots";
 await mkdir(SHOTS, { recursive: true });
 const browser = await chromium.launch();

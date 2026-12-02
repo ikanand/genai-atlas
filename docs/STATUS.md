@@ -13,6 +13,7 @@ Last updated: 2026-12-01
 - Reference study of designed-to-scale lessons (`docs/reference-analysis.md`) and a `system-design-lesson` skill.
 
 ## In progress
+- Restructure for beginners (curriculum v5): new Welcome chapter (What is generative AI?, How this course works: to build), Architect practice and Reference parts moved to the end, Jargon map moved after Context and memory. Fact-check pass over built lessons (`docs/factcheck/`).
 - Lesson build: 81 of 261 lessons built (Chapters 00, 01, 02 Web and API basics, 03 Calling an LLM complete; others partial). Remaining ids: `python3 scripts/lesson_id.py | grep ^todo`. Builder agents hit the account usage limit when run 20 at a time; run about 3 at a time.
 - Chapter 01 LLM basics: first 3 lessons built with the new pipeline (`lessons/*.json|js` + `scripts/build_lessons.py` -> `docs/lessons/*.html`); owner review pending.
 - Review of lesson v2 and outline by the project owner.

@@ -24,7 +24,7 @@ def page(lid, m):
                 for i, c in enumerate(cur["chapters"])]
     topics = [[t, "cur" if t == m["topic"] else "done" if t in built else "", (make_id(m["chapter"], t) + ".html") if t in built else ""] for t in names]
     nxt = next((k for k, v in metas.items() if v["topic"] == (names[ti + 1] if ti + 1 < len(names) else None)), None)
-    META = {"chapters": chapters, "topics": topics, "nextUrl": f"{nxt}.html" if nxt else None}
+    META = {"id": lid, "chapters": chapters, "topics": topics, "nextUrl": f"{nxt}.html" if nxt else None}
     js = open(P("lessons", lid + ".js")).read()
     eng = engine.replace("/*LESSON*/", js)
     lis = lambda xs: "".join(f"<li>{x}</li>" for x in xs)
@@ -78,6 +78,7 @@ def page(lid, m):
 <div class="card sec"><h3>Related</h3><ul>{lis(m["related"])}</ul></div>
 <div class="card sec"><h3>Referenced by</h3><ul>{lis(m["by"])}</ul></div>
 </div>
+<script src="../lib/course.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script>const META={json.dumps(META)};

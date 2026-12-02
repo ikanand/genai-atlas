@@ -14,7 +14,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 .bar .pri{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
 .bar button[aria-pressed=true]{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
 .bar input{font:14px "IBM Plex Sans",sans-serif;flex:1;min-width:150px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink)}
-.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:420px}.prog i{display:block;height:100%;width:31%;background:var(--acc)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:420px}.prog i{display:block;height:100%;width:30%;background:var(--acc)}
 .part{margin-top:30px}
 .part h2{font:700 20px "IBM Plex Mono",monospace;margin:0}.part h2 span{color:var(--muted);font-weight:500;margin-right:8px}
 .tag{color:var(--muted);margin:2px 0 10px;font-size:14px}
@@ -34,15 +34,14 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 </style></head><body><div class="wrap">
 <h1>GenAI Atlas</h1>
 <p class="lead">Learn generative AI engineering one animated lesson at a time. Vendor-neutral, every topic tagged Beginner, Intermediate or Advanced.</p>
-<div class="prog" aria-hidden="true"><i></i></div><p class="tag">81 of 261 lessons ready</p>
-<div class="bar"><a class="pri" href="lessons/start-here--the-architect-answer-pattern.html">Start with lesson 1</a><a href="plan.html">Course plan</a>
+<div class="prog" aria-hidden="true"><i></i></div><p class="tag">80 of 263 lessons ready</p>
+<div class="bar"><a class="pri" href="lessons/llm-basics--what-an-llm-is.html">Start with lesson 1</a><a href="plan.html">Course plan</a>
 <button data-l="all" aria-pressed="true">All levels</button><button data-l="b" aria-pressed="false">Beginner</button><button data-l="i" aria-pressed="false">Intermediate</button><button data-l="a" aria-pressed="false">Advanced</button>
 <input id="q" type="search" placeholder="Search lessons" aria-label="Search lessons"></div>
 <section class="part"><h2><span>Part 1</span> Use LLMs</h2><p class="tag">Learn what an LLM is, call it well, and steer it</p>
-<details class="ch" open><summary><b>00</b> Start here<em>3/3 ready</em></summary><p class="tag">How to learn and how to answer</p><ol>
-<li data-l="b"><a href="lessons/start-here--the-architect-answer-pattern.html"><span>The architect answer pattern</span><i class="lv b">Beginner</i></a><small>Answer every question as What, How, With what, Why, Risks and operations; the How is what shows real understanding.</small></li>
-<li data-l="b"><a href="lessons/start-here--ai-jargon-map.html"><span>AI jargon map</span><i class="lv b">Beginner</i></a><small>Prompt, context and harness engineering, agentic vs agent, RAG vs search: what each term covers and where they overlap.</small></li>
-<li data-l="b"><a href="lessons/start-here--glossary.html"><span>Glossary</span><i class="lv b">Beginner</i></a><small>One-line plain definitions of every term on the site, linked to its page.</small></li>
+<details class="ch" ><summary><b>00</b> Welcome<em>0/2 ready</em></summary><p class="tag">What generative AI is and how to use this course</p><ol>
+<li class="soon" data-l="b"><span class="a"><span>What is generative AI?</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>The difference between AI, machine learning and generative AI, with everyday examples.</small></li>
+<li class="soon" data-l="b"><span class="a"><span>How this course works</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Levels, lessons, steps and where to start.</small></li>
 </ol></details>
 <details class="ch" open><summary><b>01</b> LLM basics<em>11/11 ready</em></summary><p class="tag">What an LLM is and what it can and can&#x27;t do</p><ol>
 <li data-l="b"><a href="lessons/llm-basics--what-an-llm-is.html"><span>What an LLM is</span><i class="lv b">Beginner</i></a><small>A model trained on huge amounts of text to predict the next token: you give it text, it writes text back.</small></li>
@@ -57,7 +56,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li data-l="i"><a href="lessons/llm-basics--test-time-compute.html"><span>Test-time compute</span><i class="lv i">Intermediate</i></a><small>Spending more compute when answering (longer thinking, several tries) to get better results.</small></li>
 <li data-l="i"><a href="lessons/llm-basics--multimodality.html"><span>Multimodality</span><i class="lv i">Intermediate</i></a><small>One model that takes or produces images, audio or video as well as text.</small></li>
 </ol></details>
-<details class="ch" open><summary><b>02</b> Web and API basics<em>5/5 ready</em></summary><p class="tag">The web plumbing every AI app sits on</p><ol>
+<details class="ch" open><summary><b>02</b> Web and API basics<em>5/5 ready</em></summary><p class="tag">The web plumbing every AI app sits on (skip if you already know HTTP)</p><ol>
 <li data-l="b"><a href="lessons/web-api-basics--rest-apis.html"><span>REST APIs</span><i class="lv b">Beginner</i></a><small>Resources, URLs and verbs: how programs talk to each other over HTTP.</small></li>
 <li data-l="b"><a href="lessons/web-api-basics--http-and-status-codes.html"><span>HTTP and status codes</span><i class="lv b">Beginner</i></a><small>What a request and a response contain, and what 200, 400, 401, 404, 429 and 500 mean.</small></li>
 <li data-l="b"><a href="lessons/web-api-basics--input-validation-with-schemas-pydantic.html"><span>Input validation with schemas (Pydantic)</span><i class="lv b">Beginner</i></a><small>Check that incoming data has the right shape and types before using it.</small></li>
@@ -196,7 +195,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li class="soon" data-l="a"><span class="a"><span>GraphRAG</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Build a knowledge graph from documents and retrieve over it for multi-hop questions.</small></li>
 <li class="soon" data-l="a"><span class="a"><span>Agentic RAG</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>An agent decides when, what and where to retrieve and loops until it has enough.</small></li>
 </ol></details>
-<details class="ch" open><summary><b>12</b> Context engineering and memory<em>1/11 ready</em></summary><p class="tag">What goes into the window, and when</p><ol>
+<details class="ch" open><summary><b>12</b> Context engineering and memory<em>2/12 ready</em></summary><p class="tag">What goes into the window, and when</p><ol>
 <li class="soon" data-l="b"><span class="a"><span>Prompt vs context vs harness engineering</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Wording the request, choosing what information the model sees, and building the runtime around it.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Context management</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Deciding what enters the context window at each step and what stays out.</small></li>
 <li class="soon" data-l="b"><span class="a"><span>Memory types</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Short-term (the conversation), long-term (facts across sessions), episodic (past events), semantic (searchable knowledge).</small></li>
@@ -208,10 +207,11 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li class="soon" data-l="i"><span class="a"><span>Subagents</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Hand a subtask to a child agent with its own clean context and return only the result.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Just-in-time retrieval</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Fetch data at the moment it is needed instead of loading everything up front.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Structured note-taking</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>The agent writes notes and to-do lists to files to keep state over long tasks.</small></li>
+<li data-l="b"><a href="lessons/context-memory--ai-jargon-map.html"><span>AI jargon map</span><i class="lv b">Beginner</i></a><small>Prompt, context and harness engineering, agentic vs agent, RAG vs search: what each term covers and where they overlap.</small></li>
 </ol></details>
 </section>
 <section class="part"><h2><span>Part 5</span> Ship it</h2><p class="tag">Evaluate, deploy, build the front end, operate</p>
-<details class="ch" open><summary><b>13</b> Evaluation<em>1/16 ready</em></summary><p class="tag">Knowing whether it works</p><ol>
+<details class="ch" ><summary><b>13</b> Evaluation<em>0/16 ready</em></summary><p class="tag">Knowing whether it works</p><ol>
 <li class="soon" data-l="b"><span class="a"><span>Why evaluate</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>LLM output varies; you need numbers to compare prompts, models and releases.</small></li>
 <li class="soon" data-l="b"><span class="a"><span>Golden datasets</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>A curated set of questions with expected answers for your own use case.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Error analysis</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Reading failures by hand and grouping them to find what to fix first.</small></li>
@@ -224,7 +224,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li class="soon" data-l="i"><span class="a"><span>Answer metrics</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Groundedness (faithfulness), relevance and completeness of the answer.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>RAG evaluation: faithfulness, relevance, context precision</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Metrics that separate retrieval problems from generation problems.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Hallucination detection</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Groundedness checks, citation checks, low logprobs, comparing several answers, human review.</small></li>
-<li data-l="a"><a href="lessons/evaluation--trajectory-evaluation.html"><span>Trajectory evaluation</span><i class="lv a">Advanced</i></a><small>Grade an agent&#x27;s whole sequence of steps and tool calls, not only the final answer.</small></li>
+<li class="soon" data-l="a"><span class="a"><span>Trajectory evaluation</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Grade an agent&#x27;s whole sequence of steps and tool calls, not only the final answer.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Tool call accuracy</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Did the agent pick the right tool with the right arguments?</small></li>
 <li class="soon" data-l="b"><span class="a"><span>Regression tests and eval gates</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Run evals on every change and block releases that get worse.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Online A/B evaluation</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Compare variants on live traffic with user and business metrics.</small></li>
@@ -359,6 +359,16 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li class="soon" data-l="a"><span class="a"><span>Verifier engineering</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Building checkers (tests, graders, reward models) that score outputs for RL and selection.</small></li>
 <li class="soon" data-l="a"><span class="a"><span>WebMCP</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Draft W3C community proposal letting web pages expose tools to in-browser agents; Chrome preview.</small></li>
 <li class="soon" data-l="a"><span class="a"><span>Forkable agent runs</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Snapshotting agent state so runs can be branched, replayed or explored in parallel.</small></li>
+</ol></details>
+</section>
+<section class="part"><h2><span>Part 8</span> Architect practice</h2><p class="tag">Turn what you learned into clear design answers</p>
+<details class="ch" open><summary><b>24</b> Architect practice<em>1/1 ready</em></summary><p class="tag">Answering design questions clearly</p><ol>
+<li data-l="b"><a href="lessons/architect-practice--the-architect-answer-pattern.html"><span>The architect answer pattern</span><i class="lv b">Beginner</i></a><small>Answer every question as What, How, With what, Why, Risks and operations; the How is what shows real understanding.</small></li>
+</ol></details>
+</section>
+<section class="part"><h2><span>Part 9</span> Reference</h2><p class="tag">Look-up pages</p>
+<details class="ch" open><summary><b>25</b> Reference<em>1/1 ready</em></summary><p class="tag">Look-up pages</p><ol>
+<li data-l="b"><a href="lessons/reference--glossary.html"><span>Glossary</span><i class="lv b">Beginner</i></a><small>One-line plain definitions of every term on the site, linked to its page.</small></li>
 </ol></details>
 </section>
 </div><script>

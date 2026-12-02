@@ -24,9 +24,24 @@
  "answer": "\"What: the lifecycle is how a client and server start, run and end an MCP connection. How: the client sends initialize with a protocol version, its capabilities and its info; the server replies with the version it will use and its own capabilities; the client sends notifications/initialized and normal requests follow; there is no shutdown message, the transport closes. With what: any SDK does this for you. Why: both sides know what is safe to use. Risks: version mismatch, and revision 2026-07-28 drops the handshake, so I check which revision I target.\"",
  "quiz": "Which message does the client send first on a new connection, in revisions that have a handshake?",
  "papers": [
-  ["MCP specification: Lifecycle (2025-11-25)", "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle", "initialize, version negotiation, capabilities and shutdown"],
-  ["MCP blog: 2026-07-28 release", "https://blog.modelcontextprotocol.io/posts/2026-07-28/", "the handshake and session ID are removed"]
+  [
+   "MCP specification: Lifecycle (2025-11-25)",
+   "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle",
+   "initialize, version negotiation, capabilities and shutdown"
+  ],
+  [
+   "MCP blog: 2026-07-28 release",
+   "https://blog.modelcontextprotocol.io/posts/2026-07-28/",
+   "the handshake and session ID are removed"
+  ]
  ],
- "related": ["JSON-RPC 2.0 messages", "MCP vs REST", "Notifications"],
- "by": ["Transports", "Scaling MCP"]
+ "related": [
+  "JSON-RPC 2.0 messages",
+  "MCP vs REST",
+  "Notifications"
+ ],
+ "by": [
+  "Transports",
+  "Scaling MCP"
+ ]
 }

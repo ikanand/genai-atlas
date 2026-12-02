@@ -23,8 +23,16 @@
  "answer": "\"HTTP is the request and response protocol of the web: a request has a method, URL, headers and an optional body, and a response has a status code, headers and a body. The status code family tells the client what to do: 2xx use the result, 4xx fix the request, 5xx the server had a problem. I retry only 429 and temporary 5xx errors, with waiting and a limit, and I read headers such as Retry-After. Repeating a POST needs an idempotency key.\"",
  "quiz": "The server answers 404. What does that tell the app?",
  "papers": [
-  ["RFC 9110: HTTP Semantics", "https://www.rfc-editor.org/rfc/rfc9110", "the standard meaning of methods, headers and status codes"],
-  ["RFC 9112: HTTP/1.1", "https://www.rfc-editor.org/rfc/rfc9112", "how HTTP/1.1 messages are written on the wire"]
+  [
+   "RFC 9110: HTTP Semantics",
+   "https://www.rfc-editor.org/rfc/rfc9110",
+   "the standard meaning of methods, headers and status codes"
+  ],
+  [
+   "RFC 9112: HTTP/1.1",
+   "https://www.rfc-editor.org/rfc/rfc9112",
+   "how HTTP/1.1 messages are written on the wire"
+  ]
  ],
  "related": [
   "REST APIs",
