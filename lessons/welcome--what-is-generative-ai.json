@@ -1,0 +1,52 @@
+{
+ "chapter": "00-welcome",
+ "topic": "What is generative AI?",
+ "title": "What is generative AI?",
+ "sub": "AI, machine learning and generative AI, told apart with one everyday job.",
+ "minutes": 5,
+ "steps": 7,
+ "remember": [
+  "AI is the big idea: a computer doing a job that normally needs human thinking",
+  "Machine learning is AI that learns patterns from examples instead of hand-written rules",
+  "Generative AI is machine learning that creates new text, images, audio or code"
+ ],
+ "where": [
+  "Chat assistants and writing help",
+  "Translation and summaries",
+  "Image tools and code helpers"
+ ],
+ "watch": [
+  "The words are often used loosely, so check which one people mean",
+  "Generative AI can sound sure and still be wrong (see Hallucination)",
+  "Not all AI is machine learning, and not all machine learning is generative"
+ ],
+ "answer": "\"Artificial intelligence is any system doing a task that normally needs human intelligence. Machine learning is the part of AI where the system learns patterns from data instead of following hand-written rules. Generative AI is the part of machine learning that produces new content such as text, images, audio or code, rather than only classifying or predicting. Modern generative AI is mostly built on deep learning. It is strong at language tasks, but it can be wrong, so I add checks around it.\"",
+ "quiz": "How are AI, machine learning and generative AI related?",
+ "papers": [
+  [
+   "Artificial Intelligence: A Modern Approach (Russell and Norvig)",
+   "https://aima.cs.berkeley.edu/",
+   "textbook: defines AI as the study of agents that perceive and act, and covers both rule-based and learning methods"
+  ],
+  [
+   "Generative Adversarial Networks",
+   "https://arxiv.org/abs/1406.2661",
+   "(2014): a well-known early way to train a model to create new images"
+  ],
+  [
+   "Attention Is All You Need",
+   "https://arxiv.org/abs/1706.03762",
+   "(2017): the transformer, the design behind most modern generative text models"
+  ]
+ ],
+ "related": [
+  "What an LLM is",
+  "Hallucination",
+  "How this course works"
+ ],
+ "by": [
+  "What an LLM is",
+  "Pretraining",
+  "Transformer"
+ ]
+}

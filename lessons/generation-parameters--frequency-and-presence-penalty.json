@@ -20,7 +20,7 @@
   "High values make the wording strange",
   "Not every provider offers them, and ranges differ"
  ],
- "answer": "\"Frequency and presence penalties reduce repetition by subtracting from the score of tokens that already appeared in the text. Frequency scales with the number of earlier uses; presence is a single flat amount once a token has appeared. I use small values, such as 0.1 to 0.5, for open writing, and keep them at 0 for code, extraction and structured output where repeats are correct. I check whether the provider supports them, and test on real examples because too high a value makes text odd.\"",
+ "answer": "\"Frequency and presence penalties reduce repetition by subtracting from the score of tokens the model has already generated. Frequency scales with the number of earlier uses; presence is a single flat amount once a token has appeared. I use small values for open writing (0.1 to 0.5 is a rule of thumb, not a documented limit), and keep them at 0 for code, extraction and structured output where repeats are correct. I check whether the provider supports them, and test on real examples because too high a value makes text odd.\"",
  "quiz": "A model repeats the same sentence. Which setting would you try and what is the risk?",
  "papers": [
   [
@@ -31,7 +31,7 @@
   [
    "CTRL: A Conditional Transformer Language Model for Controllable Generation",
    "https://arxiv.org/abs/1909.05858",
-   "(2019): introduces a penalty on already-generated tokens to reduce repetition"
+   "(2019): introduces a penalty on already-generated tokens to reduce repetition (it divides scores instead of subtracting, a different formula from the one in this lesson)"
   ],
   [
    "OpenAI: Advanced usage, frequency and presence penalties",

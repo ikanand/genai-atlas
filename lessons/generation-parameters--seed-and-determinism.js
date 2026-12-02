@@ -5,7 +5,7 @@ const NT={};const note=(k,g,y,a,b)=>{NT[k]=[c(txt(g,300,y,a,{fs:14,fill:MUTE,a:"
 function buildWorld(){resetWorld();
 /* 0 problem */
 W.g0=G();box(W.g0,40,50,520,60);txt(W.g0,56,86,"Prompt: write a 5-word coffee slogan",{fs:15,wt:600});
-W.rn=["Wake up to bold coffee.","Your morning, brewed right.","Coffee that gets you going."].map((s,i)=>{const g=c(mk("g",{},W.g0));const y=140+i*70;txt(g,56,y+4,"Run "+(i+1),{fs:12.5,fill:MUTE,wt:600});box(g,56,y+10,488,40,{flat:1,fill:"#dbe7ff"});txt(g,72,y+36,s,{fs:16,wt:600});return g});
+W.rn=["Wake up to bold coffee.","Your morning, brewed just right.","Coffee that gets you going."].map((s,i)=>{const g=c(mk("g",{},W.g0));const y=140+i*70;txt(g,56,y+4,"Run "+(i+1),{fs:12.5,fill:MUTE,wt:600});box(g,56,y+10,488,40,{flat:1,fill:"#dbe7ff"});txt(g,72,y+36,s,{fs:16,wt:600});return g});
 W.x0=c(pill(W.g0,"test fails: the text is different every run",{fs:14,icon:"x",fill:"#fde9d6",stroke:BAD,tc:BAD,ic:BAD}));S(W.x0,{x:300,y:380});
 note(0,W.g0,430,"Same prompt, same settings, three different answers.","Our test expects one fixed text.");
 /* 1 dice */

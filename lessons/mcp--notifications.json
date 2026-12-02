@@ -9,7 +9,7 @@
   "A notification has no id and gets no reply",
   "list_changed says the list changed; the client then asks again",
   "Progress updates use a token the caller supplies",
-  "Logging messages have levels and are not meant for the model"
+  "Logging messages carry a level so a client can filter them"
  ],
  "where": [
   "A client refreshing its tool menu when a server adds a tool",

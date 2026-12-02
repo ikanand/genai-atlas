@@ -7,7 +7,7 @@
  "steps": 8,
  "remember": [
   "In the 2025 versions, a Streamable HTTP server may issue a session ID that the client sends on every later request",
-  "A copy that does not know the session ID must answer 404 and the client has to initialize again",
+  "A copy that does not know the session ID answers 404 and the client has to initialize again",
   "Fix it with sticky routing by session ID or with a shared session store",
   "The 2026-07-28 spec removes protocol sessions, so any copy can answer"
  ],

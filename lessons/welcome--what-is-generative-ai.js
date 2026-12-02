@@ -1,5 +1,5 @@
 /* Running example: one job, "say what is in a photo of a dog", done three ways. Example numbers are labelled. */
-const CC={ai:{x:300,y:230,r:210},ml:{x:300,y:310,r:140},gen:{x:300,y:365,r:75}};
+const CC={ai:{x:300,y:240,r:210},ml:{x:300,y:300,r:135},gen:{x:300,y:355,r:70}};
 function ringCircle(p,c,fill){return mk("circle",{cx:c.x,cy:c.y,r:c.r,fill,"fill-opacity":.9,stroke:EDGE,"stroke-width":2,filter:"url(#sh)"},p)}
 function buildWorld(){resetWorld();
 /* step 1: the job and the three words */
@@ -9,13 +9,13 @@ W.terms=[["artificial intelligence","brain","#fde9d6"],["machine learning","grad
 W.same1=txt(svg,300,466,"People use these three words as if they mean the same thing.",{fs:13,fill:MUTE,a:"middle"});
 W.same2=txt(svg,300,490,"They do not. Let us sort them out, one at a time.",{fs:13,fill:MUTE,a:"middle"});
 /* circles: AI, ML, generative */
-W.rAI=mk("g",{},svg);ringCircle(W.rAI,CC.ai,"#fdf1dc");txt(W.rAI,300,62,"Artificial intelligence",{fs:15,wt:700,a:"middle"});txt(W.rAI,300,98,"classic chess program, route finder",{fs:12,fill:MUTE,a:"middle"});
-W.rML=mk("g",{},svg);ringCircle(W.rML,CC.ml,"#dfeafc");txt(W.rML,300,200,"Machine learning",{fs:14,wt:700,a:"middle"});txt(W.rML,300,232,"spam filter, photo tagging",{fs:12,fill:MUTE,a:"middle"});txt(W.rML,300,256,"face unlock, recommendations",{fs:12,fill:MUTE,a:"middle"});
-W.rGEN=mk("g",{},svg);ringCircle(W.rGEN,CC.gen,"#cfe5b4");txt(W.rGEN,300,322,"Generative AI",{fs:13.5,wt:700,a:"middle"});txt(W.rGEN,300,350,"chat assistants",{fs:12,fill:MUTE,a:"middle"});txt(W.rGEN,300,372,"image makers",{fs:12,fill:MUTE,a:"middle"});txt(W.rGEN,300,394,"music tools",{fs:12,fill:MUTE,a:"middle"});
+W.rAI=mk("g",{},svg);ringCircle(W.rAI,CC.ai,"#fdf1dc");txt(W.rAI,300,72,"Artificial intelligence",{fs:15,wt:700,a:"middle"});txt(W.rAI,300,108,"classic chess program, route finder",{fs:12,fill:MUTE,a:"middle"});
+W.rML=mk("g",{},svg);ringCircle(W.rML,CC.ml,"#dfeafc");txt(W.rML,300,196,"Machine learning",{fs:14,wt:700,a:"middle"});txt(W.rML,300,226,"spam filter, photo tagging",{fs:12,fill:MUTE,a:"middle"});txt(W.rML,300,250,"face unlock, recommendations",{fs:12,fill:MUTE,a:"middle"});
+W.rGEN=mk("g",{},svg);ringCircle(W.rGEN,CC.gen,"#cfe5b4");txt(W.rGEN,300,319,"Generative AI",{fs:13,wt:700,a:"middle"});txt(W.rGEN,300,346,"chat assistants",{fs:12,fill:MUTE,a:"middle"});txt(W.rGEN,300,367,"image makers",{fs:12,fill:MUTE,a:"middle"});txt(W.rGEN,300,388,"music tools",{fs:12,fill:MUTE,a:"middle"});
 /* step 2: rules written by a person */
 W.c2=mk("g",{},svg);
-const p2=pill(W.c2,"photo of a dog",{fs:13,icon:"image"});S(p2,{x:96,y:508});
-arrow(W.c2,160,508,200,508);
+const p2=pill(W.c2,"photo of a dog",{fs:12,icon:"image"});S(p2,{x:90,y:508});
+arrow(W.c2,164,508,200,508);
 box(W.c2,204,480,200,56,{fill:"#fdf1dc",flat:1,rx:10});txt(W.c2,304,504,"rules a person wrote",{fs:12,fill:MUTE,a:"middle"});txt(W.c2,304,525,"fur + four legs + tail",{fs:12.5,wt:700,a:"middle"});
 arrow(W.c2,408,508,448,508);
 const o2=pill(W.c2,"dog",{fs:15,fill:"#cfe5b4",stroke:GOOD});S(o2,{x:510,y:508});
@@ -51,8 +51,8 @@ W.warn2=txt(svg,300,530,"Why it gets things wrong: lesson Hallucination, in LLM 
 /* step 7: recap trio */
 W.c7=mk("g",{},svg);
 [["AI","rules a person wrote"],["Machine learning","learns from examples"],["Generative AI","makes something new"]].forEach((c,i)=>{const x=30+i*188;box(W.c7,x,462,172,56,{fill:["#fdf1dc","#dfeafc","#cfe5b4"][i],flat:1,rx:10});txt(W.c7,x+86,486,c[0],{fs:13,wt:700,a:"middle"});txt(W.c7,x+86,506,c[1],{fs:12,fill:MUTE,a:"middle"})});
-W.nx=pill(svg,"Next chapter: What an LLM is, the engine of chat assistants",{fs:12.5,icon:"arrow-right",fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD});S(W.nx,{x:300,y:556});
-W.rc7=txt(svg,300,540,"Same dog photo job, three kinds of computer help.",{fs:12.5,fill:MUTE,a:"middle"});
+W.nx=pill(svg,"Next chapter: What an LLM is, the engine of chat assistants",{fs:12.5,icon:"arrow-right",fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD});S(W.nx,{x:300,y:568});
+W.rc7=txt(svg,300,544,"Same dog photo job, three kinds of computer help.",{fs:12.5,fill:MUTE,a:"middle"});
 hid(W.job,W.jobT,...W.terms,W.same1,W.same2,W.rAI,W.rML,W.rGEN,W.c2,W.c3,W.c4,W.c5,...W.use,W.good,W.warn,W.warn2,W.c7,W.nx,W.rc7);
 }
 const STEPS=[
@@ -62,13 +62,13 @@ tl=>{out(tl,[W.c2],0,.4);inn(tl,W.rML,.6);inn(tl,W.c3,2.0)},
 tl=>{out(tl,[W.c3],0,.4);inn(tl,W.rGEN,.6);inn(tl,W.c4,2.0)},
 tl=>{out(tl,[W.c4],0,.4);tl.to(W.rAI.querySelector("circle"),{attr:{"stroke-width":4},duration:.3,yoyo:true,repeat:1},.8);tl.to(W.rML.querySelector("circle"),{attr:{"stroke-width":4},duration:.3,yoyo:true,repeat:1},1.6);tl.to(W.rGEN.querySelector("circle"),{attr:{"stroke-width":4},duration:.3,yoyo:true,repeat:1},2.4);inn(tl,W.c5,3.2)},
 tl=>{out(tl,[W.rAI,W.rML,W.rGEN,W.c5],0,.4);W.use.forEach((g,i)=>inn(tl,g,.5+i*.5));inn(tl,W.good,3.8,{y0:430});inn(tl,W.warn,4.6,{y0:486});inn(tl,W.warn2,5.2)},
-tl=>{out(tl,[...W.use,W.good,W.warn,W.warn2],0,.4);inn(tl,W.rAI,.5);inn(tl,W.rML,.9);inn(tl,W.rGEN,1.3);inn(tl,W.c7,2.2);inn(tl,W.rc7,3.4);inn(tl,W.nx,4.4,{y0:556})}
+tl=>{out(tl,[...W.use,W.good,W.warn,W.warn2],0,.4);inn(tl,W.rAI,.5);inn(tl,W.rML,.9);inn(tl,W.rGEN,1.3);inn(tl,W.c7,2.2);inn(tl,W.rc7,3.4);inn(tl,W.nx,4.4,{y0:568})}
 ];
 const N=[
 {t:"Problem",tag:"THE PROBLEM",q:"AI, machine learning, generative AI: are these the same thing?",h:"Three words, one mix-up",b:`<p>You hear <b>AI</b>, <b>machine learning</b> and <b>generative AI</b> in the same breath. Take one simple job to tell them apart: say what is in a photo of a dog.</p><p>The three words describe three different ways a computer can help with it.</p>`,k:"They are related, but they are not the same thing."},
 {t:"AI",tag:"STEP 1",q:"What is the biggest idea?",h:"AI: a computer doing a thinking job",b:`<p><b>Artificial intelligence</b>, or <b>AI</b>, is the big idea: a computer doing a job that normally needs human thinking, such as playing chess or finding a route.</p><p>One way to spot a dog is to have a person write the rules: fur, four legs, a tail. That is AI, but it breaks on a dog the rules did not expect.</p>`,k:"AI is the whole big circle. Rules written by people count too.",f:"A real photo checker would need far more rules than three. We show three so you can see the idea."},
 {t:"Machine learning",tag:"STEP 2",q:"Can the computer find the rules itself?",h:"Machine learning: learn from examples",b:`<p>Instead of writing rules, show the computer many photos, each labelled "dog" or "not dog". It works out the pattern by itself. This is <b>machine learning</b>.</p><p>Your spam filter and your phone's face unlock work this way. Machine learning sits inside AI.</p>`,k:"Machine learning = learn the pattern from examples, not from hand-written rules.",f:"Thousands of photos is an example size. Real systems often use many more."},
-{t:"Generative AI",tag:"STEP 3",q:"What if we want a new dog, not a label?",h:"Generative AI: make something new",b:`<p>So far the computer only <i>names</i> things that already exist. <b>Generative AI</b> is machine learning that <b>creates</b> new content: a picture, a story, some music or code.</p><p>Ask for "a dog in the snow" and you get a new picture, not a stored copy.</p>`,k:"Generative AI is machine learning that creates new text, images, audio or code.",f:"Most generative AI today uses a kind of machine learning called deep learning. We keep to three circles here; deep learning comes up in the under-the-hood chapter."},
+{t:"Generative AI",tag:"STEP 3",q:"What if we want a new dog, not a label?",h:"Generative AI: make something new",b:`<p>So far the computer only <i>names</i> things that already exist. <b>Generative AI</b> is machine learning that <b>creates</b> new content: a picture, a story, some music or code.</p><p>Ask for "a dog in the snow" and you get a new picture, not a stored copy.</p>`,k:"Generative AI is machine learning that creates new text, images, audio or code.",f:"Most generative AI today uses a kind of machine learning called deep learning. We keep to three circles here; the Transformer lesson in Under the hood covers the design behind it."},
 {t:"Nested circles",tag:"STEP 4",q:"How do the three fit together?",h:"Circles inside circles",b:`<p>Generative AI is inside machine learning, and machine learning is inside AI. So every generative tool is machine learning, and every machine learning tool is AI.</p><p>It does not work the other way: a classic chess program is AI without any machine learning.</p>`,k:"AI is the biggest circle, machine learning is inside it, generative AI is inside that."},
 {t:"Where you meet it",tag:"STEP 5",q:"Where have I already seen generative AI?",h:"Tools you may already use",b:`<p>Chat assistants, translation, summaries, image tools, code helpers and writing help are all generative AI. They are strongest at language: drafting, summarising, translating and explaining.</p><p>They can also sound sure and be wrong, so check anything important.</p>`,k:"Generative AI is good at language jobs, but verify what matters.",f:"This list is a sample of everyday uses, not a complete one. Wrong answers have their own lesson, Hallucination, in LLM basics."},
 {t:"Solved",tag:"PROBLEM SOLVED",q:"So what do the three words mean?",h:"Same dog job, three helpers",b:`<p>AI follows rules people wrote. Machine learning learns the pattern from examples. Generative AI makes something new.</p><p>Chat assistants run on a kind of model called a large language model. The next chapter, <b>What an LLM is</b>, starts there.</p>`,k:"AI is the big idea. Machine learning learns from examples. Generative AI creates new things."}];

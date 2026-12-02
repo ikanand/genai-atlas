@@ -31,7 +31,7 @@
   [
    "ReAct: Synergizing Reasoning and Acting in Language Models",
    "https://arxiv.org/abs/2210.03629",
-   "(2022): the reason, act, observe loop behind most agents"
+   "(2022): interleaving reasoning steps with actions that fetch information, the idea behind many agent loops"
   ],
   [
    "Toolformer: Language Models Can Teach Themselves to Use Tools",
