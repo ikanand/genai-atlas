@@ -20,7 +20,7 @@
   "Images use tokens, so large images cost more and fill the context window",
   "Support for each input and output type differs by model"
  ],
- "answer": "\"A multimodal model accepts more than text: images are cut into patches and embedded like tokens, and audio is converted to tokens or passed through speech-to-text and text-to-speech. Image generation is usually a separate diffusion model guided by text. I use multimodal input for documents, screenshots and voice, and I budget for image tokens and verify extracted numbers, since vision models can misread small text and still answer confidently.\"",
+ "answer": "\"A multimodal model accepts more than text: images are cut into patches and embedded like tokens, and audio is converted to tokens or passed through speech-to-text and text-to-speech. Image generation is often a separate diffusion model guided by text, though some chat models now generate images themselves. I use multimodal input for documents, screenshots and voice, and I budget for image tokens and verify extracted numbers, since vision models can misread small text and still answer confidently.\"",
  "quiz": "How does a multimodal model read an image?",
  "papers": [
   [

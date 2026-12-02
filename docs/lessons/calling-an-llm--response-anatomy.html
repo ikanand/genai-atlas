@@ -224,7 +224,7 @@ W.r0=pill(svg,"The capital of France is Paris.",{fs:16,icon:"message-square",fil
 W.b0=[["is this the whole answer",250],["how many tokens it used",300],["which call this was",350]].map(b=>{const p=bd(b[0]);S(p,{x:300,y:b[1]});return p});
 W.n0=nt("The text alone hides all of this.",410);
 /* response card */
-W.rq=card(svg,20,20,560,"Chat Completions response body (example)","file-json",['{','  "id": "resp-123",','  "model": "model-name",','  "choices": [','    {','      "message": {','        "role": "assistant",','        "content": "The capital of France is Paris."','      },','      "finish_reason": "stop"','    }','  ],','  "usage": {','    "prompt_tokens": 24,','    "completion_tokens": 8,','    "total_tokens": 32','  }','}'],{lh:17});
+W.rq=card(svg,20,20,560,"Chat Completions response body (example)","file-json",['{','  "id": "chatcmpl-123",','  "model": "model-name",','  "choices": [','    {','      "message": {','        "role": "assistant",','        "content": "The capital of France is Paris."','      },','      "finish_reason": "stop"','    }','  ],','  "usage": {','    "prompt_tokens": 24,','    "completion_tokens": 8,','    "total_tokens": 32','  }','}'],{lh:17});
 W.bCh=W.rq.band(3,11,"#fff1c2");W.bMsg=W.rq.band(5,8,"#cfe5b4");W.bFin=W.rq.band(9,9,"#fde68a");W.bUse=W.rq.band(12,16,"#d9ecc6");W.bId=W.rq.band(1,2,"#bcd3ff");
 W.n1=nt("A response is JSON too: the reply plus facts about the call.",420);
 /* 2 choices and message */
@@ -245,12 +245,12 @@ W.ub=UR.map((r,i)=>{const y=118+i*76;txt(W.us,60,y,r[0],{fs:14,wt:700});txt(W.us
 W.n4=nt("Providers bill by these counts.",392);W.n4b=nt("Cost control is covered in Token cost control.",416);
 /* 5 ids */
 W.ids=mk("g",{},svg);panel(W.ids,30,40,540,270,"IDs and metadata","tag");
-[["id","resp-123","a name for this call: quote it in logs and support tickets","hash"],["model","model-name","the model that answered; may be a dated version","brain"],["created","1700000000","when the reply was made, as a Unix timestamp (example)","clock"]].forEach((r,i)=>{const y=104+i*66;const ic=iconEl(r[3],20);ic.setAttribute("x",50);ic.setAttribute("y",y-14);W.ids.appendChild(ic);txt(W.ids,84,y,r[0],{fs:14,wt:700,fill:IB});txt(W.ids,170,y,r[1],{fs:14,wt:600});const t=txt(W.ids,84,y+22,r[2],{fs:12,fill:MUTE});t.style.whiteSpace="pre"});
+[["id","chatcmpl-123","a name for this call: quote it in logs and support tickets","hash"],["model","model-name","the model that answered; may be a dated version","brain"],["created","1700000000","when the reply was made, as a Unix timestamp (example)","clock"]].forEach((r,i)=>{const y=104+i*66;const ic=iconEl(r[3],20);ic.setAttribute("x",50);ic.setAttribute("y",y-14);W.ids.appendChild(ic);txt(W.ids,84,y,r[0],{fs:14,wt:700,fill:IB});txt(W.ids,170,y,r[1],{fs:14,wt:600});const t=txt(W.ids,84,y+22,r[2],{fs:12,fill:MUTE});t.style.whiteSpace="pre"});
 W.n5=nt("Extra fields vary by provider. Read the reference for yours.",350);
 /* 6 solved */
 W.h6=pill(svg,"Response JSON arrives",{fs:15,icon:"file-json",fill:BL,stroke:EDGE});S(W.h6,{x:300,y:60});
 W.a6=arrow(svg,300,86,300,118);
-W.c6=[["reply: The capital of France is Paris.","message-square"],["finish_reason is stop: safe to show","flag"],["usage 24 in + 8 out: logged for cost","calculator"],["id resp-123: logged for debugging","hash"]].map((r,i)=>{const p=gp(r[0],{icon:r[1]});S(p,{x:300,y:160+i*62});return p});
+W.c6=[["reply: The capital of France is Paris.","message-square"],["finish_reason is stop: safe to show","flag"],["usage 24 in + 8 out: logged for cost","calculator"],["id chatcmpl-123: logged for debugging","hash"]].map((r,i)=>{const p=gp(r[0],{icon:r[1]});S(p,{x:300,y:160+i*62});return p});
 W.n6=nt("The app now has the text, knows it is complete, and can track cost.",440);W.n6b=nt("Next: why a second call does not remember this one (Stateless calls).",464);
 W.ALL=[W.m0,W.a0,W.r0,...W.b0,W.n0,W.rq,W.bCh,W.bMsg,W.bFin,W.bUse,W.bId,W.n1,W.p2,W.a2,W.o2,W.n2,W.n2b,W.fr,W.ex3,W.n3,W.n3b,W.us,W.n4,W.n4b,W.ids,W.n5,W.h6,W.a6,...W.c6,W.n6,W.n6b];
 hid(W.ALL);
