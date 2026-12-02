@@ -33,7 +33,7 @@ for (const [name, vp] of [["desktop", { width: 1280, height: 860 }], ["phone", {
   const steps = await page.locator("#dots button").count();
   for (let i = 0; i < steps; i++) {
     await page.evaluate(i => document.querySelectorAll("#dots button")[i].click(), i);
-    if (FAST) { await page.evaluate(() => window.__atlas.tl().progress(1)); await page.waitForTimeout(250); } else await page.waitForTimeout(wait);
+    if (FAST) { await page.evaluate(() => { window.__atlas.tl().progress(1); return 1; }); await page.waitForTimeout(250); } else await page.waitForTimeout(wait);
     await page.locator("#stage").screenshot({ path: `${SHOTS}/${name}-step${i}.png` });
   }
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
