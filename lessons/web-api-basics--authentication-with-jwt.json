@@ -1,0 +1,41 @@
+{
+ "chapter": "02-web-api-basics",
+ "topic": "Authentication with JWT",
+ "title": "Authentication with JWT",
+ "sub": "A signed token that proves who you are on each request.",
+ "minutes": 8,
+ "steps": 8,
+ "remember": [
+  "A JWT has three parts: header, payload and signature, joined by dots",
+  "The payload is readable by anyone; the signature only proves it was not changed",
+  "Use short-lived access tokens, a refresh token, and keep tokens out of URLs and page-readable storage"
+ ],
+ "where": [
+  "Login for web and mobile apps that call an API",
+  "Service-to-service calls inside a company",
+  "Access tokens issued by OAuth and OpenID Connect systems"
+ ],
+ "watch": [
+  "Never put secrets in the payload: it is only encoded",
+  "Always check the signature, the expiry and the expected signing method",
+  "A leaked token works until it expires, so keep lifetimes short"
+ ],
+ "answer": "\"A JWT is a signed token with a header, a payload of claims such as subject and expiry, and a signature. After login the server issues it, the client sends it as a Bearer token in the Authorization header, and the server verifies the signature and expiry on every request without a session table. I keep access tokens short-lived, use a refresh token to get new ones, store tokens out of reach of page scripts, and never put secrets in the payload. Risk: a stolen token works until it expires.\"",
+ "quiz": "Someone edits the payload of a JWT. Why does the server still notice?",
+ "papers": [
+  ["RFC 7519: JSON Web Token (JWT)", "https://www.rfc-editor.org/rfc/rfc7519", "the JWT standard: claims such as sub and exp"],
+  ["RFC 8725: JSON Web Token Best Current Practices", "https://www.rfc-editor.org/rfc/rfc8725", "common mistakes and how to avoid them"],
+  ["RFC 6750: Bearer Token Usage", "https://www.rfc-editor.org/rfc/rfc6750", "how a token is sent in the Authorization header"]
+ ],
+ "related": [
+  "REST APIs",
+  "HTTP and status codes",
+  "OAuth 2.0",
+  "Endpoint, keys and authentication"
+ ],
+ "by": [
+  "OAuth 2.0",
+  "Endpoint, keys and authentication",
+  "Authorization (OAuth 2.1)"
+ ]
+}

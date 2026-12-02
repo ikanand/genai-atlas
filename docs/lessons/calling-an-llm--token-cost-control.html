@@ -148,7 +148,7 @@ a{color:var(--acc)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script>const META={"chapters": [{"name": "Start here", "total": 3, "done": 3, "cur": false}, {"name": "LLM basics", "total": 11, "done": 11, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 3, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 9, "cur": true}, {"name": "Inputs that shape the output", "total": 10, "done": 6, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 8, "cur": false}, {"name": "Model selection", "total": 5, "done": 3, "cur": false}, {"name": "Agents", "total": 18, "done": 7, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 12, "cur": false}, {"name": "Under the hood", "total": 10, "done": 3, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 6, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 6, "cur": false}, {"name": "Context engineering and memory", "total": 11, "done": 1, "cur": false}, {"name": "Evaluation", "total": 16, "done": 1, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 0, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 0, "cur": false}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 0, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 0, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 0, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}], "topics": [["OpenAI-compatible APIs", "done"], ["Endpoint, keys and authentication", "done"], ["Request anatomy", "done"], ["Response anatomy", "done"], ["Stateless calls and conversation history", "done"], ["Streaming", "done"], ["Rate limits, retries and timeouts", "done"], ["Token cost control", "cur"], ["Validating output", "done"]], "nextUrl": "calling-an-llm--validating-output.html"};
+<script>const META={"chapters": [{"name": "Start here", "total": 3, "done": 3, "cur": false}, {"name": "LLM basics", "total": 11, "done": 11, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 5, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 9, "cur": true}, {"name": "Inputs that shape the output", "total": 10, "done": 6, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 8, "cur": false}, {"name": "Model selection", "total": 5, "done": 3, "cur": false}, {"name": "Agents", "total": 18, "done": 7, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 12, "cur": false}, {"name": "Under the hood", "total": 10, "done": 3, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 6, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 6, "cur": false}, {"name": "Context engineering and memory", "total": 11, "done": 1, "cur": false}, {"name": "Evaluation", "total": 16, "done": 1, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 0, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 0, "cur": false}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 0, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 0, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 0, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}], "topics": [["OpenAI-compatible APIs", "done"], ["Endpoint, keys and authentication", "done"], ["Request anatomy", "done"], ["Response anatomy", "done"], ["Stateless calls and conversation history", "done"], ["Streaming", "done"], ["Rate limits, retries and timeouts", "done"], ["Token cost control", "cur"], ["Validating output", "done"]], "nextUrl": "calling-an-llm--validating-output.html"};
 /* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
    A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
    Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
@@ -235,32 +235,32 @@ txt(W.pc,60,350,"10,000 calls a day",{fs:14,wt:700});W.c4=txt(W.pc,540,350,"$0.0
 W.n2=nt("Output tokens usually cost more than input tokens.",432);W.n2b=nt("Prices are examples. Read your provider's current price page.",456);
 /* 3 budget per request */
 W.bp=mk("g",{},svg);panel(W.bp,40,30,520,250,"Token budget per request (example)","gauge");
-txt(W.bp,60,110,"normal",{fs:13,wt:700});track(W.bp,130,98,360);W.bf1=fillr(W.bp,130,98,0,"#3f7a22");txt(W.bp,540,110,"1,200",{fs:14,wt:700,a:"end"});
-txt(W.bp,60,160,"long",{fs:13,wt:700});track(W.bp,130,148,360);W.bf2=fillr(W.bp,130,148,0,"#b91c1c");txt(W.bp,540,160,"2,400",{fs:14,wt:700,a:"end"});
-W.cap=mk("g",{},svg);mk("line",{x1:355,y1:84,x2:355,y2:176,stroke:DK,"stroke-width":2,"stroke-dasharray":"5 4"},W.cap);txt(W.cap,355,78,"input cap 1,500",{fs:12,wt:700,a:"middle"});
-txt(W.bp,60,208,"Too long: trim history or retrieved text before sending.",{fs:12.5,fill:BAD});
-txt(W.bp,60,250,"Output cap: max_tokens 300 stops the answer at 300 tokens.",{fs:12.5});
+txt(W.bp,60,126,"normal",{fs:13,wt:700});track(W.bp,130,114,360);W.bf1=fillr(W.bp,130,114,0,"#3f7a22");txt(W.bp,540,126,"1,200",{fs:14,wt:700,a:"end"});
+txt(W.bp,60,176,"long",{fs:13,wt:700});track(W.bp,130,164,360);W.bf2=fillr(W.bp,130,164,0,"#b91c1c");txt(W.bp,540,176,"2,400",{fs:14,wt:700,a:"end"});
+W.cap=mk("g",{},svg);mk("line",{x1:355,y1:104,x2:355,y2:192,stroke:DK,"stroke-width":2,"stroke-dasharray":"5 4"},W.cap);txt(W.cap,355,98,"input cap 1,500",{fs:12,wt:700,a:"middle"});
+txt(W.bp,60,218,"Too long: trim history or retrieved text before sending.",{fs:12.5,fill:BAD});
+txt(W.bp,60,258,"Output cap: max_tokens 300 stops the answer at 300 tokens.",{fs:12.5});
 W.wc=gp("Worst case per call: $0.0030 + $0.0024 = $0.0054",{fs:13});S(W.wc,{x:300,y:330});
-W.n3=nt("Input cap 1,500 x $2 / 1M = $0.0030. Output cap 300 x $8 / 1M = $0.0024.",376);W.n3b=nt("max_tokens is covered in Max tokens and stop sequences.",400);
+W.n3=nt("Input cap: 1,500 x $2 / 1M = $0.0030.",376);W.n3b=nt("Output cap: 300 x $8 / 1M = $0.0024.",400);W.n3c=nt("max_tokens is covered in Max tokens and stop sequences.",424);
 /* 4 smaller models */
 function mcard(x,title,lines,fillw,c){const g=mk("g",{},svg);panel(g,x,40,260,230,title,"brain");lines.forEach((l,i)=>txt(g,x+18,100+i*30,l,{fs:13.5,wt:i==2?700:500}));txt(g,x+18,196,"cost of one call",{fs:12,fill:MUTE});track(g,x+18,208,224);g.f=fillr(g,x+18,208,0,c);g.fw=fillw;g.t=txt(g,x+18,252,"",{fs:18,wt:700});return g}
 W.ml=mcard(20,"Large model (example)",["input $2 per 1M","output $8 per 1M"],224,"#b45309");W.ms=mcard(320,"Small model (example)",["input $0.20 per 1M","output $0.80 per 1M"],22.4,"#3f7a22");
 W.ml.t.textContent="$0.0048";W.ms.t.textContent="$0.00048";
-W.n4=nt("Same 1,200 in and 300 out: the small model costs a tenth here.",322);W.n4b=nt("Smaller models are usually less capable. Choosing is covered in Model choice criteria.",346);
+W.n4=nt("Same 1,200 in and 300 out: the small model costs a tenth here.",322);W.n4b=nt("Smaller models are usually less capable.",346);W.n4c=nt("Choosing is covered in Model choice criteria.",370);
 /* 5 caching */
 W.t5=txt(svg,300,60,"Our 1,200 input tokens",{fs:14,wt:700,a:"middle"});
 W.s5=mk("g",{},svg);box(W.s5,60,80,320,44,{fill:BL,flat:true});txt(W.s5,220,108,"800 repeated every call",{fs:14,a:"middle",wt:600});box(W.s5,380,80,160,44,{fill:CU,flat:true});txt(W.s5,460,108,"400 new",{fs:14,a:"middle",wt:600});
 W.l5=txt(svg,220,150,"rules and fixed examples",{fs:12,fill:MUTE,a:"middle"});W.l5b=txt(svg,460,150,"this user's question",{fs:12,fill:MUTE,a:"middle"});
-W.cp=mk("g",{},svg);panel(W.cp,40,185,520,140,"Input price, if the repeated part is cached (example)","archive");
+W.cp=mk("g",{},svg);panel(W.cp,40,185,520,140,"Input price with the repeated part cached","archive");
 txt(W.cp,60,248,"800 cached x $0.20 / 1M",{fs:13});txt(W.cp,540,248,"$0.00016",{fs:15,wt:700,a:"end"});txt(W.cp,60,282,"400 new x $2 / 1M",{fs:13});txt(W.cp,540,282,"$0.00080",{fs:15,wt:700,a:"end"});
 W.r5=gp("One call: $0.0048 down to $0.00336",{fs:14});S(W.r5,{x:300,y:370});
 W.n5=nt("Example: cached tokens cost a tenth. Real discounts vary.",418);W.n5b=nt("It works when the start of the prompt is identical. See Prompt caching.",442);
 /* 6 teams */
-W.tp=mk("g",{},svg);panel(W.tp,30,30,540,225,"Monthly token budget by team (example)","users");
+W.tp=mk("g",{},svg);panel(W.tp,30,30,540,245,"Monthly token budget by team (example)","users");
 const TM=[["Support",70,"35M of 50M","#3f7a22"],["Search",40,"12M of 30M","#3f7a22"],["Sales",95,"19M of 20M","#b91c1c"]];
-W.tb=TM.map((r,i)=>{const y=100+i*42;txt(W.tp,50,y+5,r[0],{fs:14,wt:700});track(W.tp,140,y-9,260);const f=fillr(W.tp,140,y-9,0,r[3]);txt(W.tp,550,y+5,r[2],{fs:12.5,wt:600,a:"end"});return{f,w:260*r[1]/100}});
-W.al=mk("g",{},svg);mk("line",{x1:348,y1:78,x2:348,y2:212,stroke:DK,"stroke-width":2,"stroke-dasharray":"5 4"},W.al);txt(W.al,348,72,"alert at 80%",{fs:12,wt:700,a:"middle"});
-txt(W.tp,50,238,"Sales is near its limit and gets an alert.",{fs:12.5,fill:BAD});
+W.tb=TM.map((r,i)=>{const y=118+i*42;txt(W.tp,50,y+5,r[0],{fs:14,wt:700});track(W.tp,140,y-9,260);const f=fillr(W.tp,140,y-9,0,r[3]);txt(W.tp,550,y+5,r[2],{fs:12.5,wt:600,a:"end"});return{f,w:260*r[1]/100}});
+W.al=mk("g",{},svg);mk("line",{x1:348,y1:98,x2:348,y2:226,stroke:DK,"stroke-width":2,"stroke-dasharray":"5 4"},W.al);txt(W.al,348,92,"alert at 80%",{fs:12,wt:700,a:"middle"});
+txt(W.tp,50,258,"Sales is near its limit and gets an alert.",{fs:12.5,fill:BAD});
 W.f6=[["API key per team","key-round"],["gateway counts usage","server"],["alert or block at the limit","bell"]].map((r,i)=>{const p=pill(svg,r[0],{fs:13,icon:r[1],fill:BL,stroke:EDGE});S(p,{x:300,y:300+i*52});return p});
 W.fa=[0,1].map(i=>arrow(svg,300,316+i*52,300,334+i*52));
 W.n6=nt("Gateways and cost dashboards are covered in AI gateway and Cost tracking.",476);
@@ -269,7 +269,7 @@ W.sp=mk("g",{},svg);panel(W.sp,40,30,520,170,"Daily bill (example)","receipt");
 W.sb=[["before",48,"#b45309"],["after",12.43,"#3f7a22"]].map((r,i)=>{const y=100+i*50;txt(W.sp,60,y+5,r[0],{fs:14,wt:700});track(W.sp,140,y-9,280);const f=fillr(W.sp,140,y-9,0,r[2]);const t=txt(W.sp,540,y+6,"$0.00",{fs:20,wt:700,a:"end"});return{f,t,v:r[1],w:280*r[1]/48}});
 W.g7=[["input and output capped per request","gauge"],["repeated prompt part cached","archive"],["70% of calls go to the small model","brain"]].map((r,i)=>{const p=gp(r[0],{fs:13.5,icon:r[1]});S(p,{x:300,y:250+i*50});return p});
 W.n7=nt("Example numbers from the earlier steps: about three quarters less.",420);W.n7b=nt("Caps do not shrink this average; they stop rare huge calls.",444);
-W.ALL=[W.h0,W.rc,...W.b0,W.n0,W.pa,...W.tk,W.tc,W.pb,W.n1,W.n1b,W.pp,W.pc,W.n2,W.n2b,W.bp,W.cap,W.wc,W.n3,W.n3b,W.ml,W.ms,W.n4,W.n4b,W.t5,W.s5,W.l5,W.l5b,W.cp,W.r5,W.n5,W.n5b,W.tp,W.al,...W.f6,...W.fa,W.n6,W.sp,...W.g7,W.n7,W.n7b];
+W.ALL=[W.h0,W.rc,...W.b0,W.n0,W.pa,...W.tk,W.tc,W.pb,W.n1,W.n1b,W.pp,W.pc,W.n2,W.n2b,W.bp,W.cap,W.wc,W.n3,W.n3b,W.n3c,W.ml,W.ms,W.n4,W.n4b,W.n4c,W.t5,W.s5,W.l5,W.l5b,W.cp,W.r5,W.n5,W.n5b,W.tp,W.al,...W.f6,...W.fa,W.n6,W.sp,...W.g7,W.n7,W.n7b];
 hid(W.ALL);
 }
 const keep=(...k)=>W.ALL.filter(e=>!k.flat().includes(e));
@@ -278,8 +278,8 @@ const STEPS=[
 tl=>{inn(tl,W.h0,.3,{x:300,y0:60});show(tl,W.rc,1);count(tl,W.rcn,0,48,1.4,1.6,v=>money(v,2));W.b0.forEach((p,i)=>inn(tl,p,3.4+i*.9,{x:300,y0:[330,380][i]}));inn(tl,W.n0,5.6)},
 tl=>{out(tl,keep(W.pa,W.tk,W.tc,W.pb,W.n1,W.n1b),0);show(tl,W.pa,.4);W.tk.forEach((g,i)=>show(tl,g,.9+i*.3,.3));show(tl,W.tc,3.2);show(tl,W.pb,4);inn(tl,W.n1,5.6);inn(tl,W.n1b,6)},
 tl=>{out(tl,keep(W.pp,W.pc,W.n2,W.n2b),0);show(tl,W.pp,.4);show(tl,W.pc,1.6);count(tl,W.c1,0,.0024,2.2,.8,v=>money(v,4));count(tl,W.c2,0,.0024,3.4,.8,v=>money(v,4));count(tl,W.c3,0,.0048,4.6,.8,v=>money(v,4));count(tl,W.c4,0,48,5.8,.9,v=>money(v,2));inn(tl,W.n2,6.8);inn(tl,W.n2b,7.2)},
-tl=>{out(tl,keep(W.bp,W.cap,W.wc,W.n3,W.n3b),0);tl.set(W.bf1,{attr:{width:0}},0);tl.set(W.bf2,{attr:{width:0}},0);show(tl,W.bp,.4);bar(tl,{f:W.bf1,w:180},1,.8);bar(tl,{f:W.bf2,w:360},2,1);show(tl,W.cap,3);inn(tl,W.wc,4.6,{x:300,y0:330});inn(tl,W.n3,5.8);inn(tl,W.n3b,6.2)},
-tl=>{out(tl,keep(W.ml,W.ms,W.n4,W.n4b),0);tl.set([W.ml.f,W.ms.f],{attr:{width:0}},0);show(tl,W.ml,.4);bar(tl,{f:W.ml.f,w:224},1.2,.9);show(tl,W.ms,2.4);bar(tl,{f:W.ms.f,w:22.4},3.2,.9);inn(tl,W.n4,5);inn(tl,W.n4b,5.5)},
+tl=>{out(tl,keep(W.bp,W.cap,W.wc,W.n3,W.n3b,W.n3c),0);tl.set(W.bf1,{attr:{width:0}},0);tl.set(W.bf2,{attr:{width:0}},0);show(tl,W.bp,.4);bar(tl,{f:W.bf1,w:180},1,.8);bar(tl,{f:W.bf2,w:360},2,1);show(tl,W.cap,3);inn(tl,W.wc,4.6,{x:300,y0:330});inn(tl,W.n3,5.8);inn(tl,W.n3b,6.2);inn(tl,W.n3c,6.6)},
+tl=>{out(tl,keep(W.ml,W.ms,W.n4,W.n4b,W.n4c),0);tl.set([W.ml.f,W.ms.f],{attr:{width:0}},0);show(tl,W.ml,.4);bar(tl,{f:W.ml.f,w:224},1.2,.9);show(tl,W.ms,2.4);bar(tl,{f:W.ms.f,w:22.4},3.2,.9);inn(tl,W.n4,5);inn(tl,W.n4b,5.5);inn(tl,W.n4c,5.9)},
 tl=>{out(tl,keep(W.t5,W.s5,W.l5,W.l5b,W.cp,W.r5,W.n5,W.n5b),0);show(tl,W.t5,.3);show(tl,W.s5,.8);show(tl,W.l5,1.8);show(tl,W.l5b,2.2);show(tl,W.cp,3.2);inn(tl,W.r5,5,{x:300,y0:370});inn(tl,W.n5,6);inn(tl,W.n5b,6.4)},
 tl=>{out(tl,keep(W.tp,W.al,W.f6,W.fa,W.n6),0);W.tb.forEach(b=>tl.set(b.f,{attr:{width:0}},0));show(tl,W.tp,.4);W.tb.forEach((b,i)=>bar(tl,b,.9+i*.6,.8));show(tl,W.al,3);W.f6.forEach((p,i)=>{inn(tl,p,3.8+i*.9,{x:300,y0:300+i*52});if(i<2)show(tl,W.fa[i],4.4+i*.9)});inn(tl,W.n6,7)},
 tl=>{out(tl,keep(W.sp,W.g7,W.n7,W.n7b),0);W.sb.forEach(b=>tl.set(b.f,{attr:{width:0}},0));show(tl,W.sp,.4);W.sb.forEach((b,i)=>{bar(tl,b,1+i*1.2,1);count(tl,b.t,0,b.v,1+i*1.2,1,v=>money(v,2))});W.g7.forEach((p,i)=>inn(tl,p,3.6+i*.8,{x:300,y0:250+i*50}));inn(tl,W.n7,6.4);inn(tl,W.n7b,6.8)}

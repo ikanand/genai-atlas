@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Authentication with JWT - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</div>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Web and API basics</span><span data-i="chevron-right"></span><b>Authentication with JWT</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>261 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">02. Web and API basics / Lesson 4 of 5</div><h1>Authentication with JWT</h1><p class="sub">A signed token that proves who you are on each request.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>8 min</span><span class="chip c2"><span data-i="gauge"></span>Intermediate</span><span class="chip c3"><span data-i="list-ordered"></span>8 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="Authentication with JWT animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>A JWT has three parts: header, payload and signature, joined by dots</li><li>The payload is readable by anyone; the signature only proves it was not changed</li><li>Use short-lived access tokens, a refresh token, and keep tokens out of URLs and page-readable storage</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Login for web and mobile apps that call an API</li><li>Service-to-service calls inside a company</li><li>Access tokens issued by OAuth and OpenID Connect systems</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>Never put secrets in the payload: it is only encoded</li><li>Always check the signature, the expiry and the expected signing method</li><li>A leaked token works until it expires, so keep lifetimes short</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"A JWT is a signed token with a header, a payload of claims such as subject and expiry, and a signature. After login the server issues it, the client sends it as a Bearer token in the Authorization header, and the server verifies the signature and expiry on every request without a session table. I keep access tokens short-lived, use a refresh token to get new ones, store tokens out of reach of page scripts, and never put secrets in the payload. Risk: a stolen token works until it expires."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">Someone edits the payload of a JWT. Why does the server still notice?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://www.rfc-editor.org/rfc/rfc7519">RFC 7519: JSON Web Token (JWT)</a> the JWT standard: claims such as sub and exp</li><li><a href="https://www.rfc-editor.org/rfc/rfc8725">RFC 8725: JSON Web Token Best Current Practices</a> common mistakes and how to avoid them</li><li><a href="https://www.rfc-editor.org/rfc/rfc6750">RFC 6750: Bearer Token Usage</a> how a token is sent in the Authorization header</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>REST APIs</li><li>HTTP and status codes</li><li>OAuth 2.0</li><li>Endpoint, keys and authentication</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul><li>OAuth 2.0</li><li>Endpoint, keys and authentication</li><li>Authorization (OAuth 2.1)</li></ul></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"chapters": [{"name": "Start here", "total": 3, "done": 3, "cur": false}, {"name": "LLM basics", "total": 11, "done": 11, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 4, "cur": true}, {"name": "Calling an LLM", "total": 9, "done": 9, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 6, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 8, "cur": false}, {"name": "Model selection", "total": 5, "done": 3, "cur": false}, {"name": "Agents", "total": 18, "done": 7, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 12, "cur": false}, {"name": "Under the hood", "total": 10, "done": 3, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 6, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 6, "cur": false}, {"name": "Context engineering and memory", "total": 11, "done": 1, "cur": false}, {"name": "Evaluation", "total": 16, "done": 1, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 0, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 0, "cur": false}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 0, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 0, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 0, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}], "topics": [["REST APIs", "done"], ["HTTP and status codes", "done"], ["Input validation with schemas (Pydantic)", "done"], ["Authentication with JWT", "cur"], ["OAuth 2.0", ""]], "nextUrl": null};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+/* Running example: a chat app talking to a chat server. URLs and values are examples. */
+function card(p,x,y,w,title,icon,lines,o={}){const lh=o.lh||18,fs=o.fs||12.5,h=38+lines.length*lh+18;const g=mk("g",{},p);panel(g,x,y,w,h,title,icon,{head:o.head});
+const els=lines.map((l,i)=>{const s=Array.isArray(l)?l:[l];const t=txt(g,x+16,y+38+10+lh*(i+.75),s[0],{fs,fill:s[1]||TXT});t.style.whiteSpace="pre";return t});
+g.els=els;g.h=h;g.band=(i0,i1,fill)=>{const r=mk("rect",{x:x+6,y:y+38+8+lh*i0,width:w-12,height:lh*(i1-i0+1),rx:4,fill},g);g.insertBefore(r,els[0]);return r};return g}
+const AM="#fde9d6",DK="#4b4339";
+const P=(g,x,y)=>{S(g,{x,y});g.px=x;g.py=y;return g};
+const ip=(tl,g,at)=>inn(tl,g,at,{x:g.px,y0:g.py});
+const nt=(t,y,o={})=>txt(svg,300,y,t,{fs:o.fs||13,fill:o.fill||MUTE,a:"middle",wt:o.wt||500});
+const bd=(t,fs)=>pill(svg,t,{fs:fs||14,icon:"x",fill:AM,stroke:BAD,tc:BAD,ic:BAD});
+const gp=(t,fs)=>pill(svg,t,{fs:fs||13.5,icon:"circle-check",fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD});
+const ln=(x1,y1,x2,y2)=>mk("line",{x1,y1,x2,y2,stroke:EDGE,"stroke-width":1.4,"stroke-dasharray":"4 5","stroke-opacity":.6},svg);
+const sm=(x,y,t,o={})=>txt(svg,x,y,t,{fs:o.fs||12.5,fill:o.fill||MUTE,a:o.a||"middle",wt:o.wt||500});
+const LG="#cfe5b4",LGT="#2c4a17",LY="#fff1c2",LR="#f6c9c2";
+const bp=(t,x,y,f)=>P(pill(svg,t,{fs:13,fill:f||LY,stroke:"#b4561c"}),x,y);
+function buildWorld(){resetWorld();
+/* 0 problem */
+W.a1=P(pill(svg,"Alice's app",{fs:15,icon:"smartphone",fill:BLUE}),90,125);W.a2=P(pill(svg,"Someone else",{fs:15,icon:"user",fill:BLUE}),90,255);
+W.sv=P(pill(svg,"Chat server",{fs:15,icon:"server",fill:LG}),495,190);
+W.ra=[arrow(svg,165,128,425,178),arrow(svg,165,252,425,202)];
+W.rt=[sm(290,112,"GET /chats/7/messages",{fill:TXT}),sm(290,272,"GET /chats/7/messages",{fill:TXT})];
+W.b0=P(bd("cannot tell who is asking",14),300,340);
+W.n0=nt("Alice's messages must not go to just anyone.",400);
+/* 1 session vs token */
+W.c1=card(svg,15,40,275,"Session id","hash",["request carries: a91f","","server table:","  a91f is Alice","  c3d8 is Bob","","the server looks it up"],{head:AMBER});
+W.c2=card(svg,310,40,275,"Signed token","key-round",["request carries: a token","","the token itself says:","  user is Alice","  signed by the server","","no table needed"],{head:LG});
+W.n1=nt("Both work. Tokens fit stateless APIs: any server copy can check one.",300,{fs:12.5});W.n1b=nt("Sessions are common for websites; this lesson follows tokens.",324,{fs:12.5});
+/* 2 login */
+W.l1=card(svg,30,25,540,"1. Log in once","log-in",["POST /login",'{"user": "alice", "password": "(her password)"}'],{head:"#fde68a"});
+W.l2=card(svg,30,145,540,"The server checks it and replies","arrow-down-left",["200 OK",'{"token": "eyJhbGciOiJIUzI1NiIs..."}'],{head:LG});
+W.l3=card(svg,30,265,540,"2. Every later request","arrow-up-right",["GET /chats/7/messages","Authorization: Bearer eyJhbGciOiJIUzI1NiIs..."],{head:"#fde68a"});
+W.l3b=W.l3.band(1,1,BLUE);W.la=[arrow(svg,300,120,300,140),arrow(svg,300,240,300,260)];
+W.n2=nt("The password is checked once. After that, the token is the proof.",400);W.n2b=nt("Bearer means: whoever holds this token is let in.",424,{fs:12.5});
+/* 3 anatomy */
+W.tk=[["eyJhbGciOiJI...",100,BLUE],["eyJzdWIiOiJh...",300,AMBER],["jjF6USftjB89...",500,LG]].map(r=>P(pill(svg,r[0],{fs:13,fill:r[2]}),r[1],60));
+W.td=[sm(200,66,".",{fs:26,fill:TXT}),sm(400,66,".",{fs:26,fill:TXT})];
+W.k1=card(svg,15,115,185,"Header","file-text",['{"alg": "HS256",','  "typ": "JWT"}'],{fs:12,head:BLUE});
+W.k2=card(svg,208,115,185,"Payload","user",['{"sub": "alice",','  "exp": 1767225600}'],{fs:12,head:AMBER});
+W.k3=card(svg,401,115,185,"Signature","key-round",["HMAC-SHA256 of","header + payload","with a secret key"],{fs:12,head:LG});
+W.ka=[arrow(svg,100,76,100,110),arrow(svg,300,76,300,110),arrow(svg,500,76,500,110)];
+W.n3=nt("The first two parts are only encoded, not encrypted: anyone can read them.",290,{fs:12.5});W.n3b=nt("So never put secrets in the payload.",314,{fs:12.5});
+W.n3c=nt("sub is the subject (who). exp is the expiry, in seconds since 1970.",338,{fs:12.5});
+/* 4 signature */
+const tk=(t,y)=>P(pill(svg,t,{fs:13,icon:"key-round",fill:LY,stroke:"#b4561c"}),85,y);
+W.v1=[tk("alice's token",110),P(pill(svg,"check signature",{fs:13,icon:"shield-check",fill:AMBER}),300,110),P(gp("match: accept",12.5),515,110)];
+W.v1a=[arrow(svg,152,110,215,110),arrow(svg,385,110,442,110)];
+W.v2=[tk("edited token",240),P(pill(svg,"check signature",{fs:13,icon:"shield-check",fill:AMBER}),300,240),P(bd("no match: 401",12.5),515,240)];
+W.v2a=[arrow(svg,152,240,215,240),arrow(svg,385,240,442,240)];
+W.v2t=sm(14,283,'sub changed to "bob"',{a:"start",fill:BAD});
+W.ks=P(pill(svg,"only the server knows the secret key",{fs:13,icon:"key-round",fill:LG,stroke:GOOD,tc:LGT,ic:GOOD}),300,350);
+W.n4=nt("Without the secret, nobody can make a signature that matches.",420);
+/* 5 expiry */
+W.e1t=sm(40,62,"access token: short life (example: 15 minutes)",{a:"start",fill:TXT});W.e2t=sm(40,142,"refresh token: long life (example: 30 days)",{a:"start",fill:TXT});
+const bar=(x,y,w,t,f)=>{const g=mk("g",{},svg);mk("rect",{x,y,width:w,height:26,rx:8,fill:f,stroke:EDGE,"stroke-width":1.8},g);txt(g,x+10,y+18,t,{fs:12.5,wt:600});return g};
+W.e1=bar(40,72,110,"15 min",LG);W.e2=bar(40,152,520,"30 days",BLUE);W.e0=sm(300,205,"bars not to scale",{fs:12});
+W.f1=P(bd("401: access token expired",13),300,250);W.f2=P(pill(svg,"POST /refresh with the refresh token",{fs:13,fill:LY,stroke:"#b4561c"}),300,310);W.f3=P(gp("new access token",13),300,370);
+W.fa=[arrow(svg,300,270,300,288),arrow(svg,300,331,300,349)];
+W.n5=nt("A leaked access token stops working soon.",430);W.n5b=nt("The refresh token is used rarely, and only with the login server.",454,{fs:12.5});
+/* 6 storage */
+W.sp=mk("g",{},svg);panel(W.sp,20,40,560,316,"Where the app keeps the token","lock");
+const SR=[["Page-readable storage (localStorage)","a script injected into the page (XSS) can read it","risky",LR,BAD],["HttpOnly cookie","page scripts cannot read it; needs protection against forged requests","better",LG,GOOD],["Mobile secure storage","Keychain on iOS, Keystore on Android","better",LG,GOOD],["Inside a URL","URLs end up in logs and browser history","never",LR,BAD]];
+W.sr=SR.map((r,i)=>{const g=mk("g",{},W.sp);const y=96+i*70;mk("rect",{x:32,y:y-20,width:536,height:58,rx:8,fill:r[3],"fill-opacity":.6},g);txt(g,46,y+4,r[0],{fs:13,wt:700});txt(g,46,y+26,r[1],{fs:12,fill:MUTE});const p=pill(g,r[2],{fs:12,fill:PAPER,stroke:r[4],tc:r[4]});S(p,{x:530,y:y-4});return g});
+W.n6=nt("A token is a secret: whoever holds it can act as Alice.",400);W.n6b=nt("Never log it or put it in a URL.",424,{fs:12.5});
+/* 7 solved */
+const R7=[["POST /login (Alice)",gp("200 + signed token",13),80],["GET + Bearer token",gp("200 Alice's messages",13),150],["GET, no token",bd("401 Unauthorized",13),220],["GET, token edited",bd("401 signature differs",13),290],["GET, token expired",bd("401, use refresh token",13),360]];
+W.r7=R7.map(r=>bp(r[0],150,r[2],r[2]<200?(r[2]<100?LY:LY):LY));W.o7=R7.map(r=>P(r[1],460,r[2]));W.a7=R7.map(r=>arrow(svg,245,r[2],325,r[2]));
+W.rcz=P(pill(svg,"The server knew who was asking, from the token alone",{fs:13,icon:"sparkles",fill:LG,stroke:GOOD,tc:LGT,ic:GOOD}),300,470);
+hid(Object.values(W).flat(2));
+}
+const STEPS=[
+tl=>{ip(tl,W.a1,.3);ip(tl,W.a2,.6);ip(tl,W.sv,.9);W.ra.forEach((a,i)=>{draw(tl,a,1.4+i*.3,.8);inn(tl,W.rt[i],1.6+i*.3)});ip(tl,W.b0,3.4);inn(tl,W.n0,4.8)},
+tl=>{out(tl,[W.a1,W.a2,W.sv,...W.ra,...W.rt,W.b0,W.n0],0,.4);inn(tl,W.c1,.6);inn(tl,W.c2,2.4);inn(tl,W.n1,4.6);inn(tl,W.n1b,5.2)},
+tl=>{out(tl,[W.c1,W.c2,W.n1,W.n1b],0,.4);inn(tl,W.l1,.6);draw(tl,W.la[0],1.8,.4);inn(tl,W.l2,2.2);draw(tl,W.la[1],3.4,.4);inn(tl,W.l3,3.8);inn(tl,W.l3b,4.4);inn(tl,W.n2,5.2);inn(tl,W.n2b,5.8)},
+tl=>{out(tl,[W.l1,W.l2,W.l3,W.l3b,...W.la,W.n2,W.n2b],0,.4);W.tk.forEach((t,i)=>ip(tl,t,.6+i*.3));W.td.forEach(d=>inn(tl,d,1.2));[W.k1,W.k2,W.k3].forEach((k,i)=>{draw(tl,W.ka[i],2+i*1.0,.3);inn(tl,k,2.3+i*1.0)});inn(tl,W.n3,5.6);inn(tl,W.n3b,6.2);inn(tl,W.n3c,6.8)},
+tl=>{out(tl,[...W.tk,...W.td,W.k1,W.k2,W.k3,...W.ka,W.n3,W.n3b,W.n3c],0,.4);W.v1.forEach((g,i)=>ip(tl,g,.6+i*.4));W.v1a.forEach((a,i)=>draw(tl,a,.8+i*.4,.4));W.v2.forEach((g,i)=>ip(tl,g,2.8+i*.4));W.v2a.forEach((a,i)=>draw(tl,a,3.0+i*.4,.4));inn(tl,W.v2t,3.2);ip(tl,W.ks,5.2);inn(tl,W.n4,6.2)},
+tl=>{out(tl,[...W.v1,...W.v1a,...W.v2,...W.v2a,W.v2t,W.ks,W.n4],0,.4);inn(tl,W.e1t,.6);inn(tl,W.e1,.8);inn(tl,W.e2t,1.6);inn(tl,W.e2,1.8);inn(tl,W.e0,2.4);ip(tl,W.f1,3.2);draw(tl,W.fa[0],3.9,.3);ip(tl,W.f2,4.2);draw(tl,W.fa[1],4.9,.3);ip(tl,W.f3,5.2);inn(tl,W.n5,6.0);inn(tl,W.n5b,6.6)},
+tl=>{out(tl,[W.e1t,W.e1,W.e2t,W.e2,W.e0,W.f1,W.f2,W.f3,...W.fa,W.n5,W.n5b],0,.4);tl.to(W.sp,{autoAlpha:1,duration:.5},.5);W.sr.forEach((g,i)=>inn(tl,g,1.0+i*.9));inn(tl,W.n6,5.0);inn(tl,W.n6b,5.6)},
+tl=>{out(tl,[W.sp,...W.sr,W.n6,W.n6b],0,.4);W.r7.forEach((b,i)=>{ip(tl,b,.6+i*1.0);draw(tl,W.a7[i],.9+i*1.0,.4);ip(tl,W.o7[i],1.4+i*1.0)});ip(tl,W.rcz,6.2)}
+];
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"How does the server know who is asking?",h:"Same request, different people",b:`<p>Alice's app and a stranger both send <b>GET /chats/7/messages</b>. REST requests are stateless, so the server does not remember who asked before.</p><p>The request itself must prove who is calling. Working out who is calling is <b>authentication</b>.</p>`,k:"Each request has to carry proof of identity."},
+{t:"Session or token",tag:"STEP 1",q:"What can the request carry as proof?",h:"A session id or a signed token",b:`<p>With a <b>session</b>, the server keeps a table of session ids and their users, and each request carries an id to look up.</p><p>With a <b>token</b>, the request carries a signed note saying who the user is, so no table is needed. A <b>JWT</b> (JSON Web Token) is a token of this kind.</p>`,k:"A session is remembered by the server; a token is carried by the request.",f:"Sessions are common and fine, especially for websites. The ids and names here are examples."},
+{t:"Login and Bearer",tag:"STEP 2",q:"How does the app get a token?",h:"Log in once, then show the token",b:`<p>Alice sends her password once to a login URL. The server checks it and replies with a signed token.</p><p>Every later request adds the header <b>Authorization: Bearer</b> and the token. Bearer means whoever holds the token is let in.</p>`,k:"Log in once, then show the token on every request.",f:"Passwords and tokens in the cards are shortened examples."},
+{t:"Header, payload, signature",tag:"STEP 3",q:"What is inside the token?",h:"A JWT has three parts",b:`<p>A JWT is three parts joined by dots: a <b>header</b> (the signing method), a <b>payload</b> (claims, which are facts such as who the user is and until when) and a <b>signature</b>.</p><p>The first two are JSON turned into URL-safe text (base64url). That is encoding, not encryption, so anyone can read them.</p>`,k:"Header and payload are readable; the signature guards them against changes.",f:"A real HS256 token was made for this lesson with an example secret and is shortened here. The expiry date is an example."},
+{t:"The signature",tag:"STEP 4",q:"What stops someone from editing the payload?",h:"The signature proves nothing changed",b:`<p>The signature is made from the header and payload with a <b>secret key</b> that only the server knows. On each request, the server recomputes it and compares.</p><p>If someone edits the payload, say to "bob", the signatures no longer match and the server answers 401.</p>`,k:"A signature does not hide data. It proves the data was not changed.",f:"HS256 uses one shared secret. Other methods use a key pair, so anyone can check a token but only the owner can create one."},
+{t:"Expiry and refresh",tag:"STEP 5",q:"What if a token is stolen?",h:"Tokens expire",b:`<p>The payload holds an expiry time, <b>exp</b>. After it, the server refuses that token (the <b>access token</b>) with 401. A short life limits the harm if it leaks.</p><p>To avoid logging in again, the app also holds a longer-lived <b>refresh token</b> and swaps it for a new access token.</p>`,k:"Short-lived access tokens, longer-lived refresh tokens.",f:"Lifetimes shown are examples. Taking a token back before it expires needs extra work, such as a deny list."},
+{t:"Storing tokens",tag:"STEP 6",q:"Where should the app keep the token?",h:"Treat a token like a password",b:`<p>Whoever holds the token can act as Alice. In a web page, storage that scripts can read is risky: a script injected into the page (called <b>XSS</b>) could steal the token.</p><p>An <b>HttpOnly</b> cookie hides it from page scripts, and mobile systems have secure storage built in.</p>`,k:"Store tokens where attackers cannot read them.",f:"Every option has trade-offs. This is common guidance, not a full security guide."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So how does the server tell the two callers apart?",h:"The token answers who is asking",b:`<p>Alice logs in once and sends her token with each request, so she gets her messages. A request without a token, with an edited token or with an expired one gets <b>401</b>.</p><p>The server decided from the token alone.</p>`,k:"JWT: a signed, expiring token that proves who you are on every request."}];
+const LEARN=["Session versus token","How login and Bearer work","What a JWT contains","How the signature protects it","Expiry and refresh","Where to store tokens"];
+const LMAP=[0,1,2,3,4,5,6,6];
+const MQ=[["The signature no longer matches, because only the server can create it",1,"Right. The server recomputes the signature and compares."],["The payload is encrypted, so editing it breaks it",0,"No. The payload is only encoded; anyone can read it. The signature catches edits."],["The server remembers every token it ever issued",0,"No. Checking the signature needs no table of tokens."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>

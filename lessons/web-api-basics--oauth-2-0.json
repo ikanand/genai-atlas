@@ -1,0 +1,41 @@
+{
+ "chapter": "02-web-api-basics",
+ "topic": "OAuth 2.0",
+ "title": "OAuth 2.0",
+ "sub": "Letting an app act for a user without sharing the password.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "OAuth lets an app act for a user with limited tokens instead of the password",
+  "In the authorization code flow the password goes only to the authorization server; the app swaps a one-time code for tokens",
+  "Scopes limit what a token may do; the refresh token renews the short-lived access token"
+ ],
+ "where": [
+  "Sign in with a provider and give an app access to your data",
+  "Apps that connect to calendars, mail, chat or code hosting",
+  "Authorization for tool servers that agents call"
+ ],
+ "watch": [
+  "OAuth is about authorization (what an app may do), not login on its own",
+  "Mobile and browser apps cannot keep a secret, so they should use PKCE",
+  "Ask only for the scopes you need, and store refresh tokens carefully"
+ ],
+ "answer": "\"OAuth 2.0 lets an app act for a user without the user's password. The user logs in at the authorization server and consents to scopes; the app receives a one-time code and swaps it for an access token and often a refresh token. The access token is short-lived and goes to the resource server; the refresh token renews it. Public clients such as mobile apps add PKCE. Risks: broad scopes, leaked refresh tokens and mistaking OAuth for login.\"",
+ "quiz": "How does an app get access to Alice's data without ever seeing her password?",
+ "papers": [
+  ["RFC 6749: The OAuth 2.0 Authorization Framework", "https://www.rfc-editor.org/rfc/rfc6749", "the OAuth 2.0 standard: roles, grants, tokens and scopes"],
+  ["RFC 7636: Proof Key for Code Exchange (PKCE)", "https://www.rfc-editor.org/rfc/rfc7636", "protects the code flow for apps that cannot keep a secret"],
+  ["RFC 6750: Bearer Token Usage", "https://www.rfc-editor.org/rfc/rfc6750", "how an access token is sent to the API"]
+ ],
+ "related": [
+  "Authentication with JWT",
+  "HTTP and status codes",
+  "Endpoint, keys and authentication",
+  "Authorization (OAuth 2.1)"
+ ],
+ "by": [
+  "Authorization (OAuth 2.1)",
+  "Authorization for agents",
+  "Endpoint, keys and authentication"
+ ]
+}
