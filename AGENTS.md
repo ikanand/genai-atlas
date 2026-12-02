@@ -49,6 +49,7 @@ reference: designedtoscale.app) plus reference sections (trade-offs, risks, arch
 python3 scripts/gen_curriculum.py          # after any change to data/curriculum.json
 python3 scripts/lesson_id.py [chapter-id]  # lesson ids and which are built
 python3 scripts/build_lessons.py <id>      # lessons/<id>.json+js -> docs/lessons/<id>.html (see docs/lesson-authoring.md)
+python3 scripts/build_index.py             # regenerates docs/index.html (course home with links to every built lesson)
 FAST=1 node scripts/check_lesson.mjs docs/lessons/<id>.html 1   # screenshots to ./.shots/
 python3 -m http.server -d docs 8000        # view prototypes at http://localhost:8000
 ```

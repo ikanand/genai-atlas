@@ -2,12 +2,14 @@
 """Build single-file lesson pages: lessons/<id>.json (meta) + lessons/<id>.js (scene, steps, narration)
 + docs/lib/{shell.css,engine.js} -> docs/lessons/<id>.html.  Usage: python3 scripts/build_lessons.py [id ...]"""
 import json, sys, glob, os, html
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+from lesson_id import lid as make_id
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(R, *a)
 cur = json.load(open(P("data/curriculum.json")))
 css = open(P("docs/lib/shell.css")).read()
 engine = open(P("docs/lib/engine.js")).read()
-metas = {os.path.basename(f)[:-5]: json.load(open(f)) for f in sorted(glob.glob(P("lessons/*.json")))}
+metas = {os.path.basename(f)[:-5]: json.load(open(f)) for f in sorted(glob.glob(P("lessons/*.json"))) if os.path.exists(f[:-5] + ".js")}  # skip half-written lessons
 built = {m["topic"] for m in metas.values()}
 esc = html.escape
 LV = {"b": "Beginner", "i": "Intermediate", "a": "Advanced"}
@@ -20,7 +22,7 @@ def page(lid, m):
     chapters = [{"name": c["name"], "total": len(c["topics"]),
                  "done": sum(1 for t in c["topics"] if t[0] in built), "cur": i == ci}
                 for i, c in enumerate(cur["chapters"])]
-    topics = [[t, "cur" if t == m["topic"] else "done" if t in built else ""] for t in names]
+    topics = [[t, "cur" if t == m["topic"] else "done" if t in built else "", (make_id(m["chapter"], t) + ".html") if t in built else ""] for t in names]
     nxt = next((k for k, v in metas.items() if v["topic"] == (names[ti + 1] if ti + 1 < len(names) else None)), None)
     META = {"chapters": chapters, "topics": topics, "nextUrl": f"{nxt}.html" if nxt else None}
     js = open(P("lessons", lid + ".js")).read()
@@ -38,7 +40,7 @@ def page(lid, m):
 {css}
 </style></head><body>
 <header class="top pad">
-<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</div>
+<a class="brand" href="../index.html" style="color:inherit;text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</a>
 <div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>{esc(ch["name"])}</span><span data-i="chevron-right"></span><b>{esc(m["topic"])}</b></div>
 <button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
 </header>
