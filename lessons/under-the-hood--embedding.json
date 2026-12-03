@@ -1,0 +1,32 @@
+{
+ "chapter": "09-under-the-hood",
+ "topic": "Embedding",
+ "title": "Embedding",
+ "sub": "A vector made by a model so that texts with similar meaning land close together.",
+ "minutes": 7,
+ "steps": 8,
+ "remember": [
+  "An embedding is a vector produced by a model to represent a text",
+  "Similar meaning gives nearby vectors; the meaning is spread over all the numbers",
+  "Embed queries and documents with the same model"
+ ],
+ "where": [
+  "Semantic search and RAG turn queries and documents into embeddings",
+  "Embedding APIs from model providers return one vector per input text",
+  "Clustering, duplicate detection and recommendations compare embeddings"
+ ],
+ "watch": [
+  "Vectors from different models cannot be compared, and may have different lengths",
+  "Individual numbers have no readable meaning",
+  "An embedding model has a maximum input length; longer text must be split first"
+ ],
+ "answer": "\"An embedding is a vector that a trained model produces for a piece of text so that texts with similar meaning get nearby vectors. I embed documents once, store the vectors, and embed each query with the same model at search time. The model is chosen for language, domain, input length and vector size, and changing it means re-embedding everything. The risk is that embeddings capture topic well but can miss exact codes or negation, so I test on real queries.\"",
+ "quiz": "Why must the query and the documents be embedded by the same model?",
+ "papers": [
+  ["Efficient Estimation of Word Representations in Vector Space","https://arxiv.org/abs/1301.3781","(2013): word vectors learned from text"],
+  ["Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks","https://arxiv.org/abs/1908.10084","(2019): sentence embeddings that can be compared with cosine similarity"],
+  ["BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding","https://arxiv.org/abs/1810.04805","(2018): the context-aware model that many embedding models build on"]
+ ],
+ "related": ["Vector","Similarity and distance","Semantic search"],
+ "by": ["Similarity and distance","Semantic search","What a vector database is"]
+}
