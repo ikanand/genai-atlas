@@ -237,7 +237,7 @@ const t1=tj.map((r,i)=>{const g=R(mk("g",{},svg));const y=85+i*58;box(g,80,y,440
 const a1=[0,1,2,3].map(i=>AR(300,85+i*58+45,300,85+(i+1)*58-1,{sw:1.8}));
 const n11=T(300,400,"The trajectory is the ordered list of everything the agent did:",14,{wt:600,fill:TXT});
 const n12=T(300,426,"model decisions, tool calls with their inputs, and the reply.");
-const n13=T(300,450,"This example is Run A's good cousin: it checks the policy.",12.5);
+const n13=T(300,450,"This example run checks the policy before refunding.",12.5);
 G[1]=[[h1,0],...t1.map((t,i)=>[t,.8+i*.7]),...a1.map((a,i)=>[a,1.3+i*.7]),[n11,5],[n12,5.6],[n13,6.2]];
 /* 2 outcome vs trajectory */
 const h2=P("Run A, graded two ways",300,45,{fs:13.5,icon:"gauge",...BL});
