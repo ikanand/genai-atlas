@@ -239,14 +239,14 @@ add(1,P("non-blocking: the worker starts other work while it waits",300,375,"ok"
 add(1,NOTE(440,"Waiting is not work. It is time the worker could use."));
 /* 2 event loop */
 g=add(2,G());
-[["Ready",30,"list"],["Event loop",225,"repeat"],["Waiting for answers",420,"timer"]].forEach(([t,x,ic])=>{panel(g,x,100,150,250,t,ic,{})});
+[["Ready",30,"list"],["Event loop",225,"repeat"],["Waiting",420,"timer"]].forEach(([t,x,ic])=>{panel(g,x,100,150,250,t,ic,{})});
 arrow(g,182,225,222,225);arrow(g,377,225,417,225);
 txt(g,300,300,"runs one task",{fs:12,fill:MUTE,a:"middle"});txt(g,300,320,"until it awaits",{fs:12,fill:MUTE,a:"middle"});
 W.rq=[0,1,2].map(i=>add(2,P("Request "+(i+1),105,165+i*50,"amb",{fs:13})));
 add(2,NOTE(400,"The event loop is one worker that keeps a to-do list."));add(2,NOTE(424,"A task that must wait is parked, and the next one runs."));
 /* 3 syntax */
 g=add(3,CARD(30,90,540,170,"The same request as code","code"));
-["async def chat(question):","    answer = await call_llm(question)","    return answer"].forEach((s,i)=>txt(g,56,150+i*34,s,{fs:15,wt:600}));
+["async def chat(question):","\u00a0\u00a0\u00a0\u00a0answer = await call_llm(question)","\u00a0\u00a0\u00a0\u00a0return answer"].forEach((s,i)=>txt(g,56,150+i*34,s,{fs:15,wt:600}));
 add(3,P("async def: this function is allowed to pause",300,320,"blue",{icon:"pause",fs:13}));
 add(3,P("await: pause here, the loop runs other tasks",300,370,"blue",{icon:"play",fs:13}));
 add(3,NOTE(430,"The task resumes when the LLM answer has arrived."));add(3,NOTE(454,"call_llm is a made-up name for any slow call."));
