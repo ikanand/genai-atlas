@@ -1,0 +1,31 @@
+{
+ "chapter": "13-evaluation",
+ "topic": "Error analysis",
+ "title": "Error analysis",
+ "sub": "Read failures, group them into causes and fix the biggest cause first.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "Read a random sample of failures by hand before choosing a fix",
+  "Write a note per failure, group similar notes, then count each group",
+  "Turn each cause into new test cases so it stays fixed"
+ ],
+ "where": [
+  "After a first evaluation run shows a pass rate you want to raise",
+  "After a production incident, to find the pattern behind it",
+  "When deciding whether to change the prompt, retrieval or the model"
+ ],
+ "watch": [
+  "Reading only the first few failures can mislead; sample at random",
+  "Do not fix a rare cause while a common one is waiting",
+  "Categories decided before reading the failures can hide new kinds of mistakes"
+ ],
+ "answer": "\"I start with error analysis: sample failures from the evaluation run and read them in full, write a short note on what went wrong in each, group the notes into causes and count each group. That ranks the work, so we fix the most common cause first, then turn each cause into test cases in the golden dataset and re-run. It costs a few hours of reading, but it replaces guessing with a ranked list.\"",
+ "quiz": "Why count the failure groups instead of fixing the failure you noticed first?",
+ "papers": [
+  ["Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences","https://arxiv.org/abs/2404.12272","(2024): a study of how people refine their criteria after seeing outputs, which supports reading outputs before fixing a rubric"],
+  ["Beyond Accuracy: Behavioral Testing of NLP models with CheckList","https://arxiv.org/abs/2005.04118","(2020): turn found failure types into targeted test cases"]
+ ],
+ "related": ["Golden datasets","Human labeling","Regression tests and eval gates"],
+ "by": ["Human labeling","Regression tests and eval gates"]
+}

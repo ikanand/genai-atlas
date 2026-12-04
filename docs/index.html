@@ -14,7 +14,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 .bar .pri{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
 .bar button[aria-pressed=true]{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
 .bar input{font:14px "IBM Plex Sans",sans-serif;flex:1;min-width:150px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink)}
-.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:420px}.prog i{display:block;height:100%;width:53%;background:var(--acc)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:420px}.prog i{display:block;height:100%;width:55%;background:var(--acc)}
 .part{margin-top:30px}
 .part h2{font:700 20px "IBM Plex Mono",monospace;margin:0}.part h2 span{color:var(--muted);font-weight:500;margin-right:8px}
 .tag{color:var(--muted);margin:2px 0 10px;font-size:14px}
@@ -34,7 +34,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 </style></head><body><div class="wrap">
 <h1>GenAI Atlas</h1>
 <p class="lead">Learn generative AI engineering one animated lesson at a time. Vendor-neutral, every topic tagged Beginner, Intermediate or Advanced.</p>
-<div class="prog" aria-hidden="true"><i></i></div><p class="tag">142 of 263 lessons ready</p>
+<div class="prog" aria-hidden="true"><i></i></div><p class="tag">145 of 263 lessons ready</p>
 <div class="bar"><a class="pri" href="lessons/welcome--what-is-generative-ai.html">Start with lesson 1</a><a href="plan.html">Course plan</a>
 <button data-l="all" aria-pressed="true">All levels</button><button data-l="b" aria-pressed="false">Beginner</button><button data-l="i" aria-pressed="false">Intermediate</button><button data-l="a" aria-pressed="false">Advanced</button>
 <input id="q" type="search" placeholder="Search lessons" aria-label="Search lessons"></div>
@@ -147,7 +147,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 </ol></details>
 </section>
 <section class="part"><h2><span>Part 3</span> How LLMs work</h2><p class="tag">Tokens, vectors, embeddings and the transformer</p>
-<details class="ch" open><summary><b>09</b> Under the hood<em>9/10 ready</em></summary><p class="tag">Tokens, vectors, embeddings and transformers</p><ol>
+<details class="ch" open><summary><b>09</b> Under the hood<em>10/10 ready</em></summary><p class="tag">Tokens, vectors, embeddings and transformers</p><ol>
 <li data-l="i"><a href="lessons/under-the-hood--tokenizer-bpe.html"><span>Tokenizer (BPE)</span><i class="lv i">Intermediate</i></a><small>The algorithm that splits text into tokens by merging frequent character pairs; why &#x27;unbelievable&#x27; may be 3 tokens.</small></li>
 <li data-l="b"><a href="lessons/under-the-hood--vector.html"><span>Vector</span><i class="lv b">Beginner</i></a><small>An ordered list of numbers; it places something as a point in a space with many dimensions.</small></li>
 <li data-l="b"><a href="lessons/under-the-hood--embedding.html"><span>Embedding</span><i class="lv b">Beginner</i></a><small>A vector made by a model so that texts with similar meaning land close together.</small></li>
@@ -157,7 +157,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li data-l="i"><a href="lessons/under-the-hood--attention.html"><span>Attention</span><i class="lv i">Intermediate</i></a><small>Lets each token look at every other token and decide how much each one matters (query, key, value).</small></li>
 <li data-l="i"><a href="lessons/under-the-hood--positional-encoding.html"><span>Positional encoding</span><i class="lv i">Intermediate</i></a><small>Tells the model the order of tokens (sinusoidal, learned, RoPE).</small></li>
 <li data-l="a"><a href="lessons/under-the-hood--mixture-of-experts.html"><span>Mixture of experts</span><i class="lv a">Advanced</i></a><small>Each token is sent to a few expert sub-networks, so the model is big but each step is cheap.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Scaling laws</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Measured rules for how quality improves with more parameters, data and compute.</small></li>
+<li data-l="i"><a href="lessons/under-the-hood--scaling-laws.html"><span>Scaling laws</span><i class="lv i">Intermediate</i></a><small>Measured rules for how quality improves with more parameters, data and compute.</small></li>
 </ol></details>
 </section>
 <section class="part"><h2><span>Part 4</span> Knowledge and retrieval</h2><p class="tag">Vector search, RAG, context and memory</p>
@@ -211,10 +211,10 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 </ol></details>
 </section>
 <section class="part"><h2><span>Part 5</span> Ship it</h2><p class="tag">Evaluate, deploy, build the front end, operate</p>
-<details class="ch" open><summary><b>13</b> Evaluation<em>3/16 ready</em></summary><p class="tag">Knowing whether it works</p><ol>
+<details class="ch" open><summary><b>13</b> Evaluation<em>4/16 ready</em></summary><p class="tag">Knowing whether it works</p><ol>
 <li data-l="b"><a href="lessons/evaluation--why-evaluate.html"><span>Why evaluate</span><i class="lv b">Beginner</i></a><small>LLM output varies; you need numbers to compare prompts, models and releases.</small></li>
 <li data-l="b"><a href="lessons/evaluation--golden-datasets.html"><span>Golden datasets</span><i class="lv b">Beginner</i></a><small>A curated set of questions with expected answers for your own use case.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Error analysis</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Reading failures by hand and grouping them to find what to fix first.</small></li>
+<li data-l="i"><a href="lessons/evaluation--error-analysis.html"><span>Error analysis</span><i class="lv i">Intermediate</i></a><small>Reading failures by hand and grouping them to find what to fix first.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Human labeling</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Getting people to label answers consistently.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Synthetic test data</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Using a model to create test cases, then checking them.</small></li>
 <li class="soon" data-l="b"><span class="a"><span>Benchmarks</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Public test suites and their limits.</small></li>
@@ -229,8 +229,8 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li class="soon" data-l="b"><span class="a"><span>Regression tests and eval gates</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Run evals on every change and block releases that get worse.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Online A/B evaluation</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Compare variants on live traffic with user and business metrics.</small></li>
 </ol></details>
-<details class="ch" ><summary><b>14</b> Backend for AI apps<em>0/12 ready</em></summary><p class="tag">Data, queues and jobs behind an AI service</p><ol>
-<li class="soon" data-l="b"><span class="a"><span>Async and await</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Doing other work while waiting for slow calls such as an LLM response.</small></li>
+<details class="ch" open><summary><b>14</b> Backend for AI apps<em>1/12 ready</em></summary><p class="tag">Data, queues and jobs behind an AI service</p><ol>
+<li data-l="b"><a href="lessons/backend-for-ai--async-and-await.html"><span>Async and await</span><i class="lv b">Beginner</i></a><small>Doing other work while waiting for slow calls such as an LLM response.</small></li>
 <li class="soon" data-l="b"><span class="a"><span>SQL vs NoSQL</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Tables with a fixed schema versus flexible documents, keys and graphs.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Database indexing</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>A lookup structure that makes queries fast at the cost of writes and space.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Transactions and ACID</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Making several changes succeed or fail together.</small></li>

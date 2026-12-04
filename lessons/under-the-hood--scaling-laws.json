@@ -1,0 +1,31 @@
+{
+ "chapter": "09-under-the-hood",
+ "topic": "Scaling laws",
+ "title": "Scaling laws",
+ "sub": "Measured rules for how model quality improves with more parameters, data and compute.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "Loss falls smoothly, as a power law, with more parameters, data and compute",
+  "Training compute is about 6 x parameters x tokens",
+  "Chinchilla: for a fixed compute budget, grow parameters and tokens together, about 20 tokens per parameter"
+ ],
+ "where": [
+  "Labs use scaling laws to choose a model size and amount of data before an expensive run",
+  "Model cards state parameter counts and sometimes the amount of training data",
+  "Choosing between a bigger model and a smaller, longer-trained model for cost and speed"
+ ],
+ "watch": [
+  "Scaling laws predict loss, not how a model does on your task",
+  "20 tokens per parameter is a rule of thumb for compute-optimal training, not a law of nature",
+  "Parameter count alone does not rank models: training data and quality matter too"
+ ],
+ "answer": "\"Scaling laws say that language-model loss falls smoothly and predictably as parameters, training tokens and compute grow. The 2020 Kaplan study favoured bigger models on modest data; the 2022 Chinchilla study found that for a fixed compute budget parameters and tokens should grow together, roughly 20 tokens per parameter. When I choose a model I do not rank by size alone: I look at training data, cost to run, and above all my own test results, since scaling laws predict loss and not my task.\"",
+ "quiz": "For a fixed compute budget, what does Chinchilla suggest?",
+ "papers": [
+  ["Scaling Laws for Neural Language Models","https://arxiv.org/abs/2001.08361","(2020): loss follows power laws in model size, data and compute"],
+  ["Training Compute-Optimal Large Language Models","https://arxiv.org/abs/2203.15556","(2022): Chinchilla, model size and tokens should scale equally"]
+ ],
+ "related": ["Mixture of experts","Pretraining","Benchmarks","Model choice criteria"],
+ "by": ["Model choice criteria","Benchmarks"]
+}
