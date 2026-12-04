@@ -1,0 +1,32 @@
+{
+ "chapter": "13-evaluation",
+ "topic": "Why evaluate",
+ "title": "Why evaluate",
+ "sub": "Language models answer differently each time, so you measure with numbers.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "The same prompt can pass on one try and fail on the next, so one answer proves nothing",
+  "Run many test questions and report a pass rate, then compare versions on the same set",
+  "A release gate is a rule on the numbers that blocks changes that make things worse"
+ ],
+ "where": [
+  "Choosing between two prompts or two models",
+  "Checking that a prompt edit did not break old cases",
+  "Deciding whether a release can go out"
+ ],
+ "watch": [
+  "A small gap on a small test set can be luck",
+  "A test set that does not look like real traffic gives a false sense of safety",
+  "A single average can hide one important group of questions that got worse"
+ ],
+ "answer": "\"We treat quality as something we measure. We keep a test set of real questions with a pass or fail rule, run every prompt, model or retrieval change against it and compare pass rates on the same questions. Because output varies between runs, we use enough questions and sometimes repeat runs. A gate in the release pipeline blocks changes that score worse than today or fail safety cases. The risk is a test set that does not match production, so we keep refreshing it from real failures.\"",
+ "quiz": "Why can you not judge a new prompt from one good answer?",
+ "papers": [
+  ["Holistic Evaluation of Language Models","https://arxiv.org/abs/2211.09110","(2022): argues for measuring many scenarios and metrics, not one score"],
+  ["Beyond Accuracy: Behavioral Testing of NLP models with CheckList","https://arxiv.org/abs/2005.04118","(2020): a test-suite approach that finds failures a single accuracy number hides"],
+  ["Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design","https://arxiv.org/abs/2310.11324","(2023): small prompt formatting changes can move measured results a lot"]
+ ],
+ "related": ["Golden datasets","Benchmarks vs your own test set","Regression tests and eval gates"],
+ "by": ["Golden datasets","Regression tests and eval gates","Online A/B evaluation"]
+}

@@ -1,0 +1,47 @@
+{
+ "chapter": "07-agents",
+ "topic": "Framework or plain SDK",
+ "title": "Framework or plain SDK",
+ "sub": "When a framework saves work and when calling the model SDK directly is simpler.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A plain SDK loop is a few lines and fully visible, but you write retries, state and tracing",
+  "Frameworks package the loop, tools, state, tracing, handoffs and guardrails, at the price of another layer",
+  "Start plain; adopt a framework when long runs, approvals or saved state make it worth it"
+ ],
+ "where": [
+  "Small support or data agents built directly on a provider SDK",
+  "Long-running workflows built on a graph framework with saved state",
+  "Prototypes built quickly with a vendor's agent SDK"
+ ],
+ "watch": [
+  "Frameworks change quickly, so pin versions and read current docs",
+  "Moving off a framework later can mean rewriting your agent",
+  "An extra layer can hide the raw requests you need when debugging"
+ ],
+ "answer": "\"I start with the provider SDK and my own loop, because for one agent with a few tools it is a few lines and fully visible. I add a framework when I need long-running flows, branching, human approval and saved state, which graph-based frameworks such as LangGraph handle, or when a vendor's agent SDK gives me handoffs, guardrails and tracing and I accept the tie to that vendor. The costs are another layer to learn and debug, fast-changing APIs and lock-in, so I pin versions and keep my business logic separate from the framework.\"",
+ "quiz": "One agent with three tools and a simple loop: framework or plain SDK?",
+ "papers": [
+  [
+   "Building effective agents",
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "(Anthropic engineering blog): suggests starting with direct API calls and warns that frameworks can add layers that obscure prompts and responses"
+  ],
+  [
+   "LangGraph persistence (documentation)",
+   "https://docs.langchain.com/oss/python/langgraph/persistence",
+   "(LangChain docs): shows how one graph framework saves state at each step"
+  ]
+ ],
+ "related": [
+  "Workflow vs agent",
+  "The agent loop",
+  "State and checkpoints",
+  "Agent patterns"
+ ],
+ "by": [
+  "Agent skills",
+  "Harness engineering"
+ ]
+}

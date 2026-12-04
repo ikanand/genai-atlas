@@ -13,18 +13,18 @@ const strip=(i,a)=>{ST.forEach((s,k)=>{const x=40+k*136,bad=a.includes(k);const 
 const wrap=(s,n)=>{const L=[""];let k=0;s.split(" ").forEach(w=>{if((L[k]+" "+w).trim().length>n){k++;L[k]=""}L[k]=(L[k]+" "+w).trim()});return L};
 function buildWorld(){resetWorld();G.length=0;
 /* 0 problem */
-add(0,ck(svg,50,24,500,40,"Question: "+Q,{fill:AMBER,stroke:ORG,fs:12.5}));
-add(0,arrow(svg,300,66,300,96));
-add(0,ck(svg,50,100,500,44,"Bot: The handbook does not say.",{fill:BADBG,stroke:BAD,tc:BAD,fs:13}));
-add(0,txt(svg,50,186,"But the handbook says: remote work abroad, up to 20 days per year.",{fs:12.5,fill:MUTE,wt:600}));
-add(0,at(pill(svg,"Where did it go wrong?",{fs:14,icon:"circle-help",...WARN}),300,236));
+add(0,ck(svg,50,94,500,40,"Question: "+Q,{fill:AMBER,stroke:ORG,fs:12.5}));
+add(0,arrow(svg,300,136,300,166));
+add(0,ck(svg,50,170,500,44,"Bot: The handbook does not say.",{fill:BADBG,stroke:BAD,tc:BAD,fs:13}));
+add(0,txt(svg,50,254,"But the handbook says: remote work abroad, up to 20 days per year.",{fs:12.5,fill:MUTE,wt:600}));
+add(0,at(pill(svg,"Where did it go wrong?",{fs:14,icon:"circle-help",...WARN}),300,310));
 strip(0,[]);
 G[0].forEach(()=>{});
 /* 1 missed */
 strip(1,[1]);
 add(1,txt(svg,40,98,"Search results for the question (example ranks)",{fs:12.5,fill:MUTE,wt:600}));
 [["1","Home office allowance",0],["2","Booking flights for work",0],["3","Visa help for new hires",0],["4","Working hours and breaks",0],["5","Holiday: 25 days per year",0]].forEach((r,i)=>{const y=110+i*34;const g=mk("g",{},svg);mk("rect",{x:40,y,width:330,height:28,rx:6,fill:"#f3ece0"},g);txt(g,52,y+19,r[0],{fs:12.5,wt:700});txt(g,80,y+19,r[1],{fs:12.5});add(1,g)});
-add(1,mk("line",{x1:40,y1:286,x2:370,y2:286,stroke:BAD,"stroke-width":2,"stroke-dasharray":"5 4"},svg),txt(svg,380,290,"only the top 5 reach the model",{fs:12,fill:BAD,wt:600}));
+add(1,mk("line",{x1:40,y1:286,x2:370,y2:286,stroke:BAD,"stroke-width":2,"stroke-dasharray":"5 4"},svg),txt(svg,380,290,"top 5 reach the model",{fs:12,fill:BAD,wt:600}));
 {const g=mk("g",{},svg);mk("rect",{x:40,y:300,width:330,height:34,rx:6,fill:GB,stroke:GOOD,"stroke-width":2},g);txt(g,52,322,"14",{fs:12.5,wt:700});txt(g,80,322,"Remote work abroad: 20 days",{fs:12.5,wt:700});add(1,g)}
 add(1,at(pill(svg,"Cause: wording differs, weak ranking",{fs:12.5,icon:"search-x",...NO}),300,372));
 add(1,at(pill(svg,"hybrid search",{fs:12,fill:BLUE}),130,430),at(pill(svg,"query rewriting",{fs:12,fill:BLUE}),300,430),at(pill(svg,"reranking",{fs:12,fill:BLUE}),460,430));
@@ -69,7 +69,7 @@ add(5,at(pill(svg,"filter by the user's groups before ranking",{fs:13,icon:"shie
 note(5,300,432,["Test with a low-permission account on purpose.","Covered in Security trimming."],{fs:12.5});
 /* 6 solved */
 W.tb=panel(svg,20,20,560,340,"Trace a wrong answer back to its stage","table-2");add(6,W.tb);
-[["Right fact not in top results","Retrieve","Where is it ranked?",BLUE],["Fact cut in half or buried","Index","Read the chunk",GB],["Fact retrieved, ignored","Prompt","Its position in the prompt","#fde9d6"],["Answer is out of date","Index","Date of the source","#e4dcf7"],["User saw a secret","Retrieve","Filter and groups","#ffe3e3"]].forEach((r,i)=>{const y=70+i*56;const g=mk("g",{},svg);mk("rect",{x:32,y,width:536,height:46,rx:8,fill:r[3],"fill-opacity":.85},g);txt(g,44,y+28,r[0],{fs:12,wt:600});txt(g,300,y+28,r[1],{fs:12.5,wt:700});txt(g,390,y+28,r[2],{fs:12,fill:MUTE});add(6,g)});
+[["Right fact not in top results","Retrieve","Where is it ranked?",BLUE],["Fact cut in half or buried","Index","Read the chunk",GB],["Fact retrieved, ignored","Prompt","Position in the prompt","#fde9d6"],["Answer is out of date","Index","Date of the source","#e4dcf7"],["User saw a secret","Retrieve","Filter and groups","#ffe3e3"]].forEach((r,i)=>{const y=70+i*56;const g=mk("g",{},svg);mk("rect",{x:32,y,width:536,height:46,rx:8,fill:r[3],"fill-opacity":.85},g);txt(g,44,y+28,r[0],{fs:12,wt:600});txt(g,270,y+28,r[1],{fs:12.5,wt:700});txt(g,360,y+28,r[2],{fs:12,fill:MUTE});add(6,g)});
 add(6,txt(svg,44,64,"",{}));
 add(6,at(pill(svg,"Our bot: right chunk at rank 14, so rerank, then test again",{fs:13,icon:"circle-check",...OK}),300,400));
 note(6,300,450,["Check the retrieved chunks first: most wrong answers","are found before the model is blamed."],{fs:13});

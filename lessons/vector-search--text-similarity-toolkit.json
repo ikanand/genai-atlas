@@ -1,0 +1,47 @@
+{
+ "chapter": "10-vector-search",
+ "topic": "Text similarity toolkit",
+ "title": "Text similarity toolkit",
+ "sub": "Cosine on embeddings for meaning, BM25 or Jaccard for exact words, cross-encoder for accuracy, LLM judge for nuance.",
+ "minutes": 8,
+ "steps": 8,
+ "remember": [
+  "Jaccard and BM25 compare words; cosine on embeddings compares meaning",
+  "A cross-encoder reads query and candidate together: most accurate, one model run per pair",
+  "An LLM judge handles nuance but is the slowest and costliest, so use it on samples"
+ ],
+ "where": [
+  "Retrieval: BM25 and embedding search find candidates",
+  "Reranking: a cross-encoder orders the shortlist",
+  "Evaluation and de-duplication: judge or similarity thresholds on pairs of texts"
+ ],
+ "watch": [
+  "Word overlap rates a sentence that shares words but changes meaning as similar",
+  "Similarity numbers from different methods are not comparable with each other",
+  "Embedding similarity can still be fooled by near-copies with a different meaning: test on your own data"
+ ],
+ "answer": "\"I pick the similarity by job and by how many comparisons I need. For finding candidates among millions I use BM25 for exact words and cosine on embeddings for meaning, often together. For ordering the top few dozen I use a cross-encoder, which reads query and candidate together and is more accurate but costs a model run per pair. For offline quality checks I use an LLM as judge on a sample, since it handles nuance but is slow and its answers can vary. I confirm the choice on our own test pairs.\"",
+ "quiz": "Which method reads the query and the candidate together as one input?",
+ "papers": [
+  [
+   "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+   "https://arxiv.org/abs/1908.10084",
+   "(2019): sentence embeddings compared with cosine similarity, and a comparison with cross-encoders"
+  ],
+  [
+   "The Probabilistic Relevance Framework: BM25 and Beyond",
+   "https://doi.org/10.1561/1500000019",
+   "(2009): the standard reference for BM25, the word-matching score"
+  ]
+ ],
+ "related": [
+  "Similarity and distance",
+  "Keyword search: inverted index, TF-IDF, BM25",
+  "Reranking"
+ ],
+ "by": [
+  "Reranking",
+  "Retrieval metrics",
+  "LLM-as-judge"
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "chapter": "07-agents",
+ "topic": "Testing and debugging agents",
+ "title": "Testing and debugging agents",
+ "sub": "Trace every step, test on task sets, replay failures.",
+ "minutes": 8,
+ "steps": 6,
+ "remember": [
+  "Trace every model call and tool call so you can see where a run went wrong",
+  "Test on a task set with expected outcomes, and run each task several times",
+  "Replay failures with saved inputs and tool results, then keep the case in the set"
+ ],
+ "where": [
+  "Support and coding agents before and after every prompt or model change",
+  "Debugging a customer report by opening the trace of that run",
+  "Release checks that run a task set on each change"
+ ],
+ "watch": [
+  "One passing run proves little because outputs vary",
+  "Traces can contain private data and need access control",
+  "A task set that never grows will miss new failures"
+ ],
+ "answer": "\"I debug agents by tracing every model and tool call, so I can open any run and see which step went wrong. I test with a task set of example tasks and expected outcomes, and I run each task several times, because outputs vary and reliability means passing repeatedly. When something fails I save the inputs and tool results, replay the case with a change, and add it to the task set. I protect traces because they contain user data.\"",
+ "quiz": "Why run each agent task several times instead of once?",
+ "papers": [
+  [
+   "tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+   "https://arxiv.org/abs/2406.12045",
+   "(2024): checks the final database state and proposes pass^k to measure reliability over repeated trials"
+  ],
+  [
+   "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+   "https://arxiv.org/abs/2310.06770",
+   "(2023): a task set where agents are checked by running tests"
+  ],
+  [
+   "AgentBench: Evaluating LLMs as Agents",
+   "https://arxiv.org/abs/2308.03688",
+   "(2023): a benchmark that tests models as agents across several interactive environments"
+  ]
+ ],
+ "related": [
+  "The agent loop",
+  "Tracing",
+  "Golden datasets",
+  "Trajectory evaluation"
+ ],
+ "by": [
+  "Trajectory evaluation",
+  "Regression tests and eval gates",
+  "Tracing"
+ ]
+}

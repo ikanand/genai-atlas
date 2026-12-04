@@ -1,0 +1,32 @@
+{
+ "chapter": "09-under-the-hood",
+ "topic": "Mixture of experts",
+ "title": "Mixture of experts",
+ "sub": "A model with many experts where each token uses only a few, so it is big but cheap per token.",
+ "minutes": 8,
+ "steps": 8,
+ "remember": [
+  "An MoE layer has several expert feed-forward networks and a router that picks the top few for each token",
+  "Active parameters (used per token) are fewer than total parameters (stored)",
+  "Compute per token follows active parameters; memory follows total parameters"
+ ],
+ "where": [
+  "Several open and commercial LLMs are built as mixture-of-experts models, for example Mixtral 8x7B",
+  "Model cards list total and active parameter counts",
+  "Serving cost depends on memory for all experts and on compute for the active ones"
+ ],
+ "watch": [
+  "Memory needs follow the total size, not the active size",
+  "Experts are not human-labelled topic specialists; do not assume what each one does",
+  "A model name such as 8x7B does not mean 56 billion parameters, because attention is shared"
+ ],
+ "answer": "\"A mixture-of-experts model replaces the feed-forward network in each block with several experts and a router that sends each token to the top few. The model is large in total parameters but uses only a fraction for each token, so compute per token is lower than for a dense model of the same size. The cost is memory, because all experts must be loaded, plus routing balance and harder serving. When I compare models I look at both total and active parameters and test on my own task.\"",
+ "quiz": "What does the router in a mixture-of-experts model do?",
+ "papers": [
+  ["Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer","https://arxiv.org/abs/1701.06538","(2017): a trainable gating network picks a few experts per example"],
+  ["Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity","https://arxiv.org/abs/2101.03961","(2021): simpler routing and training for large sparse models"],
+  ["Mixtral of Experts","https://arxiv.org/abs/2401.04088","(2024): 8 experts per layer, 2 used per token, about 47B total and 13B active parameters"]
+ ],
+ "related": ["Transformer","Attention","Scaling laws"],
+ "by": ["Model choice criteria","GPU vs API cost"]
+}

@@ -1,0 +1,47 @@
+{
+ "chapter": "11-rag",
+ "topic": "GraphRAG",
+ "title": "GraphRAG",
+ "sub": "Retrieve over a graph of entities for linked and whole-collection questions.",
+ "minutes": 9,
+ "steps": 7,
+ "remember": [
+  "An LLM extracts entities and relations from chunks and joins them into a graph",
+  "Community reports summarize groups of related entities, written once at indexing time",
+  "Local questions walk the graph; global questions combine community reports"
+ ],
+ "where": [
+  "Questions that follow links across documents (who owns the service that failed)",
+  "Whole-collection questions such as main themes in a corpus",
+  "Investigations over reports, news or case files"
+ ],
+ "watch": [
+  "Indexing needs many LLM calls and is expensive for large collections",
+  "Extraction can miss or invent relations, so check a sample",
+  "Changing documents means updating the graph and its summaries"
+ ],
+ "answer": "\"What: GraphRAG builds a knowledge graph from the documents and retrieves over it. How: an LLM extracts entities and relations from each chunk, the graph is split into communities of closely related entities, and an LLM writes a report per community. A local question starts at entities, walks neighbours and adds source chunks; a global question maps over the community reports and combines partial answers. With what: an extraction LLM, a graph store and an embedding index. Why: plain vector search finds similar text but not multi-hop links or whole-collection themes. Risks: indexing cost, extraction errors and keeping the graph fresh, so I start with plain RAG and add GraphRAG only for measured failures.\"",
+ "quiz": "Which kind of question should use community reports, and why can a single chunk not answer it?",
+ "papers": [
+  [
+   "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+   "https://arxiv.org/abs/2404.16130",
+   "(2024): the GraphRAG method: entity graph, community summaries, partial answers combined"
+  ],
+  [
+   "Introducing DRIFT Search: Combining global and local search methods",
+   "https://microsoft.com/en-us/research/blog/introducing-drift-search-combining-global-and-local-search-methods-to-improve-quality-and-efficiency",
+   "Microsoft Research: a search mode that sits between local and global search"
+  ]
+ ],
+ "related": [
+  "RAG end to end",
+  "Knowledge graphs",
+  "Entity and relation extraction",
+  "Query rewriting",
+  "Agentic RAG"
+ ],
+ "by": [
+  "Agentic RAG"
+ ]
+}

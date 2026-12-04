@@ -1,0 +1,46 @@
+{
+ "chapter": "08-mcp",
+ "topic": "Gateway limits and trade-offs",
+ "title": "Gateway limits and trade-offs",
+ "sub": "What a gateway may not cover, and what it costs.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Some gateways pass only some MCP features, for example tools but not resources or prompts",
+  "Each call pays an extra hop; measure it",
+  "A gateway must carry sessions and long streams",
+  "Gateway features are product-specific, so plan an exit"
+ ],
+ "where": [
+  "Evaluating an API management product as an MCP gateway",
+  "Platform reviews before putting all MCP traffic through one proxy",
+  "Load tests of agent workloads with and without the gateway"
+ ],
+ "watch": [
+  "Product limits change; verify in the current documentation",
+  "Idle timeouts can cut long streams",
+  "Do not assume policies are portable between gateways"
+ ],
+ "answer": "\"A gateway centralises sign-in, policy, limits and logging, but it has trade-offs. Coverage: some gateways support only tools and not resources or prompts, so I check every feature my servers use. Latency: each call pays an extra hop, which adds up in chains of calls, so I measure with and without it. Sessions: it must route sessions and keep long streams open. Lock-in: policies and features are product-specific, so I keep policies documented and an exit plan. I choose a gateway when many servers or teams need central control.\"",
+ "quiz": "Your agents use MCP prompts and resources heavily. What do you verify before putting a gateway in front of the servers?",
+ "papers": [
+  [
+   "Azure API Management: MCP server overview",
+   "https://learn.microsoft.com/azure/api-management/mcp-server-overview",
+   "an example of a gateway product and which MCP features it supports (verify current limits)"
+  ],
+  [
+   "MCP specification 2026-07-28: key changes",
+   "https://modelcontextprotocol.io/specification/2026-07-28/changelog",
+   "the revision that removes protocol sessions"
+  ]
+ ],
+ "related": [
+  "MCP gateway",
+  "Server features",
+  "Scaling MCP"
+ ],
+ "by": [
+  "AI gateway"
+ ]
+}

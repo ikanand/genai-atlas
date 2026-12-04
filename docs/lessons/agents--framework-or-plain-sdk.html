@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Framework or plain SDK - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<a class="brand" href="../index.html" style="color:inherit;text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</a>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Agents</span><span data-i="chevron-right"></span><b>Framework or plain SDK</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>263 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">07. Agents / Lesson 18 of 18</div><h1>Framework or plain SDK</h1><p class="sub">When a framework saves work and when calling the model SDK directly is simpler.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>8 min</span><span class="chip c2"><span data-i="gauge"></span>Intermediate</span><span class="chip c3"><span data-i="list-ordered"></span>7 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="Framework or plain SDK animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>A plain SDK loop is a few lines and fully visible, but you write retries, state and tracing</li><li>Frameworks package the loop, tools, state, tracing, handoffs and guardrails, at the price of another layer</li><li>Start plain; adopt a framework when long runs, approvals or saved state make it worth it</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Small support or data agents built directly on a provider SDK</li><li>Long-running workflows built on a graph framework with saved state</li><li>Prototypes built quickly with a vendor's agent SDK</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>Frameworks change quickly, so pin versions and read current docs</li><li>Moving off a framework later can mean rewriting your agent</li><li>An extra layer can hide the raw requests you need when debugging</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"I start with the provider SDK and my own loop, because for one agent with a few tools it is a few lines and fully visible. I add a framework when I need long-running flows, branching, human approval and saved state, which graph-based frameworks such as LangGraph handle, or when a vendor's agent SDK gives me handoffs, guardrails and tracing and I accept the tie to that vendor. The costs are another layer to learn and debug, fast-changing APIs and lock-in, so I pin versions and keep my business logic separate from the framework."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">One agent with three tools and a simple loop: framework or plain SDK?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a> (Anthropic engineering blog): suggests starting with direct API calls and warns that frameworks can add layers that obscure prompts and responses</li><li><a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph persistence (documentation)</a> (LangChain docs): shows how one graph framework saves state at each step</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>Workflow vs agent</li><li>The agent loop</li><li>State and checkpoints</li><li>Agent patterns</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul><li>Agent skills</li><li>Harness engineering</li></ul></div>
+</div>
+<script src="../lib/course.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"id": "agents--framework-or-plain-sdk", "chapters": [{"name": "Welcome", "total": 2, "done": 2, "cur": false}, {"name": "LLM basics", "total": 11, "done": 11, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 5, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 9, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 10, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 9, "cur": false}, {"name": "Model selection", "total": 5, "done": 5, "cur": false}, {"name": "Agents", "total": 18, "done": 18, "cur": true}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 17, "cur": false}, {"name": "Under the hood", "total": 10, "done": 9, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 13, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 15, "cur": false}, {"name": "Context engineering and memory", "total": 12, "done": 12, "cur": false}, {"name": "Evaluation", "total": 16, "done": 1, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 0, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 0, "cur": false}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 0, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 0, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 0, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}, {"name": "Architect practice", "total": 1, "done": 1, "cur": false}, {"name": "Reference", "total": 1, "done": 1, "cur": false}], "topics": [["What an agent is", "done", "agents--what-an-agent-is.html"], ["The agent loop", "done", "agents--the-agent-loop.html"], ["How tool calling works", "done", "agents--how-tool-calling-works.html"], ["Workflow vs agent", "done", "agents--workflow-vs-agent.html"], ["Agent patterns", "done", "agents--agent-patterns.html"], ["Planning", "done", "agents--planning.html"], ["Orchestrator-worker and handoffs", "done", "agents--orchestrator-worker-and-handoffs.html"], ["ReAct", "done", "agents--react.html"], ["Reflection", "done", "agents--reflection.html"], ["Loop control and limits", "done", "agents--loop-control-and-limits.html"], ["State and checkpoints", "done", "agents--state-and-checkpoints.html"], ["Human-in-the-loop", "done", "agents--human-in-the-loop.html"], ["Multi-agent systems", "done", "agents--multi-agent-systems.html"], ["Agent-to-agent protocols (A2A)", "done", "agents--agent-to-agent-protocols-a2a.html"], ["Computer use", "done", "agents--computer-use.html"], ["Sandboxed execution", "done", "agents--sandboxed-execution.html"], ["Testing and debugging agents", "done", "agents--testing-and-debugging-agents.html"], ["Framework or plain SDK", "cur", "agents--framework-or-plain-sdk.html"]], "nextUrl": null};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+const C=window.ATLAS_COURSE; /* central course data (docs/lib/course.js); falls back to the META baked into this page */
+if(C){
+  const done=m=>m.topics.filter(t=>t[1]).length;
+  $("mods").innerHTML=C.chapters.map((m,i)=>{const cur=m.topics.some(t=>t[1]===META.id);return `<li><div class="mrow" data-toggle="1" style="cursor:pointer"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(m.n).padStart(2,"0")}. ${m.name}</span><em>${done(m)}/${m.topics.length}</em></div><ul class="tops"${cur?"":" hidden"}>${m.topics.map(t=>{const c=t[1]===META.id,ic=c?"circle-play":t[1]?"circle-check":"circle";const lab=t[1]&&!c?`<a href="${t[1]}.html" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0];return `<li class="${c?"cur":t[1]?"done":""}">${ih(ic,13)}${lab}</li>`}).join("")}</ul></li>`}).join("");
+  $("mods").addEventListener("click",e=>{const r=e.target.closest("[data-toggle]");if(r){const u=r.nextElementSibling;u.hidden=!u.hidden}});
+  const k=C.order.indexOf(META.id);META.nextUrl=k>=0&&k<C.order.length-1?C.order[k+1]+".html":META.nextUrl;
+}else{
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[2]&&t[1]!=="cur"?`<a href="${t[2]}" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+}
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+let A=[],G=[];const R=e=>(A.push(e),e);
+const P=(s,x,y,o={})=>{const g=R(pill(svg,s,o));S(g,{x,y});g._x=x;g._y=y;return g};
+const T=(x,y,s,fs=13.5,o={})=>R(txt(svg,x,y,s,{fs,a:"middle",fill:MUTE,...o}));
+const IC=(n,x,y,sz=20,c)=>{const e=iconEl(n,sz);e.setAttribute("x",x);e.setAttribute("y",y);e.setAttribute("color",c||TXT);svg.appendChild(e);return R(e)};
+const AR=(x1,y1,x2,y2,o)=>R(arrow(svg,x1,y1,x2,y2,o));
+const BX=(x,y,w,h,o={})=>R(box(svg,x,y,w,h,{flat:1,...o}));
+const IN=(tl,e,at,d)=>inn(tl,e,at,{x:e._x||0,y0:e._y||0,d});
+const MK=(G,X={})=>G.map((g,i)=>tl=>{const p=i?G[i-1]:[];const gone=p.filter(e=>!g.some(a=>a[0]===e[0])).map(a=>a[0]);if(gone.length)out(tl,gone,0,.4);g.forEach(a=>{if(a[2]!=='x'&&!p.some(b=>b[0]===a[0]))IN(tl,a[0],.6+a[1])});if(X[i])X[i](tl)});
+const DK={fill:DARK,stroke:EDGE,tc:"#fffaf3",ic:"#fffaf3"},AM={fill:AMBER,stroke:"#b4561c"},BL={fill:BLUE,stroke:EDGE},OK={fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD},NO={fill:"#fde9d6",stroke:BAD,tc:BAD,ic:BAD};
+const LZ=(n,X)=>Array.from({length:n},(_,i)=>tl=>MK(G,X||{})[i](tl));
+const ROW=(x,y,w,h,label,num,o={})=>{const g=R(mk("g",{},svg));box(g,x,y,w,h,{flat:1,fill:o.fill||PAPER,stroke:o.stroke||EDGE});if(num!=null){mk("circle",{cx:x+24,cy:y+h/2,r:13,fill:o.nf||"#e8dfd2",stroke:EDGE,"stroke-width":1.5},g);txt(g,x+24,y+h/2+5,String(num),{fs:13,wt:700,a:"middle"})}g.t=txt(g,x+(num!=null?50:16),y+h/2+5,label,{fs:o.fs||14,wt:600,fill:o.tc||TXT});return g};
+/* Running example: building our support agent. The code is a sketch, not a real SDK. */
+function buildWorld(){resetWorld();A=[];G=[];
+/* 0 */
+const h0=P("Task: build our support agent",300,50,{fs:14,icon:"bot",...AM});
+const cd=(x,t,icon,hd,ls)=>{const p=R(panel(svg,x,100,255,200,t,icon,{head:hd}));const l=ls.map((s,i)=>R(txt(svg,x+16,160+i*30,s,{fs:12.5,wt:600})));return [p,l]};
+const c1=cd(30,"Plain SDK","code","#dbe7ff",["You write the loop.","You call the model's","API directly.","Full control, more to write."]);
+const c2=cd(315,"Framework","package","#fde9d6",["Loop, state and tools","come ready-made.","You learn its way","of working."]);
+const n01=T(300,350,"Two roads lead to the same agent.",14,{wt:600,fill:TXT});
+const n02=T(300,376,"One gives control, the other saves work. Which fits?");
+G[0]=[[h0,0],[c1[0],.8],...c1[1].map((l,i)=>[l,1.4+i*.4]),[c2[0],3.4],...c2[1].map((l,i)=>[l,4+i*.4]),[n01,6],[n02,6.6]];
+/* 1 plain */
+const h1=P("Plain SDK: you write the loop",300,50,{fs:13.5,icon:"code",...BL});
+const p1=R(panel(svg,50,90,500,230,"A loop in pseudo-code (a sketch)","code"));
+const cl=["history = [the user's message]","repeat up to 10 turns:","   reply = call_model(history, tools)","   if no tool request: return reply","   result = run_the_tool(reply)","   add reply and result to history"].map((s,i)=>R(txt(svg,76,148+i*27,s,{fs:13,wt:500})));
+const wy=P("Also yours to write: retries, saved state, tracing",300,370,{fs:13,icon:"wrench",...AM});
+const n11=T(300,425,"This is the agent loop from earlier lessons, in your own code.",14,{wt:600,fill:TXT});
+const n12=T(300,451,"Nothing is hidden, so it is easy to read and to debug.");
+G[1]=[[h1,0],[p1,.6],...cl.map((c,i)=>[c,1.2+i*.5]),[wy,4.6],[n11,5.6],[n12,6.2]];
+/* 2 adds */
+const h2=P("What a framework can add",300,45,{fs:13.5,icon:"package",...BL});
+const tl=[["repeat","Loop","runs until done"],["wrench","Tool setup","from your functions"],["save","State saving","checkpoints"],["activity","Tracing","records each step"],["arrow-right-left","Handoffs","pass to other agents"],["shield","Guardrails","input and output checks"]].map((t,i)=>{const g=R(mk("g",{},svg));const x=30+(i%3)*190,y=90+Math.floor(i/3)*130;box(g,x,y,170,110,{flat:1,fill:PAPER});const ic=iconEl(t[0],26);ic.setAttribute("x",x+72);ic.setAttribute("y",y+12);g.appendChild(ic);txt(g,x+85,y+68,t[1],{fs:14,wt:700,a:"middle"});txt(g,x+85,y+90,t[2],{fs:12,a:"middle",fill:MUTE});return g});
+const n21=T(300,395,"Ready-made parts you would otherwise write yourself.",14,{wt:600,fill:TXT});
+const n22=T(300,421,"Each is a topic from earlier lessons: loop, tools, state, tracing.");
+const n23=T(300,445,"No framework has everything, and the lists change over time.",12.5);
+G[2]=[[h2,0],...tl.map((t,i)=>[t,.8+i*.6]),[n21,4.8],[n22,5.4],[n23,6]];
+/* 3 costs */
+const h3=P("What a framework can cost",300,45,{fs:13.5,icon:"scale",...BL});
+const ly=["Your agent code","Framework","Model SDK","Model API"].map((l,i)=>{const g=R(mk("g",{},svg));const y=95+i*72;box(g,40,y,290,54,{flat:1,fill:i===1?"#fde9d6":PAPER,stroke:i===1?"#b4561c":EDGE});txt(g,185,y+33,l,{fs:14,wt:700,a:"middle"});return g});
+const la=[0,1,2].map(i=>AR(185,95+i*72+56,185,95+(i+1)*72-2));
+const ch=["new concepts to learn","updates change your code","one more layer to debug"].map((c,i)=>P(c,470,150+i*70,{fs:12,icon:"circle-alert",...AM}));
+const ca=ch.map((c,i)=>AR(c._x-c.pw/2-6,c._y,334,c._y>0?167:167,{dash:1}));
+const n31=T(300,415,"Each layer hides detail but adds something to learn.",14,{wt:600,fill:TXT});
+const n32=T(300,441,"Moving off a framework later can mean rewriting your agent.");
+const n33=T(300,465,"Pin the framework version so an update cannot surprise you.");
+G[3]=[[h3,0],...ly.map((l,i)=>[l,.8+i*.5]),...la.map((a,i)=>[a,1.4+i*.5]),...ch.map((c,i)=>[c,3.2+i*.7]),[n31,5.6],[n32,6.2],[n33,6.8]];
+/* 4 kinds */
+const h4=P("Two kinds of framework",300,45,{fs:13.5,icon:"layers",...BL});
+const pa=R(panel(svg,30,90,255,270,"Graph-based","workflow",{head:"#dbe7ff"}));
+const pb=R(panel(svg,315,90,255,270,"Vendor agent SDK","bot",{head:"#fde9d6"}));
+const ga=R(txt(svg,157,142,"for example LangGraph",{fs:11.5,a:"middle",fill:MUTE}));
+const gb=R(txt(svg,442,142,"for example OpenAI Agents SDK",{fs:11.5,a:"middle",fill:MUTE}));
+const gn=[P("model",157,190,{fs:12.5,icon:"brain",...DK}),P("tools",157,265,{fs:12.5,icon:"wrench",fill:PAPER,stroke:EDGE})];
+const ge=[AR(140,208,140,244),AR(174,244,174,210,{dash:1})];
+const gs=R(txt(svg,157,325,"nodes, edges, shared state",{fs:12.5,a:"middle",wt:600}));
+const vb=["agent: instructions + tools","handoffs to other agents","guardrails, sessions, tracing"].map((s,i)=>R(txt(svg,330,190+i*40,s,{fs:12,wt:600})));
+const vs=R(txt(svg,442,325,"agents as objects",{fs:12.5,a:"middle",wt:600}));
+const n41=T(300,400,"Graph tools draw your loop as nodes and edges around saved state.",13.5,{wt:600,fill:TXT});
+const n42=T(300,426,"Vendor SDKs give you agent objects with handoffs and guardrails.");
+const n43=T(300,450,"Features change often. Check the current docs.",12.5);
+G[4]=[[h4,0],[pa,.8],[ga,1.2],...gn.map((g,i)=>[g,1.6+i*.5]),...ge.map((e,i)=>[e,2.4+i*.4]),[gs,3.2],[pb,3.8],[gb,4.2],...vb.map((v,i)=>[v,4.6+i*.5]),[vs,6.2],[n41,7],[n42,7.6],[n43,8.2]];
+/* 5 decision */
+const h5=P("Decision guide",300,45,{fs:13.5,icon:"list-checks",...BL});
+const dc=[["One agent, a few tools, a simple loop","Use: the plain SDK","#dbe7ff"],["Long runs, branches, human approval, saved state","Use: a graph framework","#e6f1dc"],["Handoffs and tracing, and one vendor is fine","Use: that vendor's agent SDK","#fff1d6"],["Not sure yet","Start plain, adopt a framework when it hurts",PAPER]].map((d,i)=>{const g=R(mk("g",{},svg));const y=90+i*84;box(g,40,y,520,70,{flat:1,fill:d[2]});txt(g,58,y+29,d[0],{fs:13.5,wt:700});txt(g,58,y+53,d[1],{fs:13,fill:MUTE,wt:600});return g});
+const n51=T(300,440,"Pick by what the agent needs, not by what is popular.",14,{wt:600,fill:TXT});
+const n52=T(300,466,"These are rules of thumb, not strict rules.",12.5);
+G[5]=[[h5,0],...dc.map((d,i)=>[d,.8+i*.9]),[n51,5],[n52,5.6]];
+/* 6 solved */
+const h6=P("Our support agent, over time (example)",300,45,{fs:13.5,icon:"circle-check",...OK});
+const s1=R(panel(svg,40,90,520,120,"Start","code",{head:"#dbe7ff"}));
+const s1t=[R(txt(svg,66,150,"Plain SDK: one agent, three tools.",{fs:14,wt:600})),R(txt(svg,66,178,"Easy to read, trace and test.",{fs:13,fill:MUTE}))];
+const sa=AR(300,214,300,254);
+const s2=R(panel(svg,40,260,520,120,"Later","workflow",{head:"#e6f1dc"}));
+const s2t=[R(txt(svg,66,320,"Needs approval steps and saved state.",{fs:14,wt:600})),R(txt(svg,66,348,"Now a graph framework earns its cost.",{fs:13,fill:MUTE}))];
+const n61=T(300,430,"The choice followed the needs of the agent.",14,{wt:600,fill:TXT});
+const n62=T(300,456,"The loop, tools and limits you learned apply in either case.");
+G[6]=[[h6,0],[s1,.8],...s1t.map((t,i)=>[t,1.4+i*.5]),[sa,3],[s2,3.6],...s2t.map((t,i)=>[t,4.2+i*.5]),[n61,5.8],[n62,6.4]];
+hid(...A);}
+const STEPS=LZ(7);
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"Do I need a framework to build an agent?",h:"Two roads",b:`<p>You want to build the support agent. You can call the model provider's <b>SDK</b>, the code library for its API, and write the loop yourself. Or you can use an <b>agent framework</b>, a library that supplies the loop and more.</p><p>Which one fits?</p>`,k:"The choice is control against ready-made parts."},
+{t:"Plain SDK",tag:"STEP 1",q:"How much work is the plain way?",h:"The loop in your own code",b:`<p>The agent loop from earlier lessons is a few lines: call the model, run the requested tool, add the result, repeat.</p><p>Everything is visible. You also write retries, saved state and tracing yourself.</p>`,k:"Plain SDK: simple and transparent, but you build the extras.",f:"The code is a sketch, not a real SDK."},
+{t:"Frameworks add",tag:"STEP 2",q:"What does a framework give me?",h:"Ready-made parts",b:`<p>Frameworks typically supply the loop, tool setup, state saving, tracing, handoffs and guardrails.</p><p>Each one is a topic you already met, written once so you do not repeat it.</p>`,k:"A framework packages the common parts of an agent.",f:"No framework has every part, and the lists change over time."},
+{t:"Costs",tag:"STEP 3",q:"What do I pay for that?",h:"Lock-in and complexity",b:`<p>A framework is another layer between your code and the model. You learn its concepts, follow its updates, and debug through it.</p><p>Moving away later can mean rewriting the agent. Pin the version.</p>`,k:"Frameworks save work now and can cost flexibility later."},
+{t:"Kinds",tag:"STEP 4",q:"Are all frameworks alike?",h:"Graph tools and vendor SDKs",b:`<p>A <b>graph-based</b> framework, for example LangGraph, lets you draw the loop as nodes and edges around saved state.</p><p>A <b>vendor agent SDK</b>, for example the OpenAI Agents SDK, gives you agent objects with tools, handoffs and guardrails.</p>`,k:"Graph tools suit long, branching runs. Vendor SDKs suit quick, vendor-tied builds.",f:"Features change quickly. Check the current documentation before choosing."},
+{t:"Choosing",tag:"STEP 5",q:"So how do I choose?",h:"A decision guide",b:`<p>Use the plain SDK for one agent with a few tools. Choose a graph framework when you need long runs, branches, approvals and saved state.</p><p>If unsure, start plain and adopt a framework when the pain is real.</p>`,k:"Choose by need, not by popularity.",f:"Rules of thumb, not strict rules."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So what do we do for the support agent?",h:"Start plain, grow as needed",b:`<p>The support agent starts as plain SDK code with three tools. Later it needs approval steps and saved state, and a graph framework then earns its place.</p><p>The loop, tools and limits you learned apply either way.</p>`,k:"Start simple and add a framework when the need is clear.",f:"The path shown is one example, not a rule."}];
+const LEARN=["Two roads","The plain loop","What frameworks add","What they cost","Kinds of framework","Choosing"];
+const LMAP=[0,1,2,3,4,5,6];
+const MQ=[["One agent with a few tools and a simple loop",1,"Right. A few lines of plain code are enough."],["A long run with approvals and saved state",0,"No. That is where a graph framework helps."],["You cannot read the SDK documentation",0,"No. That is not a technical reason to avoid one."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>
