@@ -14,7 +14,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 .bar .pri{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
 .bar button[aria-pressed=true]{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
 .bar input{font:14px "IBM Plex Sans",sans-serif;flex:1;min-width:150px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink)}
-.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:420px}.prog i{display:block;height:100%;width:52%;background:var(--acc)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:420px}.prog i{display:block;height:100%;width:53%;background:var(--acc)}
 .part{margin-top:30px}
 .part h2{font:700 20px "IBM Plex Mono",monospace;margin:0}.part h2 span{color:var(--muted);font-weight:500;margin-right:8px}
 .tag{color:var(--muted);margin:2px 0 10px;font-size:14px}
@@ -34,7 +34,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 </style></head><body><div class="wrap">
 <h1>GenAI Atlas</h1>
 <p class="lead">Learn generative AI engineering one animated lesson at a time. Vendor-neutral, every topic tagged Beginner, Intermediate or Advanced.</p>
-<div class="prog" aria-hidden="true"><i></i></div><p class="tag">138 of 263 lessons ready</p>
+<div class="prog" aria-hidden="true"><i></i></div><p class="tag">142 of 263 lessons ready</p>
 <div class="bar"><a class="pri" href="lessons/welcome--what-is-generative-ai.html">Start with lesson 1</a><a href="plan.html">Course plan</a>
 <button data-l="all" aria-pressed="true">All levels</button><button data-l="b" aria-pressed="false">Beginner</button><button data-l="i" aria-pressed="false">Intermediate</button><button data-l="a" aria-pressed="false">Advanced</button>
 <input id="q" type="search" placeholder="Search lessons" aria-label="Search lessons"></div>
@@ -161,7 +161,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 </ol></details>
 </section>
 <section class="part"><h2><span>Part 4</span> Knowledge and retrieval</h2><p class="tag">Vector search, RAG, context and memory</p>
-<details class="ch" open><summary><b>10</b> Vector databases and search<em>13/14 ready</em></summary><p class="tag">How retrieval actually works</p><ol>
+<details class="ch" open><summary><b>10</b> Vector databases and search<em>14/14 ready</em></summary><p class="tag">How retrieval actually works</p><ol>
 <li data-l="b"><a href="lessons/vector-search--what-a-vector-database-is.html"><span>What a vector database is</span><i class="lv b">Beginner</i></a><small>A store that keeps vectors with their text and metadata and finds the nearest ones fast.</small></li>
 <li data-l="i"><a href="lessons/vector-search--exact-flat-vs-approximate-search.html"><span>Exact (flat) vs approximate search</span><i class="lv i">Intermediate</i></a><small>Compare against every vector (exact, slow at scale) or use an index that is fast and nearly exact.</small></li>
 <li data-l="i"><a href="lessons/vector-search--hnsw.html"><span>HNSW</span><i class="lv i">Intermediate</i></a><small>A layered graph index: search hops from coarse to fine layers toward the nearest neighbours.</small></li>
@@ -175,9 +175,9 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li data-l="a"><a href="lessons/vector-search--dense-sparse-and-multi-vector.html"><span>Dense, sparse and multi-vector</span><i class="lv a">Advanced</i></a><small>One vector per text, learned keyword weights (SPLADE), or one vector per token (ColBERT).</small></li>
 <li data-l="i"><a href="lessons/vector-search--vectors-inside-postgres-pgvector.html"><span>Vectors inside Postgres (pgvector)</span><i class="lv i">Intermediate</i></a><small>Adding vector search to an ordinary relational database.</small></li>
 <li data-l="i"><a href="lessons/vector-search--text-similarity-toolkit.html"><span>Text similarity toolkit</span><i class="lv i">Intermediate</i></a><small>Cosine on embeddings for meaning, BM25 or Jaccard for exact words, cross-encoder for accuracy, LLM judge for nuance.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Choosing a vector store</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Where the data lives, hybrid and filter needs, scale, latency, managed or self-hosted, networking, cost.</small></li>
+<li data-l="i"><a href="lessons/vector-search--choosing-a-vector-store.html"><span>Choosing a vector store</span><i class="lv i">Intermediate</i></a><small>Where the data lives, hybrid and filter needs, scale, latency, managed or self-hosted, networking, cost.</small></li>
 </ol></details>
-<details class="ch" open><summary><b>11</b> Retrieval (RAG)<em>15/16 ready</em></summary><p class="tag">Giving models your knowledge</p><ol>
+<details class="ch" open><summary><b>11</b> Retrieval (RAG)<em>16/16 ready</em></summary><p class="tag">Giving models your knowledge</p><ol>
 <li data-l="b"><a href="lessons/rag--rag-end-to-end.html"><span>RAG end to end</span><i class="lv b">Beginner</i></a><small>Ingest, extract, clean, chunk, embed, index; then retrieve, ground the prompt, answer with citations.</small></li>
 <li data-l="i"><a href="lessons/rag--ingestion-and-connectors.html"><span>Ingestion and connectors</span><i class="lv i">Intermediate</i></a><small>Getting data from source systems: drivers, pipelines, batch vs change-driven updates.</small></li>
 <li data-l="i"><a href="lessons/rag--parsing-ocr-and-layout.html"><span>Parsing, OCR and layout</span><i class="lv i">Intermediate</i></a><small>Pulling text, tables and headings out of PDFs and scans; plain text loses table structure.</small></li>
@@ -193,7 +193,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li data-l="i"><a href="lessons/rag--keeping-the-index-fresh.html"><span>Keeping the index fresh</span><i class="lv i">Intermediate</i></a><small>Incremental indexing, handling deletes, versioning documents.</small></li>
 <li data-l="i"><a href="lessons/rag--rag-failure-modes.html"><span>RAG failure modes</span><i class="lv i">Intermediate</i></a><small>Missed retrieval, wrong chunk size, lost-in-the-middle, stale data, leaking restricted documents.</small></li>
 <li data-l="a"><a href="lessons/rag--graphrag.html"><span>GraphRAG</span><i class="lv a">Advanced</i></a><small>Build a knowledge graph from documents and retrieve over it for multi-hop questions.</small></li>
-<li class="soon" data-l="a"><span class="a"><span>Agentic RAG</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>An agent decides when, what and where to retrieve and loops until it has enough.</small></li>
+<li data-l="a"><a href="lessons/rag--agentic-rag.html"><span>Agentic RAG</span><i class="lv a">Advanced</i></a><small>An agent decides when, what and where to retrieve and loops until it has enough.</small></li>
 </ol></details>
 <details class="ch" open><summary><b>12</b> Context engineering and memory<em>12/12 ready</em></summary><p class="tag">What goes into the window, and when</p><ol>
 <li data-l="b"><a href="lessons/context-memory--prompt-vs-context-vs-harness-engineering.html"><span>Prompt vs context vs harness engineering</span><i class="lv b">Beginner</i></a><small>Wording the request, choosing what information the model sees, and building the runtime around it.</small></li>
@@ -211,9 +211,9 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 </ol></details>
 </section>
 <section class="part"><h2><span>Part 5</span> Ship it</h2><p class="tag">Evaluate, deploy, build the front end, operate</p>
-<details class="ch" open><summary><b>13</b> Evaluation<em>1/16 ready</em></summary><p class="tag">Knowing whether it works</p><ol>
+<details class="ch" open><summary><b>13</b> Evaluation<em>3/16 ready</em></summary><p class="tag">Knowing whether it works</p><ol>
 <li data-l="b"><a href="lessons/evaluation--why-evaluate.html"><span>Why evaluate</span><i class="lv b">Beginner</i></a><small>LLM output varies; you need numbers to compare prompts, models and releases.</small></li>
-<li class="soon" data-l="b"><span class="a"><span>Golden datasets</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>A curated set of questions with expected answers for your own use case.</small></li>
+<li data-l="b"><a href="lessons/evaluation--golden-datasets.html"><span>Golden datasets</span><i class="lv b">Beginner</i></a><small>A curated set of questions with expected answers for your own use case.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Error analysis</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Reading failures by hand and grouping them to find what to fix first.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Human labeling</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Getting people to label answers consistently.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Synthetic test data</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Using a model to create test cases, then checking them.</small></li>
@@ -224,7 +224,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li class="soon" data-l="i"><span class="a"><span>Answer metrics</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Groundedness (faithfulness), relevance and completeness of the answer.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>RAG evaluation: faithfulness, relevance, context precision</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Metrics that separate retrieval problems from generation problems.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Hallucination detection</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Groundedness checks, citation checks, low logprobs, comparing several answers, human review.</small></li>
-<li class="soon" data-l="a"><span class="a"><span>Trajectory evaluation</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Grade an agent&#x27;s whole sequence of steps and tool calls, not only the final answer.</small></li>
+<li data-l="a"><a href="lessons/evaluation--trajectory-evaluation.html"><span>Trajectory evaluation</span><i class="lv a">Advanced</i></a><small>Grade an agent&#x27;s whole sequence of steps and tool calls, not only the final answer.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Tool call accuracy</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Did the agent pick the right tool with the right arguments?</small></li>
 <li class="soon" data-l="b"><span class="a"><span>Regression tests and eval gates</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Run evals on every change and block releases that get worse.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Online A/B evaluation</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Compare variants on live traffic with user and business metrics.</small></li>

@@ -1,0 +1,45 @@
+{
+ "chapter": "10-vector-search",
+ "topic": "Choosing a vector store",
+ "title": "Choosing a vector store",
+ "sub": "Where the data lives, hybrid and filter needs, scale, latency, managed or self-hosted, networking, cost.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Start from where the data already lives: fewer systems mean fewer copies to sync and secure",
+  "Check hybrid search, filters and access rules before scale",
+  "Raw vector memory is vectors x length x 4 bytes; price memory, replicas, network and re-embedding"
+ ],
+ "where": [
+  "Architecture reviews for RAG and semantic search projects",
+  "Migrating a prototype to production",
+  "Comparing a database extension, a search engine and a dedicated vector database"
+ ],
+ "watch": [
+  "Feature lists differ by product and version, so verify hybrid, filter and update support in the documentation",
+  "Latency must be tested end to end, including network and filters, not only the index",
+  "Changing the embedding model forces re-embedding and an index rebuild"
+ ],
+ "answer": "\"I choose a vector store by criteria. First, where the data already lives: an extension in our existing database or a search engine avoids a second copy. Second, what the search must do: hybrid keyword and vector, metadata filters and access rules. Third, scale and latency: I size the vectors and test end to end. Fourth, managed or self-hosted, given the team's operations capacity. Fifth, networking and cost: memory, replicas, private connectivity and re-embedding. I start with the simplest option that meets the measured needs and revisit when a limit is hit.\"",
+ "quiz": "Which criteria should drive the choice of a vector store?",
+ "papers": [
+  [
+   "pgvector: open-source vector similarity search for Postgres",
+   "https://github.com/pgvector/pgvector",
+   "an example of an extension in an existing database, with its documented features and limits"
+  ],
+  [
+   "DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node",
+   "https://proceedings.neurips.cc/paper_files/paper/2019/file/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Paper.pdf",
+   "(2019): what changes when vectors no longer fit in memory"
+  ]
+ ],
+ "related": [
+  "What a vector database is",
+  "Vectors inside Postgres (pgvector)",
+  "Hybrid search and RRF"
+ ],
+ "by": [
+  "RAG end to end"
+ ]
+}

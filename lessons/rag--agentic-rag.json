@@ -1,0 +1,53 @@
+{
+ "chapter": "11-rag",
+ "topic": "Agentic RAG",
+ "title": "Agentic RAG",
+ "sub": "Let an agent decide when, what and where to retrieve.",
+ "minutes": 9,
+ "steps": 7,
+ "remember": [
+  "Retrieval becomes a tool the agent decides to call, with a query and a source it chooses",
+  "The agent loops: search, read, decide whether it has enough, search again or answer",
+  "Set a step limit and log every step"
+ ],
+ "where": [
+  "Questions that need facts from several sources",
+  "Research and support assistants that combine documents, databases and tickets",
+  "Systems where the first search often leaves a gap"
+ ],
+ "watch": [
+  "Each loop adds model calls, delay and cost",
+  "Agents can wander or repeat searches without limits",
+  "Each tool needs the user's permissions, not a broad service account"
+ ],
+ "answer": "\"What: an agent that treats retrieval as a tool and decides when, what and where to retrieve until it has enough evidence. How: expose each source, such as handbook search and a directory lookup, as a tool with a clear description; the agent searches, reads the result, decides whether the question is covered, and either searches again with a new query or source, or answers with citations; a step limit and a no-new-results check end the loop. With what: an LLM with tool calling, retrievers per source and tracing. Why: one fixed search cannot notice a gap or reach a second source. Risks: latency and cost per loop, wandering, and over-broad tool access, so I start with plain RAG, set limits, and evaluate the whole trajectory.\"",
+ "quiz": "Name two reasons an agentic RAG loop needs a step limit.",
+ "papers": [
+  [
+   "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+   "https://arxiv.org/abs/2310.11511",
+   "(2023): a model that decides when to retrieve and critiques what it retrieved"
+  ],
+  [
+   "ReAct: Synergizing Reasoning and Acting in Language Models",
+   "https://arxiv.org/abs/2210.03629",
+   "(2022): interleaving reasoning with actions such as search"
+  ],
+  [
+   "Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG",
+   "https://arxiv.org/abs/2501.09136",
+   "(2025): a survey of agentic RAG patterns"
+  ]
+ ],
+ "related": [
+  "RAG end to end",
+  "The agent loop",
+  "How tool calling works",
+  "Query rewriting",
+  "Loop control and limits",
+  "RAG failure modes"
+ ],
+ "by": [
+  "Just-in-time retrieval"
+ ]
+}

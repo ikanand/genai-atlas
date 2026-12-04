@@ -1,0 +1,31 @@
+{
+ "chapter": "13-evaluation",
+ "topic": "Golden datasets",
+ "title": "Golden datasets",
+ "sub": "A set of real questions with trusted answers, for your own use case.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Collect questions from real use: tickets, chat logs, search logs",
+  "Write the expected facts for each question, not one exact wording",
+  "Check coverage by topic and difficulty, and keep adding new failures"
+ ],
+ "where": [
+  "Scoring every prompt, model or retrieval change",
+  "Release checks that run on each change",
+  "Comparing two models on your own task"
+ ],
+ "watch": [
+  "Remove private data before storing real messages",
+  "A set written by developers is usually too neat",
+  "Old cases can become wrong when policies change, so review them"
+ ],
+ "answer": "\"A golden dataset is a curated set of real inputs with trusted expected outputs for our own use case. We collect questions from tickets and logs after removing private data, have domain experts write the facts a good answer must contain, and check coverage by topic and difficulty. We add each new production failure as a case and review the set regularly so it stays correct. It is the base for every pass rate we report.\"",
+ "quiz": "Why should golden dataset questions come from real users instead of developers?",
+ "papers": [
+  ["Beyond Accuracy: Behavioral Testing of NLP models with CheckList","https://arxiv.org/abs/2005.04118","(2020): organise tests by capability so coverage gaps are visible"],
+  ["Dynabench: Rethinking Benchmarking in NLP","https://arxiv.org/abs/2104.14337","(2021): test sets that are refreshed with new hard examples over time"]
+ ],
+ "related": ["Why evaluate","Error analysis","Synthetic test data"],
+ "by": ["Error analysis","Human labeling","Synthetic test data","LLM-as-judge","Regression tests and eval gates"]
+}

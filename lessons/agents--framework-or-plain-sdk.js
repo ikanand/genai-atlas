@@ -29,7 +29,7 @@ const n12=T(300,451,"Nothing is hidden, so it is easy to read and to debug.");
 G[1]=[[h1,0],[p1,.6],...cl.map((c,i)=>[c,1.2+i*.5]),[wy,4.6],[n11,5.6],[n12,6.2]];
 /* 2 adds */
 const h2=P("What a framework can add",300,45,{fs:13.5,icon:"package",...BL});
-const tl=[["repeat","Loop","runs until done"],["wrench","Tool setup","from your functions"],["save","State saving","checkpoints"],["activity","Tracing","records each step"],["arrow-right-left","Handoffs","pass to other agents"],["shield","Guardrails","input and output checks"]].map((t,i)=>{const g=R(mk("g",{},svg));const x=30+(i%3)*190,y=90+Math.floor(i/3)*130;box(g,x,y,170,110,{flat:1,fill:PAPER});const ic=iconEl(t[0],26);ic.setAttribute("x",x+72);ic.setAttribute("y",y+12);g.appendChild(ic);txt(g,x+85,y+68,t[1],{fs:14,wt:700,a:"middle"});txt(g,x+85,y+90,t[2],{fs:12,a:"middle",fill:MUTE});return g});
+const tl=[["repeat","Loop","runs until done"],["wrench","Tool setup","from your functions"],["save","State saving","checkpoints"],["activity","Tracing","records each step"],["arrow-right-left","Handoffs","pass to other agents"],["shield","Guardrails","safety checks"]].map((t,i)=>{const g=R(mk("g",{},svg));const x=30+(i%3)*190,y=90+Math.floor(i/3)*130;box(g,x,y,170,110,{flat:1,fill:PAPER});const ic=iconEl(t[0],26);ic.setAttribute("x",x+72);ic.setAttribute("y",y+12);g.appendChild(ic);txt(g,x+85,y+68,t[1],{fs:14,wt:700,a:"middle"});txt(g,x+85,y+90,t[2],{fs:12,a:"middle",fill:MUTE});return g});
 const n21=T(300,395,"Ready-made parts you would otherwise write yourself.",14,{wt:600,fill:TXT});
 const n22=T(300,421,"Each is a topic from earlier lessons: loop, tools, state, tracing.");
 const n23=T(300,445,"No framework has everything, and the lists change over time.",12.5);
@@ -38,7 +38,7 @@ G[2]=[[h2,0],...tl.map((t,i)=>[t,.8+i*.6]),[n21,4.8],[n22,5.4],[n23,6]];
 const h3=P("What a framework can cost",300,45,{fs:13.5,icon:"scale",...BL});
 const ly=["Your agent code","Framework","Model SDK","Model API"].map((l,i)=>{const g=R(mk("g",{},svg));const y=95+i*72;box(g,40,y,290,54,{flat:1,fill:i===1?"#fde9d6":PAPER,stroke:i===1?"#b4561c":EDGE});txt(g,185,y+33,l,{fs:14,wt:700,a:"middle"});return g});
 const la=[0,1,2].map(i=>AR(185,95+i*72+56,185,95+(i+1)*72-2));
-const ch=["new concepts to learn","updates change your code","one more layer to debug"].map((c,i)=>P(c,470,150+i*70,{fs:12,icon:"circle-alert",...AM}));
+const ch=["new concepts to learn","updates change code","one more layer to debug"].map((c,i)=>P(c,470,150+i*70,{fs:12,icon:"circle-alert",...AM}));
 const ca=ch.map((c,i)=>AR(c._x-c.pw/2-6,c._y,334,c._y>0?167:167,{dash:1}));
 const n31=T(300,415,"Each layer hides detail but adds something to learn.",14,{wt:600,fill:TXT});
 const n32=T(300,441,"Moving off a framework later can mean rewriting your agent.");
