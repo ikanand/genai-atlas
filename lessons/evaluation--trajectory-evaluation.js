@@ -70,7 +70,7 @@ const n54=T(300,412,"Scoring tool calls is covered in Tool call accuracy.",12.5)
 G[5]=[[h5,0],...hh.map((h,i)=>[h,.6]),...cl.map((c,i)=>[c,1+i*1.2]),[n51,4],[n52,4.6],[n53,4.8],[n54,5.6]];
 /* 6 efficiency */
 const h6=P("Efficiency: how many steps did it take?",300,45,{fs:13.5,icon:"coins",...BL});
-const eb=[["Reference path",4,"#dbe7ff",EDGE],["Run A",4,"#fde9d6",BAD],["Run B",9,"#fff1d6","#b4561c"]].map((b,i)=>{const g=R(mk("g",{},svg));const y=95+i*72;txt(g,50,y+4,b[0],{fs:13.5,wt:700});mk("rect",{x:50,y:y+14,width:500,height:32,rx:8,fill:PAPER,stroke:EDGE,"stroke-width":1.4},g);mk("rect",{x:50,y:y+14,width:b[1]*50,height:32,rx:8,fill:b[2],stroke:b[3],"stroke-width":1.6},g);txt(g,60+b[1]*50,y+35,`${b[1]} steps`,{fs:12.5,wt:700});return g});
+const eb=[["Reference path",4,"#dbe7ff",EDGE],["Run A",4,"#fde9d6",BAD],["Run B",9,"#fff1d6","#b4561c"]].map((b,i)=>{const g=R(mk("g",{},svg));const y=95+i*72;txt(g,50,y+4,b[0],{fs:13.5,wt:700});mk("rect",{x:50,y:y+14,width:500,height:32,rx:8,fill:PAPER,stroke:EDGE,"stroke-width":1.4},g);mk("rect",{x:50,y:y+14,width:b[1]*50,height:32,rx:8,fill:b[2],stroke:b[3],"stroke-width":1.6},g);txt(g,b[1]>6?64:60+b[1]*50,y+35,`${b[1]} steps`,{fs:12.5,wt:700});return g});
 const rp=P("Run B called lookup_order 4 times",300,340,{fs:13,icon:"repeat",...AM});
 const n61=T(300,395,"Extra steps and repeated calls cost time and money.",14,{wt:600,fill:TXT});
 const n62=T(300,421,"Run B is correct and safe, but 9 steps is more than twice 4.");
