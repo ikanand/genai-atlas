@@ -211,7 +211,7 @@ const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);t
 const ic=(p,name,x,y,size,color)=>{const e=iconEl(name,size);e.setAttribute("x",x-size/2);e.setAttribute("y",y-size/2);e.setAttribute("color",color);p.appendChild(e);return e};
 function buildWorld(){resetWorld();
 /* step 0: neat vs messy */
-W.dv=panel(svg,30,90,260,220,"Written by the developer","user-round");W.rl=panel(svg,310,90,260,220,"Sent by real customers","users",{head:"#fde68a"});
+W.dv=panel(svg,30,90,260,220,"Developer wrote","user-round");W.rl=panel(svg,310,90,260,220,"Customers sent","users",{head:"#fde68a"});
 ["How do I get a refund?","What is the return window?","Where is my order?"].forEach((s,i)=>txt(W.dv,48,150+i*48,s,{fs:13}));
 ["refund?? its broken","sent back, where is my $$","return after 40 days?"].forEach((s,i)=>txt(W.rl,328,150+i*48,s,{fs:13}));
 W.r1=pill(svg,"Bot passes the neat ones",{fs:14,icon:"check",fill:GREENBG,stroke:GOOD,tc:"#2c4a17",ic:GOOD});S(W.r1,{x:160,y:370});
