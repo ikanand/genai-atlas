@@ -1,0 +1,32 @@
+{
+ "chapter": "12-context-memory",
+ "topic": "Conversations longer than the window",
+ "title": "Conversations longer than the window",
+ "sub": "Trim, summarise, or retrieve only the relevant history when a chat outgrows the context window.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Trimming drops the oldest turns: free, but old facts are lost",
+  "A summary keeps the gist but can lose or distort details",
+  "Retrieval brings back exact old turns, but only if the search finds them"
+ ],
+ "where": [
+  "Customer-support and coaching chats that run for dozens of turns",
+  "Chat products that resend history with every request",
+  "Agents whose tool outputs fill the window"
+ ],
+ "watch": [
+  "Cut turns are invisible to the model, so it may confidently ignore them",
+  "Summaries are written by a model and can drift or omit things",
+  "Retrieval quality depends on the index and the search query"
+ ],
+ "answer": "\"The model only sees what is in the window, so a long chat needs a history strategy. Trimming keeps the latest turns and is cheap but forgets. Summarising replaces old turns with a short note, which costs a model call and can lose detail. Retrieval stores every turn in an index and fetches the relevant ones per question, which keeps exact wording but can miss. In practice I pin the instructions, add a rolling summary, retrieve specific old turns on demand and keep the recent turns verbatim, then test with questions about early facts.\"",
+ "quiz": "A user asks about something they said in turn 3 of a 60-turn chat that has been trimmed. Which approach could bring back the exact wording?",
+ "papers": [
+  ["MemGPT: Towards LLMs as Operating Systems", "https://arxiv.org/abs/2310.08560", "(2023): managing a small context with larger external storage"],
+  ["Lost in the Middle: How Language Models Use Long Contexts", "https://arxiv.org/abs/2307.03172", "(2023): why simply sending a very long history is not a full answer"],
+  ["Effective context engineering for AI agents", "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", "(2025): compaction and retrieval for long interactions"]
+ ],
+ "related": ["Stateless calls and conversation history", "Context window", "Semantic search"],
+ "by": ["Compaction", "Agent memory layers", "Structured note-taking"]
+}

@@ -1,0 +1,32 @@
+{
+ "chapter": "12-context-memory",
+ "topic": "Building long-term memory",
+ "title": "Building long-term memory",
+ "sub": "Extract facts, store them, retrieve the relevant ones each turn, and let users view and delete them.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "Store short facts, not whole transcripts",
+  "Retrieve only the few facts related to the current message",
+  "Update and expire facts, and let users view and delete them"
+ ],
+ "where": [
+  "Assistants that remember preferences across sessions",
+  "Customer-support bots that recall earlier issues for the same customer",
+  "Coding assistants that remember project conventions"
+ ],
+ "watch": [
+  "Wrongly extracted facts will be repeated back to the user",
+  "Old facts conflict with new ones unless updates and dates are handled",
+  "Memory holds personal data: separate users, avoid secrets, and support deletion"
+ ],
+ "answer": "\"I build long-term memory as a pipeline. After a conversation a model extracts short facts. I store each with a user id, timestamp and embedding. On each turn I retrieve the few facts relevant to the new message and add them to the context. New information updates or supersedes old facts and expired facts are removed. Users can view, correct and delete their memories, memory is isolated per user, and I avoid storing secrets. I evaluate extraction and retrieval quality on real conversations.\"",
+ "quiz": "A user says they now eat fish, but memory still says vegetarian. Which stage of the pipeline handles this?",
+ "papers": [
+  ["Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory", "https://arxiv.org/abs/2504.19413", "(2025): extracting, consolidating and retrieving memories for agents"],
+  ["MemGPT: Towards LLMs as Operating Systems", "https://arxiv.org/abs/2310.08560", "(2023): moving information between context and external memory"],
+  ["Generative Agents: Interactive Simulacra of Human Behavior", "https://arxiv.org/abs/2304.03442", "(2023): a memory stream with retrieval of relevant past experiences"]
+ ],
+ "related": ["Memory types", "Embedding", "Semantic search"],
+ "by": ["Agent memory layers", "Graph memory", "Conversations longer than the window"]
+}

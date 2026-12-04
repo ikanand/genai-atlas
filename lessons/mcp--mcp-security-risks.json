@@ -1,0 +1,49 @@
+{
+ "chapter": "08-mcp",
+ "topic": "MCP security risks",
+ "title": "MCP security risks",
+ "sub": "Poisoned tools, injected results, confused deputies and over-broad tokens.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "Tool descriptions and tool results both enter the model's context, so both can carry attacks",
+  "A confused deputy is a trusted server misused for someone without rights",
+  "Servers must not accept tokens not issued for them (no token passthrough)",
+  "Give each token the smallest scope; layer defences"
+ ],
+ "where": [
+  "Hosts that connect to third-party MCP servers",
+  "Internal gateways that vet and pin servers",
+  "Security reviews of agent tool access"
+ ],
+ "watch": [
+  "A server can change its tool descriptions after you approved it",
+  "Instructions inside a tool result can look like user input to the model",
+  "One broad token turns one mistake into a large one",
+  "Check the security guidance for the spec revision you use"
+ ],
+ "answer": "\"Every connected MCP server is attack surface. Tool descriptions and tool results enter the model's context, so a hostile server can hide instructions in a description, which is tool poisoning, or return text that acts as a prompt injection. A server that acts with its own authority for whoever asks can be a confused deputy, so it needs per-client consent and caller checks. Token passthrough is forbidden: a server must only accept tokens issued for it and use separate tokens downstream. I vet and pin servers, treat results as untrusted, confirm risky actions and grant the smallest scopes.\"",
+ "quiz": "A new weather MCP server asks to be added to an assistant that can read private notes. What do you check before and after you connect it?",
+ "papers": [
+  [
+   "MCP security best practices",
+   "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices",
+   "confused deputy, token passthrough and other attacks with mitigations"
+  ],
+  [
+   "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+   "https://arxiv.org/abs/2302.12173",
+   "(2023): how instructions hidden in retrieved data attack LLM applications"
+  ]
+ ],
+ "related": [
+  "Server features",
+  "Authorization (OAuth 2.1)",
+  "Prompt injection: direct and indirect"
+ ],
+ "by": [
+  "MCP gateway",
+  "Least-privilege tools",
+  "Prompt injection: direct and indirect"
+ ]
+}

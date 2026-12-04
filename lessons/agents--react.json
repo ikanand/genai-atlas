@@ -1,0 +1,53 @@
+{
+ "chapter": "07-agents",
+ "topic": "ReAct",
+ "title": "ReAct",
+ "sub": "Think, call a tool, read the result, think again.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "ReAct alternates Thought, Action and Observation until the model can answer",
+  "A thought says what is missing; an action calls one tool; an observation is the tool result",
+  "Each lap is a model call, so limit the number of laps"
+ ],
+ "where": [
+  "The core loop of most tool-using agents",
+  "Question answering that needs search or database lookups",
+  "Debugging agent runs by reading the thought and action trace"
+ ],
+ "watch": [
+  "A wrong thought can lead to a wrong action, so log the whole trace",
+  "Each lap adds tokens and delay",
+  "Without a lap limit the loop can repeat forever"
+ ],
+ "answer": "\"ReAct is a loop of Thought, Action, Observation. The model writes what it still needs, asks for one tool call, receives the result as an observation, and repeats until it can answer. It fixes two problems: reasoning without data invents facts, and acting without reasons has no direction. I log the full trace so I can debug it, put a hard limit on laps, and watch token cost because every lap is a model call. Native tool calling packages the same loop.\"",
+ "quiz": "In a ReAct trace, what is an observation?",
+ "papers": [
+  [
+   "ReAct: Synergizing Reasoning and Acting in Language Models",
+   "https://arxiv.org/abs/2210.03629",
+   "(2022): introduces interleaving reasoning text with tool actions"
+  ],
+  [
+   "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+   "https://arxiv.org/abs/2201.11903",
+   "(2022): the reasoning-only approach that ReAct extends with actions"
+  ],
+  [
+   "Building effective agents",
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "(Anthropic engineering blog): describes agents as models using tools in a loop based on environment feedback"
+  ]
+ ],
+ "related": [
+  "The agent loop",
+  "How tool calling works",
+  "Chain-of-thought",
+  "Loop control and limits"
+ ],
+ "by": [
+  "Reflection",
+  "Loop control and limits",
+  "Testing and debugging agents"
+ ]
+}

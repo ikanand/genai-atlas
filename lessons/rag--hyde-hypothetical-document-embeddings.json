@@ -1,0 +1,43 @@
+{
+ "chapter": "11-rag",
+ "topic": "HyDE (hypothetical document embeddings)",
+ "title": "HyDE (hypothetical document embeddings)",
+ "sub": "Search with a made-up answer to find the real one.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "A short question is often closer to other questions than to the passage that answers it",
+  "HyDE has an LLM write a hypothetical answer, embeds it and searches with that vector",
+  "The draft may be wrong, so it is used only to search and never shown"
+ ],
+ "where": [
+  "Search over formal documents with casual user questions",
+  "Cold-start search with no labelled training data",
+  "Pipelines that already have a query rewriting step"
+ ],
+ "watch": [
+  "It adds one model call of delay and cost to every query",
+  "A wrong or off-topic draft can steer the search the wrong way",
+  "It helps less on private jargon or exact-code lookups, where keyword search matters"
+ ],
+ "answer": "\"What: search with a generated hypothetical answer instead of the raw question. How: an LLM writes a short passage that answers the question, the passage is embedded, and its vector is used to retrieve real chunks; the draft is then discarded and the answer is written from the real chunks. With what: a small, fast LLM, the embedding model and the existing vector search, ideally merged with the plain-question results. Why: a draft answer looks like the documents, so it lands closer to them than a short question does. Risks: extra latency and cost, false details in the draft, and weak gains on jargon or exact lookups, so I compare retrieval with and without it on a golden set.\"",
+ "quiz": "The HyDE draft says three days but the document says five. Which one does the user see, and why?",
+ "papers": [
+  [
+   "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+   "https://arxiv.org/abs/2212.10496",
+   "(2022): the HyDE paper; generate a hypothetical document, embed it, retrieve real ones"
+  ]
+ ],
+ "related": [
+  "Query rewriting",
+  "Embedding",
+  "Semantic search",
+  "Hybrid search and RRF",
+  "Hallucination"
+ ],
+ "by": [
+  "Agentic RAG",
+  "RAG failure modes"
+ ]
+}

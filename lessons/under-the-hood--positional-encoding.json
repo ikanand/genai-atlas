@@ -1,0 +1,34 @@
+{
+ "chapter": "09-under-the-hood",
+ "topic": "Positional encoding",
+ "title": "Positional encoding",
+ "sub": "How a model learns the order of the tokens.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Attention alone does not see order, so position must be added",
+  "Sinusoidal: a fixed formula. Learned: a trained table with a fixed limit. RoPE: rotates queries and keys so scores depend on distance",
+  "Using a longer context than the model was trained for needs a method such as position interpolation"
+ ],
+ "where": [
+  "Every Transformer model uses some form of positional information",
+  "The context window of a model is tied to the positions it was trained on",
+  "Models released with a longer context often use a RoPE-based extension"
+ ],
+ "watch": [
+  "A model can behave badly on positions it never saw in training",
+  "Changing the position method changes the model, it is not a setting you can switch",
+  "A long advertised context does not mean every position is used equally well"
+ ],
+ "answer": "\"Attention treats its input as an unordered set, so the model adds position information. The original Transformer added fixed sinusoidal vectors, early models such as BERT learned a table of position vectors up to a fixed length, and many modern open models use RoPE, which rotates queries and keys by an angle that grows with position so that scores depend on distance. For longer context I check how the model was extended, for example with position interpolation and a short fine-tune, and I test quality at the lengths I need.\"",
+ "quiz": "What does positional encoding give the model?",
+ "papers": [
+  ["Attention Is All You Need","https://arxiv.org/abs/1706.03762","(2017): introduced the Transformer with sinusoidal position encodings"],
+  ["BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding","https://arxiv.org/abs/1810.04805","(2018): a model with learned position embeddings"],
+  ["RoFormer: Enhanced Transformer with Rotary Position Embedding","https://arxiv.org/abs/2104.09864","(2021): rotary position embedding (RoPE)"],
+  ["Extending Context Window of Large Language Models via Positional Interpolation","https://arxiv.org/abs/2306.15595","(2023): extend the context of RoPE models with a short fine-tune"],
+  ["Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation","https://arxiv.org/abs/2108.12409","(2021): ALiBi, a distance penalty on attention scores"]
+ ],
+ "related": ["Attention","Transformer","Context window","Embedding"],
+ "by": ["Context window","KV cache"]
+}

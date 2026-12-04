@@ -1,0 +1,53 @@
+{
+ "chapter": "07-agents",
+ "topic": "Planning",
+ "title": "Planning",
+ "sub": "Have the model write a step list before it acts, then follow and repair it.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A plan is a list of steps written before any tool runs",
+  "Keep the plan as data so it can be shown, saved and checked",
+  "Replan when a step fails; skip planning for single-step tasks"
+ ],
+ "where": [
+  "Coding agents that list the files to change before editing",
+  "Research agents that list questions before searching",
+  "Booking and support agents with several dependent steps"
+ ],
+ "watch": [
+  "Planning adds a model call, which is wasted on simple tasks",
+  "Plans go stale when tool results differ from what the plan assumed",
+  "A wrong plan followed faithfully gives a wrong result"
+ ],
+ "answer": "\"Planning means the model writes a step list before acting, and an executor works through it. I keep the plan as data with a status per step, so I can show it to the user, save it for restarts and check it against rules. If a step fails I feed the failure back and let the model replan the remaining steps. I only plan when a task has several dependent steps, because planning adds a model call and plans can go stale. Risks are over-planning and following a wrong plan, so I add limits and review points.\"",
+ "quiz": "A step in the middle of a plan fails. What should the agent do?",
+ "papers": [
+  [
+   "Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models",
+   "https://arxiv.org/abs/2305.04091",
+   "(2023): asks the model to devise a plan first and then carry it out"
+  ],
+  [
+   "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models",
+   "https://arxiv.org/abs/2305.18323",
+   "(2023): plans all tool calls up front to save model calls"
+  ],
+  [
+   "Building effective agents",
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "(Anthropic engineering blog): patterns for agents including planning-style workflows"
+  ]
+ ],
+ "related": [
+  "Agent patterns",
+  "The agent loop",
+  "ReAct",
+  "Orchestrator-worker and handoffs"
+ ],
+ "by": [
+  "Orchestrator-worker and handoffs",
+  "State and checkpoints",
+  "Trajectory evaluation"
+ ]
+}

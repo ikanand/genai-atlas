@@ -1,0 +1,49 @@
+{
+ "chapter": "11-rag",
+ "topic": "Choosing an embedding model",
+ "title": "Choosing an embedding model",
+ "sub": "Quality, size, cost and language, and what changing it costs.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "Public leaderboards shortlist models; your own questions decide",
+  "Vector size sets storage and search time; price is per million tokens",
+  "Vectors from different models cannot be mixed, so changing the model means re-embedding everything"
+ ],
+ "where": [
+  "Starting any RAG or semantic search project",
+  "Multi-language support or knowledge bases",
+  "Cost reviews of a growing vector index"
+ ],
+ "watch": [
+  "A model that tops a public benchmark may not be best on your documents",
+  "Changing the model later requires re-embedding and a new index",
+  "Query and chunks must use the same model"
+ ],
+ "answer": "\"What: choose the embedding model that finds the right chunks for my data at an acceptable size and cost. How: shortlist from a public benchmark such as MTEB, then run my own labelled questions against each candidate and measure how often the right chunk is in the top results; compare vector size for storage and search speed, price per million tokens, and language coverage. With what: a golden question set, the candidates' APIs or open weights, and the vector store. Why: quality on my data matters more than leaderboard rank. Risks: switching later means re-embedding everything, so I store the model name and version with each vector and build the new index alongside the old.\"",
+ "quiz": "Why can you not search an index built with model B using a query embedded by model C?",
+ "papers": [
+  [
+   "MTEB: Massive Text Embedding Benchmark",
+   "https://arxiv.org/abs/2210.07316",
+   "(2022): benchmark of embedding models across many tasks and datasets, a shortlist tool"
+  ],
+  [
+   "M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",
+   "https://arxiv.org/abs/2402.03216",
+   "(2024): an example of a multilingual embedding model"
+  ]
+ ],
+ "related": [
+  "Embedding",
+  "Vector",
+  "Similarity and distance",
+  "What to store per chunk",
+  "Golden datasets"
+ ],
+ "by": [
+  "What to store per chunk",
+  "Keeping the index fresh",
+  "RAG failure modes"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "chapter": "12-context-memory",
+ "topic": "Context management",
+ "title": "Context management",
+ "sub": "Deciding what enters the context window at each step and what stays out.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "The context window is one shared budget for instructions, tools, data, history and the answer",
+  "Include what the next step needs; fetch the rest later",
+  "Put stable parts first and key facts near the start or the end"
+ ],
+ "where": [
+  "Coding assistants choosing which files and test output to show",
+  "Chat products deciding how much history to resend",
+  "Any agent loop where tool results keep piling up"
+ ],
+ "watch": [
+  "Filling the window to the limit leaves no room for the answer",
+  "Longer context can lower accuracy, not only raise cost (context rot)",
+  "Findings about position come from specific models and tests and may change with newer models"
+ ],
+ "answer": "\"Context management means deciding on every call what goes into the window. I set a budget for instructions, tools, task material, history and a reserve for the answer. I include only what the next step needs and fetch the rest on demand, because longer inputs cost more and can reduce accuracy. I order stable parts first so prompt caching works, and place key facts near the start or end of the input. I measure the result on a test set rather than trusting a rule of thumb.\"",
+ "quiz": "Why is filling the whole context window with every possibly relevant file usually a bad idea?",
+ "papers": [
+  ["Lost in the Middle: How Language Models Use Long Contexts", "https://arxiv.org/abs/2307.03172", "(2023): models use information at the start or end of a long input better than in the middle"],
+  ["Effective context engineering for AI agents", "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", "(2025): context as a finite resource and the smallest set of high-signal tokens"]
+ ],
+ "related": ["Context window", "Prompt caching", "Prompt vs context vs harness engineering"],
+ "by": ["Conversations longer than the window", "Just-in-time retrieval", "Compaction"]
+}

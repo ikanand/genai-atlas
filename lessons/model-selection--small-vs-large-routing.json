@@ -1,0 +1,48 @@
+{
+ "chapter": "06-model-selection",
+ "topic": "Small vs large routing",
+ "title": "Small vs large routing",
+ "sub": "Send easy requests to a cheap model and hard ones to a strong one.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Most traffic is easier than the worst case, so a large model for everything wastes money",
+  "A router classifies difficulty; a cascade tries the small model first and escalates on a failed check",
+  "Savings depend on the share of easy requests",
+  "Test quality per route on your own examples"
+ ],
+ "where": [
+  "Support and FAQ assistants with mixed difficulty",
+  "AI gateways that pick a model per request",
+  "Cost-reduction projects after launch"
+ ],
+ "watch": [
+  "A hard request routed small gives a weak answer",
+  "A cascade adds latency for escalated requests",
+  "A weak check makes a cascade unreliable"
+ ],
+ "answer": "\"I route by difficulty. A cheap router, which can be rules, a classifier or a small model, labels each request and sends easy ones to a small model and hard ones to a large one. A cascade instead tries the small model first and escalates when a check says the answer is weak. Savings come from the share of easy traffic, so I compute them on real traffic, and I test quality per route on my own test set because a misrouted hard request is the main risk.\"",
+ "quiz": "70% of your requests are simple lookups. What routing design do you propose, and how do you check it did not hurt quality?",
+ "papers": [
+  [
+   "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance",
+   "https://arxiv.org/abs/2305.05176",
+   "(2023): LLM cascades and other ways to cut cost"
+  ],
+  [
+   "RouteLLM: Learning to Route LLMs with Preference Data",
+   "https://arxiv.org/abs/2406.18665",
+   "(2024): learned routers between a strong and a weak model"
+  ]
+ ],
+ "related": [
+  "Model choice criteria",
+  "Benchmarks vs your own test set",
+  "Model routing and fallbacks"
+ ],
+ "by": [
+  "Model routing and fallbacks",
+  "AI gateway",
+  "Cost optimization playbook"
+ ]
+}

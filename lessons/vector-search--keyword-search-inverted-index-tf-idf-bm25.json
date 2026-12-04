@@ -1,0 +1,47 @@
+{
+ "chapter": "10-vector-search",
+ "topic": "Keyword search: inverted index, TF-IDF, BM25",
+ "title": "Keyword search: inverted index, TF-IDF, BM25",
+ "sub": "Classic search that scores documents by matching words, word rarity and document length.",
+ "minutes": 8,
+ "steps": 8,
+ "remember": [
+  "An inverted index maps each word to the documents that contain it, so lookups avoid scanning text",
+  "TF-IDF rewards words that appear often in a document but rarely in the collection",
+  "BM25 adds saturating term counts and a document length adjustment, and is still a strong baseline"
+ ],
+ "where": [
+  "Search engines such as Lucene-based Elasticsearch, OpenSearch and Solr",
+  "The keyword half of hybrid search in RAG systems",
+  "Database full-text search, for example in PostgreSQL"
+ ],
+ "watch": [
+  "It matches words, not meaning, so synonyms and paraphrases are missed",
+  "The analyzer (stemming, stop words, language) changes results; use the same one for documents and queries",
+  "Scores are not comparable across different queries or indexes"
+ ],
+ "answer": "\"Keyword search builds an inverted index from each word to the documents containing it, so a query reads only the lists of its words. Each match is scored with BM25, which combines how often the word appears in the document, how rare the word is across the collection (IDF) and the document's length, with saturation so repeated words help less. An analyzer lowercases and stems text the same way for documents and queries. It is excellent for exact terms, names and codes, but it misses synonyms, which is why I pair it with vector search.\"",
+ "quiz": "Why does a rare word count more than a common word in TF-IDF and BM25?",
+ "papers": [
+  [
+   "The Probabilistic Relevance Framework: BM25 and Beyond",
+   "https://doi.org/10.1561/1500000019",
+   "(2009): Robertson and Zaragoza, the standard reference for BM25"
+  ],
+  [
+   "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+   "https://arxiv.org/abs/2104.08663",
+   "(2021): compares retrieval methods across many datasets, with BM25 as a baseline"
+  ]
+ ],
+ "related": [
+  "Semantic search",
+  "Hybrid search and RRF",
+  "Dense, sparse and multi-vector"
+ ],
+ "by": [
+  "Hybrid search and RRF",
+  "Text similarity toolkit",
+  "Dense, sparse and multi-vector"
+ ]
+}

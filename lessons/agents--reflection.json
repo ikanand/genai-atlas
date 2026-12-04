@@ -1,0 +1,52 @@
+{
+ "chapter": "07-agents",
+ "topic": "Reflection",
+ "title": "Reflection",
+ "sub": "The agent reviews its own output and tries again.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "Reflection: the model critiques its own output, then retries using that feedback",
+  "Always add a stop rule: checks pass or a round limit is reached",
+  "Each round costs more model calls; outside checks are stronger than self-checks"
+ ],
+ "where": [
+  "Writing assistants that draft, critique and revise",
+  "Coding agents that run tests and fix failures",
+  "Support replies checked against a policy checklist"
+ ],
+ "watch": [
+  "A model can miss its own mistakes, so use outside checks where possible",
+  "Every round adds cost and delay",
+  "Without a round limit the loop can repeat forever"
+ ],
+ "answer": "\"Reflection means the agent reviews its own output and tries again with the feedback. I give the critic a clear checklist, feed the critique back into a new draft, and stop when the checks pass or after a fixed number of rounds. It costs extra model calls and longer prompts, so I use it where quality matters. Because models can miss their own errors, I prefer outside signals such as tests, rules or tool results over pure self-critique.\"",
+ "quiz": "Why should a reflection loop have a maximum number of rounds?",
+ "papers": [
+  [
+   "Self-Refine: Iterative Refinement with Self-Feedback",
+   "https://arxiv.org/abs/2303.17651",
+   "(2023): the same model drafts, gives itself feedback and refines its output"
+  ],
+  [
+   "Reflexion: Language Agents with Verbal Reinforcement Learning",
+   "https://arxiv.org/abs/2303.11366",
+   "(2023): agents store written reflections on failures to do better on the next try"
+  ],
+  [
+   "Large Language Models Cannot Self-Correct Reasoning Yet",
+   "https://arxiv.org/abs/2310.01798",
+   "(2023): finds that models struggle to fix reasoning errors without external feedback"
+  ]
+ ],
+ "related": [
+  "Agent patterns",
+  "ReAct",
+  "Loop control and limits",
+  "LLM-as-judge"
+ ],
+ "by": [
+  "Loop control and limits",
+  "Testing and debugging agents"
+ ]
+}

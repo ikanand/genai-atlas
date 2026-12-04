@@ -1,0 +1,32 @@
+{
+ "chapter": "12-context-memory",
+ "topic": "Memory types",
+ "title": "Memory types",
+ "sub": "Short-term, long-term, episodic and semantic memory, and what each is for.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Short-term memory is the current conversation in the context window",
+  "Long-term memory is facts stored outside the model that survive across chats",
+  "Episodic memory records past events; semantic memory is searchable knowledge"
+ ],
+ "where": [
+  "A personal assistant that remembers preferences across sessions",
+  "Agents that learn from earlier runs by reading records of what happened",
+  "RAG systems, which act as the semantic memory of an application"
+ ],
+ "watch": [
+  "The model itself keeps nothing between calls; all memory is built around it",
+  "All memory must fit back into the context window as text",
+  "Terms such as episodic and semantic are used differently by different frameworks"
+ ],
+ "answer": "\"The model is stateless, so memory is a system I build around it. Short-term memory is the conversation in the window. Long-term memory is facts about the user kept in a store and reloaded each session. Episodic memory records past events and outcomes so the agent can learn from experience. Semantic memory is searchable knowledge, often a vector index. At call time I retrieve the relevant pieces and put them in the context. Risks are stale or wrong memories, privacy, and context bloat, so I let users view and delete what is stored.\"",
+ "quiz": "A user told the assistant their diet last week. In a new chat the assistant must know it. Which memory type holds that fact?",
+ "papers": [
+  ["Cognitive Architectures for Language Agents", "https://arxiv.org/abs/2309.02427", "(2023): CoALA, a framework with working, episodic, semantic and procedural memory for agents"],
+  ["Generative Agents: Interactive Simulacra of Human Behavior", "https://arxiv.org/abs/2304.03442", "(2023): agents with a stored stream of experiences that they retrieve and reflect on"],
+  ["MemGPT: Towards LLMs as Operating Systems", "https://arxiv.org/abs/2310.08560", "(2023): moving information between a small context and larger external memory"]
+ ],
+ "related": ["Stateless calls and conversation history", "Context window", "Semantic search"],
+ "by": ["Building long-term memory", "Agent memory layers", "Conversations longer than the window"]
+}

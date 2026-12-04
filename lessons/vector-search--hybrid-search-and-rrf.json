@@ -1,0 +1,47 @@
+{
+ "chapter": "10-vector-search",
+ "topic": "Hybrid search and RRF",
+ "title": "Hybrid search and RRF",
+ "sub": "Run keyword and vector search together and merge the two ranked lists with Reciprocal Rank Fusion.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Keyword search finds exact words; vector search finds meaning; hybrid runs both",
+  "RRF scores each article as the sum over lists of 1 / (k + rank), so it needs no score scaling",
+  "Weights and k are tuning knobs: test them on your own questions"
+ ],
+ "where": [
+  "RAG retrieval over documents that mix codes, names and natural language",
+  "Enterprise and site search products that offer a hybrid query mode",
+  "Search engines such as Azure AI Search and Elasticsearch, which support RRF"
+ ],
+ "watch": [
+  "Raw keyword and vector scores are on different scales and should not be added directly",
+  "Hybrid needs two indexes and a merge step, so it adds cost and latency",
+  "Each list should return enough candidates; very short lists limit what fusion can do"
+ ],
+ "answer": "\"Hybrid search runs keyword (BM25) search and vector search over the same collection and merges the two ranked lists. I merge with Reciprocal Rank Fusion: each list contributes 1 / (k + rank) for an item, with k commonly 60, and the contributions are summed, so no score normalisation is needed. Items that rank well in both lists rise. I can weight a list when I trust it more. I use it when queries mix exact terms and natural language, and I check on our own test questions that it beats either search alone.\"",
+ "quiz": "Why does RRF use ranks instead of raw scores?",
+ "papers": [
+  [
+   "Reciprocal rank fusion outperforms Condorcet and individual rank learning methods",
+   "https://research.google/pubs/reciprocal-rank-fusion-outperforms-condorcet-and-individual-rank-learning-methods/",
+   "(2009): the original RRF paper by Cormack, Clarke and Buettcher, SIGIR 2009"
+  ],
+  [
+   "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+   "https://arxiv.org/abs/2104.08663",
+   "(2021): compares keyword and neural retrieval across many datasets"
+  ]
+ ],
+ "related": [
+  "Keyword search: inverted index, TF-IDF, BM25",
+  "Semantic search",
+  "Reranking"
+ ],
+ "by": [
+  "Reranking",
+  "Text similarity toolkit",
+  "Choosing a vector store"
+ ]
+}

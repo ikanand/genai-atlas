@@ -1,0 +1,32 @@
+{
+ "chapter": "12-context-memory",
+ "topic": "Prompt vs context vs harness engineering",
+ "title": "Prompt vs context vs harness engineering",
+ "sub": "Wording the request, choosing what the model sees, and building the runtime around it.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Prompt: the wording of your instructions",
+  "Context: every token the model sees in one call, not only the prompt",
+  "Harness: the code that builds the context, runs the model and its tools, and checks the result"
+ ],
+ "where": [
+  "A support assistant that must read an order record before it can answer",
+  "Coding agents, where files and test output matter more than the prompt wording",
+  "Debugging: deciding whether a bad answer is a wording, information or runtime problem"
+ ],
+ "watch": [
+  "Rewording a prompt cannot add a fact the model was never given",
+  "More context is not always better: noise and length can hurt answers",
+  "The three terms are informal and used a little differently by different teams"
+ ],
+ "answer": "\"Prompt engineering is writing the instructions. Context engineering is curating all the tokens the model sees in a call: instructions, tools, retrieved data, history and the question. The harness is the code around the model that assembles that context, runs tools in a loop, enforces limits and logs. When an answer is wrong I first ask which layer failed: tone and format point to the prompt, missing or noisy facts to the context, tool errors and runaway loops to the harness. I fix that layer instead of rewording blindly.\"",
+ "quiz": "A model answers in the right tone but says it cannot see the customer's order. Which layer do you fix first?",
+ "papers": [
+  ["Effective context engineering for AI agents", "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", "(2025): context engineering as the natural progression of prompt engineering"],
+  ["Building effective AI agents", "https://www.anthropic.com/research/building-effective-agents", "(2024): workflows, agents and the loop a harness runs"],
+  ["Effective harnesses for long-running agents", "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents", "(2025): a harness that carries work across many context windows"]
+ ],
+ "related": ["System prompt", "Context window", "Harness engineering"],
+ "by": ["Context management", "Memory types", "Harness engineering"]
+}

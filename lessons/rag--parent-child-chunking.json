@@ -1,0 +1,47 @@
+{
+ "chapter": "11-rag",
+ "topic": "Parent-child chunking",
+ "title": "Parent-child chunking",
+ "sub": "Search small pieces, answer with their larger parent.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Children are small chunks that are embedded and searched; the parent is the larger section they came from",
+  "Each child stores its parent's id, and the parent is sent to the model",
+  "Several children with the same parent send that parent once"
+ ],
+ "where": [
+  "Manuals and policies where the answer sits next to the matching sentence",
+  "Long reports with sections",
+  "Legal and technical documents"
+ ],
+ "watch": [
+  "Parents cost more prompt tokens per hit",
+  "A big parent can add unrelated text",
+  "Children and parents must be updated together, or the link breaks"
+ ],
+ "answer": "\"What: embed small child chunks for precise search and return their larger parent for context. How: split each section into children, store each child's vector with its parent id, search the children, look up the parents, remove repeats and send them to the model. With what: the existing vector store plus a key-value lookup for parents. Why: small chunks match sharply while the model still sees the surrounding text. Risks: more tokens per hit, unrelated text in a big parent, and keeping child and parent records in sync, so I test sizes on a golden question set.\"",
+ "quiz": "Why do we search the child chunks but send the parent to the model?",
+ "papers": [
+  [
+   "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "https://arxiv.org/abs/2005.11401",
+   "(2020): the original RAG paper that retrieves passages and gives them to the generator"
+  ],
+  [
+   "Dense X Retrieval: What Retrieval Granularity Should We Use?",
+   "https://arxiv.org/abs/2312.06648",
+   "(2023): how the size of the retrieved unit changes retrieval and answers"
+  ]
+ ],
+ "related": [
+  "Chunking strategies",
+  "RAG end to end",
+  "What to store per chunk",
+  "Metadata and filtering"
+ ],
+ "by": [
+  "RAG failure modes",
+  "Contextual retrieval"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "chapter": "11-rag",
+ "topic": "Cleaning and deduplication",
+ "title": "Cleaning and deduplication",
+ "sub": "Remove junk, copies and unneeded personal data before you chunk.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "Boilerplate (menus, footers, banners) repeats on many pages and should be removed before chunking",
+  "Equal hashes mean exact copies; near-copies need a similarity score",
+  "Do not index personal data the answers do not need"
+ ],
+ "where": [
+  "Help-centre and wiki exports full of navigation text",
+  "Document stores where the same file was uploaded several times",
+  "Support tickets and emails containing names and contact details"
+ ],
+ "watch": [
+  "Aggressive boilerplate rules can delete real content that happens to repeat",
+  "A near-duplicate limit that is too low drops pages that differ in an important way, such as a new policy version",
+  "Language detectors are unreliable on very short text"
+ ],
+ "answer": "\"What: clean the extracted text before chunking so only useful, unique content is indexed. How: remove repeated headers, footers and banners, drop exact copies by hash, drop near-duplicates by a similarity score, tag each chunk with its language, and remove personal data the answers do not need. With what: simple rules and hashing first, a similarity method such as MinHash for scale, and a PII detector. Why: junk and copies fill the few chunk slots in the prompt and make the index larger and noisier. Risks: over-deleting real content, so I sample removed text and keep the original source.\"",
+ "quiz": "Two pages are identical except for a date. Why does an exact-hash check keep both, and what finds them?",
+ "papers": [
+  [
+   "Deduplicating Training Data Makes Language Models Better",
+   "https://arxiv.org/abs/2107.06499",
+   "(2021): exact and near-duplicate removal, with measured effects on language model data"
+  ]
+ ],
+ "related": [
+  "RAG end to end",
+  "Parsing, OCR and layout",
+  "Chunking strategies",
+  "PII redaction"
+ ],
+ "by": [
+  "Chunking strategies",
+  "Keeping the index fresh"
+ ]
+}

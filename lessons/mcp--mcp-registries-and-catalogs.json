@@ -1,0 +1,42 @@
+{
+ "chapter": "08-mcp",
+ "topic": "MCP registries and catalogs",
+ "title": "MCP registries and catalogs",
+ "sub": "One list of approved servers, with owners and versions.",
+ "minutes": 6,
+ "steps": 7,
+ "remember": [
+  "A registry is a central list of MCP servers; a catalog is that list made browsable",
+  "Each entry names an owner, endpoint, tools, data access, auth, version and status",
+  "Servers move through proposed, in review, approved and deprecated",
+  "Pin approved versions and re-review changed tool descriptions"
+ ],
+ "where": [
+  "Platform teams that curate approved servers",
+  "Gateways that expose only approved servers",
+  "Public registries where server authors publish listings"
+ ],
+ "watch": [
+  "A public listing is not proof that a server is safe",
+  "An entry with no owner goes stale",
+  "Changed tool descriptions can change model behaviour"
+ ],
+ "answer": "\"A registry is the single list of MCP servers in the organisation. Each entry records the owner, endpoint, transport, tools, data it can touch, auth method, version and status. Servers are proposed, reviewed for security, approved and later deprecated, and clients pin an approved version and trigger a re-review when tool descriptions change. Teams search it before building, so they reuse servers, and the gateway exposes only approved entries. Public registries are a source of candidates, not a safety guarantee.\"",
+ "quiz": "A team wants to connect a server found in a public listing. What does your catalog process require first?",
+ "papers": [
+  [
+   "MCP Registry: About",
+   "https://modelcontextprotocol.io/registry/about",
+   "the public registry for listing and finding servers"
+  ]
+ ],
+ "related": [
+  "MCP gateway",
+  "MCP security risks",
+  "Building an MCP server"
+ ],
+ "by": [
+  "Gateway limits and trade-offs",
+  "Cataloguing AI assets"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "chapter": "09-under-the-hood",
+ "topic": "Attention",
+ "title": "Attention",
+ "sub": "How each token looks at the other tokens and decides how much each one matters.",
+ "minutes": 9,
+ "steps": 8,
+ "remember": [
+  "Each token makes a query, a key and a value; query matched against keys gives scores",
+  "Softmax turns scores into weights that add up to 1; the output is the weighted sum of values",
+  "Many heads run in parallel; the work grows with the square of the text length"
+ ],
+ "where": [
+  "Every Transformer block in an LLM starts with attention",
+  "Long inputs cost more because of the n x n scores, which is why context length has a price",
+  "Translation models use cross-attention to look at the source sentence"
+ ],
+ "watch": [
+  "Attention weights are not a full explanation of why a model gave an answer",
+  "Cost grows with the square of the length, so very long inputs are slow and memory-hungry",
+  "A model that writes text cannot look at tokens that come later"
+ ],
+ "answer": "\"Attention lets each token build a new vector from the other tokens. Every token makes a query, a key and a value. The query is matched against all keys to get scores, softmax turns the scores into weights that add up to 1, and the output is the weighted sum of the values. Several heads do this in parallel so the model can look at the text in different ways. The cost grows with the square of the text length, so long contexts need careful sizing, caching and sometimes shorter inputs.\"",
+ "quiz": "What does attention compute for a token?",
+ "papers": [
+  ["Attention Is All You Need","https://arxiv.org/abs/1706.03762","(2017): the Transformer, built on scaled dot-product and multi-head attention"],
+  ["Neural Machine Translation by Jointly Learning to Align and Translate","https://arxiv.org/abs/1409.0473","(2014): an early use of attention, letting a translator look at the source words"]
+ ],
+ "related": ["Transformer","Positional encoding","Context window","KV cache"],
+ "by": ["Positional encoding","Mixture of experts","KV cache","Context window"]
+}

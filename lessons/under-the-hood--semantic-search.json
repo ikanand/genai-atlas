@@ -1,0 +1,33 @@
+{
+ "chapter": "09-under-the-hood",
+ "topic": "Semantic search",
+ "title": "Semantic search",
+ "sub": "Search by meaning: find the stored items whose embeddings are nearest to the query.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Embed every item once, ahead of time, and save the vectors",
+  "At search time embed the query with the same model, then return the top k nearest items",
+  "It finds meaning well but can miss exact codes and names"
+ ],
+ "where": [
+  "Help-desk and documentation search",
+  "The retrieval step of RAG, which fetches passages for a model to read",
+  "Finding similar or duplicate items, such as support tickets"
+ ],
+ "watch": [
+  "Query and documents must be embedded with the same model",
+  "Exact codes, IDs and names can be missed; combine with keyword search",
+  "Top-k always returns k items, even when none is a good match, so check the scores"
+ ],
+ "answer": "\"Semantic search finds items by meaning. I embed every document once and store the vectors, embed each query with the same model, and return the top k stored vectors by cosine similarity or dot product. I choose the embedding model for language and domain, split long documents into chunks, and use a vector index for speed at scale. The main risk is exact terms such as error codes or product names, so I often combine it with keyword search and test with real queries.\"",
+ "quiz": "What does semantic search do with the query?",
+ "papers": [
+  ["Dense Passage Retrieval for Open-Domain Question Answering","https://arxiv.org/abs/2004.04906","(2020): retrieval with learned embeddings, compared with keyword methods"],
+  ["Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks","https://arxiv.org/abs/1908.10084","(2019): sentence embeddings built for fast similarity search"],
+  ["Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks","https://arxiv.org/abs/2005.11401","(2020): retrieval of passages used to help a model answer"],
+  ["Billion-scale similarity search with GPUs","https://arxiv.org/abs/1702.08734","(2017): finding nearest vectors fast in very large collections"]
+ ],
+ "related": ["Embedding","Similarity and distance","Vector"],
+ "by": ["What a vector database is","RAG end to end","Dense, sparse and multi-vector"]
+}

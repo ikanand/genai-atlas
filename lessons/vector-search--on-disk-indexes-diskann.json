@@ -1,0 +1,45 @@
+{
+ "chapter": "10-vector-search",
+ "topic": "On-disk indexes (DiskANN)",
+ "title": "On-disk indexes (DiskANN)",
+ "sub": "Graph indexes designed to live on SSD so billions of vectors fit without huge RAM.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "DiskANN keeps compressed codes in RAM and the graph with full vectors on an SSD",
+  "Each hop reads one record from the SSD, so the design minimises the number of reads",
+  "Full vectors read during the walk let the final results be ranked by exact distance"
+ ],
+ "where": [
+  "Collections of hundreds of millions to billions of vectors",
+  "Stores that offer a disk-based or SSD-based index mode",
+  "Machines where RAM is the limiting cost"
+ ],
+ "watch": [
+  "Latency is a few SSD reads, so it is higher than an in-memory index",
+  "SSD speed and queue depth matter: test on the disks you will really use",
+  "Updates and deletes are harder on disk; check how your store handles them"
+ ],
+ "answer": "\"DiskANN stores a graph index on an SSD. RAM holds only product-quantization codes, which guide the search, and each SSD record holds a vector's full data and its neighbour list. A query walks the graph with a few reads, scoring neighbours by codes, then re-ranks the visited vectors with their exact distances. The design lets a billion vectors be served from one machine with limited RAM. I choose it when the data far exceeds memory, accepting a few milliseconds more latency than an in-memory graph, and I test on the real disks.\"",
+ "quiz": "In a DiskANN-style index, what is kept in RAM?",
+ "papers": [
+  [
+   "DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node",
+   "https://proceedings.neurips.cc/paper_files/paper/2019/file/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Paper.pdf",
+   "(2019): the original DiskANN paper, a billion points on a workstation with 64 GB of RAM and an SSD"
+  ],
+  [
+   "FreshDiskANN: A Fast and Accurate Graph-Based ANN Index for Streaming Similarity Search",
+   "https://arxiv.org/abs/2105.09613",
+   "(2021): adds inserts and deletes to a disk-based graph index"
+  ]
+ ],
+ "related": [
+  "HNSW",
+  "IVF and product quantization",
+  "Exact (flat) vs approximate search"
+ ],
+ "by": [
+  "Choosing a vector store"
+ ]
+}

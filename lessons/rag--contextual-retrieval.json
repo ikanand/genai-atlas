@@ -1,0 +1,47 @@
+{
+ "chapter": "11-rag",
+ "topic": "Contextual retrieval",
+ "title": "Contextual retrieval",
+ "sub": "Tell each chunk where it came from before you embed it.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A chunk cut from a document often loses who, what and when",
+  "Contextual retrieval has an LLM write a short context for each chunk and prepends it before embedding and keyword indexing",
+  "Prompt caching keeps the repeated document reads affordable"
+ ],
+ "where": [
+  "Reports, filings and manuals where many chunks use phrases like 'the company' or 'this section'",
+  "Large knowledge bases with many similar documents",
+  "Pipelines already using hybrid search and reranking"
+ ],
+ "watch": [
+  "It adds one model call per chunk at indexing time and again when documents change",
+  "The generated context can be wrong, so sample and read it",
+  "Published gains come from one vendor's test sets; measure on your own data (flagged verify)"
+ ],
+ "answer": "\"What: prepend a short, model-written context to each chunk before embedding and keyword indexing, so the chunk says where it comes from. How: for every chunk, give an LLM the whole document and the chunk, ask for a one or two sentence situating context, store context plus chunk, and embed and index that. With what: an LLM with prompt caching so the document is read cheaply for each chunk, plus the usual vector and keyword indexes. Why: look-alike chunks from different documents become distinguishable; the vendor that published it reported 35% fewer top-20 misses from contexts alone, 49% with keyword search and 67% with reranking. Risks: indexing cost, wrong generated context, and gains that may differ on my data, so I measure retrieval with and without it.\"",
+ "quiz": "Why does adding a one-sentence context in front of a chunk change which chunks the search finds?",
+ "papers": [
+  [
+   "Introducing Contextual Retrieval (Anthropic)",
+   "https://www.anthropic.com/news/contextual-retrieval",
+   "(2024): the method, the cost estimate with prompt caching, and the reported retrieval gains"
+  ],
+  [
+   "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "https://arxiv.org/abs/2005.11401",
+   "(2020): the original RAG paper, the baseline pipeline this improves"
+  ]
+ ],
+ "related": [
+  "Chunking strategies",
+  "Keyword search: inverted index, TF-IDF, BM25",
+  "Reranking",
+  "Prompt caching",
+  "Hybrid search and RRF"
+ ],
+ "by": [
+  "RAG failure modes"
+ ]
+}

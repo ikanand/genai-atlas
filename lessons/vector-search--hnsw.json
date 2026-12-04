@@ -1,0 +1,47 @@
+{
+ "chapter": "10-vector-search",
+ "topic": "HNSW",
+ "title": "HNSW",
+ "sub": "A layered graph index: search hops from coarse to fine layers toward the nearest neighbours.",
+ "minutes": 8,
+ "steps": 8,
+ "remember": [
+  "HNSW links each vector to near neighbours and searches by hopping to the neighbour closest to the query",
+  "Upper layers hold fewer vectors with longer links, so the search descends from coarse to fine",
+  "M (links per vector) and ef (search width) trade recall against memory and speed"
+ ],
+ "where": [
+  "The default approximate index in many vector databases and libraries",
+  "pgvector, OpenSearch, Qdrant, Weaviate and other stores offer an HNSW index",
+  "Semantic search and RAG collections that fit in memory"
+ ],
+ "watch": [
+  "The graph and the vectors usually live in RAM, so memory is the main cost",
+  "Results are approximate: raise ef and measure recall on your own data",
+  "Heavy deletes and filters can leave a graph harder to search, so test your workload"
+ ],
+ "answer": "\"HNSW is a graph index. Every vector is linked to near neighbours, and a few vectors also appear on sparser upper layers with long links. A query starts on the top layer, hops greedily to the neighbour closest to the query, then continues from that point one layer down until it reaches layer 0. Cost grows slowly with collection size. M sets links per vector and ef sets search width, so they trade recall against memory and latency. I use it when the vectors fit in memory, and I measure recall on our own data.\"",
+ "quiz": "Which setting controls how many links each vector keeps in an HNSW graph?",
+ "papers": [
+  [
+   "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs",
+   "https://arxiv.org/abs/1603.09320",
+   "(2016): the HNSW paper, with the layers and the greedy search"
+  ],
+  [
+   "pgvector README",
+   "https://github.com/pgvector/pgvector",
+   "a practical example of an HNSW index and its settings in a database"
+  ]
+ ],
+ "related": [
+  "Exact (flat) vs approximate search",
+  "IVF and product quantization",
+  "On-disk indexes (DiskANN)"
+ ],
+ "by": [
+  "IVF and product quantization",
+  "Vectors inside Postgres (pgvector)",
+  "Choosing a vector store"
+ ]
+}

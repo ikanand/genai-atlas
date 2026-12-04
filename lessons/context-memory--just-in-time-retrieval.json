@@ -1,0 +1,32 @@
+{
+ "chapter": "12-context-memory",
+ "topic": "Just-in-time retrieval",
+ "title": "Just-in-time retrieval",
+ "sub": "Fetch data at the moment it is needed instead of loading everything up front.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Keep light references, such as file paths, in context instead of full contents",
+  "Give the agent lookup tools such as search, read and list",
+  "Content enters the window only when a step needs it"
+ ],
+ "where": [
+  "Coding agents that search and read files in a large repository",
+  "Support agents that look up one policy section in a big handbook",
+  "Data agents that query a database and read only the result rows"
+ ],
+ "watch": [
+  "Several tool calls make it slower than having text preloaded",
+  "A poor search can miss the right file; agents need good tools and guidance",
+  "Hybrid designs often work best: preload small stable notes, fetch the rest"
+ ],
+ "answer": "\"Instead of loading all data into the window up front, I keep light references such as file paths or stored queries and give the agent tools to search, read parts of files and list folders. The agent fetches content at the moment a step needs it, so the context stays small and reads current data rather than a stale copy. The cost is extra tool calls and the risk of a poor search, so I invest in tool design and often preload only small, stable notes. It differs from classic RAG, which retrieves before the model runs.\"",
+ "quiz": "Why might an agent that fetches files just in time beat one that preloads a 500-file docs folder?",
+ "papers": [
+  ["Effective context engineering for AI agents", "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", "(2025): just-in-time context strategies and the hybrid approach"],
+  ["Building effective AI agents", "https://www.anthropic.com/research/building-effective-agents", "(2024): agents as models using tools in a loop"],
+  ["Lost in the Middle: How Language Models Use Long Contexts", "https://arxiv.org/abs/2307.03172", "(2023): why stuffing long contexts is not a free alternative"]
+ ],
+ "related": ["RAG end to end", "Agentic RAG", "How tool calling works"],
+ "by": ["Structured note-taking", "Agent context files", "Subagents"]
+}

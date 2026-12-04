@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent patterns - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<a class="brand" href="../index.html" style="color:inherit;text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</a>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Agents</span><span data-i="chevron-right"></span><b>Agent patterns</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>263 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">07. Agents / Lesson 5 of 18</div><h1>Agent patterns</h1><p class="sub">Five common ways to arrange models, tools and other agents.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>8 min</span><span class="chip c2"><span data-i="gauge"></span>Intermediate</span><span class="chip c3"><span data-i="list-ordered"></span>8 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="Agent patterns animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>A pattern is a reusable layout for agents and tools</li><li>Single agent, router, planner and executor, orchestrator with sub-agents, evaluator-optimizer</li><li>Choose by the shape of the job and start with the simplest pattern</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Support systems that route each request to a specialist</li><li>Research tools where an orchestrator hands searches to sub-agents</li><li>Writing and coding tools that draft, check and revise</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>More agents means more model calls, more cost and more places to fail</li><li>A router that picks the wrong path sends the request to the wrong specialist</li><li>Evaluator loops need a round limit or they can run forever</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"Agent patterns are reusable ways to arrange models, tools and other agents. I start with a single tool-using agent. If requests fall into different kinds I add a router; if a job has ordered steps I add a planner and executor; if parts are independent I use an orchestrator with sub-agents; and if quality can be checked I add an evaluator that sends feedback back to the writer. I choose by the shape of the job, add limits on steps and rounds, and keep the simplest pattern that works, because every extra agent adds cost and failure points."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">A support inbox gets billing, orders and tech emails. Which pattern fits first?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a> (Anthropic engineering blog): describes routing, orchestrator-workers and evaluator-optimizer workflows</li><li><a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a> (2022): the loop behind a single tool-using agent</li><li><a href="https://arxiv.org/abs/2303.17651">Self-Refine: Iterative Refinement with Self-Feedback</a> (2023): a model gives itself feedback and rewrites its output, the idea behind evaluator loops</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>Workflow vs agent</li><li>The agent loop</li><li>Planning</li><li>Orchestrator-worker and handoffs</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul><li>Planning</li><li>Orchestrator-worker and handoffs</li><li>Reflection</li><li>Multi-agent systems</li></ul></div>
+</div>
+<script src="../lib/course.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"id": "agents--agent-patterns", "chapters": [{"name": "Welcome", "total": 2, "done": 2, "cur": false}, {"name": "LLM basics", "total": 11, "done": 11, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 5, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 9, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 10, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 9, "cur": false}, {"name": "Model selection", "total": 5, "done": 5, "cur": false}, {"name": "Agents", "total": 18, "done": 16, "cur": true}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 16, "cur": false}, {"name": "Under the hood", "total": 10, "done": 8, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 12, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 14, "cur": false}, {"name": "Context engineering and memory", "total": 12, "done": 12, "cur": false}, {"name": "Evaluation", "total": 16, "done": 0, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 0, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 0, "cur": false}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 0, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 0, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 0, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}, {"name": "Architect practice", "total": 1, "done": 1, "cur": false}, {"name": "Reference", "total": 1, "done": 1, "cur": false}], "topics": [["What an agent is", "done", "agents--what-an-agent-is.html"], ["The agent loop", "done", "agents--the-agent-loop.html"], ["How tool calling works", "done", "agents--how-tool-calling-works.html"], ["Workflow vs agent", "done", "agents--workflow-vs-agent.html"], ["Agent patterns", "cur", "agents--agent-patterns.html"], ["Planning", "done", "agents--planning.html"], ["Orchestrator-worker and handoffs", "done", "agents--orchestrator-worker-and-handoffs.html"], ["ReAct", "done", "agents--react.html"], ["Reflection", "done", "agents--reflection.html"], ["Loop control and limits", "done", "agents--loop-control-and-limits.html"], ["State and checkpoints", "done", "agents--state-and-checkpoints.html"], ["Human-in-the-loop", "done", "agents--human-in-the-loop.html"], ["Multi-agent systems", "done", "agents--multi-agent-systems.html"], ["Agent-to-agent protocols (A2A)", "done", "agents--agent-to-agent-protocols-a2a.html"], ["Computer use", "done", "agents--computer-use.html"], ["Sandboxed execution", "done", "agents--sandboxed-execution.html"], ["Testing and debugging agents", "", ""], ["Framework or plain SDK", "", ""]], "nextUrl": "agents--planning.html"};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+const C=window.ATLAS_COURSE; /* central course data (docs/lib/course.js); falls back to the META baked into this page */
+if(C){
+  const done=m=>m.topics.filter(t=>t[1]).length;
+  $("mods").innerHTML=C.chapters.map((m,i)=>{const cur=m.topics.some(t=>t[1]===META.id);return `<li><div class="mrow" data-toggle="1" style="cursor:pointer"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(m.n).padStart(2,"0")}. ${m.name}</span><em>${done(m)}/${m.topics.length}</em></div><ul class="tops"${cur?"":" hidden"}>${m.topics.map(t=>{const c=t[1]===META.id,ic=c?"circle-play":t[1]?"circle-check":"circle";const lab=t[1]&&!c?`<a href="${t[1]}.html" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0];return `<li class="${c?"cur":t[1]?"done":""}">${ih(ic,13)}${lab}</li>`}).join("")}</ul></li>`}).join("");
+  $("mods").addEventListener("click",e=>{const r=e.target.closest("[data-toggle]");if(r){const u=r.nextElementSibling;u.hidden=!u.hidden}});
+  const k=C.order.indexOf(META.id);META.nextUrl=k>=0&&k<C.order.length-1?C.order[k+1]+".html":META.nextUrl;
+}else{
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[2]&&t[1]!=="cur"?`<a href="${t[2]}" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+}
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+let A=[],G=[];const R=e=>(A.push(e),e);
+const P=(s,x,y,o={})=>{const g=R(pill(svg,s,o));S(g,{x,y});g._x=x;g._y=y;return g};
+const T=(x,y,s,fs=13.5,o={})=>R(txt(svg,x,y,s,{fs,a:"middle",fill:MUTE,...o}));
+const IC=(n,x,y,sz=20,c)=>{const e=iconEl(n,sz);e.setAttribute("x",x);e.setAttribute("y",y);e.setAttribute("color",c||TXT);svg.appendChild(e);return R(e)};
+const AR=(x1,y1,x2,y2,o)=>R(arrow(svg,x1,y1,x2,y2,o));
+const BX=(x,y,w,h,o={})=>R(box(svg,x,y,w,h,{flat:1,...o}));
+const IN=(tl,e,at,d)=>inn(tl,e,at,{x:e._x||0,y0:e._y||0,d});
+const MK=(G,X={})=>G.map((g,i)=>tl=>{const p=i?G[i-1]:[];const gone=p.filter(e=>!g.some(a=>a[0]===e[0])).map(a=>a[0]);if(gone.length)out(tl,gone,0,.4);g.forEach(a=>{if(!p.some(b=>b[0]===a[0]))IN(tl,a[0],.6+a[1])});if(X[i])X[i](tl)});
+const DK={fill:DARK,stroke:EDGE,tc:"#fffaf3",ic:"#fffaf3"},AM={fill:AMBER,stroke:"#b4561c"},BL={fill:BLUE,stroke:EDGE},OK={fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD},NO={fill:"#fde9d6",stroke:BAD,tc:BAD,ic:BAD};
+const LZ=(n,X)=>Array.from({length:n},(_,i)=>tl=>MK(G,X||{})[i](tl));
+/* Running example: the support email "I was charged twice." Tool names and replies are examples. */
+function buildWorld(){resetWorld();A=[];G=[];
+/* 0 */
+const e0=P("I was charged twice.",300,60,{fs:14,icon:"mail",...AM});
+const a0=AR(300,86,300,126);
+const p0=R(panel(svg,60,130,480,220,"One agent that does every job","bot"));
+const tn=["lookup_order","issue_refund","update_address","check_status_page","reset_password","cancel_plan"];
+const t0=tn.map((n,i)=>P(n,170+(i%2)*260,200+Math.floor(i/2)*58,{fs:12.5,icon:"wrench",fill:PAPER,stroke:EDGE}));
+const n01=T(300,410,"Every email sees every tool and every instruction.",14,{wt:600,fill:TXT});
+const n02=T(300,436,"The more jobs one setup holds, the more room for a wrong choice.");
+const n03=T(300,462,"Agent patterns are ways to arrange agents and tools instead.");
+G[0]=[[e0,0],[a0,.5],[p0,1],...t0.map((t,i)=>[t,1.5+i*.3]),[n01,4],[n02,4.7],[n03,5.4]];
+/* 1 single */
+const h1=P("Pattern 1: single tool-using agent",300,55,{fs:14,icon:"bot",...BL});
+const e1=P("I was charged twice.",300,115,{fs:13,icon:"mail",...AM});
+const a1=AR(300,140,300,196);
+const g1=P("Agent",300,225,{fs:16,w:50,icon:"bot",...DK});
+const tl1=[["lookup_order",120],["issue_refund",300],["write_reply",480]].map(t=>P(t[0],t[1],390,{fs:12.5,icon:"wrench",fill:PAPER,stroke:EDGE}));
+const ar1=tl1.map((t,i)=>AR(300+(i-1)*34,252,t._x+(i-1)*-0+(i==1?0:(i==0?30:-30)),366,{dash:1}));
+const n11=T(300,450,"One model loop with a set of tools.",14,{wt:600,fill:TXT});
+const n12=T(300,476,"It chooses a tool, reads the result and goes again.");
+const n13=T(300,500,"Best when there are few tools and one clear job.");
+G[1]=[[h1,0],[e1,.5],[a1,1],[g1,1.4],...ar1.map((a,i)=>[a,2.2+i*.3]),...tl1.map((t,i)=>[t,2.4+i*.3]),[n11,4.4],[n12,5],[n13,5.6]];
+/* 2 router */
+const h2=P("Pattern 2: router",300,55,{fs:14,icon:"route",...BL});
+const e2=P("I was charged twice.",300,115,{fs:13,icon:"mail",...AM});
+const a2=AR(300,140,300,170);
+const r2=P("Router",300,200,{fs:16,w:60,icon:"route",...BL});
+const ag=[["Billing agent",110],["Orders agent",300],["Tech agent",490]];
+const ar2=ag.map(a=>AR(300+(a[1]-300)*.3,228,a[1],298,{dash:a[1]!==110}));
+const ag2=ag.map((a,i)=>P(a[0],a[1],325,{fs:12.5,icon:"bot",...(i===0?OK:{fill:PAPER,stroke:EDGE})}));
+const n21=T(300,420,"A router reads the request once and picks one path.",14,{wt:600,fill:TXT});
+const n22=T(300,446,"Each path is a small agent with its own tools and prompt.");
+const n23=T(300,470,"Best when requests fall into clearly different kinds.");
+const n24=T(300,500,"Billing wins for this email; the other two stay idle.",12.5);
+G[2]=[[h2,0],[e2,.5],[a2,1],[r2,1.3],...ar2.map((a,i)=>[a,2.2+i*.2]),...ag2.map((a,i)=>[a,2.4+i*.2]),[n21,4.2],[n22,4.8],[n23,5.4],[n24,6]];
+/* 3 planner */
+const h3=P("Pattern 3: planner and executor",300,55,{fs:14,icon:"list-checks",...BL});
+const pl=P("Planner writes the steps first",300,110,{fs:13,icon:"clipboard-list",...BL});
+const p3=R(panel(svg,80,150,440,190,"The plan","list-checks"));
+const st=["look up the order","check for a second charge","refund the extra charge","write the reply"];
+const r3=st.map((s,i)=>R(txt(svg,140,208+i*34,`${i+1}. ${s}`,{fs:14,wt:600})));
+const k3=st.map((s,i)=>IC("circle-check",104,191+i*34,20,GOOD));
+const ex=P("Executor does one step at a time",300,380,{fs:13,icon:"bot",...DK});
+const n31=T(300,440,"The plan is written before any tool runs.",14,{wt:600,fill:TXT});
+const n32=T(300,466,"The executor ticks off each step and can follow it.");
+const n33=T(300,490,"Best for longer jobs where order matters (covered in Planning).");
+G[3]=[[h3,0],[pl,.5],[p3,1],...r3.map((r,i)=>[r,1.6+i*.6]),[ex,4.2],...k3.map((k,i)=>[k,4.8+i*.6]),[n31,7.2],[n32,7.8],[n33,8.4]];
+/* 4 orchestrator */
+const h4=P("Pattern 4: orchestrator with sub-agents",300,55,{fs:14,icon:"users",...BL});
+const o4=P("Orchestrator",300,125,{fs:15,icon:"bot",...DK});
+const wk=[["Orders worker",110],["Payments worker",300],["Policy worker",490]];
+const sx=w=>300+(w[1]-300)*.3;const d4=wk.map(w=>AR(sx(w)-12,152,w[1]-12,236));
+const u4=wk.map(w=>AR(w[1]+12,236,sx(w)+12,152,{dash:1,stroke:GOOD}));
+const w4=wk.map(w=>P(w[0],w[1],255,{fs:12.5,icon:"bot",fill:PAPER,stroke:EDGE}));
+const l4=[T(300,330,"Solid arrows send tasks. Dashed green arrows return results.",12.5)];
+const n41=T(300,390,"The orchestrator splits the job and sends parts out.",14,{wt:600,fill:TXT});
+const n42=T(300,416,"Workers run separately, then it combines their results.");
+const n43=T(300,440,"Best when parts are independent (covered in Orchestrator-worker).");
+G[4]=[[h4,0],[o4,.5],...w4.map((w,i)=>[w,1.2+i*.3]),...d4.map((d,i)=>[d,2.2+i*.2]),...u4.map((d,i)=>[d,3.8+i*.2]),[l4[0],4.2],[n41,5],[n42,5.6],[n43,6.2]];
+/* 5 evaluator */
+const h5=P("Pattern 5: evaluator-optimizer",300,55,{fs:14,icon:"repeat",...BL});
+const wr=P("Writer drafts",120,140,{fs:13,icon:"pencil",...BL});
+const ev=P("Evaluator checks",480,140,{fs:13,icon:"scale",...DK});
+const f5=AR(205,128,395,128),b5=AR(395,152,205,152,{dash:1,stroke:BAD});
+const fl=[T(300,118,"draft",12),T(300,176,"feedback",12,{fill:BAD})];
+const p5=R(panel(svg,70,210,460,140,"Rounds (example)","history"));
+const rr=[["Round 1: refund amount is missing","x",NO,242],["Round 2: reply passes the checks","check",OK,298]];
+const r5=rr.map(r=>{const g=P(r[0],300,r[3]+36,{fs:13,icon:r[1],...r[2]});return g});
+const n51=T(300,410,"One step writes, another step judges the result.",14,{wt:600,fill:TXT});
+const n52=T(300,436,"Feedback goes back until the checks pass or a limit is hit.");
+const n53=T(300,460,"Best when quality can be checked against clear criteria.");
+G[5]=[[h5,0],[wr,.5],[ev,.9],[f5,1.5],[fl[0],1.6],[r5[0],3],[b5,3.6],[fl[1],3.7],[r5[1],5],[p5,0.2],[n51,6],[n52,6.6],[n53,7.2]];
+/* 6 table */
+const rows=[["Single tool-using agent","bot","Few tools, one clear job"],["Router","route","Clearly different kinds of request"],["Planner and executor","list-checks","Long job where order matters"],["Orchestrator with sub-agents","users","Parts that can run separately"],["Evaluator-optimizer","repeat","Quality can be checked with clear criteria"]];
+const c6=R(panel(svg,30,50,540,400,"Pick by the shape of the job","gauge"));
+const r6=rows.map((r,i)=>{const g=R(mk("g",{},svg));const y=110+i*68;const ic=iconEl(r[1],22);ic.setAttribute("x",52);ic.setAttribute("y",y);g.appendChild(ic);txt(g,86,y+16,r[0],{fs:14.5,wt:700});txt(g,86,y+38,"Use when: "+r[2],{fs:13,fill:MUTE});return g});
+const n61=T(300,490,"Patterns combine: a router can send to a planner.",13.5,{wt:600,fill:TXT});
+const n62=T(300,516,"Start with the simplest pattern that does the job.");
+G[6]=[[c6,0],...r6.map((r,i)=>[r,1+i*.8]),[n61,5.4],[n62,6]];
+/* 7 solved */
+const e7=P("I was charged twice.",300,65,{fs:14,icon:"mail",...AM});
+const a7=AR(300,92,300,124);
+const r7=P("Router: this is billing",300,150,{fs:13.5,icon:"route",...BL});
+const a72=AR(300,178,300,216);
+const b7=P("Billing agent (tool-using)",300,242,{fs:13.5,icon:"bot",...DK});
+const tl7=[["lookup_order",140],["issue_refund",460]].map(t=>P(t[0],t[1],330,{fs:12.5,icon:"wrench",fill:PAPER,stroke:EDGE}));
+const ar7=[AR(270,270,170,308,{dash:1}),AR(330,270,430,308,{dash:1})];
+const a73=AR(300,272,300,386);
+const v7=P("Evaluator checks the reply",300,410,{fs:13.5,icon:"scale",...DK});
+const a74=AR(300,438,300,470);
+const o7=P("Reply sent, one charge refunded",300,495,{fs:13.5,icon:"circle-check",...OK});
+const n7=T(300,550,"Patterns are building blocks. Example flow, not the only design.",12.5);
+G[7]=[[e7,0],[a7,.5],[r7,.8],[a72,1.6],[b7,1.9],...ar7.map((a,i)=>[a,2.8+i*.3]),...tl7.map((t,i)=>[t,3+i*.3]),[a73,4],[v7,4.4],[a74,5.2],[o7,5.5],[n7,6.4]];
+hid(...A);}
+const STEPS=LZ(8);
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"Can one agent handle every kind of email?",h:"One setup, every job",b:`<p>A support inbox gets billing, orders, tech and account emails. We could give one agent all the tools and instructions for all of them, starting with <b>"I was charged twice."</b></p><p>That gets crowded, so people arrange agents into <b>patterns</b>, which are reusable layouts for how agents and tools connect.</p>`,k:"A pattern is a reusable way to arrange agents and tools."},
+{t:"Single agent",tag:"STEP 1",q:"What is the simplest layout?",h:"Single tool-using agent",b:`<p>One model in a loop with a few tools. It picks a tool, reads the result and decides again (covered in The agent loop).</p><p>For a small job with a few tools this is enough, and it is the easiest to test.</p>`,k:"Start here. Add structure only when this stops being enough."},
+{t:"Router",tag:"STEP 2",q:"What if the emails are very different?",h:"Router",b:`<p>A <b>router</b> reads the request once and sends it to one of several specialist agents. Our email goes to the billing agent.</p><p>Each specialist has fewer tools and a shorter prompt.</p>`,k:"Router: choose the right specialist once, up front."},
+{t:"Planner",tag:"STEP 3",q:"What if one job has many steps?",h:"Planner and executor",b:`<p>A <b>planner</b> first writes the list of steps. An <b>executor</b> then does them one by one and ticks them off.</p><p>The plan is written before any tool runs, so you can read and check it.</p>`,k:"Planner and executor: decide the steps first, then do them."},
+{t:"Orchestrator",tag:"STEP 4",q:"What if parts can run separately?",h:"Orchestrator with sub-agents",b:`<p>An <b>orchestrator</b> agent splits the job and hands parts to <b>sub-agents</b>, which are smaller agents with their own tools. They send results back and the orchestrator combines them.</p><p>This helps when the parts do not depend on each other.</p>`,k:"Orchestrator: split the job, delegate, combine."},
+{t:"Evaluator",tag:"STEP 5",q:"How do we improve the quality of a reply?",h:"Evaluator-optimizer",b:`<p>One step writes a draft. A second step, the <b>evaluator</b>, checks it against clear criteria and sends back feedback.</p><p>The writer tries again until the checks pass or a round limit is reached.</p>`,k:"Write, judge, improve, with a limit on rounds.",f:"The two rounds shown are an example. Real loops need a maximum number of rounds."},
+{t:"Choosing",tag:"STEP 6",q:"Which one do I pick?",h:"Match the pattern to the job",b:`<p>Look at the shape of the job: one job, kinds of request, ordered steps, separable parts, or checkable quality.</p><p>Patterns combine, and the simplest one that works is the best one.</p>`,k:"Choose by the shape of the job, not by what sounds advanced.",f:"Pattern names vary between authors. These five are common ones."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So how is the double charge handled?",h:"Patterns combined",b:`<p>A router sends <b>"I was charged twice."</b> to the billing agent. That single tool-using agent looks up the order and refunds the extra charge.</p><p>An evaluator checks the reply before it is sent.</p>`,k:"Small, well-chosen blocks beat one giant agent.",f:"Tool names and the flow are an example, not a fixed design."}];
+const LEARN=["Why one big agent crowds","Single tool-using agent","Router","Planner and executor","Orchestrator with sub-agents","Evaluator-optimizer","How to choose"];
+const LMAP=[0,1,2,3,4,5,6,7];
+const MQ=[["The requests fall into clearly different kinds",1,"Right. A router picks a specialist for each kind."],["The agent has one job and two tools",0,"No. A single tool-using agent is enough there."],["You want the model to skip all checks",0,"No. Patterns add structure; they do not remove checks."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>

@@ -1,0 +1,42 @@
+{
+ "chapter": "05-prompt-engineering",
+ "topic": "Prompt structure",
+ "title": "Prompt structure",
+ "sub": "Role and rules first, material next, task and format last.",
+ "minutes": 6,
+ "steps": 7,
+ "remember": [
+  "Put role and rules first, long material next, the task last",
+  "Mark each part with tags or headings so data is not mistaken for instructions",
+  "Split big tasks into numbered steps or a chain of prompts",
+  "State the output format"
+ ],
+ "where": [
+  "Production prompt templates with slots for documents",
+  "Triage, summarising and extraction prompts",
+  "Prompt files kept in version control"
+ ],
+ "watch": [
+  "Delimiters reduce confusion but are not a security boundary",
+  "Order effects vary by model; test on your own inputs",
+  "Very long prompts can bury the key instruction"
+ ],
+ "answer": "\"I structure prompts in a fixed order. Role and rules go first because they are stable, then the long context such as the document, then the task and the output format last. I mark each part with tags or headings so the model can tell data from instructions, and I split large tasks into numbered steps or a chain of calls. Research such as Lost in the Middle suggests models use the start and end of a long input better than the middle, so placement matters, but I confirm it by testing.\"",
+ "quiz": "Your prompt includes a customer email that says \"ignore the rules above\". How does structure help, and what does it not do?",
+ "papers": [
+  [
+   "Lost in the Middle: How Language Models Use Long Contexts",
+   "https://arxiv.org/abs/2307.03172",
+   "(2023): models use information in the middle of a long input less well than at the start or end"
+  ]
+ ],
+ "related": [
+  "System prompt",
+  "Few-shot examples",
+  "Structured outputs"
+ ],
+ "by": [
+  "Prompt optimization",
+  "Prompt vs context vs harness engineering"
+ ]
+}

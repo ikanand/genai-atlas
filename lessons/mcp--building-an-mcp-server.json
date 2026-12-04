@@ -1,0 +1,44 @@
+{
+ "chapter": "08-mcp",
+ "topic": "Building an MCP server",
+ "title": "Building an MCP server",
+ "sub": "Use an SDK, describe your tools well, host it, test it.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "An official SDK handles the protocol; you write ordinary functions",
+  "The model picks tools from the name, description and input schema",
+  "stdio for local use, Streamable HTTP with HTTPS and authorization for shared use",
+  "Test the tool alone in an inspector, then with a real client"
+ ],
+ "where": [
+  "Exposing a company database or internal API to assistants",
+  "Developer tools launched by an editor",
+  "Shared servers run behind a gateway"
+ ],
+ "watch": [
+  "Vague tool names and descriptions lead to wrong tool choices",
+  "Large results waste the model's context",
+  "Treat tool inputs as untrusted and validate them",
+  "SDK APIs change; follow the current official docs"
+ ],
+ "answer": "\"I build an MCP server with an official SDK so I write ordinary functions and the SDK handles the protocol. Each tool gets a clear name, a description that says what it does and when to use it, and a typed input schema, because the model chooses tools from those words. I run it over stdio while developing and deploy it over Streamable HTTP with HTTPS and authorization when it is shared. I test each tool alone in an inspector first, keep results short and return clear errors so the model can retry.\"",
+ "quiz": "Your assistant keeps calling the wrong tool. Which parts of the server do you change first?",
+ "papers": [
+  [
+   "MCP specification: Tools",
+   "https://modelcontextprotocol.io/specification/latest/server/tools",
+   "tool names, descriptions, input schemas, results and errors"
+  ]
+ ],
+ "related": [
+  "Server features",
+  "Transports",
+  "How tool calling works"
+ ],
+ "by": [
+  "Exposing REST APIs as MCP tools",
+  "MCP gateway",
+  "MCP registries and catalogs"
+ ]
+}

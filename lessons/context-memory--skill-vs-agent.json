@@ -1,0 +1,32 @@
+{
+ "chapter": "12-context-memory",
+ "topic": "Skill vs agent",
+ "title": "Skill vs agent",
+ "sub": "Build a skill for repeatable know-how; build a separate agent only for a different role, context or permissions.",
+ "minutes": 6,
+ "steps": 7,
+ "remember": [
+  "A skill adds know-how to an agent you already have",
+  "A separate agent has its own prompt, context window, tools and permissions",
+  "Default to a skill; add an agent for different rights, a clean window or a different role"
+ ],
+ "where": [
+  "Team formats and checklists packaged as skills",
+  "Read-only review or research done by a restricted agent",
+  "Deciding how to split work in coding-assistant products"
+ ],
+ "watch": [
+  "Do not build an agent when a skill would do: it is more to maintain",
+  "A skill does not narrow permissions on its own in most designs",
+  "Separate agents cost extra tokens and lose detail when they hand results back"
+ ],
+ "answer": "\"I default to a skill: a folder of instructions and files that the existing agent loads on demand. I build a separate agent only when the work needs something a skill cannot give: different permissions such as read-only tools, its own clean context window because the job reads a lot, or a different role. Skills share the host agent's context and rights, while a separate agent has its own. So release-notes know-how is a skill, and a security reviewer with read-only access is an agent. Each agent adds cost and coordination, so I add them reluctantly.\"",
+ "quiz": "A team format for meeting notes and a read-only code auditor: which should be a skill and which a separate agent, and why?",
+ "papers": [
+  ["Equipping agents with Agent Skills", "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills", "(2025): skills as folders of instructions, scripts and resources loaded on demand"],
+  ["Building effective AI agents", "https://www.anthropic.com/research/building-effective-agents", "(2024): start simple and add agent complexity only when it pays off"],
+  ["How we built our multi-agent research system", "https://www.anthropic.com/engineering/multi-agent-research-system", "(2025): separate agents with their own context windows, and their costs"]
+ ],
+ "related": ["Agent skills", "Subagents", "Orchestrator-worker and handoffs"],
+ "by": ["Subagents", "Multi-agent systems", "Least-privilege tools"]
+}

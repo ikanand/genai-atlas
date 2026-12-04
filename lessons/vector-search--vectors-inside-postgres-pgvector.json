@@ -1,0 +1,46 @@
+{
+ "chapter": "10-vector-search",
+ "topic": "Vectors inside Postgres (pgvector)",
+ "title": "Vectors inside Postgres (pgvector)",
+ "sub": "Adding vector search to an ordinary relational database.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "pgvector adds a vector column type, distance operators and HNSW and IVFFlat indexes to Postgres",
+  "Nearest-vector search is ORDER BY embedding <=> query LIMIT n",
+  "With an approximate index, WHERE filters run after the index scan and can leave too few rows"
+ ],
+ "where": [
+  "Applications that already store their data in Postgres",
+  "RAG and semantic search where vectors must stay consistent with the source rows",
+  "Managed Postgres services that offer the pgvector extension"
+ ],
+ "watch": [
+  "The vector length must match the embedding model, and changing the model means re-embedding",
+  "Filtered queries on an approximate index may return fewer rows than asked; check iterative scans or partitioning",
+  "Index builds and queries compete with your other workloads for memory and CPU"
+ ],
+ "answer": "\"pgvector is a Postgres extension that adds a vector column type, distance operators for cosine, Euclidean and inner product, and HNSW and IVFFlat indexes. I store the embedding in the same row as the source data, so inserts, updates and deletes keep text and vector consistent in one transaction, and I query with ORDER BY embedding <=> $1 LIMIT n plus ordinary WHERE filters and joins. For filtered queries I watch recall, since approximate indexes filter after scanning. I use it when data is already in Postgres and scale is moderate, and move to a dedicated store only if measurements demand it.\"",
+ "quiz": "Which SQL clause returns the 5 nearest vectors in pgvector?",
+ "papers": [
+  [
+   "pgvector: open-source vector similarity search for Postgres",
+   "https://github.com/pgvector/pgvector",
+   "the project README: column types, operators, indexes, filtering and iterative scans"
+  ],
+  [
+   "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs",
+   "https://arxiv.org/abs/1603.09320",
+   "(2016): the HNSW paper behind pgvector's HNSW index"
+  ]
+ ],
+ "related": [
+  "What a vector database is",
+  "HNSW",
+  "Metadata and filtering"
+ ],
+ "by": [
+  "Choosing a vector store",
+  "RAG end to end"
+ ]
+}

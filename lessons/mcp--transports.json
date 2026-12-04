@@ -1,0 +1,49 @@
+{
+ "chapter": "08-mcp",
+ "topic": "Transports",
+ "title": "Transports",
+ "sub": "stdio for local servers, Streamable HTTP for remote ones.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "A transport carries the same JSON-RPC messages in different ways",
+  "stdio: the client starts the server as a child process; one JSON message per line; logs go to stderr",
+  "Streamable HTTP: POST each message to one address; the reply is JSON or an event stream",
+  "Network servers must check Origin, and shared ones need HTTPS and authorization"
+ ],
+ "where": [
+  "Local developer tools launched by an editor or desktop app",
+  "Hosted MCP servers shared by a team or many clients",
+  "Gateways that expose several servers over HTTP"
+ ],
+ "watch": [
+  "Do not write logs to standard output on a stdio server",
+  "Local HTTP servers should bind to 127.0.0.1",
+  "The older HTTP+SSE transport was replaced in revision 2025-03-26",
+  "Session handling changes in revision 2026-07-28"
+ ],
+ "answer": "\"MCP messages are JSON-RPC; a transport is how they travel. stdio is for local servers: the client launches the server as a child process and exchanges one JSON message per line over standard input and output, with logs on standard error. Streamable HTTP is for remote servers: the client POSTs each message to a single endpoint and the server answers with JSON or an event stream. HTTP servers must validate the Origin header, local ones bind to localhost, and shared ones add HTTPS and authorization. I pick stdio for personal local tools and Streamable HTTP for anything shared.\"",
+ "quiz": "A teammate's stdio server breaks the client with random text. What is the most likely cause?",
+ "papers": [
+  [
+   "MCP specification: Transports (2025-11-25)",
+   "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports",
+   "stdio and Streamable HTTP, security warnings"
+  ],
+  [
+   "MCP specification: Transports (2025-06-18)",
+   "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+   "the same two transports in the previous revision"
+  ]
+ ],
+ "related": [
+  "Lifecycle and capability negotiation",
+  "JSON-RPC 2.0 messages",
+  "Authorization (OAuth 2.1)"
+ ],
+ "by": [
+  "Server features",
+  "Scaling MCP",
+  "Building an MCP server"
+ ]
+}

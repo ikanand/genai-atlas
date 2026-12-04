@@ -1,0 +1,49 @@
+{
+ "chapter": "11-rag",
+ "topic": "RAG failure modes",
+ "title": "RAG failure modes",
+ "sub": "Five ways a RAG system goes wrong, and how to find which one.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A wrong answer comes from one of four stages: index, retrieve, prompt, answer",
+  "Common failures: missed retrieval, wrong chunk size, lost in the middle, stale data, leaking restricted documents",
+  "Check the retrieved chunks first"
+ ],
+ "where": [
+  "Debugging a RAG assistant that gives wrong answers",
+  "Production monitoring and evaluation planning",
+  "Design reviews before launch"
+ ],
+ "watch": [
+  "More than one failure can happen at the same time",
+  "Changing the prompt before finding the failing stage wastes time",
+  "Permission leaks are a security incident, not only a quality bug"
+ ],
+ "answer": "\"What: a map of how RAG systems fail, so a wrong answer can be traced to a stage. How: check in order whether the fact is in the index, whether retrieval ranks it high enough to reach the prompt, where it sits in the prompt, and whether the answer is built from it. The main failures are missed retrieval, wrong chunk size, lost in the middle, stale data and leaking restricted documents. With what: retrieval logs, a golden question set, reranking, tuned chunking, index refresh and permission filters. Why: each failure has a different fix. Risks: fixing the wrong stage, and permission leaks, so I test with restricted accounts and measure retrieval separately from answer quality.\"",
+ "quiz": "A RAG bot says 'the handbook does not say' although it does. What is the first thing you check?",
+ "papers": [
+  [
+   "Seven Failure Points When Engineering a Retrieval Augmented Generation System",
+   "https://arxiv.org/abs/2401.05856",
+   "(2024): failure points collected from building three RAG systems"
+  ],
+  [
+   "Lost in the Middle: How Language Models Use Long Contexts",
+   "https://arxiv.org/abs/2307.03172",
+   "(2023): models use facts at the start and end of a long prompt better than in the middle"
+  ]
+ ],
+ "related": [
+  "RAG end to end",
+  "Chunking strategies",
+  "Reranking",
+  "Security trimming",
+  "Keeping the index fresh",
+  "Retrieval metrics"
+ ],
+ "by": [
+  "Agentic RAG",
+  "RAG evaluation: faithfulness, relevance, context precision"
+ ]
+}

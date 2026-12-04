@@ -1,0 +1,52 @@
+{
+ "chapter": "06-model-selection",
+ "topic": "Prompt, RAG or fine-tune?",
+ "title": "Prompt, RAG or fine-tune?",
+ "sub": "Pick the lightest tool that fixes the problem.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Try the prompt first: cheapest and fastest to change",
+  "RAG fixes missing or changing knowledge by looking it up at question time",
+  "Fine-tuning fixes behaviour, tone, format or cost, not live facts",
+  "The three combine; add one at a time"
+ ],
+ "where": [
+  "Internal assistants that must answer from company documents",
+  "Style or format needs that a prompt cannot hold",
+  "High-volume tasks where a small tuned model lowers cost"
+ ],
+ "watch": [
+  "Fine-tuning for facts that change goes stale",
+  "RAG quality depends on retrieval quality",
+  "Skipping the prompt step often wastes effort"
+ ],
+ "answer": "\"I start with the prompt, because it is the cheapest and fastest thing to change. If the model lacks knowledge, especially large or changing knowledge, I add retrieval so the right documents are placed in the prompt at question time. If the problem is behaviour, such as tone, a strict format or running cost at high volume, I consider fine-tuning, ideally a smaller model. They combine, and I add them one at a time, checking on a test set after each.\"",
+ "quiz": "A bot must quote a price list that changes every week, in a fixed house style. What do you use for each need?",
+ "papers": [
+  [
+   "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "https://arxiv.org/abs/2005.11401",
+   "(2020): the original RAG paper"
+  ],
+  [
+   "Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs",
+   "https://arxiv.org/abs/2312.05934",
+   "(2023): compares the two for adding knowledge"
+  ],
+  [
+   "LoRA: Low-Rank Adaptation of Large Language Models",
+   "https://arxiv.org/abs/2106.09685",
+   "(2021): a cheaper way to fine-tune"
+  ]
+ ],
+ "related": [
+  "Model choice criteria",
+  "RAG end to end",
+  "When to fine-tune"
+ ],
+ "by": [
+  "RAG end to end",
+  "When to fine-tune"
+ ]
+}

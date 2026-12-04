@@ -1,0 +1,32 @@
+{
+ "chapter": "12-context-memory",
+ "topic": "Subagents",
+ "title": "Subagents",
+ "sub": "Hand a subtask to a child agent with its own clean context and return only the result.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "A subagent is a child agent with its own, clean context window",
+  "It does the heavy reading or searching and returns only a short result",
+  "Independent subtasks can run in parallel, at the cost of more total tokens"
+ ],
+ "where": [
+  "Research agents that search many sources at once",
+  "Coding agents that explore a large codebase without filling the main window",
+  "Investigations across logs, services or documents"
+ ],
+ "watch": [
+  "Total token use goes up because each subagent has its own window",
+  "Summaries lose detail, so ask for pointers to the evidence",
+  "A vague task description leads to duplicated or missing work"
+ ],
+ "answer": "\"A subagent is a child agent given one subtask with a fresh context window. It does the noisy work, such as reading logs or searching sources, and returns only a condensed result, so the lead agent's window stays small and focused. Independent subtasks can run in parallel. The costs are more total tokens, since every subagent has its own window, and lost detail in the summaries, so I ask for pointers such as file and line. I use them when the task is large enough and valuable enough to justify that.\"",
+ "quiz": "Why does a subagent keep the lead agent's context small, and what is the price?",
+ "papers": [
+  ["How we built our multi-agent research system", "https://www.anthropic.com/engineering/multi-agent-research-system", "(2025): a lead agent with parallel subagents, and its token costs"],
+  ["Effective context engineering for AI agents", "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", "(2025): sub-agent architectures that return condensed summaries"],
+  ["Building effective AI agents", "https://www.anthropic.com/research/building-effective-agents", "(2024): the orchestrator-workers workflow"]
+ ],
+ "related": ["Orchestrator-worker and handoffs", "Multi-agent systems", "Skill vs agent"],
+ "by": ["Multi-agent systems", "Just-in-time retrieval", "Forkable agent runs"]
+}

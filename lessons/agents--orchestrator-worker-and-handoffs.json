@@ -1,0 +1,53 @@
+{
+ "chapter": "07-agents",
+ "topic": "Orchestrator-worker and handoffs",
+ "title": "Orchestrator-worker and handoffs",
+ "sub": "Split work across agents, or pass a conversation to a specialist.",
+ "minutes": 9,
+ "steps": 7,
+ "remember": [
+  "An orchestrator splits a task and combines the results; workers run the parts with their own context",
+  "A handoff passes control of the conversation to another agent",
+  "Pass a short note, not the whole history, and do not split tasks whose parts depend on each other"
+ ],
+ "where": [
+  "Research tools where a lead agent sends searches to workers",
+  "Support systems where a triage agent hands off to billing or tech agents",
+  "Coding tools that split a change across several files"
+ ],
+ "watch": [
+  "Multi-agent runs use many more tokens than a single agent, so check the cost",
+  "Parts that depend on each other do not split well",
+  "A handoff without enough context makes the next agent start blind"
+ ],
+ "answer": "\"An orchestrator-worker design has a lead agent split a task into independent parts, run workers with their own small contexts, and combine their short summaries. A handoff is different: control of the conversation passes to another agent, such as triage to billing. I pass a short note with the goal, what is done and the limits instead of the whole history. I only split when the parts are independent and the task is large, because multi-agent systems cost many more tokens, and I add limits and logs for every worker.\"",
+ "quiz": "Three checks on different data sources do not depend on each other. Why might an orchestrator and workers help?",
+ "papers": [
+  [
+   "How we built our multi-agent research system",
+   "https://www.anthropic.com/engineering/multi-agent-research-system",
+   "(Anthropic engineering blog): an orchestrator-worker design, its token cost and where it fits poorly"
+  ],
+  [
+   "Building effective agents",
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "(Anthropic engineering blog): describes the orchestrator-workers workflow"
+  ],
+  [
+   "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+   "https://arxiv.org/abs/2308.08155",
+   "(2023): a framework where several agents converse to solve tasks"
+  ]
+ ],
+ "related": [
+  "Agent patterns",
+  "Planning",
+  "Context window",
+  "Subagents"
+ ],
+ "by": [
+  "Multi-agent systems",
+  "Agent-to-agent protocols (A2A)",
+  "Subagents"
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "chapter": "07-agents",
+ "topic": "State and checkpoints",
+ "title": "State and checkpoints",
+ "sub": "Save an agent's progress so it can resume, retry or be inspected.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "State is the data an agent needs to continue: history, plan position, tool results",
+  "A checkpoint is a saved copy of the state; write one after each step",
+  "Resume from the latest checkpoint, and make risky actions safe to repeat"
+ ],
+ "where": [
+  "Long-running agents that must survive restarts and deploys",
+  "Agents that wait for a person to approve a step",
+  "Debugging a past run by replaying from an earlier state"
+ ],
+ "watch": [
+  "A crash between an action and its checkpoint can repeat that action",
+  "Checkpoints grow over long runs, so storage needs pruning",
+  "Saved state can contain private data and needs the same protection as the data itself"
+ ],
+ "answer": "\"State is everything an agent needs to continue: the message history, its position in the plan, and tool results. I save a checkpoint to durable storage after every step, so after a crash the agent loads the latest checkpoint and resumes instead of starting over. The same snapshots let me inspect or replay a run for debugging. I also make side-effecting tools safe to repeat, for example with idempotency keys, because a crash between an action and its checkpoint can run the action twice, and I protect and prune stored state.\"",
+ "quiz": "An agent crashes after step 3 of 4. What lets it continue at step 4?",
+ "papers": [
+  [
+   "LangGraph persistence (documentation)",
+   "https://docs.langchain.com/oss/python/langgraph/persistence",
+   "(LangChain docs): describes checkpoints saved at each step, threads and replay as one framework's approach"
+  ],
+  [
+   "Building effective agents",
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "(Anthropic engineering blog): general guidance on building reliable agent loops"
+  ]
+ ],
+ "related": [
+  "The agent loop",
+  "Planning",
+  "Human-in-the-loop",
+  "Idempotency keys"
+ ],
+ "by": [
+  "Human-in-the-loop",
+  "Testing and debugging agents",
+  "Agent memory layers"
+ ]
+}

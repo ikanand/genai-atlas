@@ -1,0 +1,49 @@
+{
+ "chapter": "11-rag",
+ "topic": "What to store per chunk",
+ "title": "What to store per chunk",
+ "sub": "The fields that let you find, cite, protect and expire a chunk.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Always store the text, the vector and the embedding model that made it",
+  "Source, page and title make citations possible; date, version and status keep answers current",
+  "Access groups let search filter before ranking; never store secrets"
+ ],
+ "where": [
+  "Vector store schemas and index mappings",
+  "Ingestion pipelines that copy document permissions",
+  "Citation features in RAG answers"
+ ],
+ "watch": [
+  "Permissions copied at indexing time can go stale when the source changes",
+  "Two versions of a document in the index compete unless status is filtered",
+  "Metadata is searchable and may reach prompts and logs, so keep sensitive data out"
+ ],
+ "answer": "\"What: store each chunk with the fields needed to retrieve, cite, secure and refresh it. How: text, vector and embedding model name; document title, source, page and heading path for citations; date, version and status for freshness; access groups for security trimming applied as a filter before ranking; never secrets or unneeded personal data. With what: a vector store with metadata filtering and an ingestion pipeline that copies source permissions. Why: vectors alone cannot cite, hide or expire anything. Risks: stale permissions and old versions, so I refresh both on change and test with restricted users.\"",
+ "quiz": "Why should access groups be stored on the chunk and applied as a filter instead of checked after the model answers?",
+ "papers": [
+  [
+   "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "https://arxiv.org/abs/2005.11401",
+   "(2020): the original RAG paper; retrieved passages are the units the generator reads"
+  ],
+  [
+   "Seven Failure Points When Engineering a Retrieval Augmented Generation System",
+   "https://arxiv.org/abs/2401.05856",
+   "(2024): lessons from building RAG systems, including missing content and incomplete answers"
+  ]
+ ],
+ "related": [
+  "Chunking strategies",
+  "Metadata and filtering",
+  "Security trimming",
+  "Choosing an embedding model",
+  "Grounded answers and citations",
+  "Keeping the index fresh"
+ ],
+ "by": [
+  "Keeping the index fresh",
+  "RAG failure modes"
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "chapter": "04-generation-parameters",
+ "topic": "Max tokens and stop sequences",
+ "title": "Max tokens and stop sequences",
+ "sub": "A ceiling on length, and text that ends the reply early.",
+ "minutes": 6,
+ "steps": 7,
+ "remember": [
+  "max_tokens is a ceiling on the reply, not a target length",
+  "The finish reason says whether the model stopped or the limit cut it",
+  "A stop string ends the reply when it appears and is not included"
+ ],
+ "where": [
+  "The max_tokens (or similarly named) field of chat APIs",
+  "Stop sequences in templates that must end at a marker",
+  "Cost and latency control for chat features"
+ ],
+ "watch": [
+  "A cut-off reply can look finished; always read the finish reason",
+  "Too low a limit breaks JSON and code mid-way",
+  "Field names, limits and counting rules differ by provider"
+ ],
+ "answer": "\"max_tokens caps how many tokens the model may generate, which bounds cost and latency, but it is a ceiling and not a target. When the cap is hit the response reports a finish reason such as length, so I treat that reply as incomplete and either raise the limit, shorten the ask or continue. Stop sequences end generation when a chosen string appears, which is useful for templates and delimiters. I always branch on the finish reason before using the text.\"",
+ "quiz": "A JSON reply arrives cut off. Which field do you check, and what do you change?",
+ "papers": [],
+ "related": [
+  "Token",
+  "Response anatomy",
+  "Token cost control"
+ ],
+ "by": [
+  "Choosing settings by task",
+  "Structured outputs"
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "chapter": "12-context-memory",
+ "topic": "Compaction",
+ "title": "Compaction",
+ "sub": "Summarising history when the context grows too long, and keeping what matters.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Compaction summarises a long history and restarts the window with that summary",
+  "Compact before the window is full, at a threshold or a natural break",
+  "Summaries are lossy: tell them what must survive and test on long runs"
+ ],
+ "where": [
+  "Coding agents that work for hours on one task",
+  "Research agents that read many pages and tool results",
+  "Long chats in assistant products that keep going past the window"
+ ],
+ "watch": [
+  "A vague summary can silently drop a small but vital fact",
+  "Errors in a summary are carried into every later step",
+  "Compacting too late leaves no room and too early throws away useful detail"
+ ],
+ "answer": "\"Compaction takes a conversation near the window limit, asks the model to summarise it, and starts a new window with the summary plus the most recent messages. I trigger it before the window is full, at a threshold or a natural break. The summary prompt names what to keep: goal, decisions, open problems, changed files, key settings. Old tool output that can be re-read is dropped. Because summaries are lossy I test on long runs, tune for recall first, and also write critical facts to files.\"",
+ "quiz": "After compaction an agent forgets the port its tests must use. What went wrong, and how do you prevent it?",
+ "papers": [
+  ["Effective context engineering for AI agents", "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", "(2025): describes compaction as summarising a conversation near the limit and reinitiating with the summary"],
+  ["Effective harnesses for long-running agents", "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents", "(2025): why compaction alone is not enough across many context windows"],
+  ["MemGPT: Towards LLMs as Operating Systems", "https://arxiv.org/abs/2310.08560", "(2023): recursive summarisation and moving data between context and storage"]
+ ],
+ "related": ["Conversations longer than the window", "Context management", "Structured note-taking"],
+ "by": ["Structured note-taking", "Subagents", "Agent memory layers"]
+}

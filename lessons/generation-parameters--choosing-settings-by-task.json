@@ -1,0 +1,42 @@
+{
+ "chapter": "04-generation-parameters",
+ "topic": "Choosing settings by task",
+ "title": "Choosing settings by task",
+ "sub": "Low temperature for exact jobs, higher for ideas.",
+ "minutes": 6,
+ "steps": 7,
+ "remember": [
+  "Match the setting to what a wrong or dull answer costs",
+  "Low temperature for extraction, classification, code, tool calls and answers from documents",
+  "Higher temperature for brainstorming and creative text",
+  "Settings go in each request, so one app can use several"
+ ],
+ "where": [
+  "Per-feature request settings in a production app",
+  "Playgrounds used to compare values on real examples",
+  "Evaluation runs that test one setting at a time"
+ ],
+ "watch": [
+  "The numbers are starting points; test on your own examples",
+  "Change one setting at a time",
+  "Some reasoning models restrict or fix sampling settings; check your model's docs"
+ ],
+ "answer": "\"I choose sampling settings by the cost of a wrong or dull answer. For extraction, classification, code, tool calls and answers grounded in retrieved documents I use a low temperature, often 0 to 0.3, so output is consistent and exact. For brainstorming and creative writing I raise it, around 0.8 to 1.2, and filter the results. I treat these as starting points, change one setting at a time and check them on a test set, because models and providers differ.\"",
+ "quiz": "Your tool-calling agent sometimes sends malformed arguments. Which setting do you try first?",
+ "papers": [
+  [
+   "The Curious Case of Neural Text Degeneration",
+   "https://arxiv.org/abs/1904.09751",
+   "(2019): why unconstrained sampling hurts quality and how truncation helps"
+  ]
+ ],
+ "related": [
+  "Temperature",
+  "top_p (nucleus sampling)",
+  "How tool calling works"
+ ],
+ "by": [
+  "Structured outputs",
+  "Model choice criteria"
+ ]
+}

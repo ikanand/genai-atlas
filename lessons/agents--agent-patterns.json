@@ -1,0 +1,54 @@
+{
+ "chapter": "07-agents",
+ "topic": "Agent patterns",
+ "title": "Agent patterns",
+ "sub": "Five common ways to arrange models, tools and other agents.",
+ "minutes": 8,
+ "steps": 8,
+ "remember": [
+  "A pattern is a reusable layout for agents and tools",
+  "Single agent, router, planner and executor, orchestrator with sub-agents, evaluator-optimizer",
+  "Choose by the shape of the job and start with the simplest pattern"
+ ],
+ "where": [
+  "Support systems that route each request to a specialist",
+  "Research tools where an orchestrator hands searches to sub-agents",
+  "Writing and coding tools that draft, check and revise"
+ ],
+ "watch": [
+  "More agents means more model calls, more cost and more places to fail",
+  "A router that picks the wrong path sends the request to the wrong specialist",
+  "Evaluator loops need a round limit or they can run forever"
+ ],
+ "answer": "\"Agent patterns are reusable ways to arrange models, tools and other agents. I start with a single tool-using agent. If requests fall into different kinds I add a router; if a job has ordered steps I add a planner and executor; if parts are independent I use an orchestrator with sub-agents; and if quality can be checked I add an evaluator that sends feedback back to the writer. I choose by the shape of the job, add limits on steps and rounds, and keep the simplest pattern that works, because every extra agent adds cost and failure points.\"",
+ "quiz": "A support inbox gets billing, orders and tech emails. Which pattern fits first?",
+ "papers": [
+  [
+   "Building effective agents",
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "(Anthropic engineering blog): describes routing, orchestrator-workers and evaluator-optimizer workflows"
+  ],
+  [
+   "ReAct: Synergizing Reasoning and Acting in Language Models",
+   "https://arxiv.org/abs/2210.03629",
+   "(2022): the loop behind a single tool-using agent"
+  ],
+  [
+   "Self-Refine: Iterative Refinement with Self-Feedback",
+   "https://arxiv.org/abs/2303.17651",
+   "(2023): a model gives itself feedback and rewrites its output, the idea behind evaluator loops"
+  ]
+ ],
+ "related": [
+  "Workflow vs agent",
+  "The agent loop",
+  "Planning",
+  "Orchestrator-worker and handoffs"
+ ],
+ "by": [
+  "Planning",
+  "Orchestrator-worker and handoffs",
+  "Reflection",
+  "Multi-agent systems"
+ ]
+}

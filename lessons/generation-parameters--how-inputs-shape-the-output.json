@@ -1,0 +1,42 @@
+{
+ "chapter": "04-generation-parameters",
+ "topic": "How inputs shape the output",
+ "title": "How inputs shape the output",
+ "sub": "Instructions, examples, history and settings together decide the reply.",
+ "minutes": 6,
+ "steps": 7,
+ "remember": [
+  "Four kinds of input shape a reply: instructions, examples, conversation history and settings",
+  "The first three are text; settings are numbers that change how the reply is picked",
+  "When a reply is wrong, change one input at a time"
+ ],
+ "where": [
+  "Every chat API request, which carries messages plus settings",
+  "A playground where you edit the system text and the sliders",
+  "Two apps on the same model that behave differently"
+ ],
+ "watch": [
+  "The model keeps no memory; old turns only count if the app resends them",
+  "Changing two inputs at once hides which one helped",
+  "Examples can be copied too closely"
+ ],
+ "answer": "\"What the model writes depends on everything in the request. Instructions set role and rules, examples show the wanted shape, the conversation history supplies earlier context, and settings such as temperature and max tokens control how the reply is sampled and when it stops. The first three are joined into one token sequence the model reads; the settings act during decoding. To debug a bad answer I change one input at a time and compare.\"",
+ "quiz": "A bot answers correctly but in a rambling style. Which input do you change first?",
+ "papers": [
+  [
+   "Language Models are Few-Shot Learners",
+   "https://arxiv.org/abs/2005.14165",
+   "(2020): shows how examples placed in the prompt steer a model's behaviour"
+  ]
+ ],
+ "related": [
+  "Request anatomy",
+  "Temperature",
+  "How an LLM generates text"
+ ],
+ "by": [
+  "Temperature",
+  "System prompt",
+  "Choosing settings by task"
+ ]
+}

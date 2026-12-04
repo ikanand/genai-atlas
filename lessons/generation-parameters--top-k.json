@@ -1,0 +1,46 @@
+{
+ "chapter": "04-generation-parameters",
+ "topic": "top_k",
+ "title": "top_k",
+ "sub": "Sample only from the k most likely tokens.",
+ "minutes": 6,
+ "steps": 7,
+ "remember": [
+  "top_k keeps the k most likely tokens and ignores the rest",
+  "The kept chances are rescaled to add up to 100%",
+  "k = 1 is greedy; top_k is a fixed count, unlike top_p which adapts",
+  "Not every provider offers it"
+ ],
+ "where": [
+  "Request settings of some hosted APIs",
+  "Open-source inference servers and local runners",
+  "Playgrounds next to temperature and top_p"
+ ],
+ "watch": [
+  "Too small a k makes answers repetitive",
+  "A fixed k keeps odd tokens when the model is very sure",
+  "The field may be missing or ignored by your provider; check the docs"
+ ],
+ "answer": "\"top_k restricts sampling to the k tokens with the highest probability, renormalises their probabilities to sum to one, and samples from that shortlist. It removes the long tail of unlikely tokens that a high temperature would otherwise let through. Unlike top_p it keeps a fixed count regardless of how confident the model is. Not every provider exposes it, so I check the API reference and fall back to temperature and top_p when it is missing.\"",
+ "quiz": "A provider has no top_k field. How do you still limit odd tokens at high temperature?",
+ "papers": [
+  [
+   "Hierarchical Neural Story Generation",
+   "https://arxiv.org/abs/1805.04833",
+   "(2018): introduces top-k sampling for text generation"
+  ],
+  [
+   "The Curious Case of Neural Text Degeneration",
+   "https://arxiv.org/abs/1904.09751",
+   "(2019): compares top-k with nucleus (top_p) sampling"
+  ]
+ ],
+ "related": [
+  "Temperature",
+  "top_p (nucleus sampling)",
+  "How an LLM generates text"
+ ],
+ "by": [
+  "Choosing settings by task"
+ ]
+}

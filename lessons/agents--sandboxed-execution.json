@@ -1,0 +1,53 @@
+{
+ "chapter": "07-agents",
+ "topic": "Sandboxed execution",
+ "title": "Sandboxed execution",
+ "sub": "Run agent-written code in an isolated place with limited files and network.",
+ "minutes": 8,
+ "steps": 6,
+ "remember": [
+  "Treat code written by a model as untrusted",
+  "Isolate it: container, limited files, limited network, resource caps",
+  "Pick a wall that matches the risk: container, user-space kernel or microVM"
+ ],
+ "where": [
+  "Coding and data-analysis agents that execute generated code",
+  "Notebook-style tools where the model writes and runs code",
+  "Agents that open untrusted files or web pages and process them"
+ ],
+ "watch": [
+  "A container shares the host kernel, so it is a weaker wall than a microVM",
+  "Allowing broad network access defeats the point of the sandbox",
+  "Mounting secrets or the home folder gives the code what you wanted to protect"
+ ],
+ "answer": "\"I run agent-written code in a sandbox. At minimum that is a container with only the needed folders mounted, read only where possible, no network except an allow list, and caps on CPU, memory and time. Containers share the host kernel, so for higher risk I use a user-space kernel such as gVisor or a microVM such as Firecracker. I never mount secrets, I throw the sandbox away after each run, and I log what the code did.\"",
+ "quiz": "Why should a sandbox block network access by default?",
+ "papers": [
+  [
+   "Firecracker: Lightweight Virtualization for Serverless Applications",
+   "https://www.usenix.org/conference/nsdi20/presentation/agache",
+   "(NSDI 2020): a microVM monitor built to isolate untrusted workloads in serverless platforms"
+  ],
+  [
+   "What is gVisor?",
+   "https://gvisor.dev/docs",
+   "(gVisor documentation): an application kernel that runs in user space and handles a workload's system calls"
+  ],
+  [
+   "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+   "https://arxiv.org/abs/2405.15793",
+   "(2024): an agent that runs commands in an environment to fix software issues"
+  ]
+ ],
+ "related": [
+  "Computer use",
+  "Least-privilege tools",
+  "Prompt injection: direct and indirect",
+  "How tool calling works"
+ ],
+ "by": [
+  "Least-privilege tools",
+  "Secure AI architecture",
+  "Testing and debugging agents"
+ ]
+}

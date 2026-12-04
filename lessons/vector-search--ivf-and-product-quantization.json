@@ -1,0 +1,47 @@
+{
+ "chapter": "10-vector-search",
+ "topic": "IVF and product quantization",
+ "title": "IVF and product quantization",
+ "sub": "Cluster vectors into buckets and compress them to search huge collections in less memory.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "IVF groups vectors into lists around cluster centres and searches only the nearest lists (nprobe)",
+  "Product quantization cuts a vector into pieces and stores one codebook number per piece",
+  "Both are approximate: tune nprobe and re-score candidates, and measure recall on your own data"
+ ],
+ "where": [
+  "Faiss indexes such as IVF-PQ for very large collections",
+  "pgvector IVFFlat index (lists and probes settings)",
+  "Stores that must keep billions of vectors in limited memory"
+ ],
+ "watch": [
+  "Lists and codebooks are learned from a sample, so they need representative data and may need retraining when the data drifts",
+  "Too small an nprobe misses neighbours that sit near a list boundary",
+  "PQ lowers recall; re-scoring with original vectors recovers some of it"
+ ],
+ "answer": "\"IVF clusters the vectors with k-means into lists and, at query time, searches only the nprobe lists whose centres are closest to the query. Product quantization splits each vector into pieces and replaces each piece by the number of its nearest codebook pattern, so a 768-number vector can shrink to a few bytes, and distances are computed with table lookups. Together they cut both compute and memory. The cost is recall, which I tune with nprobe, the code size and a re-scoring step, measured on our own data.\"",
+ "quiz": "What does nprobe control in an IVF index?",
+ "papers": [
+  [
+   "Product Quantization for Nearest Neighbor Search",
+   "https://doi.org/10.1109/TPAMI.2010.57",
+   "(2011): the product quantization paper, with inverted-file search on compressed codes"
+  ],
+  [
+   "Billion-scale similarity search with GPUs",
+   "https://arxiv.org/abs/1702.08734",
+   "(2017): the Faiss paper, which describes IVF and PQ indexes at billion scale"
+  ]
+ ],
+ "related": [
+  "HNSW",
+  "On-disk indexes (DiskANN)",
+  "Exact (flat) vs approximate search"
+ ],
+ "by": [
+  "On-disk indexes (DiskANN)",
+  "Vectors inside Postgres (pgvector)",
+  "Choosing a vector store"
+ ]
+}

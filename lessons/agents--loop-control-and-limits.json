@@ -1,0 +1,53 @@
+{
+ "chapter": "07-agents",
+ "topic": "Loop control and limits",
+ "title": "Loop control and limits",
+ "sub": "Max steps, budgets and stop conditions so an agent cannot run away.",
+ "minutes": 8,
+ "steps": 6,
+ "remember": [
+  "Set a maximum number of steps in your code, not in the prompt",
+  "Also budget time and cost; the first limit reached ends the run",
+  "Detect repeated calls and end with a clear summary and hand-off"
+ ],
+ "where": [
+  "Every production agent that calls tools in a loop",
+  "Coding agents that retry failing tests",
+  "Background agents that run without a person watching"
+ ],
+ "watch": [
+  "A limit that is too low cuts off valid long tasks",
+  "A silent stop leaves the user with no answer and no next step",
+  "Loop detection on exact matches misses loops with slightly changed inputs"
+ ],
+ "answer": "\"An agent loop must have limits because the model may never decide to stop. I enforce a maximum number of steps in code, plus time and cost budgets, and the first limit reached ends the run. I add loop detection for repeated identical tool calls so a stuck run stops early. When a limit is hit the agent produces a short summary of what is done and not done and hands over to a person or system. I log every stop reason and tune the limits from real runs.\"",
+ "quiz": "An agent repeats the same tool call with the same input three times. What should the system do?",
+ "papers": [
+  [
+   "Building effective agents",
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "(Anthropic engineering blog): advises stopping conditions such as a maximum number of iterations to keep control"
+  ],
+  [
+   "ReAct: Synergizing Reasoning and Acting in Language Models",
+   "https://arxiv.org/abs/2210.03629",
+   "(2022): the observe-and-act loop that these limits protect"
+  ],
+  [
+   "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+   "https://arxiv.org/abs/2405.15793",
+   "(2024): a coding agent that works in a loop of commands and feedback, the kind of loop these limits protect"
+  ]
+ ],
+ "related": [
+  "The agent loop",
+  "ReAct",
+  "Token cost control",
+  "Rate limits, retries and timeouts"
+ ],
+ "by": [
+  "Human-in-the-loop",
+  "State and checkpoints",
+  "Testing and debugging agents"
+ ]
+}

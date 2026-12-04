@@ -1,0 +1,32 @@
+{
+ "chapter": "09-under-the-hood",
+ "topic": "Similarity and distance",
+ "title": "Similarity and distance",
+ "sub": "How to measure how close two vectors are.",
+ "minutes": 7,
+ "steps": 8,
+ "remember": [
+  "Distance: smaller means closer. Dot product and cosine similarity: bigger means closer",
+  "Cosine similarity compares direction only and ignores length",
+  "For vectors of length 1, dot product equals cosine and distance ranks the same way"
+ ],
+ "where": [
+  "Semantic search ranks documents by how close their embeddings are to the query",
+  "Vector databases ask you to pick a measure when you create an index",
+  "Duplicate detection and clustering compare embeddings with the same measures"
+ ],
+ "watch": [
+  "Use the measure the embedding model was trained for; its documentation says which",
+  "Dot product and distance change with vector length, cosine does not",
+  "A high score means similar meaning to the model, not that the answer is correct"
+ ],
+ "answer": "\"Similarity and distance turn two embeddings into one number that says how close they are. Cosine similarity compares the angle between vectors and ignores length; the dot product also counts length; Euclidean distance measures the straight-line gap. I pick the measure the embedding model was trained for, usually cosine or dot product, and I normalise vectors to length 1 when the model expects it, which makes the three agree on ranking. The risk is mixing a measure with a model that was trained for another one.\"",
+ "quiz": "Which measure ignores how long the vectors are?",
+ "papers": [
+  ["Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks","https://arxiv.org/abs/1908.10084","(2019): sentence embeddings that can be compared with cosine similarity"],
+  ["Dense Passage Retrieval for Open-Domain Question Answering","https://arxiv.org/abs/2004.04906","(2020): retrieval with learned embeddings, searched by vector closeness"],
+  ["Efficient Estimation of Word Representations in Vector Space","https://arxiv.org/abs/1301.3781","(2013): word vectors whose closeness reflects meaning"]
+ ],
+ "related": ["Vector","Embedding","Semantic search"],
+ "by": ["Semantic search","What a vector database is","Choosing an embedding model"]
+}

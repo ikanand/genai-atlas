@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HNSW - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<a class="brand" href="../index.html" style="color:inherit;text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</a>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Vector databases and search</span><span data-i="chevron-right"></span><b>HNSW</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>263 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">10. Vector databases and search / Lesson 3 of 14</div><h1>HNSW</h1><p class="sub">A layered graph index: search hops from coarse to fine layers toward the nearest neighbours.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>8 min</span><span class="chip c2"><span data-i="gauge"></span>Intermediate</span><span class="chip c3"><span data-i="list-ordered"></span>8 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="HNSW animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>HNSW links each vector to near neighbours and searches by hopping to the neighbour closest to the query</li><li>Upper layers hold fewer vectors with longer links, so the search descends from coarse to fine</li><li>M (links per vector) and ef (search width) trade recall against memory and speed</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>The default approximate index in many vector databases and libraries</li><li>pgvector, OpenSearch, Qdrant, Weaviate and other stores offer an HNSW index</li><li>Semantic search and RAG collections that fit in memory</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>The graph and the vectors usually live in RAM, so memory is the main cost</li><li>Results are approximate: raise ef and measure recall on your own data</li><li>Heavy deletes and filters can leave a graph harder to search, so test your workload</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"HNSW is a graph index. Every vector is linked to near neighbours, and a few vectors also appear on sparser upper layers with long links. A query starts on the top layer, hops greedily to the neighbour closest to the query, then continues from that point one layer down until it reaches layer 0. Cost grows slowly with collection size. M sets links per vector and ef sets search width, so they trade recall against memory and latency. I use it when the vectors fit in memory, and I measure recall on our own data."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">Which setting controls how many links each vector keeps in an HNSW graph?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://arxiv.org/abs/1603.09320">Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs</a> (2016): the HNSW paper, with the layers and the greedy search</li><li><a href="https://github.com/pgvector/pgvector">pgvector README</a> a practical example of an HNSW index and its settings in a database</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>Exact (flat) vs approximate search</li><li>IVF and product quantization</li><li>On-disk indexes (DiskANN)</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul><li>IVF and product quantization</li><li>Vectors inside Postgres (pgvector)</li><li>Choosing a vector store</li></ul></div>
+</div>
+<script src="../lib/course.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"id": "vector-search--hnsw", "chapters": [{"name": "Welcome", "total": 2, "done": 2, "cur": false}, {"name": "LLM basics", "total": 11, "done": 11, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 5, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 9, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 10, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 9, "cur": false}, {"name": "Model selection", "total": 5, "done": 5, "cur": false}, {"name": "Agents", "total": 18, "done": 16, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 16, "cur": false}, {"name": "Under the hood", "total": 10, "done": 8, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 12, "cur": true}, {"name": "Retrieval (RAG)", "total": 16, "done": 14, "cur": false}, {"name": "Context engineering and memory", "total": 12, "done": 12, "cur": false}, {"name": "Evaluation", "total": 16, "done": 0, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 0, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 0, "cur": false}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 0, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 0, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 0, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}, {"name": "Architect practice", "total": 1, "done": 1, "cur": false}, {"name": "Reference", "total": 1, "done": 1, "cur": false}], "topics": [["What a vector database is", "done", "vector-search--what-a-vector-database-is.html"], ["Exact (flat) vs approximate search", "done", "vector-search--exact-flat-vs-approximate-search.html"], ["HNSW", "cur", "vector-search--hnsw.html"], ["IVF and product quantization", "done", "vector-search--ivf-and-product-quantization.html"], ["On-disk indexes (DiskANN)", "done", "vector-search--on-disk-indexes-diskann.html"], ["Keyword search: inverted index, TF-IDF, BM25", "done", "vector-search--keyword-search-inverted-index-tf-idf-bm25.html"], ["Hybrid search and RRF", "done", "vector-search--hybrid-search-and-rrf.html"], ["Metadata and filtering", "done", "vector-search--metadata-and-filtering.html"], ["Security trimming", "done", "vector-search--security-trimming.html"], ["Reranking", "done", "vector-search--reranking.html"], ["Dense, sparse and multi-vector", "done", "vector-search--dense-sparse-and-multi-vector.html"], ["Vectors inside Postgres (pgvector)", "done", "vector-search--vectors-inside-postgres-pgvector.html"], ["Text similarity toolkit", "", ""], ["Choosing a vector store", "", ""]], "nextUrl": "vector-search--ivf-and-product-quantization.html"};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+const C=window.ATLAS_COURSE; /* central course data (docs/lib/course.js); falls back to the META baked into this page */
+if(C){
+  const done=m=>m.topics.filter(t=>t[1]).length;
+  $("mods").innerHTML=C.chapters.map((m,i)=>{const cur=m.topics.some(t=>t[1]===META.id);return `<li><div class="mrow" data-toggle="1" style="cursor:pointer"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(m.n).padStart(2,"0")}. ${m.name}</span><em>${done(m)}/${m.topics.length}</em></div><ul class="tops"${cur?"":" hidden"}>${m.topics.map(t=>{const c=t[1]===META.id,ic=c?"circle-play":t[1]?"circle-check":"circle";const lab=t[1]&&!c?`<a href="${t[1]}.html" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0];return `<li class="${c?"cur":t[1]?"done":""}">${ih(ic,13)}${lab}</li>`}).join("")}</ul></li>`}).join("");
+  $("mods").addEventListener("click",e=>{const r=e.target.closest("[data-toggle]");if(r){const u=r.nextElementSibling;u.hidden=!u.hidden}});
+  const k=C.order.indexOf(META.id);META.nextUrl=k>=0&&k<C.order.length-1?C.order[k+1]+".html":META.nextUrl;
+}else{
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[2]&&t[1]!=="cur"?`<a href="${t[2]}" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+}
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+/* Running example: one query among 60 vectors drawn as dots in 2D (real vectors have hundreds of dimensions). Hops and counts are computed from the dots shown. Scale numbers are examples. */
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const PT=[];for(let r=0;r<6;r++)for(let c=0;c<10;c++)PT.push([60+c*53+(rnd()-.5)*26,135+r*52+(rnd()-.5)*24]);
+const QP=[500,180];
+const D=(a,b)=>Math.hypot(PT[a][0]-PT[b][0],PT[a][1]-PT[b][1]);
+const dq=i=>Math.hypot(PT[i][0]-QP[0],PT[i][1]-QP[1]);
+const FPS=[0];while(FPS.length<14){let best=-1,bd=-1;PT.forEach((p,i)=>{if(FPS.includes(i))return;const m=Math.min(...FPS.map(j=>D(i,j)));if(m>bd){bd=m;best=i}});FPS.push(best)}
+const L2=FPS.slice(0,4),L1=FPS,L0=PT.map((p,i)=>i);
+function graph(nodes,k){const E=new Set();nodes.forEach(a=>{nodes.filter(b=>b!=a).sort((x,y)=>D(a,x)-D(a,y)).slice(0,k).forEach(b=>E.add(a<b?a+"-"+b:b+"-"+a))});return [...E].map(s=>s.split("-").map(Number))}
+const adjOf=E=>{const a={};E.forEach(([x,y])=>{(a[x]=a[x]||[]).push(y);(a[y]=a[y]||[]).push(x)});return a};
+const E2=graph(L2,2),E1=graph(L1,3),E0=graph(L0,3),A2=adjOf(E2),A1=adjOf(E1),A0=adjOf(E0);
+function walk(adj,start,seen){let cur=start,path=[start],fresh=[[]];const add=n=>{if(!seen.has(n)){seen.add(n);fresh[fresh.length-1].push(n)}};add(start);adj[start].forEach(add);
+while(true){let b=cur;adj[cur].forEach(n=>{if(dq(n)<dq(b))b=n});if(b==cur)break;cur=b;path.push(cur);fresh.push([]);add(cur);adj[cur].forEach(add)}return{path,fresh}}
+const TRUE1=L0.slice().sort((a,b)=>dq(a)-dq(b))[0];
+const SF=new Set(),WF=walk(A0,0,SF);
+const SL=new Set(),W2=walk(A2,L2[0],SL),W1=walk(A1,W2.path.at(-1),SL),W0=walk(A0,W1.path.at(-1),SL);
+const FLAT_SEEN=SF.size,LAY_SEEN=SL.size,FLAT_HOPS=WF.path.length-1,H2=W2.path.length-1,H1=W1.path.length-1,H0=W0.path.length-1;
+const FOUND=W0.path.at(-1);
+const VB=1e6*768*4,LB=1e6*32*4;
+let ALL=[];const reg=(...e)=>{ALL.push(...e.flat());return e[0]};
+const only=(tl,...k)=>{const kk=k.flat();out(tl,ALL.filter(e=>!kk.includes(e)),0,.4)};
+const stay=(tl,...k)=>tl.set(k.flat(),{autoAlpha:1},0);
+const P=(t,x,y,o)=>{const g=pill(svg,t,o);S(g,{x,y});return reg(g)};
+const T=(x,y,s,o)=>reg(txt(svg,x,y,s,o));
+const G=()=>reg(mk("g",{},svg));
+const GREY="#cdbfae",BL="#6aa5d6",PC=[GOOD,"#2f6fb5","#b4561c"];
+const lines=(g,E,col,sw,op)=>E.map(([a,b])=>mk("line",{x1:PT[a][0],y1:PT[a][1],x2:PT[b][0],y2:PT[b][1],stroke:col,"stroke-width":sw,"stroke-opacity":op||1},g));
+const segs=(g,path,col,sw)=>path.slice(1).map((n,i)=>mk("line",{x1:PT[path[i]][0],y1:PT[path[i]][1],x2:PT[n][0],y2:PT[n][1],stroke:col,"stroke-width":sw,"stroke-linecap":"round"},g));
+function buildWorld(){resetWorld();ALL=[];
+W.e0=G();lines(W.e0,E0,"#b9ab98",1.3);
+W.e1=G();lines(W.e1,E1,"#2f6fb5",2.2);W.e2=G();lines(W.e2,E2,DARK,3.4);
+W.dg=G();W.dots=PT.map(p=>mk("circle",{cx:p[0],cy:p[1],r:5.5,fill:GREY,stroke:EDGE,"stroke-width":1.2},W.dg));
+W.n1=G();L1.forEach(i=>mk("circle",{cx:PT[i][0],cy:PT[i][1],r:9,fill:"none",stroke:"#2f6fb5","stroke-width":2.6},W.n1));
+W.n2=G();L2.forEach(i=>mk("circle",{cx:PT[i][0],cy:PT[i][1],r:13,fill:"none",stroke:DARK,"stroke-width":3.4},W.n2));
+W.q=G();mk("circle",{cx:QP[0],cy:QP[1],r:9,fill:"#e0b052",stroke:EDGE,"stroke-width":2.2},W.q);W.ql=T(QP[0]-16,QP[1]+26,"query",{fs:13,wt:700,a:"end"});W.ql.setAttribute("stroke",PAPER);W.ql.setAttribute("stroke-width",4);W.ql.setAttribute("paint-order","stroke");
+W.en=G();W.enT=txt(W.en,PT[0][0]+14,PT[0][1]-14,"entry",{fs:13,wt:700});
+W.pf=G();W.pfs=segs(W.pf,WF.path,"#b4561c",4);
+W.p2=G();W.p2s=segs(W.p2,W2.path,PC[0],5);W.p1=G();W.p1s=segs(W.p1,W1.path,PC[1],5);W.p0=G();W.p0s=segs(W.p0,W0.path,PC[2],5);
+W.tr=G();mk("circle",{cx:PT[TRUE1][0],cy:PT[TRUE1][1],r:12,fill:"none",stroke:GOOD,"stroke-width":3.2},W.tr);
+/* step 0 */
+W.t0=P("1,000,000 vectors (we draw 60)",300,60,{fs:15,icon:"database",fill:GREENBG,stroke:GOOD,tc:"#2c4a17",ic:GOOD});
+W.n0=T(300,452,"Flat search compares the query with every dot: 60 of 60.",{fs:13,fill:MUTE,a:"middle"});
+W.n0b=T(300,474,"Can we reach the nearest dot without looking at them all?",{fs:13,fill:MUTE,a:"middle"});
+/* step 1 */
+W.t1=P("each vector linked to its 3 nearest",300,60,{fs:15,icon:"network",fill:BLUE,stroke:EDGE});
+W.n1t=T(300,452,"The links form a graph: dots are nodes, links are edges.",{fs:13,fill:MUTE,a:"middle"});
+W.n1b=T(300,474,"The neighbours of a close dot are likely close to the query too.",{fs:13,fill:MUTE,a:"middle"});
+/* counters */
+W.c2=P("hops 0, dots measured 0 of 60",300,60,{fs:15,icon:"footprints",fill:"#fde9d6",stroke:"#b4561c",w:300});W.c2T=W.c2.querySelector("text");
+W.n2t=T(300,452,"At each stop: measure the neighbours, move to the one closest",{fs:13,fill:MUTE,a:"middle"});
+W.n2b=T(300,474,"to the query, and stop when no neighbour is closer.",{fs:13,fill:MUTE,a:"middle"});
+/* step 3 */
+W.t3=P("layers: top ones hold fewer vectors",300,60,{fs:15,icon:"layers",fill:BLUE,stroke:EDGE});
+W.lg=G();[[DARK,"layer 2: "+L2.length+" vectors, long jumps",3.4],["#2f6fb5","layer 1: "+L1.length+" vectors",2.2],["#b9ab98","layer 0: all 60 vectors, short steps",1.3]].forEach((r,i)=>{mk("line",{x1:60,y1:446+i*26,x2:100,y2:446+i*26,stroke:r[0],"stroke-width":r[2]*1.4},W.lg);txt(W.lg,114,451+i*26,r[1],{fs:13.5,wt:600})});
+W.n3=T(300,540,"A vector is on a higher layer by chance, so the top layers are a sample.",{fs:13,fill:MUTE,a:"middle"});
+/* step 4 */
+W.c4=P("hops 0, dots measured 0 of 60",300,60,{fs:15,icon:"footprints",fill:"#cfe5b4",stroke:GOOD,w:300});W.c4T=W.c4.querySelector("text");
+W.lg4=G();[[PC[0],"layer 2: "+H2+" hop"],[PC[1],"layer 1: "+H1+" hop"],[PC[2],"layer 0: "+H0+" hop"]].forEach((r,i)=>{mk("line",{x1:60+i*180,y1:455,x2:92+i*180,y2:455,stroke:r[0],"stroke-width":5,"stroke-linecap":"round"},W.lg4);txt(W.lg4,100+i*180,460,r[1],{fs:13.5,wt:600})});
+W.n4=T(300,500,"The best dot of each layer is where the search starts in the layer below.",{fs:13,fill:MUTE,a:"middle"});
+W.n4b=T(300,522,"Few long jumps first, then short careful steps.",{fs:13,fill:MUTE,a:"middle"});
+/* step 5 params */
+W.par=G();panel(W.par,40,100,520,150,"M: links per vector","git-fork");txt(W.par,60,160,"Here every dot has about 3 links; real indexes often use 16.",{fs:13});txt(W.par,60,184,"More links: higher recall, more memory, slower to build.",{fs:13,fill:MUTE});
+panel(W.par,40,270,520,100,"Search width: ef","sliders-horizontal",{head:GREENBG});txt(W.par,60,330,"ef = how many candidates the search keeps in play.",{fs:13});txt(W.par,60,352,"ef at build time and ef at query time are separate settings.",{fs:13,fill:MUTE});
+W.efg=G();box(W.efg,40,390,520,110,{fill:"#fff3d1"});txt(W.efg,56,414,"Query-time ef against recall (example numbers)",{fs:12,fill:MUTE,wt:600});
+const EF=[["ef 10",.80,"#e0b052"],["ef 50",.95,BL],["ef 200",.99,"#7fae6a"]];
+W.ef=EF.map((r,i)=>{const y=438+i*22;txt(W.efg,56,y+4,r[0],{fs:13,wt:700});mk("rect",{x:150,y:y-8,width:300,height:14,rx:5,fill:"#e8dfd2"},W.efg);const f=mk("rect",{x:150,y:y-8,width:0,height:14,rx:5,fill:r[2]},W.efg);const t=txt(W.efg,544,y+4,"0",{fs:13,wt:700,a:"end"});return{f,t,v:r[1]}});
+/* step 6 memory */
+W.mem=G();panel(W.mem,40,100,520,270,"Memory for 1,000,000 vectors (example)","memory-stick");
+txt(W.mem,60,168,"The vectors: 768 numbers of 4 bytes each",{fs:13,wt:600});txt(W.mem,60,252,"The links: 32 per vector at layer 0, 4 bytes each",{fs:13,wt:600});
+mk("rect",{x:60,y:182,width:480,height:26,rx:6,fill:"#e8dfd2"},W.mem);W.vb=mk("rect",{x:60,y:182,width:0,height:26,rx:6,fill:"#e0b052"},W.mem);W.vt=txt(W.mem,540,230,"0",{fs:14,wt:700,a:"end"});
+mk("rect",{x:60,y:266,width:480,height:26,rx:6,fill:"#e8dfd2"},W.mem);W.lb=mk("rect",{x:60,y:266,width:0,height:26,rx:6,fill:BL},W.mem);W.lt=txt(W.mem,540,314,"0",{fs:14,wt:700,a:"end"});
+txt(W.mem,60,348,"M = 16: up to 2 x 16 links at layer 0. Upper layers add a little.",{fs:12,fill:MUTE});
+W.n6=T(300,410,"The whole graph is searched in memory to be fast.",{fs:13,fill:MUTE,a:"middle"});
+W.n6b=T(300,432,"Compressing vectors or using disk is the next lessons.",{fs:13,fill:MUTE,a:"middle"});
+/* step 7 */
+W.t7=P("found vector "+FOUND+", the true nearest",300,60,{fs:15,icon:"target",fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD});
+W.cmp=G();box(W.cmp,40,440,520,100,{fill:"#fff3d1"});txt(W.cmp,56,468,"Same query, same 60 dots (hops from the pictures)",{fs:12,fill:MUTE,wt:600});
+txt(W.cmp,56,494,"Flat: 60 of 60 measured",{fs:14,wt:700});txt(W.cmp,56,518,"HNSW: "+LAY_SEEN+" of 60 measured, "+(H2+H1+H0)+" hops over 3 layers",{fs:14,wt:700,fill:GOOD});
+W.n7=T(300,566,"Search cost grows slowly with size, so a million vectors stays fast.",{fs:13,fill:MUTE,a:"middle"});
+hid(ALL);
+}
+const paint=(i,c)=>W.dots[i].setAttribute("fill",c);
+const resetDots=tl=>tl.call(()=>PT.forEach((p,i)=>paint(i,GREY)),null,0);
+function hopAnim(tl,w,segsArr,t0,dt,counter,ctxt,base){let n=base;w.fresh.forEach((fr,k)=>{const at=t0+k*dt;if(k>0)tl.fromTo(segsArr[k-1],{autoAlpha:0},{autoAlpha:1,duration:.3},at-.2);tl.call(()=>{fr.forEach(i=>paint(i,BL))},null,at);n+=fr.length})}
+const setC=(tl,el,txtf,at)=>tl.call(()=>{el.textContent=txtf},null,at);
+const STEPS=[
+tl=>{only(tl,[W.dg,W.q,W.ql,W.t0,W.n0,W.n0b]);resetDots(tl);inn(tl,W.t0,.3,{x:300,y0:60});tl.fromTo(W.dg,{autoAlpha:0},{autoAlpha:1,duration:.6},.4);tl.to([W.q,W.ql],{autoAlpha:1,duration:.4},1.4);inn(tl,W.n0,2.4);inn(tl,W.n0b,3.2)},
+tl=>{only(tl,[W.dg,W.q,W.ql,W.e0,W.t1,W.n1t,W.n1b]);stay(tl,W.dg,W.q,W.ql);resetDots(tl);inn(tl,W.t1,.3,{x:300,y0:60});tl.fromTo(W.e0,{autoAlpha:0},{autoAlpha:1,duration:1.6},.8);inn(tl,W.n1t,2.6);inn(tl,W.n1b,3.4)},
+tl=>{only(tl,[W.dg,W.q,W.ql,W.e0,W.en,W.pf,W.c2,W.n2t,W.n2b]);stay(tl,W.dg,W.q,W.ql,W.e0);resetDots(tl);setC(tl,W.c2T,"hops 0, dots measured 0 of 60",0);inn(tl,W.c2,.3,{x:300,y0:60});tl.to(W.en,{autoAlpha:1,duration:.4},.6);
+let n=0;WF.fresh.forEach((fr,k)=>{const at=1.0+k*.5;if(k>0)tl.fromTo(W.pfs[k-1],{autoAlpha:0},{autoAlpha:1,duration:.3},at-.25);n+=fr.length;tl.call(()=>{fr.forEach(i=>paint(i,BL))},null,at);setC(tl,W.c2T,"hops "+k+", dots measured "+n+" of 60",at)});
+tl.set(W.pf,{autoAlpha:1},0);inn(tl,W.n2t,5.4);inn(tl,W.n2b,6.0)},
+tl=>{only(tl,[W.dg,W.q,W.ql,W.e0,W.e1,W.e2,W.n1,W.n2,W.t3,W.lg,W.n3]);stay(tl,W.dg,W.q,W.ql);resetDots(tl);tl.to(W.e0,{autoAlpha:.3,duration:.4},0);inn(tl,W.t3,.3,{x:300,y0:60});
+tl.fromTo([W.n2,W.e2],{autoAlpha:0},{autoAlpha:1,duration:.6},1.0);tl.fromTo([W.n1,W.e1],{autoAlpha:0},{autoAlpha:1,duration:.7},2.4);tl.to(W.e0,{autoAlpha:.5,duration:.5},3.8);inn(tl,W.lg,4.4);inn(tl,W.n3,5.4)},
+tl=>{only(tl,[W.dg,W.q,W.ql,W.e0,W.e1,W.e2,W.n1,W.n2,W.p2,W.p1,W.p0,W.c4,W.lg4,W.n4,W.n4b,W.en]);stay(tl,W.dg,W.q,W.ql,W.n1,W.n2,W.e1,W.e2,W.p2,W.p1,W.p0);tl.set(W.e0,{autoAlpha:.5},0);resetDots(tl);setC(tl,W.c4T,"hops 0, dots measured 0 of 60",0);inn(tl,W.c4,.3,{x:300,y0:60});tl.to(W.en,{autoAlpha:1,duration:.4},.5);
+let n=0,t=1.0;[[W2,W.p2s],[W1,W.p1s],[W0,W.p0s]].forEach(([w,sg],li)=>{let hops=0;w.fresh.forEach((fr,k)=>{const at=t+k*.6;if(k>0)tl.fromTo(sg[k-1],{autoAlpha:0},{autoAlpha:1,duration:.3},at-.25);n+=fr.length;tl.call(()=>{fr.forEach(i=>paint(i,BL))},null,at);const hh=(li==0?0:li==1?H2:H2+H1)+k;setC(tl,W.c4T,"hops "+hh+", dots measured "+n+" of 60",at)});t+=Math.max(1,w.fresh.length)*.6+.5});
+inn(tl,W.lg4,t,{});inn(tl,W.n4,t+.6);inn(tl,W.n4b,t+1.2)},
+tl=>{only(tl,[W.par,W.efg]);tl.to(W.par,{autoAlpha:1,duration:.5},.4);tl.to(W.efg,{autoAlpha:1,duration:.5},2.4);W.ef.forEach((r,i)=>{const at=3.0+i*.8;tl.to(r.f,{attr:{width:300*r.v},duration:.7,ease:"power2.out"},at);count(tl,r.t,0,r.v*100,at,.7,v=>Math.round(v)+"%")})},
+tl=>{only(tl,[W.mem,W.n6,W.n6b]);tl.to(W.mem,{autoAlpha:1,duration:.5},.4);tl.fromTo(W.vb,{attr:{width:0}},{attr:{width:480},duration:.9},1.2);count(tl,W.vt,0,VB/1e9,1.2,.9,v=>v.toFixed(2)+" GB");tl.fromTo(W.lb,{attr:{width:0}},{attr:{width:480*LB/VB},duration:.9},2.6);count(tl,W.lt,0,LB/1e9,2.6,.9,v=>v.toFixed(2)+" GB");inn(tl,W.n6,4.2);inn(tl,W.n6b,4.8)},
+tl=>{only(tl,[W.dg,W.q,W.ql,W.tr,W.p2,W.p1,W.p0,W.n1,W.n2,W.t7,W.cmp,W.n7]);stay(tl,W.dg,W.q,W.ql,W.p2,W.p1,W.p0,W.n1,W.n2);tl.call(()=>{PT.forEach((p,i)=>paint(i,SL.has(i)?BL:GREY))},null,0);inn(tl,W.t7,.4,{x:300,y0:60});tl.to(W.tr,{autoAlpha:1,duration:.4},1.0);tl.to(W.cmp,{autoAlpha:1,duration:.5},2.0);inn(tl,W.n7,3.6)}
+];
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"How do we find the nearest vector without checking every one?",h:"One query, many vectors",b:`<p>We have a collection of 1,000,000 vectors and a query. The picture shows 60 vectors as dots.</p><p>Flat search measures the distance to all of them. Can we get to the nearest dot while looking at only a few?</p>`,k:"We need a path from anywhere in the collection to the neighbourhood of the query.",f:"Dots are a 2D picture. Real vectors have hundreds of dimensions."},
+{t:"Graph",tag:"STEP 1",q:"What could such a path be made of?",h:"Link every vector to its near neighbours",b:`<p>Draw a link from each dot to its 3 nearest dots. The result is a <b>graph</b>: dots are nodes and links are edges.</p><p>If a dot is close to the query, its neighbours probably are too, so links lead us toward the answer.</p>`,k:"A proximity graph links each vector to the vectors near it."},
+{t:"Walk",tag:"STEP 2",q:"How do we search the graph?",h:"Hop to the neighbour closest to the query",b:`<p>Start at an entry dot. Measure the distance from the query to its neighbours and move to the closest one. Repeat until no neighbour is closer.</p><p>Here that takes <b>${FLAT_HOPS} hops</b> and measures <b>${FLAT_SEEN} of 60</b> dots. It finds vector ${WF.path.at(-1)}${WF.path.at(-1)==TRUE1?", the true nearest":""}. Starting far away costs many small hops.</p>`,k:"Greedy walk: always move to the neighbour that is closer to the query.",f:"Counts come from the 60 dots in the picture."},
+{t:"Layers",tag:"STEP 3",q:"How do we avoid many small hops?",h:"Add layers with long jumps",b:`<p>Pick a few vectors to also join a sparse upper layer. Layer 2 has ${L2.length}, layer 1 has ${L1.length}, and layer 0 has all 60.</p><p>Sparse layers have long links, so one hop crosses a big distance. This is <b>HNSW</b>, Hierarchical Navigable Small World.</p>`,k:"Upper layers hold fewer vectors with longer links.",f:"We pick the upper-layer dots by spreading them out. Real HNSW picks them randomly, so each layer is a random sample."},
+{t:"Search",tag:"STEP 4",q:"How do the layers work together?",h:"Walk down from the top layer",b:`<p>Search the top layer first, then continue from its best dot in the layer below, down to layer 0.</p><p>Same query: <b>${H2+H1+H0} hops</b> and <b>${LAY_SEEN} of 60</b> dots measured, instead of ${FLAT_HOPS} hops and ${FLAT_SEEN}. The gap grows with the collection size.</p>`,k:"Coarse jumps on top, fine steps at the bottom.",f:"Real HNSW keeps a list of ef candidates at layer 0 instead of one dot. We show the simple greedy form."},
+{t:"Settings",tag:"STEP 5",q:"What can we tune?",h:"Two settings: M and ef",b:`<p><b>M</b> is how many links each vector keeps. <b>ef</b> is how many candidates the search keeps in play: bigger means higher recall and slower search.</p><p>You choose them by measuring recall and latency on your own data.</p>`,k:"M shapes the graph; ef sets how hard each query searches.",f:"The ef bars are example numbers to show the shape, not a measurement."},
+{t:"Memory",tag:"STEP 6",q:"What does the speed cost?",h:"The graph lives in memory",b:`<p>At 1,000,000 vectors of 768 numbers, the vectors alone take about <b>${(VB/1e9).toFixed(2)} GB</b>. The layer 0 links add about <b>${(LB/1e9).toFixed(2)} GB</b> at M = 16.</p><p>Memory is the main price of HNSW. Shrinking it is the next lessons.</p>`,k:"HNSW is fast and accurate, but wants the vectors and the graph in RAM.",f:"4-byte numbers and 4-byte link ids are assumed. Real stores add overhead."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"What did we gain?",h:"The nearest vector, found by walking",b:`<p>The query reached vector ${FOUND}, the true nearest, in ${H2+H1+H0} hops across three layers.</p><p>It measured ${LAY_SEEN} of 60 dots instead of all 60, and the saving grows with the collection.</p>`,k:"HNSW: a layered graph, searched from coarse to fine.",f:"Counts are from the 60 dots shown. Real recall is below 100% and depends on M and ef."}];
+const LEARN=["Why a graph of neighbours helps","How a greedy walk works","Why layers shorten the path","How a search descends the layers","What M and ef do","What HNSW costs in memory"];
+const LMAP=[0,1,2,3,4,5,6,6];
+const MQ=[["The number of links each vector keeps",1,"Right. M is the links per vector; more links raise recall and memory."],["How many vectors the collection holds",0,"No. The collection size is not a setting of the index."],["How many layers the query is allowed to skip",0,"No. Search always starts at the top layer and goes down."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>

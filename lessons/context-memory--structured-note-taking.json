@@ -1,0 +1,52 @@
+{
+ "chapter": "12-context-memory",
+ "topic": "Structured note-taking",
+ "title": "Structured note-taking",
+ "sub": "The agent writes notes and to-do lists to files to keep state over long tasks.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "A to-do file records each step and whether it is done",
+  "A notes file records facts, decisions and blockers",
+  "Files outlive the context window, so a new session can read them and resume"
+ ],
+ "where": [
+  "Coding agents on multi-hour migrations and refactors",
+  "Research agents that track sources and findings over many steps",
+  "Any agent whose work spans several sessions or compactions"
+ ],
+ "watch": [
+  "Stale or wrong notes mislead the agent, because it trusts them",
+  "Update after each step, not only at the end",
+  "Do not store secrets in plain-text notes"
+ ],
+ "answer": "\"Structured note-taking means the agent persists its state outside the context window. It keeps a to-do file with checkboxes for the plan and a notes file for facts, decisions and blockers, updating them after each step. When the window resets, through a new session or compaction, the agent reads the files first and continues where it stopped. I use a fixed format, keep the files short, avoid concurrent writers and keep secrets out. It complements compaction: summaries shrink history while notes preserve the essentials.\"",
+ "quiz": "An agent's session restarts after 7 of 12 files are migrated. What lets the new session continue at file 8 without guessing?",
+ "papers": [
+  [
+   "Effective context engineering for AI agents",
+   "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+   "(2025): structured note-taking alongside compaction and sub-agents"
+  ],
+  [
+   "Effective harnesses for long-running agents",
+   "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+   "(2025): a progress file and git history bridge sessions with fresh context windows"
+  ],
+  [
+   "MemGPT: Towards LLMs as Operating Systems",
+   "https://arxiv.org/abs/2310.08560",
+   "(2023): persisting information outside a limited context"
+  ]
+ ],
+ "related": [
+  "Compaction",
+  "The agent loop",
+  "Memory types"
+ ],
+ "by": [
+  "Agent context files",
+  "Agent memory layers",
+  "State and checkpoints"
+ ]
+}

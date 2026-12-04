@@ -1,0 +1,50 @@
+{
+ "chapter": "11-rag",
+ "topic": "Chunking strategies",
+ "title": "Chunking strategies",
+ "sub": "How to cut documents into pieces that search well.",
+ "minutes": 9,
+ "steps": 8,
+ "remember": [
+  "A chunk is the unit that is embedded, searched and sent to the model",
+  "Fixed size is simple, overlap protects facts on a boundary, recursive and structure-aware cut at natural breaks, semantic cuts where the topic changes",
+  "Choose the size by testing on your own questions"
+ ],
+ "where": [
+  "Every RAG pipeline between cleaning and embedding",
+  "Policy, manual and contract search",
+  "Code and wiki search, where headings or functions are natural cuts"
+ ],
+ "watch": [
+  "Chunks that are too small lose context; too large blur the vector and fill the prompt",
+  "Overlap increases storage and can return near-identical chunks",
+  "Cutting tables or lists in half makes them unreadable"
+ ],
+ "answer": "\"What: split documents into chunks that are embedded and searched. How: start with recursive splitting at a size of a few hundred tokens with a little overlap, use structure-aware cuts for documents with headings and tables, and add the heading path to each chunk; semantic chunking is an option when topics shift inside long text. With what: a text splitter library plus the extracted structure. Why: small whole-idea chunks match questions better and keep the prompt short. Risks: split facts and lost context, so I test sizes on a golden question set and measure whether the right chunk is retrieved.\"",
+ "quiz": "A rule is split across two chunks and the model answers wrongly. Name two chunking changes that could fix it.",
+ "papers": [
+  [
+   "Dense X Retrieval: What Retrieval Granularity Should We Use?",
+   "https://arxiv.org/abs/2312.06648",
+   "(2023): compares passages, sentences and propositions as the retrieval unit"
+  ],
+  [
+   "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "https://arxiv.org/abs/2005.11401",
+   "(2020): the original RAG paper, which retrieves passages from a split corpus"
+  ]
+ ],
+ "related": [
+  "RAG end to end",
+  "Parsing, OCR and layout",
+  "Parent-child chunking",
+  "Contextual retrieval",
+  "Cleaning and deduplication"
+ ],
+ "by": [
+  "Parent-child chunking",
+  "Contextual retrieval",
+  "What to store per chunk",
+  "RAG failure modes"
+ ]
+}
