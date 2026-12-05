@@ -1,0 +1,32 @@
+{
+ "chapter": "21-inference-optimization",
+ "topic": "Quantization",
+ "title": "Quantization",
+ "sub": "Store weights in fewer bits so the model fits and runs faster.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Memory for weights = number of weights x bits per weight",
+  "Quantization rounds weights to a small set of whole numbers plus a step size",
+  "It trades a little accuracy for a large memory saving"
+ ],
+ "where": [
+  "Running open models on a single consumer GPU or laptop",
+  "Model files named INT8, INT4, GGUF, GPTQ or AWQ",
+  "Cutting the GPU bill of a self-hosted endpoint"
+ ],
+ "watch": [
+  "Accuracy loss depends on the model, the method and the task: test on your own data",
+  "Outlier weights and activations make naive rounding worse",
+  "Weights are only part of memory: the KV cache and runtime need space too"
+ ],
+ "answer": "\"Quantization stores model weights with fewer bits, for example 4 or 8 instead of 16, using small integers plus a scale factor per group. It cuts memory roughly in proportion to the bits and often speeds up decoding because less data is read per token. I would pick a proven method such as AWQ or GPTQ, or a GGUF file for local use, then compare quality on my own golden set before and after. The risk is accuracy loss on outliers and hard tasks, so I keep the full-precision model as the reference.\"",
+ "quiz": "A 7-billion-weight model stored in 16 bits needs about 14 GB. About how much for the weights at 4 bits?",
+ "papers": [
+  ["LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale", "https://arxiv.org/abs/2208.07339", "(2022): 8-bit inference and how outlier features are handled"],
+  ["GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers", "https://arxiv.org/abs/2210.17323", "(2022): rounds weights layer by layer to 3 or 4 bits"],
+  ["AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration", "https://arxiv.org/abs/2306.00978", "(2023): protects the weights that matter most"]
+ ],
+ "related": ["Mixture of experts", "Serving engines", "On-device models"],
+ "by": ["KV cache", "GPU vs API cost", "LoRA and QLoRA"]
+}

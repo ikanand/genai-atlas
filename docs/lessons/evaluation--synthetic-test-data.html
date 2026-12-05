@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synthetic test data - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<a class="brand" href="../index.html" style="color:inherit;text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</a>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Evaluation</span><span data-i="chevron-right"></span><b>Synthetic test data</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>263 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">13. Evaluation / Lesson 5 of 16</div><h1>Synthetic test data</h1><p class="sub">Let a model draft test cases, then filter and review them before you trust them.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>7 min</span><span class="chip c2"><span data-i="gauge"></span>Intermediate</span><span class="chip c3"><span data-i="list-ordered"></span>6 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="Synthetic test data animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>Generate test questions and expected answers from your own documents</li><li>Filter duplicates and unanswerable cases, and have a person check the answers</li><li>Keep real questions as the reference and report synthetic scores separately</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Starting an evaluation before you have much real traffic</li><li>Filling a topic that real questions do not cover yet</li><li>Growing a small golden dataset</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>A wrong expected answer makes a good system look bad</li><li>Model-written questions are more polite and uniform than real ones</li><li>A model may find its own style of questions easier to answer</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"We use a model to draft test cases from our own documents, for example questions with answers taken from the text, and we ask it for specific topics where real data has gaps. Every candidate is filtered for duplicates and unanswerable questions, and a person checks the expected answers. We keep real questions as the reference set, mark synthetic rows and report their scores separately, because model-written questions are cleaner than real ones."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">Why should real questions stay in the test set when you add synthetic ones?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://arxiv.org/abs/2212.10560">Self-Instruct: Aligning Language Models with Self-Generated Instructions</a> (2022): a model generates instructions and examples, which are filtered before use</li><li><a href="https://arxiv.org/abs/2005.04118">Beyond Accuracy: Behavioral Testing of NLP models with CheckList</a> (2020): generating test cases from templates to cover specific capabilities</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>Golden datasets</li><li>Human labeling</li><li>Synthetic data</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul><li>Golden datasets</li><li>LLM-as-judge</li></ul></div>
+</div>
+<script src="../lib/course.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"id": "evaluation--synthetic-test-data", "chapters": [{"name": "Welcome", "total": 2, "done": 2, "cur": false}, {"name": "LLM basics", "total": 11, "done": 11, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 5, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 9, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 10, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 9, "cur": false}, {"name": "Model selection", "total": 5, "done": 5, "cur": false}, {"name": "Agents", "total": 18, "done": 18, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 17, "cur": false}, {"name": "Under the hood", "total": 10, "done": 10, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 14, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 16, "cur": false}, {"name": "Context engineering and memory", "total": 12, "done": 12, "cur": false}, {"name": "Evaluation", "total": 16, "done": 10, "cur": true}, {"name": "Backend for AI apps", "total": 12, "done": 5, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 6, "cur": false}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 4, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 8, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 5, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}, {"name": "Architect practice", "total": 1, "done": 1, "cur": false}, {"name": "Reference", "total": 1, "done": 1, "cur": false}], "topics": [["Why evaluate", "done", "evaluation--why-evaluate.html"], ["Golden datasets", "done", "evaluation--golden-datasets.html"], ["Error analysis", "done", "evaluation--error-analysis.html"], ["Human labeling", "done", "evaluation--human-labeling.html"], ["Synthetic test data", "cur", "evaluation--synthetic-test-data.html"], ["Benchmarks", "done", "evaluation--benchmarks.html"], ["LLM-as-judge", "done", "evaluation--llm-as-judge.html"], ["Pairwise comparison and rubric scoring", "done", "evaluation--pairwise-comparison-and-rubric-scoring.html"], ["Retrieval metrics", "done", "evaluation--retrieval-metrics.html"], ["Answer metrics", "", ""], ["RAG evaluation: faithfulness, relevance, context precision", "", ""], ["Hallucination detection", "", ""], ["Trajectory evaluation", "done", "evaluation--trajectory-evaluation.html"], ["Tool call accuracy", "", ""], ["Regression tests and eval gates", "", ""], ["Online A/B evaluation", "", ""]], "nextUrl": "evaluation--benchmarks.html"};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+const C=window.ATLAS_COURSE; /* central course data (docs/lib/course.js); falls back to the META baked into this page */
+if(C){
+  const done=m=>m.topics.filter(t=>t[1]).length;
+  $("mods").innerHTML=C.chapters.map((m,i)=>{const cur=m.topics.some(t=>t[1]===META.id);return `<li><div class="mrow" data-toggle="1" style="cursor:pointer"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(m.n).padStart(2,"0")}. ${m.name}</span><em>${done(m)}/${m.topics.length}</em></div><ul class="tops"${cur?"":" hidden"}>${m.topics.map(t=>{const c=t[1]===META.id,ic=c?"circle-play":t[1]?"circle-check":"circle";const lab=t[1]&&!c?`<a href="${t[1]}.html" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0];return `<li class="${c?"cur":t[1]?"done":""}">${ih(ic,13)}${lab}</li>`}).join("")}</ul></li>`}).join("");
+  $("mods").addEventListener("click",e=>{const r=e.target.closest("[data-toggle]");if(r){const u=r.nextElementSibling;u.hidden=!u.hidden}});
+  const k=C.order.indexOf(META.id);META.nextUrl=k>=0&&k<C.order.length-1?C.order[k+1]+".html":META.nextUrl;
+}else{
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[2]&&t[1]!=="cur"?`<a href="${t[2]}" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+}
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+/* Running example: the support bot team has 15 real questions and needs about 200. Counts are examples. */
+const ic=(p,name,x,y,size,color)=>{const e=iconEl(name,size);e.setAttribute("x",x-size/2);e.setAttribute("y",y-size/2);e.setAttribute("color",color);p.appendChild(e);return e};
+function buildWorld(){resetWorld();
+/* step 0 */
+W.tg=mk("g",{},svg);box(W.tg,40,100,520,190);txt(W.tg,60,130,"Test questions we have (example)",{fs:12,fill:MUTE,wt:600});
+txt(W.tg,60,175,"Real questions",{fs:15,wt:700});mk("rect",{x:60,y:190,width:480,height:22,rx:6,fill:"#e8dfd2"},W.tg);W.tgf=mk("rect",{x:60,y:190,width:0,height:22,rx:6,fill:"#6aa5d6"},W.tg);W.tgn=txt(W.tg,540,175,"0",{fs:20,wt:700,a:"end"});
+txt(W.tg,60,250,"Needed for a stable pass rate: about 200",{fs:13.5,fill:MUTE});
+W.g0=pill(svg,"and none about damaged items",{fs:14,icon:"triangle-alert",fill:"#fde9d6",stroke:BAD,tc:BAD,ic:BAD});S(W.g0,{x:300,y:350});
+W.g0b=txt(svg,300,410,"Writing 185 more by hand is slow. Could a model help?",{fs:13.5,fill:MUTE,a:"middle"});
+/* step 1 generate */
+W.doc=panel(svg,30,110,200,200,"Policy text","file-text");["Refunds are allowed","within 30 days of","delivery. The item","must be unused.","Damaged items can","be replaced."].forEach((s,i)=>txt(W.doc,46,162+i*24,s,{fs:13}));
+W.llm=pill(svg,"LLM",{fs:18,icon:"brain",fill:DARK,stroke:EDGE,tc:"#fffaf3",ic:"#fffaf3"});S(W.llm,{x:300,y:210});
+W.out1=panel(svg,370,110,200,200,"New test case","file-question",{head:"#cfe5b4"});txt(W.out1,386,162,"Question",{fs:12,fill:MUTE,wt:600});txt(W.out1,386,184,"Can I return an",{fs:13,wt:600});txt(W.out1,386,204,"opened item?",{fs:13,wt:600});txt(W.out1,386,242,"Expected answer",{fs:12,fill:MUTE,wt:600});txt(W.out1,386,264,"No, it must be",{fs:13,wt:600});txt(W.out1,386,284,"unused.",{fs:13,wt:600});
+W.ga=arrow(svg,232,210,262,210);W.gb=arrow(svg,338,210,366,210);
+W.pr=mk("g",{},svg);box(W.pr,40,350,520,100,{flat:1});txt(W.pr,60,378,"Instruction to the model (example)",{fs:12,fill:MUTE,wt:600});txt(W.pr,60,406,"Write 5 questions a customer might ask about this text,",{fs:13});txt(W.pr,60,428,"messy like real ones, each with an answer from the text.",{fs:13});
+/* step 2 filter */
+W.ft=panel(svg,30,90,540,340,"Generated candidates","filter");
+const FT=[["What is the refund window?","keep","check",GOOD],["How long do I have for a refund?","duplicate of 1","x",BAD],["Who founded the company?","not in the policy","x",BAD],["Can I return a used item?","keep","check",GOOD],["Refunds take 90 days, right?","wrong answer","x",BAD],["refund?? its broken","keep","check",GOOD]];
+W.fr=FT.map((r,i)=>{const g=mk("g",{},svg),y=145+i*46;mk("rect",{x:42,y,width:516,height:38,rx:6,fill:r[1]==="keep"?"#e6f1dc":"#f6c9c4"},g);txt(g,54,y+24,r[0],{fs:13,wt:600});txt(g,370,y+24,r[1],{fs:12.5,fill:r[1]==="keep"?"#2c4a17":BAD,wt:600});ic(g,r[2],538,y+19,16,r[3]);return g});
+W.fn=txt(svg,300,470,"Drop duplicates and unanswerable ones. Check every answer against the policy.",{fs:13,fill:MUTE,a:"middle"});W.fn2=txt(svg,300,494,"A person reviews the answers: wrong expected answers poison the test.",{fs:13,fill:MUTE,a:"middle"});
+/* step 3 coverage */
+W.cv=panel(svg,30,90,540,280,"Cases per topic (example)","layout-grid");
+const CV=[["Refunds",8,52],["Shipping",5,45],["Account",2,48],["Damaged item",0,40]];
+W.cb=CV.map((c,i)=>{const y=162+i*48;txt(W.cv,50,y,c[0],{fs:14,wt:700});mk("rect",{x:190,y:y-16,width:300,height:20,rx:6,fill:"#e8dfd2"},W.cv);const a=mk("rect",{x:190,y:y-16,width:0,height:20,rx:6,fill:"#6aa5d6"},W.cv);const b=mk("rect",{x:190,y:y-16,width:0,height:20,rx:6,fill:"#e0b052"},W.cv);const t=txt(W.cv,550,y,"0",{fs:15,wt:700,a:"end"});return{a,b,t,r:c[1],s:c[2]}});
+W.lg1=mk("g",{},svg);mk("rect",{x:60,y:393,width:14,height:14,fill:"#6aa5d6"},W.lg1);txt(W.lg1,82,405,"real",{fs:13});mk("rect",{x:150,y:393,width:14,height:14,fill:"#e0b052"},W.lg1);txt(W.lg1,172,405,"written by the model",{fs:13});
+W.cg=txt(svg,300,445,"Ask the model for the missing topics on purpose:",{fs:13.5,wt:700,a:"middle"});W.cg2=txt(svg,300,470,"40 damaged-item cases now exist where there were none.",{fs:13,fill:MUTE,a:"middle"});
+/* step 4 bias */
+W.b1=panel(svg,30,90,260,190,"Model-written","bot",{head:"#e4dcf7"});W.b2=panel(svg,310,90,260,190,"Real customers","users",{head:"#fde68a"});
+["Could you tell me how to","request a refund for an","item I recently bought?"].forEach((s,i)=>txt(W.b1,46,152+i*26,s,{fs:13}));txt(W.b1,46,244,"polite, complete, similar",{fs:12.5,fill:MUTE});
+["refund?? its broken","sent back no $$ yet","return after 40 days?"].forEach((s,i)=>txt(W.b2,326,152+i*26,s,{fs:13}));txt(W.b2,326,244,"short, messy, varied",{fs:12.5,fill:MUTE});
+W.br=mk("g",{},svg);box(W.br,40,310,520,170,{flat:1});txt(W.br,60,338,"Guard against it",{fs:12,fill:MUTE,wt:600});["Keep real questions as the reference set","Mark every synthetic row as synthetic","Report real and synthetic scores separately","Ask for messy, short and varied styles"].forEach((s,i)=>{ic(W.br,"check",72,366+i*28,14,GOOD);txt(W.br,90,371+i*28,s,{fs:13.5,wt:600})});
+/* step 5 recap */
+W.rc=mk("g",{},svg);box(W.rc,40,100,520,150);txt(W.rc,60,130,"The test set now (example)",{fs:12,fill:MUTE,wt:600});
+mk("rect",{x:60,y:160,width:480,height:30,rx:6,fill:"#e0b052"},W.rc);mk("rect",{x:60,y:160,width:36,height:30,rx:6,fill:"#6aa5d6"},W.rc);txt(W.rc,60,218,"15 real",{fs:13,wt:700,fill:"#2b5f94"});txt(W.rc,540,218,"185 written by the model, reviewed",{fs:13,wt:700,a:"end",fill:"#7a5410"});
+W.rl=mk("g",{},svg);const RL=[["wand-sparkles","Generate from your own documents"],["filter","Filter, then review by a person"],["layout-grid","Fill the coverage gaps"],["scale","Watch for the model's own style"]];RL.forEach((r,i)=>{ic(W.rl,r[0],76,300+i*46,20,"#2b2621");txt(W.rl,104,305+i*46,r[1],{fs:14.5,wt:600})});
+hid(W.tg,W.g0,W.g0b,W.doc,W.llm,W.out1,W.ga,W.gb,W.pr,W.ft,...W.fr,W.fn,W.fn2,W.cv,W.lg1,W.cg,W.cg2,W.b1,W.b2,W.br,W.rc,W.rl);
+}
+const STEPS=[
+tl=>{tl.to(W.tg,{autoAlpha:1,duration:.5},.3);tl.to(W.tgf,{attr:{width:480*15/200},duration:.9,ease:"power2.out"},1.0);count(tl,W.tgn,0,15,1.0,.9,v=>Math.round(v));inn(tl,W.g0,3.2,{x:300,y0:350});inn(tl,W.g0b,4.4)},
+tl=>{out(tl,[W.tg,W.g0,W.g0b],0,.4);tl.to(W.doc,{autoAlpha:1,duration:.5},.6);inn(tl,W.llm,1.4,{x:300,y0:210});tl.to(W.ga,{autoAlpha:1,duration:.4},2.2);tl.to(W.gb,{autoAlpha:1,duration:.4},2.8);tl.to(W.out1,{autoAlpha:1,duration:.5},3.2);inn(tl,W.pr,4.4)},
+tl=>{out(tl,[W.doc,W.llm,W.out1,W.ga,W.gb,W.pr],0,.4);tl.to(W.ft,{autoAlpha:1,duration:.5},.6);W.fr.forEach((g,i)=>inn(tl,g,1.0+i*.6));inn(tl,W.fn,4.8);inn(tl,W.fn2,5.4)},
+tl=>{out(tl,[W.ft,...W.fr,W.fn,W.fn2],0,.4);tl.to(W.cv,{autoAlpha:1,duration:.5},.6);W.cb.forEach((c,i)=>{const at=1.2+i*.7,tot=60;tl.to(c.a,{attr:{width:300*c.r/tot},duration:.6,ease:"power2.out"},at);tl.set(c.b,{attr:{x:190+300*c.r/tot}},at);tl.to(c.b,{attr:{width:300*c.s/tot},duration:.6,ease:"power2.out"},at+.5);count(tl,c.t,0,c.r+c.s,at,1.0,v=>Math.round(v))});tl.to(W.lg1,{autoAlpha:1,duration:.4},4.2);inn(tl,W.cg,4.8);inn(tl,W.cg2,5.4)},
+tl=>{out(tl,[W.cv,W.lg1,W.cg,W.cg2],0,.4);inn(tl,W.b1,.6);inn(tl,W.b2,1.6);inn(tl,W.br,3.0)},
+tl=>{out(tl,[W.b1,W.b2,W.br],0,.4);tl.to(W.rc,{autoAlpha:1,duration:.5},.6);tl.to(W.rl,{autoAlpha:1,duration:.5},1.4)}
+];
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"What if we do not have enough test questions?",h:"15 real questions is too few",b:`<p>The support team has only 15 real test questions. A pass rate on 15 questions can move a lot from luck, and nothing covers damaged items.</p><p>Writing 185 more by hand is slow.</p>`,k:"A small test set gives noisy scores and leaves gaps.",f:"Counts are examples."},
+{t:"Generate",tag:"STEP 1",q:"Can a model write test questions for us?",h:"Generate questions from your own documents",b:`<p>Give a model a piece of the policy text and ask for questions a customer might ask, each with an answer taken from the text.</p><p>Data written by a model like this is called <b>synthetic</b>.</p>`,k:"A model can turn your documents into test cases in minutes.",f:"The same idea, models writing their own training examples, is used in Self-Instruct. For training data see the Synthetic data lesson in Fine-tuning."},
+{t:"Filter",tag:"STEP 2",q:"Can we trust everything it writes?",h:"Filter and review every case",b:`<p>Some generated cases are duplicates, some ask about things the policy never says, and some have a wrong expected answer.</p><p>Remove those, then have a person check the answers against the policy. A wrong expected answer makes a good bot look bad.</p>`,k:"Generated cases are drafts. Filter, then review.",f:"Rows are examples."},
+{t:"Gaps",tag:"STEP 3",q:"What else does the model help with?",h:"Fill the coverage gaps",b:`<p>Compare the topics of your real questions with the policy. Damaged items have no real cases, so ask the model for questions on exactly that topic.</p><p>Now 200 cases cover all four topics.</p>`,k:"Use synthetic cases to cover what real data misses.",f:"Counts are examples."},
+{t:"Bias",tag:"STEP 4",q:"What could go wrong?",h:"Watch for bias",b:`<p>Questions written by a model tend to be polite, complete and alike. Real customers write short, messy messages.</p><p>So keep real questions as the reference, label synthetic rows as synthetic and report their scores separately.</p>`,k:"Synthetic data sounds like the model that wrote it, not like your users.",f:"If the same model writes the questions and answers them, scores may look better than they should."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So how did we get 200 cases?",h:"15 real plus 185 reviewed synthetic cases",b:`<p>We generated cases from the policy, filtered and reviewed them, filled the damaged-item gap and kept real questions as the reference.</p><p>The pass rate now rests on 200 cases instead of 15.</p>`,k:"Generate, filter, review, fill gaps, keep real data as the anchor.",f:"Numbers are examples."}];
+const LEARN=["Why a small test set is a problem","How a model generates test cases","Why generated cases need review","How to fill coverage gaps","What bias synthetic data brings"];
+const LMAP=[0,1,2,3,4,5];
+const MQ=[["Generate cases from your documents, filter and review them, and keep real questions as the anchor",1,"Right. Synthetic cases extend the set but do not replace real ones."],["Let the model write the questions and trust them as they are",0,"No. Duplicates and wrong expected answers need to be removed."],["Use only synthetic cases because they are cheaper",0,"No. They sound like a model, not like your users."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>

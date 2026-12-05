@@ -1,0 +1,32 @@
+{
+ "chapter": "13-evaluation",
+ "topic": "Pairwise comparison and rubric scoring",
+ "title": "Pairwise comparison and rubric scoring",
+ "sub": "Judge two answers side by side, or score one answer against a rubric.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "Pairwise comparison asks which of two answers is better, which is steadier than scoring one on a long scale",
+  "Run each pair in both orders and count a win only when both agree",
+  "A rubric defines each score level per criterion, so one answer gets a score you can act on"
+ ],
+ "where": [
+  "Choosing between two prompts or two models",
+  "Tracking the quality of one system over time with a rubric",
+  "Human preference rankings that compare two answers"
+ ],
+ "watch": [
+  "Position bias: judges can favour the answer shown first",
+  "A rubric with vague levels gives unstable scores",
+  "Win rates from few pairs can be luck; use enough pairs"
+ ],
+ "answer": "\"For comparing two versions I use pairwise judging: the judge sees both answers to the same question and picks the better one with a reason. I run each pair in both orders and count a win only when they agree, then report a win rate over enough pairs. For tracking one system I use a rubric with defined score levels per criterion. I calibrate both on a sample judged by people and revise unclear criteria.\"",
+ "quiz": "Why run each pair twice with the answers swapped?",
+ "papers": [
+  ["Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena","https://arxiv.org/abs/2306.05685","(2023): studies pairwise and single-answer judging and the position bias of judges"],
+  ["Large Language Models are not Fair Evaluators","https://arxiv.org/abs/2305.17926","(2023): shows that answer order changes verdicts and proposes calibration by swapping"],
+  ["Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference","https://arxiv.org/abs/2403.04132","(2024): rankings built from pairwise human votes"]
+ ],
+ "related": ["LLM-as-judge","Human labeling","Benchmarks"],
+ "by": ["Regression tests and eval gates","Online A/B evaluation"]
+}

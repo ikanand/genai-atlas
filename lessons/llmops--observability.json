@@ -1,0 +1,31 @@
+{
+ "chapter": "17-llmops",
+ "topic": "Observability",
+ "title": "Observability",
+ "sub": "Record every AI call, so you can explain what the system did.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "Write one record per model call: input, output, time, model version, status, tokens",
+  "A request_id ties together all records of one user request",
+  "Mask personal data before storing logs and limit who can read them"
+ ],
+ "where": [
+  "Debugging a wrong or slow answer reported by a user",
+  "Finding which calls use the most tokens",
+  "Audits that ask what the system answered and why"
+ ],
+ "watch": [
+  "Logging raw prompts can store personal data and secrets",
+  "Failures that are not logged look like silence",
+  "Logs without a request_id are hard to connect to one user action"
+ ],
+ "answer": "\"Observability means recording enough about a running system to explain its behaviour. For an LLM service I log one structured record per model call: request id, model and version, exact input and output, latency, status or error, and token counts from the usage field. I mask personal data before storage, set a retention period and restrict access. This turns a user complaint into a search by request id, and the same data feeds tracing, cost tracking and monitoring.\"",
+ "quiz": "A user says the chatbot gave a slow, wrong answer yesterday. What would you need to have logged to find out why?",
+ "papers": [
+  ["OpenTelemetry: Observability primer", "https://opentelemetry.io/docs/concepts/observability-primer/", "what observability is and how logs, metrics and traces fit together"],
+  ["OpenTelemetry: Semantic conventions for generative AI", "https://opentelemetry.io/docs/specs/semconv/gen-ai/", "attribute names for model, token usage and operations (still marked as in development)"]
+ ],
+ "related": ["Token", "Tracing", "Cost tracking"],
+ "by": ["Tracing", "Cost tracking", "Production monitoring"]
+}

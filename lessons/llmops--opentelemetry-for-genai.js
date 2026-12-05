@@ -1,0 +1,59 @@
+/* Running example: three teams log the same model call with different names; one standard fixes it. Attribute names follow the OpenTelemetry GenAI conventions, which are still in development. Numbers are examples. */
+/* helpers for declarative steps: every element made by P,T,A,... is hidden at build; each step lists what it shows; the previous step's items fade out unless kept with K(el). */
+const ALL=[];const reg=e=>(ALL.push(e),e);
+const KS={ok:{fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD},bad:{fill:AMBER,stroke:BAD,tc:BAD,ic:BAD},warn:{fill:AMBER,stroke:"#b4561c",tc:"#7a3410",ic:"#7a3410"},info:{fill:BLUE},dk:{fill:DARK,stroke:EDGE,tc:"#fffaf3",ic:"#fffaf3"},green:{fill:GREENBG},plain:{}};
+const BG={ok:"#e6f1dc",bad:"#fde9d6",warn:"#fdf0cf",info:"#e3ecfb",none:"#efe6d8"};
+const P=(x,y,s,o={})=>{const g=reg(pill(svg,s,{...KS[o.k||"plain"],...o}));S(g,{x,y});g._x=x;g._y=y;return g};
+const T=(x,y,s,o={})=>{const t=reg(txt(svg,x,y,s,{fs:13.5,fill:MUTE,a:"middle",...o}));return t};
+const TL=(x,y,lines,o={})=>lines.map((s,i)=>T(x,y+i*(o.lh||23),s,o));
+const A=(x1,y1,x2,y2,o={})=>{const a=reg(arrow(svg,x1,y1,x2,y2,o));a._draw=1;return a};
+const PN=(x,y,w,h,title,icon,o={})=>reg(panel(svg,x,y,w,h,title,icon,o));
+const BX=(x,y,w,h,o={})=>{const g=reg(mk("g",{},svg));box(g,x,y,w,h,o);return g};
+const LIFE=(x,y1,y2)=>reg(mk("line",{x1:x,y1,x2:x,y2,stroke:MUTE,"stroke-width":1.5,"stroke-dasharray":"5 5"},svg));
+const MSG=(x1,x2,y,label,o={})=>{const g=reg(mk("g",{},svg));mk("line",{x1,y1:y,x2,y2:y,stroke:o.k=="bad"?BAD:o.k=="ok"?GOOD:"#5c5248","stroke-width":2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},g);txt(g,(x1+x2)/2,y-8,label,{fs:o.fs||12,a:"middle",wt:600,fill:o.k=="bad"?BAD:TXT});return g};
+const LN=(x1,y1,x2,y2,o={})=>reg(mk("line",{x1,y1,x2,y2,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.5,...(o.dash?{"stroke-dasharray":"5 4"}:{})},svg));
+const ROWS=(x,y,w,rh,rows,cols,o={})=>{const out_=[];if(o.head){const g=reg(mk("g",{},svg));o.head.forEach((h,i)=>txt(g,cols[i],y+4,h,{fs:12,fill:MUTE,wt:600}));out_.push(g)}
+rows.forEach((r,ri)=>{const g=reg(mk("g",{},svg));const yy=y+(o.head?26:0)+ri*rh;const kd=(o.kinds||[])[ri]||"none";mk("rect",{x,y:yy-rh/2+4,width:w,height:rh-6,rx:8,fill:BG[kd],"fill-opacity":.85},g);
+r.forEach((c,i)=>{if(c&&typeof c=="object"){const p=pill(g,c.p,{fs:c.fs||12.5,...KS[c.k||"plain"]});S(p,{x:cols[i]+(c.p.length*(c.fs||12.5)*.6+22)/2,y:yy+4})}else txt(g,cols[i],yy+5,c,{fs:o.fs||13.5,wt:i==0?700:500,fill:i==0?TXT:(o.fill||TXT)})});out_.push(g)});return out_};
+const BAR=(x,y,lw,bw,label,val,max,color,fmt,o={})=>{const g=reg(mk("g",{},svg));g.setAttribute("data-nc",1);txt(g,x,y+5,label,{fs:o.fs||13.5,wt:700});mk("rect",{x:x+lw,y:y-9,width:bw,height:18,rx:5,fill:"#e8dfd2"},g);const f=mk("rect",{x:x+lw,y:y-9,width:0,height:18,rx:5,fill:color},g);const t=txt(g,x+lw+bw+10,y+5,fmt(0),{fs:o.fs||13.5,wt:700});g.anim=(tl,at)=>{tl.to(f,{attr:{width:bw*val/max},duration:.8,ease:"power2.out"},at);count(tl,t,0,val,at,.8,v=>fmt(v))};return g};
+const NUM=(x,y,from,to,fmt,o={})=>{const t=reg(txt(svg,x,y,fmt(from),{fs:o.fs||24,wt:700,a:o.a||"middle",fill:o.fill||TXT}));t.anim=(tl,at)=>count(tl,t,from,to,at,o.d||.9,fmt);return t};
+const CODE=(x,y,w,lines,title,o={})=>{const g=reg(mk("g",{},svg));box(g,x,y,w,(title?40:18)+lines.length*(o.lh||21)+4,{fill:o.fill||"#fffaf3"});let yy=y+26;if(title){txt(g,x+14,yy,title,{fs:12,fill:MUTE,wt:600});yy+=24}lines.forEach(l=>{const L=typeof l=="string"?[l,""]:l;txt(g,x+14,yy,L[0],{fs:o.fs||13,wt:600,fill:L[1]=="bad"?BAD:L[1]=="ok"?GOOD:L[1]=="mute"?MUTE:TXT});yy+=o.lh||21});g.querySelectorAll("text").forEach(t=>t.setAttribute("style","white-space:pre"));return g};
+const PK=(x1,y1,x2,y2,o={})=>{const g=reg(dot(svg,o.r||8,o.fill||"#e0b052"));S(g,{x:x1,y:y1});g._travel=[x1,y1,x2,y2,o.d||.9];return g};
+const K=e=>({keep:e});
+const flat=a=>a.flatMap(e=>Array.isArray(e)?flat(e):[e]);
+let SPEC=[];
+function runStep(i,tl){const cur=SPEC[i],ks=new Set(flat(cur).filter(e=>e.keep).map(e=>e.keep));
+if(i>0){const pv=flat(SPEC[i-1]).map(e=>e.keep||e).filter(e=>!ks.has(e)&&!e._travel);out(tl,pv,0,.4)}
+const slots=cur.reduce((n,e)=>n+(e.keep?0:1),0),gap=Math.max(.3,Math.min(.9,6.2/Math.max(1,slots)));let t=.55;
+const show=(e,at)=>{if(e._travel){const q=e._travel;travel(tl,e,q[0],q[1],q[2],q[3],at,q[4])}else if(e._draw)draw(tl,e,at,.5);else{inn(tl,e,at,{x:e._x,y0:e._y||0})}if(e.anim)e.anim(tl,at+.35)};
+cur.forEach(e=>{if(e.keep)return;if(Array.isArray(e)){flat(e).forEach((q,k)=>show(q,t+k*.22));t+=gap+.22*(flat(e).length-1)*.5}else{show(e,t);t+=gap}});}
+function buildWorld(){resetWorld();ALL.length=0;SPEC=SC();hid(...ALL)}
+const SPAN=(y,label,ind,st,du,tot,color,o={})=>{const g=reg(mk("g",{},svg));g.setAttribute("data-nc",1);txt(g,58+ind,y+5,label,{fs:o.fs||12.5,wt:600});const bx=o.bx||268,bw=o.bw||272;mk("rect",{x:bx,y:y-9,width:bw,height:18,rx:4,fill:"#efe6d8"},g);const f=mk("rect",{x:bx+bw*st/tot,y:y-9,width:0,height:18,rx:4,fill:color,stroke:EDGE,"stroke-width":1.2},g);g.anim=(tl,at)=>tl.to(f,{attr:{width:Math.max(3,bw*du/tot)},duration:.6,ease:"power2.out"},at);return g};
+const SC=()=>{
+const pn1=PN(40,50,520,230,"Three teams, three vocabularies (example)","tags");
+const s1=[pn1,ROWS(52,100,496,44,[["Team A","prompt_tokens","model"],["Team B","tokens.in","llm_name"],["Team C","usage_input","engine"]],[66,210,400],{head:["team","name for input tokens","name for model"],kinds:["warn","info","warn"],fs:13}),
+P(300,335,"every tool needs custom code for every team",{fs:14,icon:"x",k:"bad"}),T(300,400,"The same fact has three names, so dashboards and alerts"),T(300,424,"built for one team do not work for another.")];
+const pn2=PN(40,50,520,310,"Standard attribute names","book-open");
+const s2=[pn2,ROWS(52,100,496,46,[["gen_ai.operation.name","kind of call, such as chat"],["gen_ai.request.model","the model you asked for"],["gen_ai.response.model","the model that answered"],["gen_ai.usage.input_tokens","tokens in the prompt"],["gen_ai.usage.output_tokens","tokens in the answer"]],[66,318],{head:["attribute","meaning"],fs:12.5}),
+T(300,410,"OpenTelemetry (OTel) is an open standard for traces and metrics."),T(300,434,"Its GenAI conventions name the facts of an LLM call the same way for everyone.")];
+const s3=[CODE(40,60,520,["name   chat model-a","gen_ai.operation.name        chat","gen_ai.request.model         model-a","gen_ai.usage.input_tokens    1850","gen_ai.usage.output_tokens   210","gen_ai.request.temperature   0.2"],"One model call as a span (example)",{fs:12.5}),
+P(300,300,"same names in every team and every tool",{fs:14,icon:"circle-check",k:"ok"}),T(300,365,"Prompt and answer text can also be recorded, but the standard treats"),T(300,389,"that as opt-in, because the text may contain personal data.")];
+const s4=[P(110,90,"1,850 input tokens",{fs:13.5,icon:"hash",k:"info"}),T(255,95,"x",{fs:20,fill:TXT}),P(390,90,"$1 per million",{fs:13.5,icon:"coins",k:"warn"}),T(490,95,"=",{fs:20,fill:TXT}),NUM(535,98,0,.00185,v=>"$"+v.toFixed(5),{fs:14,a:"middle"}),
+P(110,160,"210 output tokens",{fs:13.5,icon:"hash",k:"info"}),T(255,165,"x",{fs:20,fill:TXT}),P(390,160,"$4 per million",{fs:13.5,icon:"coins",k:"warn"}),T(490,165,"=",{fs:20,fill:TXT}),NUM(535,168,0,.00084,v=>"$"+v.toFixed(5),{fs:14,a:"middle"}),
+P(300,250,"cost of this call: about $0.0027",{fs:16,icon:"coins",k:"ok"}),T(300,325,"The standard defines token counts and also token and duration metrics."),T(300,349,"Prices differ by provider and contract, so your tool computes cost"),T(300,373,"from token counts. Rates here are examples.")];
+const s5=[P(90,230,"App + SDK",{fs:15,icon:"bot",k:"info"}),A(150,230,236,230),T(193,210,"OTLP",{fs:12}),P(300,230,"Collector",{fs:15,icon:"server",k:"green"}),A(362,215,448,160),A(362,245,448,300),P(510,150,"Tool A",{fs:14,icon:"activity",k:"plain"}),P(510,310,"Tool B",{fs:14,icon:"activity",k:"plain"}),
+T(300,400,"An exporter in the SDK sends the data out in the OTLP format."),T(300,424,"A collector can receive it, clean it and forward it to one or more tools.")];
+const s6=[CODE(40,60,250,["exporter:","  endpoint: tool-a.example"],"Before (example)",{fs:12.5}),CODE(310,60,250,["exporter:","  endpoint: tool-b.example"],"After (example)",{fs:12.5}),A(290,100,308,100),
+P(300,230,"application code: unchanged",{fs:15,icon:"circle-check",k:"ok"}),P(300,285,"dashboards read the same attribute names",{fs:14,icon:"activity",k:"ok"}),T(300,360,"One call, named the same way, readable by any compatible tool."),T(300,384,"Switching tools means changing the destination, not the instrumentation.")];
+return [s1,s2,s3,s4,s5,s6]};
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"Why can't one dashboard read every team's data?",h:"The same fact, three names",b:`<p>Three teams record the same model call. One calls the input tokens <b>prompt_tokens</b>, another <b>tokens.in</b>, the third <b>usage_input</b>.</p><p>A dashboard or alert written for one team breaks for the others.</p>`,k:"Without shared names, every tool needs custom code."},
+{t:"Standard names",tag:"STEP 1",q:"Is there a shared vocabulary?",h:"OpenTelemetry names the facts",b:`<p><b>OpenTelemetry</b> (OTel) is an open standard for traces and metrics. Its <b>semantic conventions</b> for generative AI give fixed attribute names, such as <b>gen_ai.request.model</b> and <b>gen_ai.usage.input_tokens</b>.</p>`,k:"Semantic conventions are agreed names for the same facts.",f:"The GenAI conventions are still marked as in development, so names can change. Check the current version."},
+{t:"One span",tag:"STEP 2",q:"What does a model call look like in this standard?",h:"A model call becomes a span",b:`<p>As in the tracing lesson, one model call is a span. Its attributes carry the model, the operation, the token counts and settings such as temperature.</p><p>The prompt and answer text are optional to record, because they may hold personal data.</p>`,k:"One span, standard attribute names, any team."},
+{t:"Tokens and cost",tag:"STEP 3",q:"Where does cost come from?",h:"Cost is computed from token counts",b:`<p>The standard records token counts, plus metrics for token usage and call duration. It does not know your price list.</p><p>Your tool multiplies tokens by the provider's rate. At example rates, our call costs about $0.0027.</p>`,k:"Record tokens in a standard way, then compute cost from them.",f:"Rates are examples. As far as we checked, the conventions define no price attribute; verify in the current spec."},
+{t:"Exporters",tag:"STEP 4",q:"How does the data leave the app?",h:"Exporters send it onward",b:`<p>An <b>exporter</b>, part of the OTel SDK, sends spans and metrics out using the <b>OTLP</b> format. A <b>collector</b> can receive them, filter or mask fields, and forward to one or more tools.</p>`,k:"SDK, then exporter, then collector, then your tools."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So can all three teams share dashboards now?",h:"Vendor-neutral data",b:`<p>All three teams use the same attribute names. Any OTel-compatible tool can read their data.</p><p>Moving to another tool means changing the exporter's destination, not the code that creates the spans.</p>`,k:"A standard makes your data portable across tools."}];
+const LEARN=["Why shared names matter","What the GenAI conventions define","How a model call becomes a span","How cost follows from tokens","How exporters and collectors move data"];
+const LMAP=[0,1,2,3,4,5];
+const MQ=[["It lets any compatible tool read the same data, so you can switch tools",1,"Right. Shared names make the data portable."],["It makes the model cheaper to run",0,"No. It only standardises how calls are described."],["It stores your prompts safely for you",0,"No. Recording text is opt-in and you must handle privacy yourself."]];
+const STEPS=N.map((_,i)=>tl=>runStep(i,tl));

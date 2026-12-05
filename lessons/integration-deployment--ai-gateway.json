@@ -1,0 +1,8 @@
+{"chapter":"15-integration-deployment","topic":"AI gateway","title":"AI gateway","sub":"One proxy in front of all models: keys, limits, balancing, caching and logs.","minutes":7,"steps":7,
+"remember":["An AI gateway is a proxy between your apps and the model providers","Teams get gateway keys; real provider keys stay inside","Token limits, load balancing, caching and logging live in one place"],
+"where":["Companies with several teams sharing model providers","Open-source and cloud proxies that offer one API for many models","Cost and usage reports per team"],
+"watch":["The gateway is one more hop and can be a single point of failure","Limits set too low block legitimate work","Logging prompts can store sensitive data"],
+"answer":"\"An AI gateway is a proxy that all apps call instead of calling providers directly. It maps each team's gateway key to an identity, keeps the real provider keys, enforces token budgets per team, balances load across deployments, caches repeated requests and logs every call for cost and audit. That gives central control and visibility. The risks are extra latency and a single point of failure, so I run it redundantly and keep its logs free of sensitive data.\"",
+"quiz":"Why do apps hold a gateway key instead of the provider's key?",
+"papers":[["Rate limiting and token budgets: HTTP 429 Too Many Requests (RFC 6585)","https://www.rfc-editor.org/rfc/rfc6585","the standard status code for 'too many requests'"]],
+"related":["Rate limits, retries and timeouts","Model routing and fallbacks","Secrets management and key rotation"],"by":["Model routing and fallbacks","Load balancing and autoscaling","Multi-tenant design","MCP gateway"]}

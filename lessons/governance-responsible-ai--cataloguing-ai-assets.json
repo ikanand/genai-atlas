@@ -1,0 +1,46 @@
+{
+ "chapter": "19-governance-responsible-ai",
+ "topic": "Cataloguing AI assets",
+ "title": "Cataloguing AI assets",
+ "sub": "A register of models, prompts, agents and MCP servers with owners and approval status.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "You cannot govern what you cannot list",
+  "Register models, prompts, agents and MCP servers, each with an owner and a status",
+  "The catalogue answers questions fast, such as which agents use this model"
+ ],
+ "where": [
+  "An internal AI register or catalogue",
+  "A model registry and prompt versioning tool",
+  "An MCP registry of approved servers"
+ ],
+ "watch": [
+  "A catalogue filled once and never updated",
+  "Shadow AI: tools teams use that are not registered",
+  "Entries without an owner"
+ ],
+ "answer": "\"What: an AI asset catalogue is a register of the models, prompts, agents and MCP servers in use, each with an owner, status and links to its card and risk tier. How: make registration part of the release process, record owner and approval status, and mark retired assets. With what: a registry or catalogue tool with an API. Why: it answers who owns what and what is affected when a model is retired. Risks: stale entries and unregistered shadow AI, so I reconcile against gateway traffic.\"",
+ "quiz": "Why does each catalogue entry need an owner and a status?",
+ "papers": [
+  [
+   "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+   "https://www.nist.gov/itl/ai-risk-management-framework",
+   "(2023): the Govern function calls for an inventory of AI systems"
+  ],
+  [
+   "Model Cards for Model Reporting",
+   "https://arxiv.org/abs/1810.03993",
+   "(2018): the kind of record each model entry can link to"
+  ]
+ ],
+ "related": [
+  "Model registry",
+  "MCP registries and catalogs",
+  "Model and system cards"
+ ],
+ "by": [
+  "Audit logs",
+  "Responsible AI in practice"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "chapter": "21-inference-optimization",
+ "topic": "Speculative decoding",
+ "title": "Speculative decoding",
+ "sub": "A small model drafts tokens and the big model checks them in parallel.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A draft model guesses several tokens; the big model verifies them in one pass",
+  "Accepted guesses are free speed; the first wrong one is replaced by the big model's token",
+  "The output matches the big model alone, so quality does not change"
+ ],
+ "where": [
+  "Serving engines with a draft-model or speculative option",
+  "Low-latency chat and code completion",
+  "Latency-focused tuning of self-hosted models"
+ ],
+ "watch": [
+  "A poor draft model gives a low acceptance rate and little or no speed-up",
+  "Needs memory for a second model and its cache",
+  "Gains shrink when the GPU is already saturated by big batches"
+ ],
+ "answer": "\"Decoding is bound by reading weights once per token. Speculative decoding has a small draft model propose several tokens, then the large model scores all of them in a single pass and keeps the longest prefix it agrees with, plus one token of its own. A rejection-sampling rule keeps the output distribution identical to the large model. I would enable it for latency-sensitive workloads with a draft model from the same family, track acceptance rate and tokens per pass, and turn it off if large batches already keep the GPU busy.\"",
+ "quiz": "What happens to the draft tokens after the first one the big model disagrees with?",
+ "papers": [
+  ["Fast Inference from Transformers via Speculative Decoding", "https://arxiv.org/abs/2211.17192", "(2022): the method, the acceptance-rate analysis and exactness proof"],
+  ["Accelerating Large Language Model Decoding with Speculative Sampling", "https://arxiv.org/abs/2302.01318", "(2023): a concurrent version evaluated on a 70B model"]
+ ],
+ "related": ["KV cache", "Continuous batching", "Small vs large routing"],
+ "by": ["Prefill and decode split"]
+}

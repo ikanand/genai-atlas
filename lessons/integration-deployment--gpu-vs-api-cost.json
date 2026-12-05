@@ -1,0 +1,8 @@
+{"chapter":"15-integration-deployment","topic":"GPU vs API cost","title":"GPU vs API cost","sub":"When running your own GPUs beats paying per token, and when it does not.","minutes":7,"steps":7,
+"remember":["APIs bill per token; rented GPUs bill per hour, busy or idle","Break-even depends on how busy the GPU stays (utilisation)","Spare capacity, peaks and people belong in the cost"],
+"where":["Build-or-buy decisions for open-weights models","Capacity planning for a growing AI feature","Privacy-driven self-hosting"],
+"watch":["Comparing GPU rent with API price at 100 percent utilisation","Forgetting a spare server for failover","Ignoring the cost of people who run it"],
+"answer":"\"APIs charge per token, while rented GPUs charge per hour regardless of load, so the break-even depends on utilisation. I estimate daily tokens, divide the full cost of the GPU setup, including a spare server, monitoring and people, by the tokens it would really produce, and compare that with the API price per million tokens. Below the break-even I stay on the API; above it, or when data control requires it, I self-host.\"",
+"quiz":"Why does a GPU that is busy only 30 percent of the day cost more per token?",
+"papers":[["Efficient Memory Management for Large Language Model Serving with PagedAttention","https://arxiv.org/abs/2309.06180","(2023): one example of how serving software raises tokens per GPU, and so lowers cost per token"]],
+"related":["Open vs closed weights","Token cost control","Serving engines"],"by":["Load balancing and autoscaling","Quotas and capacity","Cost optimization playbook"]}

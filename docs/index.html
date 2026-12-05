@@ -14,7 +14,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 .bar .pri{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
 .bar button[aria-pressed=true]{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
 .bar input{font:14px "IBM Plex Sans",sans-serif;flex:1;min-width:150px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink)}
-.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:420px}.prog i{display:block;height:100%;width:55%;background:var(--acc)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:420px}.prog i{display:block;height:100%;width:67%;background:var(--acc)}
 .part{margin-top:30px}
 .part h2{font:700 20px "IBM Plex Mono",monospace;margin:0}.part h2 span{color:var(--muted);font-weight:500;margin-right:8px}
 .tag{color:var(--muted);margin:2px 0 10px;font-size:14px}
@@ -34,7 +34,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 </style></head><body><div class="wrap">
 <h1>GenAI Atlas</h1>
 <p class="lead">Learn generative AI engineering one animated lesson at a time. Vendor-neutral, every topic tagged Beginner, Intermediate or Advanced.</p>
-<div class="prog" aria-hidden="true"><i></i></div><p class="tag">145 of 263 lessons ready</p>
+<div class="prog" aria-hidden="true"><i></i></div><p class="tag">178 of 263 lessons ready</p>
 <div class="bar"><a class="pri" href="lessons/welcome--what-is-generative-ai.html">Start with lesson 1</a><a href="plan.html">Course plan</a>
 <button data-l="all" aria-pressed="true">All levels</button><button data-l="b" aria-pressed="false">Beginner</button><button data-l="i" aria-pressed="false">Intermediate</button><button data-l="a" aria-pressed="false">Advanced</button>
 <input id="q" type="search" placeholder="Search lessons" aria-label="Search lessons"></div>
@@ -211,16 +211,16 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 </ol></details>
 </section>
 <section class="part"><h2><span>Part 5</span> Ship it</h2><p class="tag">Evaluate, deploy, build the front end, operate</p>
-<details class="ch" open><summary><b>13</b> Evaluation<em>4/16 ready</em></summary><p class="tag">Knowing whether it works</p><ol>
+<details class="ch" open><summary><b>13</b> Evaluation<em>10/16 ready</em></summary><p class="tag">Knowing whether it works</p><ol>
 <li data-l="b"><a href="lessons/evaluation--why-evaluate.html"><span>Why evaluate</span><i class="lv b">Beginner</i></a><small>LLM output varies; you need numbers to compare prompts, models and releases.</small></li>
 <li data-l="b"><a href="lessons/evaluation--golden-datasets.html"><span>Golden datasets</span><i class="lv b">Beginner</i></a><small>A curated set of questions with expected answers for your own use case.</small></li>
 <li data-l="i"><a href="lessons/evaluation--error-analysis.html"><span>Error analysis</span><i class="lv i">Intermediate</i></a><small>Reading failures by hand and grouping them to find what to fix first.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Human labeling</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Getting people to label answers consistently.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Synthetic test data</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Using a model to create test cases, then checking them.</small></li>
-<li class="soon" data-l="b"><span class="a"><span>Benchmarks</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Public test suites and their limits.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>LLM-as-judge</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>An LLM grades answers against a rubric; check it against human ratings.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Pairwise comparison and rubric scoring</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Judge two answers side by side, or score one against a rubric.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Retrieval metrics</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>recall@k, precision@k, MRR, nDCG: did we find the right chunks?</small></li>
+<li data-l="i"><a href="lessons/evaluation--human-labeling.html"><span>Human labeling</span><i class="lv i">Intermediate</i></a><small>Getting people to label answers consistently.</small></li>
+<li data-l="i"><a href="lessons/evaluation--synthetic-test-data.html"><span>Synthetic test data</span><i class="lv i">Intermediate</i></a><small>Using a model to create test cases, then checking them.</small></li>
+<li data-l="b"><a href="lessons/evaluation--benchmarks.html"><span>Benchmarks</span><i class="lv b">Beginner</i></a><small>Public test suites and their limits.</small></li>
+<li data-l="i"><a href="lessons/evaluation--llm-as-judge.html"><span>LLM-as-judge</span><i class="lv i">Intermediate</i></a><small>An LLM grades answers against a rubric; check it against human ratings.</small></li>
+<li data-l="i"><a href="lessons/evaluation--pairwise-comparison-and-rubric-scoring.html"><span>Pairwise comparison and rubric scoring</span><i class="lv i">Intermediate</i></a><small>Judge two answers side by side, or score one against a rubric.</small></li>
+<li data-l="i"><a href="lessons/evaluation--retrieval-metrics.html"><span>Retrieval metrics</span><i class="lv i">Intermediate</i></a><small>recall@k, precision@k, MRR, nDCG: did we find the right chunks?</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Answer metrics</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Groundedness (faithfulness), relevance and completeness of the answer.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>RAG evaluation: faithfulness, relevance, context precision</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Metrics that separate retrieval problems from generation problems.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Hallucination detection</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Groundedness checks, citation checks, low logprobs, comparing several answers, human review.</small></li>
@@ -229,12 +229,12 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li class="soon" data-l="b"><span class="a"><span>Regression tests and eval gates</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Run evals on every change and block releases that get worse.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Online A/B evaluation</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Compare variants on live traffic with user and business metrics.</small></li>
 </ol></details>
-<details class="ch" open><summary><b>14</b> Backend for AI apps<em>1/12 ready</em></summary><p class="tag">Data, queues and jobs behind an AI service</p><ol>
+<details class="ch" open><summary><b>14</b> Backend for AI apps<em>5/12 ready</em></summary><p class="tag">Data, queues and jobs behind an AI service</p><ol>
 <li data-l="b"><a href="lessons/backend-for-ai--async-and-await.html"><span>Async and await</span><i class="lv b">Beginner</i></a><small>Doing other work while waiting for slow calls such as an LLM response.</small></li>
-<li class="soon" data-l="b"><span class="a"><span>SQL vs NoSQL</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Tables with a fixed schema versus flexible documents, keys and graphs.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Database indexing</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>A lookup structure that makes queries fast at the cost of writes and space.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Transactions and ACID</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Making several changes succeed or fail together.</small></li>
-<li class="soon" data-l="b"><span class="a"><span>Caching with Redis</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Keeping hot results in fast memory in front of slower systems.</small></li>
+<li data-l="b"><a href="lessons/backend-for-ai--sql-vs-nosql.html"><span>SQL vs NoSQL</span><i class="lv b">Beginner</i></a><small>Tables with a fixed schema versus flexible documents, keys and graphs.</small></li>
+<li data-l="i"><a href="lessons/backend-for-ai--database-indexing.html"><span>Database indexing</span><i class="lv i">Intermediate</i></a><small>A lookup structure that makes queries fast at the cost of writes and space.</small></li>
+<li data-l="i"><a href="lessons/backend-for-ai--transactions-and-acid.html"><span>Transactions and ACID</span><i class="lv i">Intermediate</i></a><small>Making several changes succeed or fail together.</small></li>
+<li data-l="b"><a href="lessons/backend-for-ai--caching-with-redis.html"><span>Caching with Redis</span><i class="lv b">Beginner</i></a><small>Keeping hot results in fast memory in front of slower systems.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Message queues</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>A buffer between producers and consumers so work can be spread out and retried.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Background jobs</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Running slow work outside the request, such as embedding a document.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Rate limiting</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Capping how many requests a client can send, to protect the service and the bill.</small></li>
@@ -243,13 +243,13 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li class="soon" data-l="b"><span class="a"><span>Pagination</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Returning big result lists in pages.</small></li>
 <li class="soon" data-l="b"><span class="a"><span>Application logging and metrics</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Structured logs and counters that show what the service did.</small></li>
 </ol></details>
-<details class="ch" ><summary><b>15</b> LLM integration and deployment<em>0/12 ready</em></summary><p class="tag">Calling models reliably in production</p><ol>
-<li class="soon" data-l="i"><span class="a"><span>Prompt cache vs semantic cache</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Reuse a processed prompt prefix, or reuse a whole answer for a similar question.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>AI gateway</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>A proxy in front of models for keys, token limits per team, load balancing, caching and logging.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Model routing and fallbacks</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Choose a model per request and switch to another when one fails.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Serving engines</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Software that hosts open models efficiently (vLLM, SGLang, TGI, Ollama).</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Serving metrics: time to first token, throughput and latency</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>The numbers that describe how fast and how much a model serves.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>GPU vs API cost</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>When running your own GPUs beats paying per token, and when it does not.</small></li>
+<details class="ch" open><summary><b>15</b> LLM integration and deployment<em>6/12 ready</em></summary><p class="tag">Calling models reliably in production</p><ol>
+<li data-l="i"><a href="lessons/integration-deployment--prompt-cache-vs-semantic-cache.html"><span>Prompt cache vs semantic cache</span><i class="lv i">Intermediate</i></a><small>Reuse a processed prompt prefix, or reuse a whole answer for a similar question.</small></li>
+<li data-l="i"><a href="lessons/integration-deployment--ai-gateway.html"><span>AI gateway</span><i class="lv i">Intermediate</i></a><small>A proxy in front of models for keys, token limits per team, load balancing, caching and logging.</small></li>
+<li data-l="i"><a href="lessons/integration-deployment--model-routing-and-fallbacks.html"><span>Model routing and fallbacks</span><i class="lv i">Intermediate</i></a><small>Choose a model per request and switch to another when one fails.</small></li>
+<li data-l="i"><a href="lessons/integration-deployment--serving-engines.html"><span>Serving engines</span><i class="lv i">Intermediate</i></a><small>Software that hosts open models efficiently (vLLM, SGLang, TGI, Ollama).</small></li>
+<li data-l="i"><a href="lessons/integration-deployment--serving-metrics-time-to-first-token-throughput-and-latency.html"><span>Serving metrics: time to first token, throughput and latency</span><i class="lv i">Intermediate</i></a><small>The numbers that describe how fast and how much a model serves.</small></li>
+<li data-l="i"><a href="lessons/integration-deployment--gpu-vs-api-cost.html"><span>GPU vs API cost</span><i class="lv i">Intermediate</i></a><small>When running your own GPUs beats paying per token, and when it does not.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Load balancing and autoscaling</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Spread traffic across deployments and scale replicas with demand.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Quotas and capacity</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Tokens-per-minute quotas, regions, provisioned vs pay-as-you-go capacity.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Batch inference</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Running many requests offline at lower cost.</small></li>
@@ -264,11 +264,11 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li class="soon" data-l="i"><span class="a"><span>Chat state and history</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Store sessions, manage context limits, resume multi-step flows.</small></li>
 <li class="soon" data-l="b"><span class="a"><span>Securing the front end</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>No keys in the browser; sign users in and call models through a backend.</small></li>
 </ol></details>
-<details class="ch" ><summary><b>17</b> LLMOps<em>0/15 ready</em></summary><p class="tag">Operating AI systems</p><ol>
-<li class="soon" data-l="b"><span class="a"><span>Observability</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Log inputs, outputs, latency, errors and token usage for every call.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Tracing</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Follow one request across chained calls and tools as spans (OpenTelemetry).</small></li>
-<li class="soon" data-l="i"><span class="a"><span>OpenTelemetry for GenAI</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>The open standard for traces and metrics, with conventions for LLM calls, tokens and tool use, so any tool can read your data.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Observability tool landscape</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>The types of tools for tracing, evaluation and monitoring of LLM apps, and how to choose between them.</small></li>
+<details class="ch" open><summary><b>17</b> LLMOps<em>4/15 ready</em></summary><p class="tag">Operating AI systems</p><ol>
+<li data-l="b"><a href="lessons/llmops--observability.html"><span>Observability</span><i class="lv b">Beginner</i></a><small>Log inputs, outputs, latency, errors and token usage for every call.</small></li>
+<li data-l="i"><a href="lessons/llmops--tracing.html"><span>Tracing</span><i class="lv i">Intermediate</i></a><small>Follow one request across chained calls and tools as spans (OpenTelemetry).</small></li>
+<li data-l="i"><a href="lessons/llmops--opentelemetry-for-genai.html"><span>OpenTelemetry for GenAI</span><i class="lv i">Intermediate</i></a><small>The open standard for traces and metrics, with conventions for LLM calls, tokens and tool use, so any tool can read your data.</small></li>
+<li data-l="i"><a href="lessons/llmops--observability-tool-landscape.html"><span>Observability tool landscape</span><i class="lv i">Intermediate</i></a><small>The types of tools for tracing, evaluation and monitoring of LLM apps, and how to choose between them.</small></li>
 <li class="soon" data-l="b"><span class="a"><span>Cost tracking</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Measure token spend per user, feature and model; budgets and alerts.</small></li>
 <li class="soon" data-l="b"><span class="a"><span>Latency percentiles (P50, P95, P99)</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Why averages hide slow requests and how percentiles show them.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Cost optimization playbook</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Ordered steps to cut LLM spend without hurting quality.</small></li>
@@ -298,15 +298,15 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li class="soon" data-l="i"><span class="a"><span>Data poisoning</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Bad data placed in training or retrieval sources to steer a model.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Secure AI architecture</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Private networking, managed identities, secrets in a vault, and no keys in clients.</small></li>
 </ol></details>
-<details class="ch" ><summary><b>19</b> Governance and Responsible AI<em>0/12 ready</em></summary><p class="tag">Rules, accountability and trust</p><ol>
-<li class="soon" data-l="b"><span class="a"><span>What AI governance is</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>The policies, roles and processes that decide which AI is built, how it is checked, and who is accountable.</small></li>
-<li class="soon" data-l="b"><span class="a"><span>Responsible AI principles</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Fairness, reliability and safety, privacy and security, inclusiveness, transparency, accountability, and how to achieve each.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Fairness and bias</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>How models can treat groups differently, and how to test and reduce it.</small></li>
-<li class="soon" data-l="b"><span class="a"><span>Transparency and explainability</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Telling users they are using AI, showing sources, and explaining why a result was given.</small></li>
-<li class="soon" data-l="b"><span class="a"><span>Human oversight and accountability</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Named owners, human review for high-impact decisions, and clear escalation.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>AI risk assessment</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Rating each use case by impact and likelihood of harm before building it.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Model and system cards</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Short documents that describe what a model or AI system does, its limits and how it was tested.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Cataloguing AI assets</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Register models, prompts, agents and MCP servers with owners and approval status.</small></li>
+<details class="ch" open><summary><b>19</b> Governance and Responsible AI<em>8/12 ready</em></summary><p class="tag">Rules, accountability and trust</p><ol>
+<li data-l="b"><a href="lessons/governance-responsible-ai--what-ai-governance-is.html"><span>What AI governance is</span><i class="lv b">Beginner</i></a><small>The policies, roles and processes that decide which AI is built, how it is checked, and who is accountable.</small></li>
+<li data-l="b"><a href="lessons/governance-responsible-ai--responsible-ai-principles.html"><span>Responsible AI principles</span><i class="lv b">Beginner</i></a><small>Fairness, reliability and safety, privacy and security, inclusiveness, transparency, accountability, and how to achieve each.</small></li>
+<li data-l="i"><a href="lessons/governance-responsible-ai--fairness-and-bias.html"><span>Fairness and bias</span><i class="lv i">Intermediate</i></a><small>How models can treat groups differently, and how to test and reduce it.</small></li>
+<li data-l="b"><a href="lessons/governance-responsible-ai--transparency-and-explainability.html"><span>Transparency and explainability</span><i class="lv b">Beginner</i></a><small>Telling users they are using AI, showing sources, and explaining why a result was given.</small></li>
+<li data-l="b"><a href="lessons/governance-responsible-ai--human-oversight-and-accountability.html"><span>Human oversight and accountability</span><i class="lv b">Beginner</i></a><small>Named owners, human review for high-impact decisions, and clear escalation.</small></li>
+<li data-l="i"><a href="lessons/governance-responsible-ai--ai-risk-assessment.html"><span>AI risk assessment</span><i class="lv i">Intermediate</i></a><small>Rating each use case by impact and likelihood of harm before building it.</small></li>
+<li data-l="i"><a href="lessons/governance-responsible-ai--model-and-system-cards.html"><span>Model and system cards</span><i class="lv i">Intermediate</i></a><small>Short documents that describe what a model or AI system does, its limits and how it was tested.</small></li>
+<li data-l="i"><a href="lessons/governance-responsible-ai--cataloguing-ai-assets.html"><span>Cataloguing AI assets</span><i class="lv i">Intermediate</i></a><small>Register models, prompts, agents and MCP servers with owners and approval status.</small></li>
 <li class="soon" data-l="b"><span class="a"><span>Audit logs</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>Records of who asked what and which actions the system took.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Data governance for AI</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Data lineage, consent, retention and residency for training data, prompts and outputs.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Regulations and standards</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>EU AI Act risk tiers, GDPR, NIST AI RMF and ISO/IEC 42001, in plain terms.</small></li>
@@ -326,12 +326,12 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li class="soon" data-l="i"><span class="a"><span>Distillation</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Train a small student model on a large teacher model&#x27;s outputs.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Synthetic data</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Training or test data generated by an LLM, then filtered for quality.</small></li>
 </ol></details>
-<details class="ch" ><summary><b>21</b> Inference optimization<em>0/8 ready</em></summary><p class="tag">Faster and cheaper serving</p><ol>
-<li class="soon" data-l="i"><span class="a"><span>Quantization</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Store weights in fewer bits (8, 4) to save memory and speed up serving.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>KV cache</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Keep past attention keys and values so each new token doesn&#x27;t recompute them.</small></li>
-<li class="soon" data-l="a"><span class="a"><span>Continuous batching</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Add and remove requests from the running batch at every step.</small></li>
-<li class="soon" data-l="a"><span class="a"><span>Speculative decoding</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>A small model drafts tokens and the big model checks them in parallel.</small></li>
-<li class="soon" data-l="a"><span class="a"><span>FlashAttention</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>An attention implementation that avoids slow GPU memory reads and writes.</small></li>
+<details class="ch" open><summary><b>21</b> Inference optimization<em>5/8 ready</em></summary><p class="tag">Faster and cheaper serving</p><ol>
+<li data-l="i"><a href="lessons/inference-optimization--quantization.html"><span>Quantization</span><i class="lv i">Intermediate</i></a><small>Store weights in fewer bits (8, 4) to save memory and speed up serving.</small></li>
+<li data-l="i"><a href="lessons/inference-optimization--kv-cache.html"><span>KV cache</span><i class="lv i">Intermediate</i></a><small>Keep past attention keys and values so each new token doesn&#x27;t recompute them.</small></li>
+<li data-l="a"><a href="lessons/inference-optimization--continuous-batching.html"><span>Continuous batching</span><i class="lv a">Advanced</i></a><small>Add and remove requests from the running batch at every step.</small></li>
+<li data-l="a"><a href="lessons/inference-optimization--speculative-decoding.html"><span>Speculative decoding</span><i class="lv a">Advanced</i></a><small>A small model drafts tokens and the big model checks them in parallel.</small></li>
+<li data-l="a"><a href="lessons/inference-optimization--flashattention.html"><span>FlashAttention</span><i class="lv a">Advanced</i></a><small>An attention implementation that avoids slow GPU memory reads and writes.</small></li>
 <li class="soon" data-l="a"><span class="a"><span>PagedAttention</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Manage the KV cache in pages, like operating-system memory.</small></li>
 <li class="soon" data-l="a"><span class="a"><span>Parallelism</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Split a model or its work across GPUs: data, tensor, pipeline, expert.</small></li>
 <li class="soon" data-l="a"><span class="a"><span>Prefill and decode split</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Run prompt processing and token generation on separate hardware.</small></li>

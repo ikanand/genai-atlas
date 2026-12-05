@@ -1,0 +1,31 @@
+{
+ "chapter": "13-evaluation",
+ "topic": "Retrieval metrics",
+ "title": "Retrieval metrics",
+ "sub": "recall@k, precision@k, MRR and nDCG: did we find the right chunks, and in the right order?",
+ "minutes": 9,
+ "steps": 7,
+ "remember": [
+  "recall@k is relevant found in the top k divided by all relevant; precision@k divides by k",
+  "MRR averages 1 over the rank of the first relevant chunk; nDCG scores the whole order with graded relevance",
+  "All four need the relevant chunks marked for each test question"
+ ],
+ "where": [
+  "Tuning chunk size, embedding model, hybrid search and reranking",
+  "Comparing retrievers on the same golden dataset",
+  "Separating retrieval problems from generation problems in RAG"
+ ],
+ "watch": [
+  "Recall only rises as k grows, so compare at the same k",
+  "Marking relevant chunks takes work and the marks can be incomplete",
+  "Good retrieval metrics do not guarantee a good answer"
+ ],
+ "answer": "\"I evaluate retrieval on its own, before the generator. For each golden question I record the relevant chunks, then compute recall@k to see whether the needed chunks were found, precision@k for noise, MRR for how early the first good chunk appears and nDCG for the order of graded results. I compare chunking, embedding and reranking changes at the same k, and I keep these separate from answer-quality metrics.\"",
+ "quiz": "A retriever has recall@5 of 1.00 but nDCG of 0.69. What does that suggest?",
+ "papers": [
+  ["BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models","https://arxiv.org/abs/2104.08663","(2021): evaluates retrievers with nDCG@10 and recall across many datasets"],
+  ["Cumulated gain-based evaluation of IR techniques (Jarvelin and Kekalainen, 2002)","https://doi.org/10.1145/582415.582418","the paper that introduced discounted cumulative gain"]
+ ],
+ "related": ["RAG end to end","Reranking","Hybrid search and RRF","Chunking strategies"],
+ "by": ["RAG evaluation: faithfulness, relevance, context precision","Answer metrics"]
+}

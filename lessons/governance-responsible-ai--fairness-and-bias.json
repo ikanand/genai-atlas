@@ -1,0 +1,46 @@
+{
+ "chapter": "19-governance-responsible-ai",
+ "topic": "Fairness and bias",
+ "title": "Fairness and bias",
+ "sub": "How an AI system can treat groups differently, and how to test for it and reduce it.",
+ "minutes": 9,
+ "steps": 6,
+ "remember": [
+  "Bias can enter through data, labels, the model and how results are used",
+  "Test by comparing results for each group, not by looking at the average",
+  "Mitigation changes data, model or decision rules, then you test again"
+ ],
+ "where": [
+  "Hiring, lending and insurance assistants",
+  "Evaluation reports that list results per group",
+  "Benchmarks that probe stereotypes in language models"
+ ],
+ "watch": [
+  "Different fairness definitions can conflict; you must choose and explain",
+  "Removing a sensitive column does not remove bias, because other columns can stand in for it",
+  "A good average can hide a bad result for one group"
+ ],
+ "answer": "\"What: fairness work checks whether a system treats groups of people differently without good reason. How: find where bias can enter (data, labels, model, use), measure outcomes per group on a test set, and mitigate with better data, adjusted decision rules or model changes, then retest. With what: sliced evaluation sets and reports. Why: averages hide harm. Risks: fairness definitions conflict and proxies can leak, so I document the chosen definition and who agreed to it.\"",
+ "quiz": "Why does removing a sensitive column such as gender not guarantee a fair model?",
+ "papers": [
+  [
+   "Equality of Opportunity in Supervised Learning",
+   "https://arxiv.org/abs/1610.02413",
+   "(2016): a way to define and check fairness for a classifier"
+  ],
+  [
+   "Language (Technology) is Power: A Critical Survey of Bias in NLP",
+   "https://arxiv.org/abs/2005.14050",
+   "(2020): how bias in language technology is defined and measured"
+  ]
+ ],
+ "related": [
+  "Responsible AI principles",
+  "AI risk assessment",
+  "Golden datasets"
+ ],
+ "by": [
+  "Responsible AI in practice",
+  "AI risk assessment"
+ ]
+}

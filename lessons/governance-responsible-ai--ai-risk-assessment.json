@@ -1,0 +1,47 @@
+{
+ "chapter": "19-governance-responsible-ai",
+ "topic": "AI risk assessment",
+ "title": "AI risk assessment",
+ "sub": "Rating each AI use case by impact and likelihood of harm before it is built.",
+ "minutes": 8,
+ "steps": 6,
+ "remember": [
+  "List every AI use case, then rate impact and likelihood of harm",
+  "Risk tiers (low, medium, high) decide how much checking a use case needs",
+  "Mitigations lower the risk, and the assessment is repeated when things change"
+ ],
+ "where": [
+  "Intake forms for new AI projects",
+  "The EU AI Act sorts systems into risk tiers (covered in Regulations and standards)",
+  "The Map and Measure functions of the NIST AI RMF"
+ ],
+ "watch": [
+  "Rating by the tool instead of by the use case: the same model can be low or high risk depending on use",
+  "Scoring once and never revisiting",
+  "Treating all use cases the same and over- or under-checking"
+ ],
+ "answer": "\"What: AI risk assessment rates each use case by how bad a failure would be and how likely it is. How: keep an inventory, score impact and likelihood on a simple scale, map the score to a tier, and attach required controls to each tier. With what: an intake form, a scoring sheet and a review group. Why: it spends review effort where harm is greatest. Risks: scoring once and forgetting, so I reassess on any material change.\"",
+ "quiz": "Why is risk assessed per use case and not per model?",
+ "papers": [
+  [
+   "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+   "https://www.nist.gov/itl/ai-risk-management-framework",
+   "(2023): Map, Measure and Manage functions for identifying and treating AI risk"
+  ],
+  [
+   "Closing the AI Accountability Gap: Defining an End-to-End Framework for Internal Algorithmic Auditing",
+   "https://arxiv.org/abs/2001.00973",
+   "(2020): scoping and risk analysis before and during development"
+  ]
+ ],
+ "related": [
+  "What AI governance is",
+  "Fairness and bias",
+  "Regulations and standards"
+ ],
+ "by": [
+  "Regulations and standards",
+  "Responsible AI in practice",
+  "Cataloguing AI assets"
+ ]
+}

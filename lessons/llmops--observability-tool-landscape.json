@@ -1,0 +1,32 @@
+{
+ "chapter": "17-llmops",
+ "topic": "Observability tool landscape",
+ "title": "Observability tool landscape",
+ "sub": "The kinds of tools for tracing, evaluating and tracking LLM apps, and how to choose.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Tracing platforms answer: what happened in this request?",
+  "Evaluation platforms answer: is the new version better?",
+  "Experiment tracking links each change to its score"
+ ],
+ "where": [
+  "Open source examples: Langfuse, Arize Phoenix, MLflow (check current features)",
+  "Managed services from observability vendors and from model platforms",
+  "Choosing tools before a production launch"
+ ],
+ "watch": [
+  "Features change quickly; read current documentation before deciding",
+  "Managed services receive your prompts and answers; check region and contract",
+  "Tools that cannot read OpenTelemetry data can lock you in"
+ ],
+ "answer": "\"The tools fall into three groups: tracing platforms that collect and search traces, token counts and cost; evaluation platforms that run test sets and score versions side by side; and experiment tracking that records prompt, model, settings and score per run. Many products combine them, and many offer self-hosted and managed options. I write down needs first: OpenTelemetry support, data residency, evals in CI and cost at our volume. Then I trial two tools on my own data and keep my instrumentation vendor-neutral.\"",
+ "quiz": "What would you check before choosing between a self-hosted and a managed observability tool?",
+ "papers": [
+  ["OpenTelemetry: Semantic conventions for generative AI", "https://opentelemetry.io/docs/specs/semconv/gen-ai/", "the vendor-neutral data format many tools can read"],
+  ["Langfuse", "https://langfuse.com/", "an open source LLM observability and evaluation tool (example)"],
+  ["MLflow", "https://mlflow.org/", "an open source platform for experiment tracking (example)"]
+ ],
+ "related": ["OpenTelemetry for GenAI", "Tracing", "Golden datasets"],
+ "by": ["Cost tracking", "Production monitoring", "Prompt versioning"]
+}

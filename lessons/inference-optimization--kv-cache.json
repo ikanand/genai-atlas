@@ -1,0 +1,31 @@
+{
+ "chapter": "21-inference-optimization",
+ "topic": "KV cache",
+ "title": "KV cache",
+ "sub": "Keep past keys and values so each new token does not recompute them.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Keys and values of earlier tokens never change, so they are stored",
+  "The cache removes repeated work but costs memory that grows with length and users",
+  "Requests with an identical start can share cached keys and values"
+ ],
+ "where": [
+  "Every LLM server keeps one cache per running request",
+  "Prompt caching prices from API providers",
+  "Why long contexts and many users need so much GPU memory"
+ ],
+ "watch": [
+  "Cache memory, not compute, often limits concurrency",
+  "Cache reuse needs an exactly identical prompt start",
+  "Grouped or multi-query attention shrinks the cache by sharing key-value heads"
+ ],
+ "answer": "\"During generation each new token needs the attention keys and values of all earlier tokens. Recomputing them at every step makes work grow with the square of the length, so servers store them in a KV cache and compute only the new token's entry. The cache costs about 2 x layers x kv heads x head size x bytes per token per request, so it competes with weights for GPU memory and caps concurrency. I would size capacity from that formula, use a serving engine that pages the cache, and reuse cached prefixes for shared system prompts.\"",
+ "quiz": "Why does a longer conversation need more GPU memory even though the model weights did not change?",
+ "papers": [
+  ["Fast Transformer Decoding: One Write-Head is All You Need", "https://arxiv.org/abs/1911.02150", "(2019): sharing keys and values across heads to shrink the decoding cache"],
+  ["Efficient Memory Management for Large Language Model Serving with PagedAttention", "https://arxiv.org/abs/2309.06180", "(2023): shows how large the KV cache is in serving and how to manage it"]
+ ],
+ "related": ["Attention", "Prompt caching", "Context window"],
+ "by": ["Continuous batching", "PagedAttention", "Prefill and decode split"]
+}

@@ -1,0 +1,20 @@
+{
+ "chapter": "14-backend-for-ai",
+ "topic": "SQL vs NoSQL",
+ "title": "SQL vs NoSQL",
+ "sub": "Tables with a fixed schema versus flexible documents, keys and graphs.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": ["Relational databases store facts once in tables and join them","Document and key-value stores trade structure for flexibility or speed","Choose the store from how the data is read and changed"],
+ "where": ["User accounts, plans and billing in an AI product","Chat history and agent state stored as documents","Sessions and counters in a key-value store"],
+ "watch": ["NoSQL does not mean no structure, the structure moves into your code","Copies in a distributed store may briefly disagree","Real apps usually mix more than one store"],
+ "answer": "\"What: SQL databases keep linked data in tables with a fixed schema, while NoSQL covers documents, key-value stores and graphs. How: SQL joins tables and enforces strict rules, documents keep a record whole, key-value stores look up by key. With what: a relational database for users and billing, a document store for chats, a key-value store for sessions. Why: each fits a different access pattern. Risks: weaker consistency or ad hoc queries on the flexible stores.\"",
+ "quiz": "A chat app stores users, billing and chat history. Which stores would you consider, and why?",
+ "papers": [
+  ["PostgreSQL documentation: Tutorial, Joins","https://www.postgresql.org/docs/current/tutorial-join.html","joins between tables, explained with examples"],
+  ["MongoDB documentation: Data modeling","https://www.mongodb.com/docs/manual/core/data-modeling-introduction/","how document stores model data"],
+  ["Redis documentation: Data types","https://redis.io/docs/latest/develop/data-types/","a common key-value store and its values"]
+ ],
+ "related": ["Database indexing","Transactions and ACID","Caching with Redis"],
+ "by": ["Database indexing","Transactions and ACID"]
+}

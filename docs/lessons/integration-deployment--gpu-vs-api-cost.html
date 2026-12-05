@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPU vs API cost - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<a class="brand" href="../index.html" style="color:inherit;text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</a>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>LLM integration and deployment</span><span data-i="chevron-right"></span><b>GPU vs API cost</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>263 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">15. LLM integration and deployment / Lesson 6 of 12</div><h1>GPU vs API cost</h1><p class="sub">When running your own GPUs beats paying per token, and when it does not.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>7 min</span><span class="chip c2"><span data-i="gauge"></span>Intermediate</span><span class="chip c3"><span data-i="list-ordered"></span>7 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="GPU vs API cost animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>APIs bill per token; rented GPUs bill per hour, busy or idle</li><li>Break-even depends on how busy the GPU stays (utilisation)</li><li>Spare capacity, peaks and people belong in the cost</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Build-or-buy decisions for open-weights models</li><li>Capacity planning for a growing AI feature</li><li>Privacy-driven self-hosting</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>Comparing GPU rent with API price at 100 percent utilisation</li><li>Forgetting a spare server for failover</li><li>Ignoring the cost of people who run it</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"APIs charge per token, while rented GPUs charge per hour regardless of load, so the break-even depends on utilisation. I estimate daily tokens, divide the full cost of the GPU setup, including a spare server, monitoring and people, by the tokens it would really produce, and compare that with the API price per million tokens. Below the break-even I stay on the API; above it, or when data control requires it, I self-host."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">Why does a GPU that is busy only 30 percent of the day cost more per token?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://arxiv.org/abs/2309.06180">Efficient Memory Management for Large Language Model Serving with PagedAttention</a> (2023): one example of how serving software raises tokens per GPU, and so lowers cost per token</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>Open vs closed weights</li><li>Token cost control</li><li>Serving engines</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul><li>Load balancing and autoscaling</li><li>Quotas and capacity</li><li>Cost optimization playbook</li></ul></div>
+</div>
+<script src="../lib/course.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"id": "integration-deployment--gpu-vs-api-cost", "chapters": [{"name": "Welcome", "total": 2, "done": 2, "cur": false}, {"name": "LLM basics", "total": 11, "done": 11, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 5, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 9, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 10, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 9, "cur": false}, {"name": "Model selection", "total": 5, "done": 5, "cur": false}, {"name": "Agents", "total": 18, "done": 18, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 17, "cur": false}, {"name": "Under the hood", "total": 10, "done": 10, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 14, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 16, "cur": false}, {"name": "Context engineering and memory", "total": 12, "done": 12, "cur": false}, {"name": "Evaluation", "total": 16, "done": 10, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 5, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 6, "cur": true}, {"name": "AI front ends", "total": 5, "done": 0, "cur": false}, {"name": "LLMOps", "total": 15, "done": 4, "cur": false}, {"name": "Safety and security", "total": 13, "done": 0, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 8, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 5, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}, {"name": "Architect practice", "total": 1, "done": 1, "cur": false}, {"name": "Reference", "total": 1, "done": 1, "cur": false}], "topics": [["Prompt cache vs semantic cache", "done", "integration-deployment--prompt-cache-vs-semantic-cache.html"], ["AI gateway", "done", "integration-deployment--ai-gateway.html"], ["Model routing and fallbacks", "done", "integration-deployment--model-routing-and-fallbacks.html"], ["Serving engines", "done", "integration-deployment--serving-engines.html"], ["Serving metrics: time to first token, throughput and latency", "done", "integration-deployment--serving-metrics-time-to-first-token-throughput-and-latency.html"], ["GPU vs API cost", "cur", "integration-deployment--gpu-vs-api-cost.html"], ["Load balancing and autoscaling", "", ""], ["Quotas and capacity", "", ""], ["Batch inference", "", ""], ["Async pipelines for long AI jobs", "", ""], ["Multi-tenant design", "", ""], ["On-device models", "", ""]], "nextUrl": null};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+const C=window.ATLAS_COURSE; /* central course data (docs/lib/course.js); falls back to the META baked into this page */
+if(C){
+  const done=m=>m.topics.filter(t=>t[1]).length;
+  $("mods").innerHTML=C.chapters.map((m,i)=>{const cur=m.topics.some(t=>t[1]===META.id);return `<li><div class="mrow" data-toggle="1" style="cursor:pointer"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(m.n).padStart(2,"0")}. ${m.name}</span><em>${done(m)}/${m.topics.length}</em></div><ul class="tops"${cur?"":" hidden"}>${m.topics.map(t=>{const c=t[1]===META.id,ic=c?"circle-play":t[1]?"circle-check":"circle";const lab=t[1]&&!c?`<a href="${t[1]}.html" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0];return `<li class="${c?"cur":t[1]?"done":""}">${ih(ic,13)}${lab}</li>`}).join("")}</ul></li>`}).join("");
+  $("mods").addEventListener("click",e=>{const r=e.target.closest("[data-toggle]");if(r){const u=r.nextElementSibling;u.hidden=!u.hidden}});
+  const k=C.order.indexOf(META.id);META.nextUrl=k>=0&&k<C.order.length-1?C.order[k+1]+".html":META.nextUrl;
+}else{
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[2]&&t[1]!=="cur"?`<a href="${t[2]}" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+}
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+const OKB="#cfe5b4",REDB="#fde9d6",AMS="#b4561c",AMT="#7a3410",GT="#2c4a17";
+let A=[];
+const R=g=>{A.push(g);return g};
+const P=(g,x,y)=>{S(g,{x,y});g._y=y;return R(g)};
+const T=(x,y,s,o={})=>R(txt(svg,x,y,s,{fs:12.5,fill:MUTE,a:"middle",...o}));
+const sh=(tl,g,at)=>tl.fromTo(g,{autoAlpha:0,y:(g._y||0)+12},{autoAlpha:1,y:g._y||0,duration:.5,ease:"power2.out"},at);
+const okp=(s,x,y,ic,fs)=>P(pill(svg,s,{fs:fs||13.5,icon:ic,fill:OKB,stroke:GOOD,tc:GT,ic:GOOD}),x,y);
+const bad=(s,x,y,ic,fs)=>P(pill(svg,s,{fs:fs||13.5,icon:ic||"x",fill:REDB,stroke:BAD,tc:BAD,ic:BAD}),x,y);
+const amb=(s,x,y,ic,fs)=>P(pill(svg,s,{fs:fs||13.5,icon:ic,fill:AMBER,stroke:AMS,tc:AMT,ic:AMT}),x,y);
+const blu=(s,x,y,ic,fs)=>P(pill(svg,s,{fs:fs||13.5,icon:ic,fill:BLUE,stroke:EDGE}),x,y);
+const pap=(s,x,y,ic,fs)=>P(pill(svg,s,{fs:fs||13.5,icon:ic}),x,y);
+const drk=(s,x,y,ic,fs)=>P(pill(svg,s,{fs:fs||13.5,icon:ic,fill:DARK,stroke:EDGE,tc:PAPER,ic:PAPER}),x,y);
+const ARW=(x1,y1,x2,y2,o)=>R(arrow(svg,x1,y1,x2,y2,o));
+const PN=(x,y,w,h,t,ic,o)=>R(panel(svg,x,y,w,h,t,ic,o));
+const BX=(x,y,w,h,o)=>R(box(svg,x,y,w,h,o));
+const RC=(p,x,y,w,h,fill,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx??5,fill,stroke:o.stroke,"stroke-width":o.sw},p);
+const run=(tl,prev,items,t0=.6,gap=.55)=>{out(tl,prev,0);items.forEach((g,i)=>sh(tl,g,t0+i*gap))};
+/* Running example: an app using 40 million tokens a day. All prices and speeds are examples: API $1 per million tokens, one GPU server $60 per day making up to 129.6 million tokens a day. */
+const lst=(p,x,y,items,ic,col)=>{const g=mk("g",{});svg.appendChild(g);items.forEach((s,i)=>{const e=iconEl(ic,17);e.setAttribute("x",x);e.setAttribute("y",y+i*44-10);e.setAttribute("color",col);g.appendChild(e);txt(g,x+26,y+i*44+4,s,{fs:12.5,wt:600})});return R(g)};
+function buildWorld(){resetWorld();A=[];W.s=[];
+const b0=BX(60,100,480,190);const g0=mk("g",{});svg.appendChild(g0);R(g0);txt(g0,84,138,"Monthly API bill (example)",{fs:13,fill:MUTE,wt:600});W.c0=txt(g0,84,205,"$0",{fs:50,wt:700});txt(g0,84,252,"40 million tokens a day × $1 per million × 30 days",{fs:12.5,fill:MUTE});
+W.s[0]=[b0,g0,pap("Would our own GPU be cheaper?",300,345,"server",14),T(300,395,"Providers charge per token. A GPU server is rented per hour.",{wt:600}),T(300,418,"Two different ways to pay; which is cheaper depends on use.")];
+const ch=PN(30,80,540,330,"Cost per day, by tokens per day (examples)","line-chart");const cg=mk("g",{});svg.appendChild(cg);R(cg);
+mk("line",{x1:90,y1:350,x2:540,y2:350,stroke:EDGE,"stroke-width":1.6},cg);mk("line",{x1:90,y1:150,x2:90,y2:350,stroke:EDGE,"stroke-width":1.6},cg);
+txt(cg,90,368,"0",{fs:12,fill:MUTE,a:"middle"});txt(cg,293,368,"60",{fs:12,fill:MUTE,a:"middle"});txt(cg,530,368,"130",{fs:12,fill:MUTE,a:"middle"});txt(cg,310,392,"million tokens a day",{fs:12,fill:MUTE,a:"middle"});
+W.la=mk("line",{x1:90,y1:350,x2:530,y2:160,stroke:"#1d4ed8","stroke-width":3},svg);R(W.la);W.lg=mk("line",{x1:90,y1:262,x2:530,y2:262,stroke:"#b45309","stroke-width":3},svg);R(W.lg);
+const dotb=mk("circle",{cx:293,cy:262,r:7,fill:BAD,stroke:"#fff","stroke-width":2.5},svg);R(dotb);
+W.s[1]=[ch,cg,W.la,T(130,200,"API: pay per token",{fs:13,fill:"#1d4ed8",wt:700,a:"start"}),W.lg,T(530,252,"own GPU: $60 a day, flat",{fs:13,fill:"#b45309",wt:700,a:"end"}),dotb,bad("break-even: 60 million a day",395,318,"target",12.5),T(300,435,"Below the crossing, per-token is cheaper. Above it, the GPU wins.",{wt:600}),T(300,458,"But the GPU line stops at one server's capacity: 129.6 million a day.")];
+const p2=PN(30,80,540,170,"One GPU server, 24 hours (busy about 30%)","clock");const cells=mk("g",{});svg.appendChild(cells);R(cells);
+for(let i=0;i<24;i++)RC(cells,48+(i%12)*42,128+Math.floor(i/12)*40,38,32,i>=8&&i<=14?OKB:"#efe6d8",{stroke:EDGE,sw:1.2});txt(cells,48,222,"green: serving requests   grey: idle but still billed",{fs:12.5,fill:MUTE});
+const p2b=PN(30,265,540,205,"Cost per million tokens (example)","coins");const ug=mk("g",{});svg.appendChild(ug);R(ug);
+W.ub=[["100% busy",.463],["50% busy",.926],["30% busy",1.543]].map(([l,v],i)=>{const g=mk("g",{});ug.appendChild(g);const y=330+i*42;txt(g,46,y+14,l,{fs:13,wt:700});RC(g,150,y,300,20,"#efe6d8");g.f=RC(g,150,y,0,20,v<1?GOOD:BAD);g.t=txt(g,540,y+15,"$0.00",{fs:13.5,wt:700,a:"end"});g.v=v;return g});
+const apil=mk("line",{x1:300,y1:316,x2:300,y2:448,stroke:"#1d4ed8","stroke-width":2,"stroke-dasharray":"5 4"},ug);const apit=txt(ug,300,462,"API: $1.00",{fs:12.5,fill:"#1d4ed8",wt:700,a:"middle"});
+W.s[2]=[p2,cells,p2b,ug,...W.ub];
+const cA=PN(30,90,255,250,"Today: 40M a day","calendar"),cB=PN(315,90,255,250,"Growth: 100M a day","trending-up");const tA=mk("g",{});svg.appendChild(tA);R(tA);const tB=mk("g",{});svg.appendChild(tB);R(tB);
+[["GPU busy: about 31%",0],["own: $1.50 per million",0],["API: $1.00 per million",0]].forEach((r,i)=>txt(tA,46,160+i*34,r[0],{fs:13,wt:i==1?700:500}));
+[["GPU busy: about 77%",0],["own: $0.60 per million",0],["API: $1.00 per million",0]].forEach((r,i)=>txt(tB,331,160+i*34,r[0],{fs:13,wt:i==1?700:500}));
+W.s[3]=[cA,tA,bad("API is cheaper",157,300,"x",13),cB,tB,okp("own GPU is cheaper",442,300,"check",13),T(300,375,"Break-even here is about 46% busy: $60 a day divided by $1 per million",{wt:600}),T(300,398,"is 60 million tokens, which is 46% of 129.6 million."),T(300,421,"Rent per day is divided by the tokens you actually produce.")];
+const hl=PN(30,80,270,330,"Often forgotten","list-x");const hli=lst(null,48,150,["spare server for failover","room for traffic peaks","people to run and update it","monitoring and logging","model upgrades and testing"],"circle-alert","#b45309");
+const hr=PN(320,80,250,330,"Per million, at 100M a day","scale");const hg=mk("g",{});svg.appendChild(hg);R(hg);
+W.hb=[["API",1.0,"#6aa5d6"],["1 server, no spare",.6,GOOD],["2 servers (1 spare)",1.2,BAD]].map(([l,v,c],i)=>{const g=mk("g",{});hg.appendChild(g);const y=172+i*72;txt(g,336,y-8,l,{fs:12.5,wt:700});RC(g,336,y,150,20,"#efe6d8");g.f=RC(g,336,y,0,20,c);g.t=txt(g,336,y+40,"$0.00",{fs:13,wt:700});g.v=v;return g});
+W.s[4]=[hl,hli,hr,hg,...W.hb,T(300,440,"A second server doubles rent to $120 a day: $1.20 per million at 100M.",{wt:600}),T(300,463,"People's time is real cost too; it is not in these numbers.")];
+const rl=PN(30,90,255,260,"Reasons to self-host","server"),rr=PN(315,90,255,260,"Reasons to use an API","cloud");
+const rli=lst(null,46,160,["data must stay in house","a custom or tuned model","steady latency, no shared limits","works inside your network"],"check","#3f7a22"),rri=lst(null,331,160,["no GPUs or engineers to run","newest models, quickly","pay only for what you use","easy to scale for spikes"],"check","#1d4ed8");
+W.s[5]=[rl,rli,rr,rri,T(300,390,"Cost is only one reason. Privacy or control can decide it alone.",{wt:600}),T(300,413,"Open-weights models for self-hosting: see Open vs closed weights.")];
+const fl=[blu("1. count tokens per day",300,130,"hash",14),blu("2. estimate how busy a GPU would be",300,225,"gauge",14),blu("3. add spare, peaks and people",300,320,"plus",14)];
+W.s[6]=[...fl,ARW(300,152,300,200),ARW(300,247,300,295),okp("40M a day: stay on the API, check again near 100M",300,425,"circle-check",13),T(300,475,"Per-token is cheapest when use is low or uneven.",{wt:600}),T(300,498,"Per-hour wins when a GPU stays busy and you can run it well.")];
+hid(A)}
+const STEPS=[
+tl=>{W.s[0].slice(0,2).forEach(g=>sh(tl,g,.3));count(tl,W.c0,0,1200,.8,1.6,v=>"$"+Math.round(v).toLocaleString("en-US"));[2,3,4].forEach((k,j)=>sh(tl,W.s[0][k],2.6+j*.6))},
+tl=>{out(tl,W.s[0],0);sh(tl,W.s[1][0],.4);sh(tl,W.s[1][1],.4);draw(tl,W.la,1,1.2);sh(tl,W.s[1][3],1.2);draw(tl,W.lg,2.4,1.0);sh(tl,W.s[1][5],2.8);sh(tl,W.s[1][6],4);sh(tl,W.s[1][7],4.3);sh(tl,W.s[1][8],5.3);sh(tl,W.s[1][9],5.9)},
+tl=>{out(tl,W.s[1],0);sh(tl,W.s[2][0],.4);sh(tl,W.s[2][1],.4);sh(tl,W.s[2][2],2);sh(tl,W.s[2][3],2.2);W.ub.forEach((b,i)=>{const at=2.8+i*.8;tl.to(b.f,{attr:{width:300*b.v/2},duration:.7},at);count(tl,b.t,0,b.v,at,.7,v=>"$"+v.toFixed(2))})},
+tl=>{out(tl,W.s[2],0);W.s[3].forEach((g,i)=>sh(tl,g,.5+i*.5))},
+tl=>{out(tl,W.s[3],0);sh(tl,W.s[4][0],.4);sh(tl,W.s[4][1],.6);sh(tl,W.s[4][2],2.4);sh(tl,W.s[4][3],2.4);W.hb.forEach((b,i)=>{const at=3+i*.8;tl.to(b.f,{attr:{width:150*b.v/1.2},duration:.7},at);count(tl,b.t,0,b.v,at,.7,v=>"$"+v.toFixed(2))});sh(tl,W.s[4][threeIdx()],5.8);sh(tl,W.s[4][threeIdx()+1],6.4)},
+tl=>run(tl,W.s[4],W.s[5],.6,.5),
+tl=>run(tl,W.s[5],W.s[6],.6,.5)];
+function threeIdx(){return 7}
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"Our API bill keeps growing. Should we run our own GPUs?",h:"A bill that scales with use",b:`<p>Our app uses 40 million tokens a day at $1 per million. That is $1,200 a month and it grows with every new user.</p><p>A GPU server is rented per hour, not per token. Would that be cheaper?</p>`,k:"API cost grows with use; a rented GPU costs the same busy or idle.",f:"All prices and speeds in this lesson are examples. Real ones vary widely by provider, model and hardware."},
+{t:"Two cost lines",tag:"STEP 1",q:"How do the two ways of paying compare?",h:"Per-token rises, per-hour is flat",b:`<p>The API line rises with every token. A GPU server costs a flat $60 a day (example), up to what it can produce.</p><p>The lines cross at the <b>break-even</b> point: 60 million tokens a day.</p>`,k:"Break-even is where the two costs are equal."},
+{t:"Utilisation",tag:"STEP 2",q:"Does the GPU cost the same whether it is busy or not?",h:"You pay for idle hours too",b:`<p><b>Utilisation</b> is the share of time the GPU does useful work. A server busy 30 percent of the day still bills all 24 hours.</p><p>Cost per million tokens falls as utilisation rises: $1.54 at 30 percent, $0.46 at 100 percent.</p>`,k:"A GPU is cheap per token only when it stays busy.",f:"The example server makes up to 129.6 million tokens a day, which is 1,500 tokens per second around the clock."},
+{t:"Break-even",tag:"STEP 3",q:"What does that mean for our app?",h:"At 40M a day the API wins",b:`<p>At 40 million tokens a day the server would be busy only about 31 percent, so our own cost is $1.50 per million against $1.00 for the API.</p><p>At 100 million a day it would be about 77 percent busy and cost $0.60 per million.</p>`,k:"The answer depends on how much traffic you really have."},
+{t:"Hidden costs",tag:"STEP 4",q:"Is the rent the whole cost?",h:"Spare capacity and people add up",b:`<p>You need a spare server in case one fails, room for peaks, monitoring, upgrades and people to run it.</p><p>With one spare server the rent doubles to $120 a day, so 100 million tokens cost $1.20 per million. That is more than the API.</p>`,k:"Count the whole system, not just the GPU rent.",f:"The cost of people's time is real but is not in these numbers."},
+{t:"Other reasons",tag:"STEP 5",q:"Is cost the only reason to choose?",h:"Privacy and control also decide",b:`<p>Some teams self-host because data must stay in house, or they need a custom model or steady latency without shared limits.</p><p>Others stay on an API for the newest models and no hardware to run.</p>`,k:"Cost is one factor next to privacy, control and effort."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So what should our app do?",h:"Measure, then decide",b:`<p>Count tokens per day, estimate how busy a GPU would be, then add spare capacity, peaks and people.</p><p>At 40 million a day we stay on the API and check again as traffic grows toward 100 million.</p>`,k:"Per-token wins at low or uneven use; per-hour wins at steady high use."}];
+const LEARN=["Per-token vs per-hour pricing","What break-even means","Why utilisation matters","How to apply it to our traffic","What hidden costs add","When non-cost reasons decide"];
+const LMAP=[0,1,2,3,4,5,6];
+const MQ=[["A rented GPU bills for every hour, busy or idle, so a quiet GPU costs more per token",1,"Right. That is why utilisation matters."],["GPUs always cost less than an API",0,"No. At low use the API is often cheaper."],["APIs always cost less than a GPU",0,"No. At steady high use a busy GPU can be cheaper."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>

@@ -1,0 +1,32 @@
+{
+ "chapter": "13-evaluation",
+ "topic": "LLM-as-judge",
+ "title": "LLM-as-judge",
+ "sub": "Use a model to grade answers against a rubric, and check it against people.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A judge model reads the question, the expected answer and the bot's answer, then grades by meaning",
+  "A clear rubric and a pass or fail scale make grades more consistent",
+  "Check the judge against human labels, and watch for position, length and self-preference bias"
+ ],
+ "where": [
+  "Grading open-ended answers where word matching fails",
+  "Scoring every change in a release check",
+  "Comparing two versions of a prompt or model"
+ ],
+ "watch": [
+  "Judges can prefer the first answer, longer answers and their own style",
+  "A judge that is never checked against people can drift or mislead",
+  "Keep the judge prompt and model fixed, or scores between runs are not comparable"
+ ],
+ "answer": "\"I use an LLM as a judge when answers are open-ended: it gets the question, the expected answer and the bot's answer, plus a rubric with simple pass or fail criteria and returns a verdict and a reason in JSON. I test it for position, length and self-preference bias, and I calibrate it on a set of human-labeled answers and track agreement. I fix the judge model and prompt so scores stay comparable, and spot-check verdicts over time.\"",
+ "quiz": "Why check an LLM judge against human labels before using its pass rate?",
+ "papers": [
+  ["Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena","https://arxiv.org/abs/2306.05685","(2023): shows strong judges agree with people about as often as people agree with each other, and names position, verbosity and self-enhancement biases"],
+  ["Large Language Models are not Fair Evaluators","https://arxiv.org/abs/2305.17926","(2023): shows the order of answers can change a judge's verdict"],
+  ["A Survey on LLM-as-a-Judge","https://arxiv.org/abs/2411.15594","(2024): overview of how to build and test judges"]
+ ],
+ "related": ["Human labeling","Pairwise comparison and rubric scoring","Hallucination"],
+ "by": ["Pairwise comparison and rubric scoring","Answer metrics","RAG evaluation: faithfulness, relevance, context precision","Hallucination detection","Regression tests and eval gates"]
+}

@@ -1,0 +1,19 @@
+{
+ "chapter": "14-backend-for-ai",
+ "topic": "Transactions and ACID",
+ "title": "Transactions and ACID",
+ "sub": "Making several changes succeed or fail together.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": ["A transaction makes several changes all-or-nothing","ACID is atomic, consistent, isolated, durable","Keep transactions short and free of slow external calls"],
+ "where": ["Charging credits and recording usage together","Saving a document and its chunks in one step","Any change that touches more than one row or table"],
+ "watch": ["Isolation levels trade strictness for speed, know your default","Long transactions hold locks and block others","Many distributed NoSQL stores offer weaker guarantees"],
+ "answer": "\"What: a transaction groups several changes so they succeed or fail together. How: BEGIN, make the changes, COMMIT; on failure the database rolls everything back. With what: a relational database enforcing ACID: atomicity, consistency, isolation and durability. Why: balances, usage records and stored documents must never be half written. Risks: long transactions block others, so I keep them short and never call an LLM inside one.\"",
+ "quiz": "Why should an LLM call not happen inside an open database transaction?",
+ "papers": [
+  ["PostgreSQL documentation: Transactions (tutorial)","https://www.postgresql.org/docs/current/tutorial-transactions.html","BEGIN, COMMIT and all-or-nothing changes"],
+  ["PostgreSQL documentation: Transaction isolation","https://www.postgresql.org/docs/current/transaction-iso.html","isolation levels and what each allows"]
+ ],
+ "related": ["SQL vs NoSQL","Database indexing","Idempotency keys"],
+ "by": ["Idempotency keys","Background jobs"]
+}

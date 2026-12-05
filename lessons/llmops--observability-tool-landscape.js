@@ -1,0 +1,59 @@
+/* Running example: a three-person team building the support chatbot has to choose tools. Tool names are not used in the scene; check any product's current features yourself. */
+/* helpers for declarative steps: every element made by P,T,A,... is hidden at build; each step lists what it shows; the previous step's items fade out unless kept with K(el). */
+const ALL=[];const reg=e=>(ALL.push(e),e);
+const KS={ok:{fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD},bad:{fill:AMBER,stroke:BAD,tc:BAD,ic:BAD},warn:{fill:AMBER,stroke:"#b4561c",tc:"#7a3410",ic:"#7a3410"},info:{fill:BLUE},dk:{fill:DARK,stroke:EDGE,tc:"#fffaf3",ic:"#fffaf3"},green:{fill:GREENBG},plain:{}};
+const BG={ok:"#e6f1dc",bad:"#fde9d6",warn:"#fdf0cf",info:"#e3ecfb",none:"#efe6d8"};
+const P=(x,y,s,o={})=>{const g=reg(pill(svg,s,{...KS[o.k||"plain"],...o}));S(g,{x,y});g._x=x;g._y=y;return g};
+const T=(x,y,s,o={})=>{const t=reg(txt(svg,x,y,s,{fs:13.5,fill:MUTE,a:"middle",...o}));return t};
+const TL=(x,y,lines,o={})=>lines.map((s,i)=>T(x,y+i*(o.lh||23),s,o));
+const A=(x1,y1,x2,y2,o={})=>{const a=reg(arrow(svg,x1,y1,x2,y2,o));a._draw=1;return a};
+const PN=(x,y,w,h,title,icon,o={})=>reg(panel(svg,x,y,w,h,title,icon,o));
+const BX=(x,y,w,h,o={})=>{const g=reg(mk("g",{},svg));box(g,x,y,w,h,o);return g};
+const LIFE=(x,y1,y2)=>reg(mk("line",{x1:x,y1,x2:x,y2,stroke:MUTE,"stroke-width":1.5,"stroke-dasharray":"5 5"},svg));
+const MSG=(x1,x2,y,label,o={})=>{const g=reg(mk("g",{},svg));mk("line",{x1,y1:y,x2,y2:y,stroke:o.k=="bad"?BAD:o.k=="ok"?GOOD:"#5c5248","stroke-width":2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},g);txt(g,(x1+x2)/2,y-8,label,{fs:o.fs||12,a:"middle",wt:600,fill:o.k=="bad"?BAD:TXT});return g};
+const LN=(x1,y1,x2,y2,o={})=>reg(mk("line",{x1,y1,x2,y2,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.5,...(o.dash?{"stroke-dasharray":"5 4"}:{})},svg));
+const ROWS=(x,y,w,rh,rows,cols,o={})=>{const out_=[];if(o.head){const g=reg(mk("g",{},svg));o.head.forEach((h,i)=>txt(g,cols[i],y+4,h,{fs:12,fill:MUTE,wt:600}));out_.push(g)}
+rows.forEach((r,ri)=>{const g=reg(mk("g",{},svg));const yy=y+(o.head?26:0)+ri*rh;const kd=(o.kinds||[])[ri]||"none";mk("rect",{x,y:yy-rh/2+4,width:w,height:rh-6,rx:8,fill:BG[kd],"fill-opacity":.85},g);
+r.forEach((c,i)=>{if(c&&typeof c=="object"){const p=pill(g,c.p,{fs:c.fs||12.5,...KS[c.k||"plain"]});S(p,{x:cols[i]+(c.p.length*(c.fs||12.5)*.6+22)/2,y:yy+4})}else txt(g,cols[i],yy+5,c,{fs:o.fs||13.5,wt:i==0?700:500,fill:i==0?TXT:(o.fill||TXT)})});out_.push(g)});return out_};
+const BAR=(x,y,lw,bw,label,val,max,color,fmt,o={})=>{const g=reg(mk("g",{},svg));g.setAttribute("data-nc",1);txt(g,x,y+5,label,{fs:o.fs||13.5,wt:700});mk("rect",{x:x+lw,y:y-9,width:bw,height:18,rx:5,fill:"#e8dfd2"},g);const f=mk("rect",{x:x+lw,y:y-9,width:0,height:18,rx:5,fill:color},g);const t=txt(g,x+lw+bw+10,y+5,fmt(0),{fs:o.fs||13.5,wt:700});g.anim=(tl,at)=>{tl.to(f,{attr:{width:bw*val/max},duration:.8,ease:"power2.out"},at);count(tl,t,0,val,at,.8,v=>fmt(v))};return g};
+const NUM=(x,y,from,to,fmt,o={})=>{const t=reg(txt(svg,x,y,fmt(from),{fs:o.fs||24,wt:700,a:o.a||"middle",fill:o.fill||TXT}));t.anim=(tl,at)=>count(tl,t,from,to,at,o.d||.9,fmt);return t};
+const CODE=(x,y,w,lines,title,o={})=>{const g=reg(mk("g",{},svg));box(g,x,y,w,(title?40:18)+lines.length*(o.lh||21)+4,{fill:o.fill||"#fffaf3"});let yy=y+26;if(title){txt(g,x+14,yy,title,{fs:12,fill:MUTE,wt:600});yy+=24}lines.forEach(l=>{const L=typeof l=="string"?[l,""]:l;txt(g,x+14,yy,L[0],{fs:o.fs||13,wt:600,fill:L[1]=="bad"?BAD:L[1]=="ok"?GOOD:L[1]=="mute"?MUTE:TXT});yy+=o.lh||21});g.querySelectorAll("text").forEach(t=>t.setAttribute("style","white-space:pre"));return g};
+const PK=(x1,y1,x2,y2,o={})=>{const g=reg(dot(svg,o.r||8,o.fill||"#e0b052"));S(g,{x:x1,y:y1});g._travel=[x1,y1,x2,y2,o.d||.9];return g};
+const K=e=>({keep:e});
+const flat=a=>a.flatMap(e=>Array.isArray(e)?flat(e):[e]);
+let SPEC=[];
+function runStep(i,tl){const cur=SPEC[i],ks=new Set(flat(cur).filter(e=>e.keep).map(e=>e.keep));
+if(i>0){const pv=flat(SPEC[i-1]).map(e=>e.keep||e).filter(e=>!ks.has(e)&&!e._travel);out(tl,pv,0,.4)}
+const slots=cur.reduce((n,e)=>n+(e.keep?0:1),0),gap=Math.max(.3,Math.min(.9,6.2/Math.max(1,slots)));let t=.55;
+const show=(e,at)=>{if(e._travel){const q=e._travel;travel(tl,e,q[0],q[1],q[2],q[3],at,q[4])}else if(e._draw)draw(tl,e,at,.5);else{inn(tl,e,at,{x:e._x,y0:e._y||0})}if(e.anim)e.anim(tl,at+.35)};
+cur.forEach(e=>{if(e.keep)return;if(Array.isArray(e)){flat(e).forEach((q,k)=>show(q,t+k*.22));t+=gap+.22*(flat(e).length-1)*.5}else{show(e,t);t+=gap}});}
+function buildWorld(){resetWorld();ALL.length=0;SPEC=SC();hid(...ALL)}
+const SPAN=(y,label,ind,st,du,tot,color,o={})=>{const g=reg(mk("g",{},svg));g.setAttribute("data-nc",1);txt(g,58+ind,y+5,label,{fs:o.fs||12.5,wt:600});const bx=o.bx||268,bw=o.bw||272;mk("rect",{x:bx,y:y-9,width:bw,height:18,rx:4,fill:"#efe6d8"},g);const f=mk("rect",{x:bx+bw*st/tot,y:y-9,width:0,height:18,rx:4,fill:color,stroke:EDGE,"stroke-width":1.2},g);g.anim=(tl,at)=>tl.to(f,{attr:{width:Math.max(3,bw*du/tot)},duration:.6,ease:"power2.out"},at);return g};
+const SC=()=>{
+const s1=[P(300,60,"Our support chatbot team",{fs:15,icon:"users",k:"info"}),
+P(150,170,"logs in one place",{fs:14,icon:"file-text",k:"warn"}),P(450,170,"eval scores in a sheet",{fs:14,icon:"table-2",k:"warn"}),P(300,260,"experiment notes in notebooks",{fs:14,icon:"file-text",k:"warn"}),
+P(300,370,"nobody sees the whole picture",{fs:15,icon:"x",k:"bad"}),T(300,440,"Each question needs a different place to look."),T(300,464,"A new model version cannot be compared with the old one.")];
+const pn2=PN(40,50,520,330,"Tracing platforms","list-tree");
+const s2=[pn2,ROWS(52,105,496,48,[["collect","traces, logs and token counts from your app"],["search","find one request by id, user or error"],["view","the waterfall of spans for a request"],["chart","latency, token use and cost over time"]],[66,170],{fs:12.5}),T(300,430,"Question they answer: what happened in this request?")];
+const s3=[P(300,70,"Test set of inputs",{fs:15,icon:"table-2",k:"warn"}),A(300,98,300,140),P(300,168,"Run version A and version B",{fs:15,icon:"play",k:"info"}),A(300,196,300,238),P(300,266,"Score each answer: rules, judge model, people",{fs:14,icon:"gauge",k:"info"}),A(300,294,300,336),P(300,364,"Compare scores side by side",{fs:15,icon:"scale",k:"ok"}),T(300,440,"Evaluation platforms store datasets, scorers and results."),T(300,464,"Question they answer: is the new version better?")];
+const pn4=PN(40,50,520,290,"Experiment tracking (example)","flask-conical");
+const s4=[pn4,ROWS(52,100,496,46,[["run 1","prompt v1","model-a","81%"],["run 2","prompt v2","model-a","86%"],["run 3","prompt v2","model-b","88%"],["run 4","prompt v3","model-b","85%"]],[66,150,270,430],{head:["run","prompt","model","score"],kinds:["none","none","ok","none"],fs:13}),T(300,400,"Each run records what you changed and the score it got."),T(300,424,"Later you can see which change helped, and repeat it.")];
+const s5=[PN(30,50,260,310,"Open source","code",{head:"#e6f1dc"}),PN(310,50,260,310,"Managed service","cloud",{head:BLUE}),
+TL(46,115,["you run and update it","data stays on your network","no licence fee, but you","pay for servers and staff","you shape it to your needs"],{a:"start",fs:12.5,fill:TXT,lh:34}),
+TL(326,115,["vendor runs it for you","ready in minutes","data goes to the vendor:","check region and contract","pay by use or by seat"],{a:"start",fs:12.5,fill:TXT,lh:34}),T(300,420,"Many tools offer both: the same product, self-hosted or managed.")];
+const pn6=PN(40,50,520,300,"Checklist for our team (example)","list-checks",{head:AMBER});
+const s6=[pn6,ROWS(52,105,496,46,[["reads OpenTelemetry data",{p:"yes",k:"ok"},{p:"no",k:"bad"}],["data can stay in our region",{p:"yes",k:"ok"},{p:"yes",k:"ok"}],["runs evals in CI (eval gate)",{p:"yes",k:"ok"},{p:"partly",k:"warn"}],["cost at our volume",{p:"ok",k:"ok"},{p:"high",k:"bad"}]],[66,360,452],{head:["need","Tool A","Tool B"],fs:13}),T(300,410,"Write down your needs first, then test two tools on your own data."),T(300,434,"Tool A and Tool B are made-up examples.")];
+const s7=[P(300,80,"App emits OpenTelemetry spans",{fs:14,icon:"bot",k:"info"}),A(300,108,300,148),P(300,176,"Tracing platform stores traces",{fs:14,icon:"list-tree",k:"green"}),A(300,204,300,244),P(300,272,"Eval runs score each new version",{fs:14,icon:"gauge",k:"green"}),A(300,300,300,340),P(300,368,"Experiment table shows what helped",{fs:14,icon:"flask-conical",k:"ok"}),T(300,440,"One connected view instead of three separate places.")];
+return [s1,s2,s3,s4,s5,s6,s7]};
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"Why is it hard to improve the chatbot?",h:"Information is scattered",b:`<p>Our three-person team keeps logs in one tool, eval scores in a spreadsheet and experiment notes in notebooks.</p><p>Nobody sees the whole picture, and a new model cannot easily be compared with the old one.</p>`,k:"Tools for LLM apps solve scattered information."},
+{t:"Tracing platforms",tag:"STEP 1",q:"What happened in this request?",h:"Tracing platforms",b:`<p>A <b>tracing platform</b> collects traces, logs and token counts from your app. You can search for one request and open its waterfall of spans.</p><p>It also draws charts of latency, tokens and cost over time.</p>`,k:"They answer: what happened in this request?"},
+{t:"Evaluation platforms",tag:"STEP 2",q:"Is the new version better?",h:"Evaluation platforms",b:`<p>An <b>evaluation platform</b> stores your test set and runs each version of the app on it. Answers are scored by rules, a judge model or people, as in the evaluation chapter.</p><p>Results from two versions are shown side by side.</p>`,k:"They answer: is the new version better?"},
+{t:"Experiment tracking",tag:"STEP 3",q:"How do we remember what we tried?",h:"Experiment tracking",b:`<p><b>Experiment tracking</b> records each run: the prompt, the model, the settings and the score.</p><p>Later you can see which change helped and repeat it. Many tools combine this with evaluation.</p>`,k:"A run record links a change to its result.",f:"Scores in the table are examples."},
+{t:"Open or managed",tag:"STEP 4",q:"Host it ourselves or buy it?",h:"Open source or managed",b:`<p><b>Open source</b> tools you run yourself keep data on your network and can be shaped to your needs, but you pay for servers and people.</p><p><b>Managed</b> services are ready quickly, but your data goes to the vendor.</p>`,k:"The choice is control versus effort.",f:"Many products offer both a self-hosted and a managed option."},
+{t:"Choosing",tag:"STEP 5",q:"How do we pick one?",h:"Start from your needs",b:`<p>List what you need: reading OpenTelemetry data, keeping data in your region, running evals in your release pipeline, and cost at your volume.</p><p>Test two tools on your own data.</p>`,k:"Choose by your needs, not by the longest feature list.",f:"Tool A and Tool B are made up. Product features change, so check current docs."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So what does our team end up with?",h:"One connected view",b:`<p>The app emits OpenTelemetry spans. A tracing platform stores them, evals score each new version, and an experiment table shows what helped.</p><p>The team now sees one connected picture.</p>`,k:"Tracing, evaluation and experiments work best connected."}];
+const LEARN=["Why scattered tools hurt","What tracing platforms do","What evaluation platforms do","What experiment tracking records","Open source versus managed","How to choose"];
+const LMAP=[0,1,2,3,4,5,6];
+const MQ=[["List your needs, then test two tools on your own data",1,"Right. Needs and your own data beat feature lists."],["Pick the tool with the most features",0,"No. Extra features you do not need add cost and effort."],["Always build your own",0,"No. Building and running your own is costly and rarely the best start."]];
+const STEPS=N.map((_,i)=>tl=>runStep(i,tl));

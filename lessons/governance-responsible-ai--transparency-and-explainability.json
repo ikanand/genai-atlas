@@ -1,0 +1,45 @@
+{
+ "chapter": "19-governance-responsible-ai",
+ "topic": "Transparency and explainability",
+ "title": "Transparency and explainability",
+ "sub": "Telling people they are dealing with AI, showing where answers come from and explaining why a result was given.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Transparency: people know AI is involved and what it can and cannot do",
+  "Showing sources lets users check a claim",
+  "Explaining a decision means giving the main reasons in terms a person can act on"
+ ],
+ "where": [
+  "A label such as AI-generated answer on a chat",
+  "Citations next to a grounded answer",
+  "Reason codes on a declined application"
+ ],
+ "watch": [
+  "An explanation can sound convincing and still be wrong",
+  "Showing too much detail overwhelms users",
+  "Do not claim a model reasons the way the explanation says unless you tested that"
+ ],
+ "answer": "\"What: transparency means people know AI is used and what it can and cannot do; explainability gives reasons for a result. How: disclose AI use, show sources for answers, and give main reasons for decisions in plain language with a route to appeal. With what: UI labels, citations, reason codes and feature-importance tools. Why: users can check and challenge results. Risks: a fluent explanation can be unfaithful to what the model did, so I test explanations against the data.\"",
+ "quiz": "Why can a fluent explanation still be misleading?",
+ "papers": [
+  [
+   "\"Why Should I Trust You?\": Explaining the Predictions of Any Classifier",
+   "https://arxiv.org/abs/1602.04938",
+   "(2016): LIME, explains one prediction by looking at nearby examples"
+  ],
+  [
+   "A Unified Approach to Interpreting Model Predictions",
+   "https://arxiv.org/abs/1705.07874",
+   "(2017): SHAP, assigns each input feature a share of a prediction"
+  ]
+ ],
+ "related": [
+  "Showing sources and uncertainty",
+  "Grounded answers and citations",
+  "Responsible AI principles"
+ ],
+ "by": [
+  "Responsible AI in practice"
+ ]
+}

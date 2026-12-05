@@ -1,0 +1,19 @@
+{
+ "chapter": "14-backend-for-ai",
+ "topic": "Caching with Redis",
+ "title": "Caching with Redis",
+ "sub": "Keeping hot results in fast memory in front of slower systems.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": ["Cache-aside: check the cache, on a miss compute and save","A TTL expires keys, eviction frees memory when it is full","Stale answers are the price: plan invalidation"],
+ "where": ["Reusing answers to repeated questions","Caching embeddings of text you already embedded","Counters and sessions kept in Redis"],
+ "watch": ["The cache key must include everything the answer depends on","Never share one user's private answer through a common key","Stale entries after the source changes"],
+ "answer": "\"What: a cache keeps results in fast memory so repeated requests skip slow work. How: cache-aside, the app checks Redis first, and on a miss calls the LLM and stores the result with a TTL. With what: Redis with sensible TTLs and an eviction policy. Why: lower latency and cost for repeated questions and embeddings. Risks: stale answers, wrong keys that leak private data, so I build keys from model, prompt version and scope.\"",
+ "quiz": "What must a cache key for an LLM answer contain, and why?",
+ "papers": [
+  ["Redis documentation: Key eviction","https://redis.io/docs/latest/develop/reference/eviction/","how Redis removes keys when memory is full"],
+  ["Redis documentation: Data types","https://redis.io/docs/latest/develop/data-types/","strings and other values you can store under a key"]
+ ],
+ "related": ["SQL vs NoSQL","Rate limiting","Prompt cache vs semantic cache"],
+ "by": ["Rate limiting","Prompt cache vs semantic cache"]
+}

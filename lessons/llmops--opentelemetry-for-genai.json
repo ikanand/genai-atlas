@@ -1,0 +1,32 @@
+{
+ "chapter": "17-llmops",
+ "topic": "OpenTelemetry for GenAI",
+ "title": "OpenTelemetry for GenAI",
+ "sub": "A shared vocabulary for tracing and measuring LLM calls, so any tool can read the data.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "OpenTelemetry is an open standard for traces, metrics and logs",
+  "GenAI semantic conventions name model, operation and token attributes the same way for everyone",
+  "Exporters and collectors send the data to any compatible tool"
+ ],
+ "where": [
+  "Instrumenting LLM calls, tool calls and agent steps",
+  "Sending the same data to more than one observability tool",
+  "Avoiding lock-in to one vendor's logging format"
+ ],
+ "watch": [
+  "The GenAI conventions are still in development, so names may change",
+  "Recording prompt and answer text is opt-in; it can contain personal data",
+  "Cost is not a measurement; you compute it from tokens and your price list"
+ ],
+ "answer": "\"I instrument LLM calls with OpenTelemetry and its GenAI semantic conventions, so each call is a span with standard attributes such as operation, request and response model and input and output token counts. An exporter sends the data in OTLP to a collector, which can mask fields and forward to one or more backends. Cost is computed from token counts and the current price list. Because the data is vendor-neutral I can change tools without re-instrumenting. I note the conventions are still evolving and pin the version.\"",
+ "quiz": "Why use standard attribute names for LLM calls instead of your own?",
+ "papers": [
+  ["OpenTelemetry: Semantic conventions for generative AI", "https://opentelemetry.io/docs/specs/semconv/gen-ai/", "attribute and metric names for LLM calls (status: in development)"],
+  ["OpenTelemetry: OTLP specification", "https://opentelemetry.io/docs/specs/otlp/", "the protocol exporters use to send telemetry"],
+  ["OpenTelemetry: Collector", "https://opentelemetry.io/docs/collector/", "receive, process and export telemetry"]
+ ],
+ "related": ["Tracing", "Observability", "Cost tracking"],
+ "by": ["Observability tool landscape", "Cost tracking", "Production monitoring"]
+}

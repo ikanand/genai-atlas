@@ -1,0 +1,53 @@
+{
+ "chapter": "19-governance-responsible-ai",
+ "topic": "Responsible AI principles",
+ "title": "Responsible AI principles",
+ "sub": "Six shared values (fairness, safety, privacy, inclusiveness, transparency, accountability) and what each means in practice.",
+ "minutes": 8,
+ "steps": 6,
+ "remember": [
+  "Principles are short values; each needs concrete checks to mean anything",
+  "Six common ones: fairness, reliability and safety, privacy and security, inclusiveness, transparency, accountability",
+  "Principles can pull against each other, so teams must decide trade-offs openly"
+ ],
+ "where": [
+  "Company AI principles pages and internal standards",
+  "The OECD AI Principles and the NIST AI RMF use similar ideas",
+  "Review checklists that ask one question per principle"
+ ],
+ "watch": [
+  "A principle with no test is only a slogan",
+  "Fairness measures can conflict with each other",
+  "Treating principles as a launch checklist instead of an ongoing practice"
+ ],
+ "answer": "\"What: responsible AI principles are shared values such as fairness, reliability and safety, privacy and security, inclusiveness, transparency and accountability. How: each principle gets a concrete check and an owner, for example a group-by-group test for fairness. With what: review checklists, evaluation sets and monitoring. Why: values without checks do not change behaviour. Risks: principles can conflict, so I record the trade-off and who accepted it.\"",
+ "quiz": "What turns a principle like fairness from a slogan into something a team can act on?",
+ "papers": [
+  [
+   "OECD AI Principles",
+   "https://oecd.ai/en/ai-principles",
+   "(2019, updated 2024): intergovernmental principles for trustworthy AI"
+  ],
+  [
+   "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+   "https://www.nist.gov/itl/ai-risk-management-framework",
+   "(2023): characteristics of trustworthy AI and how to manage risk"
+  ],
+  [
+   "Microsoft Responsible AI",
+   "https://www.microsoft.com/en-us/ai/responsible-ai",
+   "one company's published six principles, used here as an example"
+  ]
+ ],
+ "related": [
+  "What AI governance is",
+  "Fairness and bias",
+  "Transparency and explainability"
+ ],
+ "by": [
+  "Fairness and bias",
+  "Transparency and explainability",
+  "Human oversight and accountability",
+  "Responsible AI in practice"
+ ]
+}

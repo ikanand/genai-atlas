@@ -1,0 +1,31 @@
+{
+ "chapter": "17-llmops",
+ "topic": "Tracing",
+ "title": "Tracing",
+ "sub": "Follow one request through chained model calls and tools as timed spans.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "A span is one timed step; a trace is all spans of one request",
+  "Spans nest, so a trace reads as a waterfall of the request",
+  "The trace id is passed between services so spans join into one trace"
+ ],
+ "where": [
+  "Finding the slow step in a chain of model calls and tool calls",
+  "Debugging agents that loop through many steps",
+  "Following a request across a browser, API, agent and database"
+ ],
+ "watch": [
+  "A service that does not forward the trace id breaks the trace in two",
+  "Spans can hold prompts and answers, which may be personal data",
+  "Recording every span of every request can be costly; many teams sample"
+ ],
+ "answer": "\"Tracing records one user request as a tree of timed spans that share a trace id. I wrap each model call, retrieval step and tool call in a span with attributes such as model, token counts and status, and propagate the trace id between services with the W3C traceparent header. The waterfall view shows which step is slow or failing, and attributes explain why. I use OpenTelemetry so any backend can read the data, and I sample or mask content when volume or privacy requires it.\"",
+ "quiz": "A request takes 4.2 seconds and calls a model twice. How would a trace help you find the problem?",
+ "papers": [
+  ["OpenTelemetry: Traces", "https://opentelemetry.io/docs/concepts/signals/traces/", "spans, trace ids and span context"],
+  ["W3C Trace Context", "https://www.w3.org/TR/trace-context/", "the standard traceparent header for passing the trace id"]
+ ],
+ "related": ["Observability", "OpenTelemetry for GenAI", "The agent loop"],
+ "by": ["OpenTelemetry for GenAI", "Observability tool landscape", "Production monitoring"]
+}

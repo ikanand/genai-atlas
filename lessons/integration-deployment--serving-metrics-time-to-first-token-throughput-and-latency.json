@@ -1,0 +1,8 @@
+{"chapter":"15-integration-deployment","topic":"Serving metrics: time to first token, throughput and latency","title":"Serving metrics","sub":"Time to first token, tokens per second, latency, throughput and P95.","minutes":7,"steps":7,
+"remember":["Time to first token is the wait until the answer starts","Latency is the start plus output tokens divided by tokens per second","Throughput is total work for all users; P95 shows the slow tail"],
+"where":["Model provider status and benchmark pages","Load tests before a launch","Dashboards for a self-hosted model"],
+"watch":["Averages hide slow requests; check P95","Higher throughput usually means slower answers per user","Long prompts raise time to first token"],
+"answer":"\"I track time to first token for how fast an answer starts, tokens per second for streaming speed, end-to-end latency as the sum, and throughput as total tokens per second across users. Batching raises throughput but lowers per-user speed, so I set targets for P50 and P95 latency under realistic load and tune the engine against them, not against averages.\"",
+"quiz":"Why can raising throughput make each user's answer slower?",
+"papers":[["Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve","https://arxiv.org/abs/2403.02310","(2024): why throughput and latency trade off in LLM serving"],["DistServe: Disaggregating Prefill and Decoding for Goodput-optimized LLM Serving","https://arxiv.org/abs/2401.09670","(2024): time to first token and per-token latency as separate targets"]],
+"related":["Streaming","Latency percentiles (P50, P95, P99)","Serving engines"],"by":["GPU vs API cost","Load balancing and autoscaling","Quotas and capacity"]}

@@ -1,0 +1,31 @@
+{
+ "chapter": "21-inference-optimization",
+ "topic": "Continuous batching",
+ "title": "Continuous batching",
+ "sub": "Add and remove requests from the running batch at every step.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Batching shares one pass over the weights between many requests",
+  "A static batch waits for its slowest request; a continuous batch refills freed slots every step",
+  "It raises throughput and cuts waiting time, but needs a scheduler and cache memory"
+ ],
+ "where": [
+  "Inside serving engines such as vLLM and TGI",
+  "Why one GPU can serve many chat users at once",
+  "Throughput numbers in serving benchmarks"
+ ],
+ "watch": [
+  "Reply lengths are not known in advance, so the scheduler must adapt",
+  "Every slot needs KV cache memory",
+  "Long new prompts can delay other requests unless prefill is handled carefully"
+ ],
+ "answer": "\"Decoding is limited by reading the weights, so serving several requests in one batch is almost free. A static batch waits for its longest reply and wastes slots. Continuous batching, also called iteration-level scheduling, rebuilds the batch after every token step: finished requests leave and waiting ones join. I would use a serving engine that does it by default, size the KV cache memory per slot, and watch queue time and throughput. The risk is cache memory pressure and prefill work that stalls running requests.\"",
+ "quiz": "A batch has requests needing 2, 8, 3 and 5 tokens. What is wasted in a static batch?",
+ "papers": [
+  ["Orca: A Distributed Serving System for Transformer-Based Generative Models", "https://www.usenix.org/conference/osdi22/presentation/yu", "(OSDI 2022): iteration-level scheduling and selective batching"],
+  ["Efficient Memory Management for Large Language Model Serving with PagedAttention", "https://arxiv.org/abs/2309.06180", "(2023): memory management that makes large continuous batches possible"]
+ ],
+ "related": ["KV cache", "Serving engines", "Batch inference"],
+ "by": ["PagedAttention", "Prefill and decode split"]
+}

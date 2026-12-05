@@ -1,0 +1,46 @@
+{
+ "chapter": "19-governance-responsible-ai",
+ "topic": "Model and system cards",
+ "title": "Model and system cards",
+ "sub": "Short documents that say what a model or AI system is for, where it fails and how it was tested.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "A model card documents one model; a system card documents the whole system around it",
+  "Core fields: intended use, limits, evaluation results and a version history",
+  "A card is only useful if it is kept up to date"
+ ],
+ "where": [
+  "Published model cards on model hubs",
+  "System cards that accompany new model releases",
+  "Internal cards attached to each entry in the AI register"
+ ],
+ "watch": [
+  "A card that lists only strengths",
+  "Results with no mention of the test data or groups",
+  "Cards that go stale after the model changes"
+ ],
+ "answer": "\"What: a model card is a short document about one model; a system card covers the whole system, including prompts, tools and guardrails. How: write intended use, out-of-scope use, limits, evaluation method and results per group, and a version history. With what: a template stored with the model in the registry. Why: new owners and reviewers can judge fitness for use without guessing. Risks: stale cards, so updating the card is part of the release checklist.\"",
+ "quiz": "Why should a model card report results per group and not only one overall number?",
+ "papers": [
+  [
+   "Model Cards for Model Reporting",
+   "https://arxiv.org/abs/1810.03993",
+   "(2018): the original proposal for short documents that report model details, intended use and evaluation"
+  ],
+  [
+   "Datasheets for Datasets",
+   "https://arxiv.org/abs/1803.09010",
+   "(2018): the matching idea for documenting datasets"
+  ]
+ ],
+ "related": [
+  "Cataloguing AI assets",
+  "Fairness and bias",
+  "Model registry"
+ ],
+ "by": [
+  "Cataloguing AI assets",
+  "Responsible AI in practice"
+ ]
+}

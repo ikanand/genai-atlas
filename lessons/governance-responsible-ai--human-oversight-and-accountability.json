@@ -1,0 +1,47 @@
+{
+ "chapter": "19-governance-responsible-ai",
+ "topic": "Human oversight and accountability",
+ "title": "Human oversight and accountability",
+ "sub": "Named owners, human review for high-impact decisions and a clear path for escalation.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Every AI system has a named owner who answers for it",
+  "High-impact decisions get a human review that can actually change the outcome",
+  "Escalation is a defined path from reviewer to someone who can stop the system"
+ ],
+ "where": [
+  "Claims, lending and hiring tools where a person approves the final decision",
+  "A named owner field in the AI register",
+  "An on-call route and a kill switch for AI incidents"
+ ],
+ "watch": [
+  "Reviewers who approve everything are a rubber stamp, not oversight",
+  "People tend to trust automated suggestions too much (automation bias)",
+  "Accountability cannot be assigned to the model"
+ ],
+ "answer": "\"What: oversight means named owners and human review where the impact is high; accountability means a person answers for outcomes. How: assign an owner per system, require review for high-impact or low-confidence cases, give reviewers evidence, time and authority to override, and define escalation to someone who can stop the system. With what: the AI register, review queues and on-call rotas. Why: the model cannot be held responsible. Risks: rubber-stamping and automation bias, so I measure override rates and sample reviews.\"",
+ "quiz": "What makes a human review real instead of a rubber stamp?",
+ "papers": [
+  [
+   "Closing the AI Accountability Gap: Defining an End-to-End Framework for Internal Algorithmic Auditing",
+   "https://arxiv.org/abs/2001.00973",
+   "(2020): roles and checkpoints for answering for an AI system"
+  ],
+  [
+   "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+   "https://www.nist.gov/itl/ai-risk-management-framework",
+   "(2023): Govern function covers roles, responsibility and oversight"
+  ]
+ ],
+ "related": [
+  "What AI governance is",
+  "Human-in-the-loop",
+  "AI risk assessment"
+ ],
+ "by": [
+  "Responsible AI in practice",
+  "Audit logs",
+  "Cataloguing AI assets"
+ ]
+}

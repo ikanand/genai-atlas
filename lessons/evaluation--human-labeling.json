@@ -1,0 +1,32 @@
+{
+ "chapter": "13-evaluation",
+ "topic": "Human labeling",
+ "title": "Human labeling",
+ "sub": "Get people to label answers the same way, and know how much to trust the labels.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "Write a labeling guide with the definition of each label and worked examples",
+  "Have two people label the same items and measure agreement beyond chance (kappa)",
+  "Label a random sample for the rate, and use flagged cases only to find problems"
+ ],
+ "where": [
+  "Building the expected answers of a golden dataset",
+  "Checking whether an automatic grader agrees with people",
+  "Reviewing a sample of production answers"
+ ],
+ "watch": [
+  "Disagreement usually means the guide is unclear, not that people are careless",
+  "Raw percent agreement looks high when one label is very common",
+  "Labeling is slow, so do not label what a simple rule can check"
+ ],
+ "answer": "\"We write a short labeling guide with the definition of pass and fail and examples of each, and have two people label the same items. We measure agreement beyond chance with Cohen's kappa, discuss the disagreements and fix the guide. We label a random sample for an unbiased rate and add flagged cases separately. We budget the time, because each label costs minutes, and we use the labels to build the golden set and to calibrate automatic graders.\"",
+ "quiz": "Why is 80 percent agreement between two labelers not enough to say the guide works?",
+ "papers": [
+  ["Cohen (1960): A coefficient of agreement for nominal scales","https://doi.org/10.1177/001316446002000104","the paper that introduced the kappa statistic"],
+  ["Training language models to follow instructions with human feedback","https://arxiv.org/abs/2203.02155","(2022): describes how labelers were given instructions and how their agreement was checked"],
+  ["Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences","https://arxiv.org/abs/2404.12272","(2024): people's criteria shift as they see more outputs, so guides need revising"]
+ ],
+ "related": ["Golden datasets","Error analysis","LLM-as-judge"],
+ "by": ["LLM-as-judge","Pairwise comparison and rubric scoring"]
+}

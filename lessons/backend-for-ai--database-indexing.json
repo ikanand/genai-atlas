@@ -1,0 +1,19 @@
+{
+ "chapter": "14-backend-for-ai",
+ "topic": "Database indexing",
+ "title": "Database indexing",
+ "sub": "A lookup structure that makes queries fast at the cost of writes and space.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": ["Without an index a query reads every row (a full scan)","A B-tree index finds a value in a few hops","Every index slows writes and uses disk space"],
+ "where": ["Looking up a user's messages or documents by user id","Filtering stored chunks and metadata by tenant and date","Slow-query reports from your database"],
+ "watch": ["Column order in a composite index matters","Indexing a column with very few distinct values rarely helps","Too many indexes slow down every insert and update"],
+ "answer": "\"What: an index is a sorted lookup structure, usually a B-tree, that lets the database find rows without scanning the table. How: queries walk a few tree nodes and jump to the rows; composite indexes sort by several columns in order. With what: indexes on the columns we filter and join on, checked with the query plan. Why: reads on large tables go from reading everything to a handful of steps. Risks: slower writes, extra storage, and useless indexes on low-variety columns.\"",
+ "quiz": "A table of messages is slow to query by user. What would you add, and what does it cost?",
+ "papers": [
+  ["PostgreSQL documentation: Indexes","https://www.postgresql.org/docs/current/indexes.html","what indexes are and the index types"],
+  ["PostgreSQL documentation: Multicolumn indexes","https://www.postgresql.org/docs/current/indexes-multicolumn.html","why column order matters in composite indexes"]
+ ],
+ "related": ["SQL vs NoSQL","Transactions and ACID","Pagination"],
+ "by": ["Pagination"]
+}

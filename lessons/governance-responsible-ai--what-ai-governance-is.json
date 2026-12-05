@@ -1,0 +1,49 @@
+{
+ "chapter": "19-governance-responsible-ai",
+ "topic": "What AI governance is",
+ "title": "What AI governance is",
+ "sub": "The rules, roles and steps that decide which AI gets built, how it is checked and who answers for it.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Governance is policies (written rules), roles (named people) and processes (steps with approvals)",
+  "Its job is to decide which AI is allowed, how it is checked and who is accountable",
+  "Compliance asks whether we are allowed; governance also asks whether we should and who decides"
+ ],
+ "where": [
+  "A review step before a new AI feature goes live",
+  "A register of the AI systems a company runs and who owns each",
+  "Policies on which data may be sent to a model"
+ ],
+ "watch": [
+  "Rules nobody can find or follow are not governance",
+  "Too many approval steps push teams to work around the process",
+  "Governance does not end at launch; it continues in operation"
+ ],
+ "answer": "\"What: AI governance is the set of policies, roles and processes that decide which AI use is allowed and who is accountable. How: written policies, named owners, and a staged process of risk assessment, review, approval and monitoring. With what: a policy document, an AI register, a review group and checklists in the delivery pipeline. Why: it stops unreviewed launches and gives every system an owner. Risks: heavy process slows teams, so I scale the review to the risk of the use case.\"",
+ "quiz": "Why is a list of rules alone not enough to govern AI?",
+ "papers": [
+  [
+   "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+   "https://www.nist.gov/itl/ai-risk-management-framework",
+   "(2023): NIST framework whose first function is Govern"
+  ],
+  [
+   "Closing the AI Accountability Gap: Defining an End-to-End Framework for Internal Algorithmic Auditing",
+   "https://arxiv.org/abs/2001.00973",
+   "(2020): an internal process for checking an AI system at each stage"
+  ]
+ ],
+ "related": [
+  "Responsible AI principles",
+  "AI risk assessment",
+  "Human oversight and accountability"
+ ],
+ "by": [
+  "Responsible AI principles",
+  "Human oversight and accountability",
+  "AI risk assessment",
+  "Cataloguing AI assets",
+  "Responsible AI in practice"
+ ]
+}

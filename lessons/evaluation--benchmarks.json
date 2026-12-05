@@ -1,0 +1,35 @@
+{
+ "chapter": "13-evaluation",
+ "topic": "Benchmarks",
+ "title": "Benchmarks",
+ "sub": "Public test suites compare models, and each has limits.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A benchmark is a fixed set of questions with a scoring rule, so scores can be compared",
+  "Leaderboards rank models by score or by human votes, and show overall strength",
+  "Contamination, saturation and task mismatch limit what a score tells you"
+ ],
+ "where": [
+  "Model announcements and comparison tables",
+  "Leaderboards used to shortlist models",
+  "Research papers that report results on MMLU, SWE-bench and others"
+ ],
+ "watch": [
+  "Test questions published online can end up in training data",
+  "When many models score near the top, small gaps are noise",
+  "A benchmark of a different task says little about yours"
+ ],
+ "answer": "\"I use public benchmarks to shortlist, not to decide. They are fixed test sets such as MMLU, GPQA and SWE-bench, and leaderboards rank models by score or by human votes. I treat them cautiously because test data can leak into training, scores bunch at the top and the task may not match mine. I run the shortlist on my own golden dataset and choose the model that wins on my questions, cost and latency.\"",
+ "quiz": "Why might the model at the top of a public leaderboard be a poor choice for your application?",
+ "papers": [
+  ["Measuring Massive Multitask Language Understanding","https://arxiv.org/abs/2009.03300","(2020): MMLU, multiple-choice questions across 57 subjects"],
+  ["GPQA: A Graduate-Level Google-Proof Q&A Benchmark","https://arxiv.org/abs/2311.12022","(2023): hard science questions written by domain experts"],
+  ["SWE-bench: Can Language Models Resolve Real-World GitHub Issues?","https://arxiv.org/abs/2310.06770","(2023): models must fix real issues from open-source repositories"],
+  ["TruthfulQA: Measuring How Models Mimic Human Falsehoods","https://arxiv.org/abs/2109.07958","(2021): questions where common misconceptions lead to false answers"],
+  ["Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference","https://arxiv.org/abs/2403.04132","(2024): ranking models from human votes between two answers"],
+  ["Don't Make Your LLM an Evaluation Benchmark Cheater","https://arxiv.org/abs/2311.01964","(2023): how benchmark data leaking into training inflates scores"]
+ ],
+ "related": ["Benchmarks vs your own test set","Model choice criteria","Golden datasets"],
+ "by": ["Benchmarks vs your own test set","Model choice criteria"]
+}

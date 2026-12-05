@@ -1,0 +1,31 @@
+{
+ "chapter": "13-evaluation",
+ "topic": "Synthetic test data",
+ "title": "Synthetic test data",
+ "sub": "Let a model draft test cases, then filter and review them before you trust them.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Generate test questions and expected answers from your own documents",
+  "Filter duplicates and unanswerable cases, and have a person check the answers",
+  "Keep real questions as the reference and report synthetic scores separately"
+ ],
+ "where": [
+  "Starting an evaluation before you have much real traffic",
+  "Filling a topic that real questions do not cover yet",
+  "Growing a small golden dataset"
+ ],
+ "watch": [
+  "A wrong expected answer makes a good system look bad",
+  "Model-written questions are more polite and uniform than real ones",
+  "A model may find its own style of questions easier to answer"
+ ],
+ "answer": "\"We use a model to draft test cases from our own documents, for example questions with answers taken from the text, and we ask it for specific topics where real data has gaps. Every candidate is filtered for duplicates and unanswerable questions, and a person checks the expected answers. We keep real questions as the reference set, mark synthetic rows and report their scores separately, because model-written questions are cleaner than real ones.\"",
+ "quiz": "Why should real questions stay in the test set when you add synthetic ones?",
+ "papers": [
+  ["Self-Instruct: Aligning Language Models with Self-Generated Instructions","https://arxiv.org/abs/2212.10560","(2022): a model generates instructions and examples, which are filtered before use"],
+  ["Beyond Accuracy: Behavioral Testing of NLP models with CheckList","https://arxiv.org/abs/2005.04118","(2020): generating test cases from templates to cover specific capabilities"]
+ ],
+ "related": ["Golden datasets","Human labeling","Synthetic data"],
+ "by": ["Golden datasets","LLM-as-judge"]
+}
