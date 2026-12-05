@@ -1,0 +1,31 @@
+{
+ "chapter": "18-safety-security",
+ "topic": "Data poisoning",
+ "title": "Data poisoning",
+ "sub": "Bad data placed in training or retrieval sources to steer a model.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Whoever controls training or retrieval data can steer the model",
+  "Poisoning can hit training sets and the documents a RAG system retrieves",
+  "Record provenance, review new data and retest after every data change"
+ ],
+ "where": [
+  "Fine-tuning on web data or user chats",
+  "RAG systems that accept documents from many authors",
+  "Pipelines that scrape public sources automatically"
+ ],
+ "watch": [
+  "Retrieved text is trusted by default and is an easy target",
+  "Detection is imperfect; a clean test set is not proof of clean data",
+  "How much poisoning is needed varies by setup, so do not rely on a small-share rule"
+ ],
+ "answer": "\"Data poisoning places bad data in training sets or retrieval sources to steer outputs. I limit it by recording provenance for every document and example so I can trust sources differently and remove a bad source in one step, reviewing and scanning new data before it enters the index or training set, restricting who can add documents, and rerunning a fixed test set after each data change. Risks are unverified uploads, scraped web data and the false comfort of a clean test run.\"",
+ "quiz": "Your RAG assistant starts recommending an unknown website. How would you find and remove the cause?",
+ "papers": [
+  ["Poisoning Web-Scale Training Datasets is Practical", "https://arxiv.org/abs/2302.10149", "(2023): shows how attackers could poison large web-sourced datasets cheaply"],
+  ["PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models", "https://arxiv.org/abs/2402.07867", "(2024): a few planted texts can steer a retrieval-based answer"]
+ ],
+ "related": ["RAG end to end", "Ingestion and connectors", "Post-training", "Prompt injection: direct and indirect"],
+ "by": ["Secure AI architecture"]
+}

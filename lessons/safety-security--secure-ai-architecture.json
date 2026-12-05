@@ -1,0 +1,31 @@
+{
+ "chapter": "18-safety-security",
+ "topic": "Secure AI architecture",
+ "title": "Secure AI architecture",
+ "sub": "Private networking, managed identities, secrets in a vault, and no keys in clients.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Only the gateway is public; models and data sit on private endpoints",
+  "Give each service its own managed identity with narrow rights",
+  "Keep keys in a vault, never in clients, and restrict outbound traffic"
+ ],
+ "where": [
+  "Deploying an assistant or agent platform in a cloud account",
+  "Security reviews and compliance audits of AI systems",
+  "Designing a gateway that sits in front of model providers"
+ ],
+ "watch": [
+  "A key in a browser or mobile app is public, however it is hidden",
+  "Private networking does not protect against a stolen identity; limit its rights too",
+  "Cloud services name these parts differently, so check each provider's documentation"
+ ],
+ "answer": "\"I keep the model endpoint, vector store and workers on private endpoints behind a single public gateway. Each service runs with its own managed identity and the narrowest role it needs, secrets are fetched from a vault at start-up, and clients never hold model keys because they call my backend. The network is split into tiers and outbound traffic is allow-listed so a compromised component cannot send data anywhere. Risks are over-broad identities, keys in client code and forgotten public endpoints.\"",
+ "quiz": "A mobile app calls a model provider directly with an embedded key. How would you redesign it?",
+ "papers": [
+  ["NIST SP 800-207: Zero Trust Architecture", "https://csrc.nist.gov/pubs/sp/800/207/final", "the principle of never trusting a network location by itself"],
+  ["OWASP Top 10 for Large Language Model Applications", "https://owasp.org/www-project-top-10-for-large-language-model-applications/", "the risks this architecture is meant to contain"]
+ ],
+ "related": ["Secrets management and key rotation", "Authorization for agents", "AI gateway", "Least-privilege tools"],
+ "by": []
+}

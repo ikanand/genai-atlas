@@ -1,0 +1,33 @@
+{
+ "chapter": "20-fine-tuning",
+ "topic": "SFT",
+ "title": "SFT",
+ "sub": "Teach a model by showing it inputs and ideal outputs.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "SFT trains on pairs of an input and the ideal output",
+  "Training loops: guess, compare, measure the loss, nudge the weights",
+  "Epochs and learning rate are the two main settings",
+  "Stop when validation error is lowest, to avoid overfitting"
+ ],
+ "where": [
+  "Turning a base model into an instruction-following assistant",
+  "Teaching a strict output format or house style",
+  "The first stage of most post-training pipelines"
+ ],
+ "watch": [
+  "Overfitting: the model memorises the training examples",
+  "Bad examples teach bad habits",
+  "Too high a learning rate can damage what the model already knew"
+ ],
+ "answer": "\"Supervised fine-tuning trains a model on input and ideal-output pairs, so it learns to produce the desired response. Each step the model predicts, the loss measures the gap to the ideal reply, and the weights are nudged to reduce it. I pick a small learning rate and a few epochs, track validation loss, and stop where it is lowest to avoid overfitting. Then I evaluate on a held-out test set against the prompt-only baseline.\"",
+ "quiz": "Training error keeps falling but validation error is rising. What is happening and what do you do?",
+ "papers": [
+  ["Training language models to follow instructions with human feedback", "https://arxiv.org/abs/2203.02155", "(2022): SFT on human-written demonstrations is the first step"],
+  ["Finetuned Language Models Are Zero-Shot Learners", "https://arxiv.org/abs/2109.01652", "(2021): instruction tuning with many tasks"],
+  ["LIMA: Less Is More for Alignment", "https://arxiv.org/abs/2305.11206", "(2023): about 1,000 curated examples are enough to teach style"]
+ ],
+ "related": ["Post-training", "Pretraining", "Training data preparation"],
+ "by": ["LoRA and QLoRA", "RLHF", "Distillation"]
+}

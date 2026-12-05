@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prefill and decode split - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<a class="brand" href="../index.html" style="color:inherit;text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</a>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Inference optimization</span><span data-i="chevron-right"></span><b>Prefill and decode split</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>263 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">21. Inference optimization / Lesson 8 of 8</div><h1>Prefill and decode split</h1><p class="sub">Run prompt processing and token generation on separate hardware.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>8 min</span><span class="chip c2"><span data-i="gauge"></span>Advanced</span><span class="chip c3"><span data-i="list-ordered"></span>7 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="Prefill and decode split animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>Prefill reads the whole prompt at once and is compute-heavy; it sets time to first token</li><li>Decode makes one token per step and is limited by memory speed</li><li>Disaggregated serving puts them on separate GPU pools and copies the KV cache between them</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Large serving deployments with strict latency targets</li><li>Workloads with many long prompts</li><li>Research and production engines that support disaggregated serving</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>Ignoring the cost of copying the KV cache between pools</li><li>Using it for a small deployment that does not need it</li><li>Confusing it with chunked prefill, which splits long prompts on the same GPU</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"Prefill processes the whole prompt in parallel and is compute-bound, determining time to first token; decode generates one token per step and is memory-bandwidth-bound, determining per-token latency. On one GPU a long prefill stalls other requests' decode steps. Disaggregated serving runs the phases on separate pools, tuned independently, and transfers the KV cache after prefill. It helps meet both latency targets at scale, at the cost of the transfer and operational complexity."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">Why does a long prompt from one user stall other users' answers on a shared GPU?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://arxiv.org/abs/2401.09670">DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving</a> (2024): separate prefill and decode to meet latency targets</li><li><a href="https://arxiv.org/abs/2311.18677">Splitwise: Efficient generative LLM inference using phase splitting</a> (2023): running the prompt and token phases on different machines</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>KV cache</li><li>Continuous batching</li><li>Parallelism</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul></ul></div>
+</div>
+<script src="../lib/course.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"id": "inference-optimization--prefill-and-decode-split", "chapters": [{"name": "Welcome", "total": 2, "done": 2, "cur": false}, {"name": "LLM basics", "total": 11, "done": 11, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 5, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 9, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 10, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 9, "cur": false}, {"name": "Model selection", "total": 5, "done": 5, "cur": false}, {"name": "Agents", "total": 18, "done": 18, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 17, "cur": false}, {"name": "Under the hood", "total": 10, "done": 10, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 14, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 16, "cur": false}, {"name": "Context engineering and memory", "total": 12, "done": 12, "cur": false}, {"name": "Evaluation", "total": 16, "done": 16, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 12, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 12, "cur": false}, {"name": "AI front ends", "total": 5, "done": 5, "cur": false}, {"name": "LLMOps", "total": 15, "done": 15, "cur": false}, {"name": "Safety and security", "total": 13, "done": 13, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 12, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 3, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 8, "cur": true}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}, {"name": "Architect practice", "total": 1, "done": 1, "cur": false}, {"name": "Reference", "total": 1, "done": 1, "cur": false}], "topics": [["Quantization", "done", "inference-optimization--quantization.html"], ["KV cache", "done", "inference-optimization--kv-cache.html"], ["Continuous batching", "done", "inference-optimization--continuous-batching.html"], ["Speculative decoding", "done", "inference-optimization--speculative-decoding.html"], ["FlashAttention", "done", "inference-optimization--flashattention.html"], ["PagedAttention", "done", "inference-optimization--pagedattention.html"], ["Parallelism", "done", "inference-optimization--parallelism.html"], ["Prefill and decode split", "cur", "inference-optimization--prefill-and-decode-split.html"]], "nextUrl": null};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+const C=window.ATLAS_COURSE; /* central course data (docs/lib/course.js); falls back to the META baked into this page */
+if(C){
+  const done=m=>m.topics.filter(t=>t[1]).length;
+  $("mods").innerHTML=C.chapters.map((m,i)=>{const cur=m.topics.some(t=>t[1]===META.id);return `<li><div class="mrow" data-toggle="1" style="cursor:pointer"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(m.n).padStart(2,"0")}. ${m.name}</span><em>${done(m)}/${m.topics.length}</em></div><ul class="tops"${cur?"":" hidden"}>${m.topics.map(t=>{const c=t[1]===META.id,ic=c?"circle-play":t[1]?"circle-check":"circle";const lab=t[1]&&!c?`<a href="${t[1]}.html" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0];return `<li class="${c?"cur":t[1]?"done":""}">${ih(ic,13)}${lab}</li>`}).join("")}</ul></li>`}).join("");
+  $("mods").addEventListener("click",e=>{const r=e.target.closest("[data-toggle]");if(r){const u=r.nextElementSibling;u.hidden=!u.hidden}});
+  const k=C.order.indexOf(META.id);META.nextUrl=k>=0&&k<C.order.length-1?C.order[k+1]+".html":META.nextUrl;
+}else{
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[2]&&t[1]!=="cur"?`<a href="${t[2]}" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+}
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+/* helpers (local to this lesson) */
+const reg=e=>{(W.all=W.all||[]).push(e);return e};
+const G=()=>reg(mk("g",{},svg));
+const PL=(x,y,t,o)=>{const g=reg(pill(svg,t,o));S(g,{x,y});return g};
+const TX=(x,y,s,o={})=>reg(txt(svg,x,y,s,{a:"middle",fs:13.5,fill:MUTE,...o}));
+const PN=(x,y,w,h,t,i,o)=>reg(panel(svg,x,y,w,h,t,i,o));
+const show=(tl,g,at,o={})=>inn(tl,g,at,{x:gsap.getProperty(g,"x"),y0:gsap.getProperty(g,"y"),...o});
+const clear=(tl,keep=[])=>out(tl,W.all.filter(e=>!keep.flat().includes(e)),0);
+const fin=()=>hid(W.all);
+const RC=(p,x,y,w,h,fill,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx??5,fill,stroke:o.stroke||"none","stroke-width":o.sw||1.8,...(o.a?{"fill-opacity":o.a}:{})},p);
+const LN=(p,x1,y1,x2,y2,c="#5c5248",o={})=>mk("line",{x1,y1,x2,y2,stroke:c,"stroke-width":o.sw||2,...(o.dash?{"stroke-dasharray":"5 4"}:{}),...(o.arrow?{"marker-end":"url(#ar)"}:{})},p);
+const OKP={fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD},BADP={fill:"#fde9d6",stroke:BAD,tc:BAD,ic:BAD},MDL={fill:"#4b4339",stroke:EDGE,tc:"#fffaf3",ic:"#fffaf3"},INP={fill:"#fde68a",stroke:"#b4561c"};
+/* Running example: a chat service where user A is reading a streamed answer while user B sends a 3,000-token document. Times are examples. */
+const DC="#bcd4f7",PC="#fde68a";
+function buildWorld(){resetWorld();
+/* 0 problem */
+W.ua=PL(300,60,"user A: reading a streamed answer",{fs:14,icon:"user",...INP});
+const TKS=["Refunds","usually","take","5","to","7","days"];
+W.tk=TKS.map((t,i)=>{const p=pill(svg,t,{fs:13,fill:PAPER,stroke:EDGE});S(p,{x:[65,145,215,266,308,470,530][i],y:140});return reg(p)});
+W.gp=G();LN(W.gp,335,140,445,140,BAD,{sw:2.5,dash:1});W.gpl=PL(390,185,"pause",{fs:13,icon:"pause",...BADP});
+W.ub=PL(300,260,"user B just sent a 3,000-token document",{fs:13.5,icon:"file-text",fill:PC,stroke:"#b4561c"});
+W.p0=TX(300,330,"Every time a long prompt arrives, other users' answers stutter.",{fs:13.5,fill:TXT,wt:600});W.p1=TX(300,354,"Why would one user's input stop another user's output?",{fs:13.5});
+/* 1 prefill */
+W.pf=G();txt(W.pf,40,58,"3,000 prompt tokens, drawn as 60 blocks",{fs:12.5,fill:MUTE,wt:600});
+W.pc=[];for(let r=0;r<4;r++)for(let c=0;c<15;c++){RC(W.pf,50+c*34,70+r*38,30,32,PC,{stroke:EDGE,sw:1,rx:4})}
+W.pa=G();LN(W.pa,300,235,300,270,"#5c5248",{arrow:1,sw:2});
+W.po=PL(300,300,"one big step: all tokens at once",{fs:14,icon:"layers",fill:PC,stroke:"#b4561c"});
+W.pr=PL(300,350,"result: KV cache + the first answer token",{fs:13.5,icon:"check",...OKP});
+W.q1=TX(300,410,"Prefill reads the whole prompt in parallel. It is heavy on computing,",{fs:13.5,fill:TXT,wt:600});W.q1b=TX(300,432,"and its time sets how long you wait for the first token.",{fs:13.5,fill:TXT,wt:600});
+/* 2 decode */
+W.dd=G();for(let i=0;i<6;i++){const x=40+i*92;RC(W.dd,x,90,80,50,DC,{stroke:EDGE,sw:1.8,rx:8});txt(W.dd,x+40,120,"step "+(i+1),{fs:12.5,wt:700,a:"middle"});if(i<5)LN(W.dd,x+82,115,x+90,115,"#5c5248",{arrow:1,sw:1.5});txt(W.dd,x+40,170,["Refunds","usually","take","5","to","7"][i],{fs:13,a:"middle",fill:GOOD,wt:700})}
+W.dl=TX(300,215,"each step produces one new token",{fs:12.5});
+W.dm=PL(300,265,"each step re-reads the weights and the KV cache",{fs:13.5,icon:"database",fill:DC,stroke:EDGE});
+W.d1=TX(300,325,"Decode writes the answer one token per step.",{fs:13,fill:TXT,wt:600});W.d1b=TX(300,347,"Each step does little maths but moves a lot of memory.",{fs:13,fill:TXT,wt:600});W.d2=TX(300,379,"So decode is limited by memory speed, prefill by computing.",{fs:13.5});
+/* 3 mixing */
+W.l1=G();txt(W.l1,40,70,"one GPU, over time",{fs:12.5,fill:MUTE,wt:600});
+const SEQ=[["d",0],["d",1],["d",2],["d",3],["p",4],["d",5],["d",6],["d",7]];let xx=40;W.lane=SEQ.map(([k,i])=>{const w=k=="p"?200:36;const rc=RC(W.l1,xx,85,w,50,k=="p"?PC:DC,{stroke:EDGE,sw:1.6,rx:6});if(k=="p")txt(W.l1,xx+w/2,115,"prefill of user B",{fs:12.5,wt:700,a:"middle"});else txt(W.l1,xx+w/2,115,"d",{fs:13,wt:700,a:"middle"});const o={x:xx,w,k};xx+=w+6;return o});
+W.l2=G();txt(W.l2,40,185,"user A receives tokens",{fs:12.5,fill:MUTE,wt:600});W.dots=W.lane.filter(l=>l.k=="d").map(l=>{mk("circle",{cx:l.x+18,cy:215,r:9,fill:GOOD,stroke:EDGE,"stroke-width":1.5},W.l2)});
+W.gp2=G();RC(W.gp2,W.lane[4].x,195,200,40,"#fde9d6",{stroke:BAD,sw:2,rx:6});txt(W.gp2,W.lane[4].x+100,220,"no tokens: user A waits",{fs:12.5,wt:700,a:"middle",fill:BAD});
+W.m1=TX(300,300,"One GPU alternates between jobs. While it runs a long prefill,",{fs:13.5,fill:TXT,wt:600});W.m1b=TX(300,322,"decode steps for everyone else have to wait.",{fs:13.5,fill:TXT,wt:600});W.m2=TX(300,354,"Different needs, same hardware: they compete.",{fs:13.5});
+/* 4 split */
+W.cl=PL(300,60,"requests",{fs:14,icon:"users",...INP});
+W.pp=PN(40,120,230,170,"Prefill pool","layers");W.dp=PN(330,120,230,170,"Decode pool","list-ordered");
+W.pg=G();[0,1].forEach(i=>{RC(W.pg,70+i*100,190,80,60,PC,{stroke:EDGE,sw:1.8,rx:8});txt(W.pg,110+i*100,226,"GPU",{fs:13,wt:700,a:"middle"})});
+W.dg=G();[0,1,2].forEach(i=>{RC(W.dg,350+i*68,190,60,60,DC,{stroke:EDGE,sw:1.8,rx:8});txt(W.dg,380+i*68,226,"GPU",{fs:12.5,wt:700,a:"middle"})});
+W.ar=G();LN(W.ar,272,205,328,205,"#5c5248",{arrow:1,sw:2.4});W.arl=PL(300,330,"KV cache copied across",{fs:13,icon:"arrow-right",fill:"#fde68a",stroke:"#b4561c"});
+W.ra=G();LN(W.ra,230,80,155,118,"#5c5248",{arrow:1,sw:1.6});
+W.s1=TX(300,385,"Prefill and decode run on separate groups of GPUs. This is called",{fs:13,fill:TXT,wt:600});W.s1b=TX(300,407,"disaggregated serving. Each pool is sized and tuned for its own job.",{fs:13,fill:TXT,wt:600});W.s2=TX(300,439,"A long prompt no longer interrupts anyone's answer.",{fs:13.5});
+/* 5 tradeoffs */
+W.tp=PN(30,50,540,300,"Is it worth it?","scale");
+W.pro=G();txt(W.pro,50,120,"Gains",{fs:14,wt:700,fill:GOOD});["steadier answer speed","tune each pool on its own","meet first-token and per-token targets separately"].forEach((t,i)=>txt(W.pro,50,150+i*34,"• "+t,{fs:13,wt:600}));
+W.cc=G();txt(W.cc,50,260,"Costs",{fs:14,wt:700,fill:BAD});["the KV cache must travel between GPU pools","more parts to run and balance"].forEach((t,i)=>txt(W.cc,50,290+i*30,"• "+t,{fs:13,wt:600}));
+W.t1=TX(300,395,"Research systems such as DistServe and Splitwise report gains in how much",{fs:12.5,fill:TXT,wt:600});W.t1b=TX(300,415,"traffic they serve within latency targets. Results depend on the workload.",{fs:12.5,fill:TXT,wt:600});
+/* 6 recap */
+W.r=[["user B sends a 3,000-token document","file-text",INP],["prefill pool reads it all at once","layers",{fill:"#fde68a",stroke:"#b4561c"}],["KV cache copied to the decode pool","arrow-right",{fill:"#dbe7ff",stroke:EDGE}],["decode pool streams the answer token by token","list-ordered",{fill:"#dbe7ff",stroke:EDGE}],["user A's answer never stuttered","check",OKP]].map((r,i)=>PL(300,80+i*80,r[0],{fs:13,icon:r[1],...r[2]}));
+fin()}
+const STEPS=[
+tl=>{show(tl,W.ua,.3);W.tk.forEach((e,i)=>show(tl,e,.8+i*.3));tl.to(W.gp,{autoAlpha:1,duration:.4},2.4);show(tl,W.gpl,2.6);show(tl,W.ub,3.2);show(tl,W.p0,4);show(tl,W.p1,4.7)},
+tl=>{clear(tl,[W.pf,W.pa,W.po,W.pr,W.q1,W.q1b]);tl.to(W.pf,{autoAlpha:1,duration:.6},.3);tl.to(W.pa,{autoAlpha:1,duration:.4},1.4);show(tl,W.po,1.8);show(tl,W.pr,2.8);show(tl,W.q1,3.6);show(tl,W.q1b,4.2)},
+tl=>{clear(tl,[W.dd,W.dl,W.dm,W.d1,W.d1b,W.d2]);tl.to(W.dd,{autoAlpha:1,duration:.6},.3);show(tl,W.dl,1.4);show(tl,W.dm,2);[W.d1,W.d1b,W.d2].forEach((e,i)=>show(tl,e,2.8+i*.7))},
+tl=>{clear(tl,[W.l1,W.l2,W.gp2,W.m1,W.m1b,W.m2]);tl.to(W.l1,{autoAlpha:1,duration:.5},.3);tl.to(W.l2,{autoAlpha:1,duration:.5},1.2);tl.to(W.gp2,{autoAlpha:1,duration:.4},2);[W.m1,W.m1b,W.m2].forEach((e,i)=>show(tl,e,2.8+i*.7))},
+tl=>{clear(tl,[W.cl,W.pp,W.dp,W.pg,W.dg,W.ar,W.arl,W.ra,W.s1,W.s1b,W.s2]);show(tl,W.cl,.3);tl.to(W.ra,{autoAlpha:1,duration:.4},.6);tl.to([W.pp,W.dp],{autoAlpha:1,duration:.5},.8);tl.to([W.pg,W.dg],{autoAlpha:1,duration:.5},1.4);tl.to(W.ar,{autoAlpha:1,duration:.4},2.2);show(tl,W.arl,2.4);[W.s1,W.s1b,W.s2].forEach((e,i)=>show(tl,e,3.2+i*.7))},
+tl=>{clear(tl,[W.tp,W.pro,W.cc,W.t1,W.t1b]);tl.to(W.tp,{autoAlpha:1,duration:.5},.3);tl.to(W.pro,{autoAlpha:1,duration:.5},.8);tl.to(W.cc,{autoAlpha:1,duration:.5},1.8);show(tl,W.t1,3);show(tl,W.t1b,3.6)},
+tl=>{clear(tl);W.r.forEach((e,i)=>show(tl,e,.4+i*.8))}
+];
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"Why does one user's long prompt slow another user's answer?",h:"Answers stutter when a big prompt arrives",b:`<p>User A is reading an answer as it streams in. User B sends a 3,000-token document, and A's stream pauses.</p><p>Why would one user's input stop another's output?</p>`,k:"Mixed workloads interfere with each other.",f:"The pause length is an example."},
+{t:"Prefill",tag:"STEP 1",q:"What happens when a prompt arrives?",h:"Prefill: read the whole prompt at once",b:`<p><b>Prefill</b> is the phase that reads the prompt. All 3,000 tokens are processed together, in one big step, which is heavy on computing.</p><p>It ends with the KV cache (covered in KV cache) and the first answer token, so it sets how long you wait for that token.</p>`,k:"Prefill is one big, compute-heavy step."},
+{t:"Decode",tag:"STEP 2",q:"And after the first token?",h:"Decode: one token per step",b:`<p><b>Decode</b> makes the answer one token at a time. Each step does little arithmetic but must re-read the model weights and the KV cache from memory.</p><p>So decode is limited by memory speed, while prefill is limited by computing.</p>`,k:"Two phases, two different bottlenecks.",f:"Which limit dominates depends on batch size and hardware; this is the usual picture for serving."},
+{t:"Clash",tag:"STEP 3",q:"What goes wrong when both share a GPU?",h:"A long prefill blocks the decoders",b:`<p>One GPU alternates between jobs. While it runs B's long prefill, the decode steps for everyone else must wait.</p><p>User A sees no tokens for that moment. Two phases that need different things compete for the same hardware.</p>`,k:"A big prefill stalls everyone's decode.",f:"Some engines soften this by splitting long prompts into chunks; that is a related but different fix."},
+{t:"Split",tag:"STEP 4",q:"Can we keep them apart?",h:"Disaggregated serving: separate pools",b:`<p>Run prefill on one group of GPUs and decode on another. This is called <b>disaggregated serving</b>. After prefill, the KV cache is copied across to a decode GPU.</p><p>Each pool can be sized and set up for its own job, and a long prompt no longer interrupts anyone's answer.</p>`,k:"Separate hardware for separate phases."},
+{t:"Trade-offs",tag:"STEP 5",q:"Is it always better?",h:"The copy has a cost",b:`<p>The gains are steadier answer speed, separate tuning of each pool, and a better chance of meeting both first-token and per-token targets.</p><p>The costs are the KV cache copy between pools and more parts to run. Small deployments may not benefit.</p>`,k:"Worth it at scale with strict latency targets.",f:"Research systems such as DistServe and Splitwise report better throughput within latency limits; results depend on the workload."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So what happened to user A's stream?",h:"It never stuttered",b:`<p>User B's document went to the prefill pool. Its KV cache was copied to the decode pool, which streams tokens.</p><p>User A's decode steps were never blocked by B's prefill.</p>`,k:"Prefill and decode on separate hardware."}];
+const LEARN=["Why mixed workloads clash","What prefill does","What decode does","Why one GPU struggles with both","How disaggregation helps","What it costs"];
+const LMAP=[0,1,2,3,4,5,6];
+const MQ=[["Run prefill and decode on separate GPU pools and copy the KV cache between them",1,"Right. Each phase gets hardware suited to it."],["Run decode first, then prefill",0,"No. Decode needs the prompt's KV cache, which prefill makes."],["Prefill is limited by memory speed, decode by computing",0,"No. It is the other way round."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>

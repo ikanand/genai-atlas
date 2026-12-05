@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Responsible AI in practice - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<a class="brand" href="../index.html" style="color:inherit;text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</a>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Governance and Responsible AI</span><span data-i="chevron-right"></span><b>Responsible AI in practice</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>263 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">19. Governance and Responsible AI / Lesson 12 of 12</div><h1>Responsible AI in practice</h1><p class="sub">Review boards, release checklists, impact assessments and incident response for AI.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>7 min</span><span class="chip c2"><span data-i="gauge"></span>Intermediate</span><span class="chip c3"><span data-i="list-ordered"></span>6 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="Responsible AI in practice animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>Do an impact assessment before building, matched to the risk tier</li><li>Use a release checklist so launch is a yes-or-no gate; use a review board for higher-risk cases</li><li>Have an incident plan with a kill switch, investigation, fix and communication</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Launching any customer-facing AI feature</li><li>Internal AI governance programmes</li><li>Post-incident reviews</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>Treating the checklist as a form to tick without testing</li><li>A board that reviews everything and slows all launches</li><li>No kill switch when an incident happens</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"I match process to risk. Before building I write an impact assessment covering who is affected, harms, likelihood and mitigations. Launch is gated by a release checklist with a named owner, tests including fairness, human review where needed, audit logging and a rollback or kill switch. Higher-risk cases go to a cross-functional review board with recorded conditions. An incident plan defines detection, containment, investigation using audit logs, fix, communication and learning."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">Why should the incident plan exist before the first incident?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://arxiv.org/abs/2001.00973">Closing the AI Accountability Gap: Defining an End-to-End Framework for Internal Algorithmic Auditing</a> (2020): an internal audit process from scoping to reflection</li><li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a> Govern, Map, Measure and Manage across the AI lifecycle</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>AI risk assessment</li><li>Audit logs</li><li>Human oversight and accountability</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul></ul></div>
+</div>
+<script src="../lib/course.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"id": "governance-responsible-ai--responsible-ai-in-practice", "chapters": [{"name": "Welcome", "total": 2, "done": 2, "cur": false}, {"name": "LLM basics", "total": 11, "done": 11, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 5, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 9, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 10, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 9, "cur": false}, {"name": "Model selection", "total": 5, "done": 5, "cur": false}, {"name": "Agents", "total": 18, "done": 18, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 17, "cur": false}, {"name": "Under the hood", "total": 10, "done": 10, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 14, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 16, "cur": false}, {"name": "Context engineering and memory", "total": 12, "done": 12, "cur": false}, {"name": "Evaluation", "total": 16, "done": 16, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 12, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 12, "cur": false}, {"name": "AI front ends", "total": 5, "done": 5, "cur": false}, {"name": "LLMOps", "total": 15, "done": 15, "cur": false}, {"name": "Safety and security", "total": 13, "done": 13, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 12, "cur": true}, {"name": "Fine-tuning", "total": 10, "done": 3, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 8, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}, {"name": "Architect practice", "total": 1, "done": 1, "cur": false}, {"name": "Reference", "total": 1, "done": 1, "cur": false}], "topics": [["What AI governance is", "done", "governance-responsible-ai--what-ai-governance-is.html"], ["Responsible AI principles", "done", "governance-responsible-ai--responsible-ai-principles.html"], ["Fairness and bias", "done", "governance-responsible-ai--fairness-and-bias.html"], ["Transparency and explainability", "done", "governance-responsible-ai--transparency-and-explainability.html"], ["Human oversight and accountability", "done", "governance-responsible-ai--human-oversight-and-accountability.html"], ["AI risk assessment", "done", "governance-responsible-ai--ai-risk-assessment.html"], ["Model and system cards", "done", "governance-responsible-ai--model-and-system-cards.html"], ["Cataloguing AI assets", "done", "governance-responsible-ai--cataloguing-ai-assets.html"], ["Audit logs", "done", "governance-responsible-ai--audit-logs.html"], ["Data governance for AI", "done", "governance-responsible-ai--data-governance-for-ai.html"], ["Regulations and standards", "done", "governance-responsible-ai--regulations-and-standards.html"], ["Responsible AI in practice", "cur", "governance-responsible-ai--responsible-ai-in-practice.html"]], "nextUrl": null};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+const C=window.ATLAS_COURSE; /* central course data (docs/lib/course.js); falls back to the META baked into this page */
+if(C){
+  const done=m=>m.topics.filter(t=>t[1]).length;
+  $("mods").innerHTML=C.chapters.map((m,i)=>{const cur=m.topics.some(t=>t[1]===META.id);return `<li><div class="mrow" data-toggle="1" style="cursor:pointer"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(m.n).padStart(2,"0")}. ${m.name}</span><em>${done(m)}/${m.topics.length}</em></div><ul class="tops"${cur?"":" hidden"}>${m.topics.map(t=>{const c=t[1]===META.id,ic=c?"circle-play":t[1]?"circle-check":"circle";const lab=t[1]&&!c?`<a href="${t[1]}.html" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0];return `<li class="${c?"cur":t[1]?"done":""}">${ih(ic,13)}${lab}</li>`}).join("")}</ul></li>`}).join("");
+  $("mods").addEventListener("click",e=>{const r=e.target.closest("[data-toggle]");if(r){const u=r.nextElementSibling;u.hidden=!u.hidden}});
+  const k=C.order.indexOf(META.id);META.nextUrl=k>=0&&k<C.order.length-1?C.order[k+1]+".html":META.nextUrl;
+}else{
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[2]&&t[1]!=="cur"?`<a href="${t[2]}" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+}
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+/* helpers (local to this lesson) */
+const reg=e=>{(W.all=W.all||[]).push(e);return e};
+const G=()=>reg(mk("g",{},svg));
+const PL=(x,y,t,o)=>{const g=reg(pill(svg,t,o));S(g,{x,y});return g};
+const TX=(x,y,s,o={})=>reg(txt(svg,x,y,s,{a:"middle",fs:13.5,fill:MUTE,...o}));
+const PN=(x,y,w,h,t,i,o)=>reg(panel(svg,x,y,w,h,t,i,o));
+const show=(tl,g,at,o={})=>inn(tl,g,at,{x:gsap.getProperty(g,"x"),y0:gsap.getProperty(g,"y"),...o});
+const clear=(tl,keep=[])=>out(tl,W.all.filter(e=>!keep.flat().includes(e)),0);
+const fin=()=>hid(W.all);
+const RC=(p,x,y,w,h,fill,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx??5,fill,stroke:o.stroke||"none","stroke-width":o.sw||1.8,...(o.a?{"fill-opacity":o.a}:{})},p);
+const LN=(p,x1,y1,x2,y2,c="#5c5248",o={})=>mk("line",{x1,y1,x2,y2,stroke:c,"stroke-width":o.sw||2,...(o.dash?{"stroke-dasharray":"5 4"}:{}),...(o.arrow?{"marker-end":"url(#ar)"}:{})},p);
+const OKP={fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD},BADP={fill:"#fde9d6",stroke:BAD,tc:BAD,ic:BAD},MDL={fill:"#4b4339",stroke:EDGE,tc:"#fffaf3",ic:"#fffaf3"},INP={fill:"#fde68a",stroke:"#b4561c"};
+/* Running example: an assistant that drafts replies to customer complaints. Checklist items, roles and times are examples. */
+const BUB=(g,x,y,w,h,f)=>RC(g,x,y,w,h,f||"#fffaf3",{stroke:EDGE,sw:2,rx:12});
+function buildWorld(){resetWorld();
+/* 0 problem */
+W.t=PL(300,60,"team ships the complaint-reply assistant",{fs:14,icon:"rocket",...INP});
+W.b=G();BUB(W.b,60,110,480,90,"#fde9d6");txt(W.b,84,150,"A drafted reply tells an upset customer",{fs:14,wt:600});txt(W.b,84,176,"\"that is not our problem\", and it is sent.",{fs:14,wt:600,fill:BAD});
+W.x=[["nobody reviewed it first","eye-off"],["nobody owns the fix","user-x"],["no plan for what to do","clipboard-x"]].map((r,i)=>{const p=pill(svg,r[0],{fs:14,icon:r[1],...BADP});S(p,{x:300,y:250+i*52});return reg(p)});
+W.p0=TX(300,430,"Fast launches without process fail in public, and at the worst time.",{fs:13.5,fill:TXT,wt:600});
+/* 1 impact assessment */
+W.ia=PN(40,50,520,310,"Impact assessment (before building)","clipboard-list");
+[["Who is affected?","customers who complain, support staff"],["What could go wrong?","rude or wrong replies, leaked details"],["How bad, how likely?","medium impact, fairly likely"],["What reduces it?","staff review each draft, tone tests"],["Decision","go, with those conditions"]].forEach((r,i)=>{const y=118+i*48;txt(W.ia,60,y,r[0],{fs:12.5,fill:MUTE,wt:600});txt(W.ia,60,y+20,r[1],{fs:14,wt:700,fill:i==4?GOOD:TXT})});
+W.i1=TX(300,405,"An impact assessment is a short written look at people affected and harms,",{fs:13,fill:TXT,wt:600});W.i2=TX(300,429,"done before the build. The risk tiers come from the earlier risk lesson.",{fs:13});
+/* 2 checklist */
+W.cl=PN(40,50,520,310,"Release checklist","list-checks");
+W.ck=["owner named","tested on typical and difficult complaints","tested for unfair differences between groups","a person reviews drafts before sending","audit log switched on","kill switch and rollback ready"].map((t,i)=>{const g=G();const y=122+i*38;const bx=RC(g,62,y-14,20,20,"#fffaf3",{stroke:EDGE,sw:2,rx:4});const ck=txt(g,72,y+2,"✓",{fs:15,wt:700,a:"middle",fill:GOOD});txt(g,98,y+2,t,{fs:13.5,wt:600});return{g,ck,bx}});
+W.cx=PL(300,395,"launch only when every box is ticked",{fs:14,icon:"shield-check",...OKP});
+W.c1=TX(300,440,"A release checklist turns \"are we ready?\" into yes or no questions.",{fs:13.5,fill:TXT,wt:600});W.c2=TX(300,464,"One unticked box blocks the release.",{fs:13.5});
+/* 3 review board */
+W.rl=["product","engineering","privacy, legal","security","support"].map((t,i)=>{const p=pill(svg,t,{fs:13,fill:PAPER,stroke:EDGE});S(p,{x:i<3?[100,300,500][i]:[235,365][i-3],y:i<3?55:110});return reg(p)});
+W.rb=PL(300,205,"review board",{fs:16,icon:"users",fill:"#dbe7ff",stroke:EDGE});
+W.ra=G();[[100,77],[300,77],[500,77],[235,132],[365,132]].forEach(p=>LN(W.ra,p[0],p[1],300+(p[0]-300)*.25,182,"#5c5248",{arrow:1,sw:1.6}));
+W.ro=[["approve","check",OKP,120],["approve with conditions","triangle-alert",{fill:"#fde68a",stroke:"#b45309"},300],["reject","x",BADP,490]].map(r=>{const p=pill(svg,r[0],{fs:13,icon:r[1],...r[2]});S(p,{x:r[3],y:310});return reg(p)});
+W.rr=G();[[250,227,140,286],[300,231,300,286],[350,227,480,286]].forEach(l=>LN(W.rr,...l,"#5c5248",{arrow:1,sw:1.6}));
+W.b1=TX(300,380,"A review board is a small group from different fields that decides on",{fs:13,fill:TXT,wt:600});W.b1b=TX(300,402,"higher-risk launches. Low-risk uses can skip it.",{fs:13,fill:TXT,wt:600});W.b2=TX(300,434,"Its decisions are written down, with owners for the conditions.",{fs:13});
+/* 4 incident */
+W.in=[["detect","a customer complains, an alert fires","radar",90],["contain","kill switch: drafts go to staff only","power",170],["investigate","use the audit log to see which replies","search",250],["fix","change the prompt or tests, then re-check","wrench",330],["learn and tell","inform those affected, update the checklist","book-open",410]].map((r,i)=>{const g=G();const p=pill(g,r[0],{fs:14,icon:r[2],fill:i==1?"#fde9d6":"#dbe7ff",stroke:i==1?BAD:EDGE});S(p,{x:120,y:r[3]});txt(g,230,r[3]+5,r[1],{fs:13,wt:600});if(i<4)LN(g,120,r[3]+22,120,r[3]+56,"#5c5248",{arrow:1,sw:1.6});return g});
+W.n1=TX(300,480,"Decide the plan, and who is on call, before anything goes wrong.",{fs:13.5,fill:TXT,wt:600});
+/* 5 recap */
+W.r=[["impact assessment before building","clipboard-list",INP],["review board for the higher-risk launch","users",{fill:"#dbe7ff",stroke:EDGE}],["checklist ticked: owner, tests, review, logs, kill switch","list-checks",{fill:"#dbe7ff",stroke:EDGE}],["incident plan ready: detect, contain, learn","siren",{fill:"#dbe7ff",stroke:EDGE}],["a bad draft is caught by staff, not sent","check",OKP]].map((r,i)=>PL(300,80+i*80,r[0],{fs:13,icon:r[1],...r[2]}));
+fin()}
+const STEPS=[
+tl=>{show(tl,W.t,.3);tl.to(W.b,{autoAlpha:1,duration:.5},1);W.x.forEach((e,i)=>show(tl,e,2+i*.6));show(tl,W.p0,4.2)},
+tl=>{clear(tl,[W.ia,W.i1,W.i2]);tl.to(W.ia,{autoAlpha:1,duration:.5},.3);show(tl,W.i1,2);show(tl,W.i2,2.8)},
+tl=>{clear(tl,[W.cl,W.ck.map(c=>c.g),W.cx,W.c1,W.c2]);tl.to(W.cl,{autoAlpha:1,duration:.5},.3);W.ck.forEach((c,i)=>{tl.to(c.g,{autoAlpha:1,duration:.3},.7+i*.35)});show(tl,W.cx,3.2);show(tl,W.c1,3.8);show(tl,W.c2,4.5)},
+tl=>{clear(tl,[W.rl,W.rb,W.ra,W.ro,W.rr,W.b1,W.b1b,W.b2]);W.rl.forEach((e,i)=>show(tl,e,.3+i*.2));tl.to(W.ra,{autoAlpha:1,duration:.4},1.4);show(tl,W.rb,1.6);tl.to(W.rr,{autoAlpha:1,duration:.4},2.4);W.ro.forEach((e,i)=>show(tl,e,2.6+i*.3));[W.b1,W.b1b,W.b2].forEach((e,i)=>show(tl,e,3.8+i*.6))},
+tl=>{clear(tl,[W.in,W.n1]);W.in.forEach((g,i)=>tl.to(g,{autoAlpha:1,duration:.4},.4+i*.7));show(tl,W.n1,4.2)},
+tl=>{clear(tl);W.r.forEach((e,i)=>show(tl,e,.4+i*.8))}
+];
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"What happens when a team ships AI with no process?",h:"A bad reply goes out",b:`<p>Our assistant drafts replies to customer complaints. One draft tells an upset customer "that is not our problem", and it is sent.</p><p>Nobody reviewed it, nobody owns the fix, and there is no plan.</p>`,k:"Without process, mistakes reach customers first.",f:"The assistant and reply are examples."},
+{t:"Impact",tag:"STEP 1",q:"What should we ask before building?",h:"An impact assessment",b:`<p>An <b>impact assessment</b> is a short written look, done before the build, at who is affected, what could go wrong, how bad and how likely it is, and what reduces the risk.</p><p>Ours ends in "go, with these conditions": staff review each draft and we test the tone.</p>`,k:"Think about people affected before writing code.",f:"This builds on the earlier AI risk assessment lesson."},
+{t:"Checklist",tag:"STEP 2",q:"How do we know we are ready to launch?",h:"A release checklist",b:`<p>A <b>release checklist</b> turns "are we ready?" into yes-or-no questions: owner named, tests run, fairness checked, a person reviewing drafts, logs on, kill switch ready.</p><p>One unticked box blocks the launch.</p>`,k:"Ready means every item is ticked.",f:"The items are examples; build your list from your risk assessment."},
+{t:"Board",tag:"STEP 3",q:"Who decides on the risky ones?",h:"A review board",b:`<p>A <b>review board</b> is a small group from product, engineering, privacy and legal, security and support. It reviews higher-risk launches and decides: approve, approve with conditions, or reject.</p><p>Decisions are written down, and each condition has an owner.</p>`,k:"Different viewpoints, one recorded decision.",f:"Low-risk uses can skip the board; set the threshold from your risk tiers."},
+{t:"Incident",tag:"STEP 4",q:"What if it goes wrong anyway?",h:"An incident plan",b:`<p>Plan first: detect the problem, contain it with a kill switch, investigate with the audit log, fix it, then tell those affected and update the checklist.</p><p>Decide who is on call before you need them.</p>`,k:"Practise the response before the incident."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So what happens to a bad draft now?",h:"Caught before it is sent",b:`<p>The assessment set the condition of human review, the board approved with conditions, and the checklist confirmed it was in place.</p><p>The rude draft is fixed by a staff member. If something slips through, the incident plan is ready.</p>`,k:"Assess, review, check, and be ready to respond."}];
+const LEARN=["Why process matters","What an impact assessment asks","What a release checklist does","What a review board decides","How to respond to incidents"];
+const LMAP=[0,1,2,3,4,5];
+const MQ=[["Assess impact first, use a checklist and review board, and have an incident plan ready",1,"Right. Prevent, gate, and respond."],["Test only after launch, based on complaints",0,"No. Customers would find the problems first."],["Every AI feature needs the full board",0,"No. Match the process to the risk tier."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>

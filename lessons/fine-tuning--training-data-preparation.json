@@ -1,0 +1,32 @@
+{
+ "chapter": "20-fine-tuning",
+ "topic": "Training data preparation",
+ "title": "Training data preparation",
+ "sub": "Collect, clean, format and split examples: quality beats quantity.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "A training example is an input plus the ideal reply",
+  "Clean out duplicates, wrong answers and private data",
+  "Use the same format the model will see in real requests",
+  "Hold back validation and test sets the model never trains on"
+ ],
+ "where": [
+  "Turning approved support tickets into training examples",
+  "Building a labelled set for a classifier",
+  "Preparing a .jsonl file for a fine-tuning job"
+ ],
+ "watch": [
+  "Near-duplicates can leak from the train set into the test set",
+  "Private data must be masked before it reaches a training service",
+  "Training data format differs between tools and providers"
+ ],
+ "answer": "\"I collect input and ideal-reply pairs from sources I trust, such as approved tickets and expert-written examples. I deduplicate, remove wrong answers and mask personal data. I format them as chat messages in the layout the training tool expects, then split into train, validation and test, keeping near-copies on one side. I would rather have a few hundred clean examples than thousands of noisy ones, and I check the data by reading samples.\"",
+ "quiz": "Why must the test set stay out of training?",
+ "papers": [
+  ["LIMA: Less Is More for Alignment", "https://arxiv.org/abs/2305.11206", "(2023): about 1,000 carefully chosen examples can teach style and format"],
+  ["Training language models to follow instructions with human feedback", "https://arxiv.org/abs/2203.02155", "(2022): how instruction data is collected and used to tune a model"]
+ ],
+ "related": ["When to fine-tune", "SFT", "Golden datasets"],
+ "by": ["SFT", "Synthetic data"]
+}

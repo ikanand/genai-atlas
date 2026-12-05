@@ -1,0 +1,8 @@
+{"chapter":"21-inference-optimization","topic":"PagedAttention","title":"PagedAttention","sub":"Manage the KV cache in small blocks, like operating-system memory.","minutes":8,"steps":7,
+"remember":["Reserving the maximum length for every request wastes most KV cache memory","PagedAttention stores the cache in fixed blocks found through a block table","Blocks are taken on demand and can be shared, so more requests fit at once"],
+"where":["vLLM and other serving engines","High-throughput serving of open models","Workloads with shared prompts, such as a common system prompt"],
+"watch":["Assuming the speed-up applies to every workload equally","Confusing block size of the cache with the size of the model","Forgetting that shared blocks need copy-on-write"],
+"answer":"\"The KV cache is large and grows token by token with unknown final length, so reserving the maximum per request and leaving gaps wastes memory and limits batch size. PagedAttention splits the cache into fixed-size blocks mapped through a block table, allocated on demand and shareable between requests with the same prefix, with copy-on-write when they diverge. Near-zero waste lets more requests run together; the vLLM paper reports 2 to 4 times the throughput of earlier systems at similar latency.\"",
+"quiz":"Why does allocating the KV cache in small blocks let more requests run at once?",
+"papers":[["Efficient Memory Management for Large Language Model Serving with PagedAttention","https://arxiv.org/abs/2309.06180","(2023): PagedAttention and the vLLM serving system, with the 2 to 4 times throughput result"]],
+"related":["KV cache","Continuous batching","Serving engines"],"by":["Prefill and decode split"]}

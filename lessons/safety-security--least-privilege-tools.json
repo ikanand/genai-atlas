@@ -1,0 +1,31 @@
+{
+ "chapter": "18-safety-security",
+ "topic": "Least-privilege tools",
+ "title": "Least-privilege tools",
+ "sub": "Give agents only the tools and scopes they need; approval for write actions.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Give the agent only the tools and scopes its job needs",
+  "Start read-only; changes need a person's approval",
+  "Enforce limits inside the tool, not in the prompt"
+ ],
+ "where": [
+  "Support, coding and operations agents with tools",
+  "MCP servers that expose many actions",
+  "Any agent that can send, delete, pay or change data"
+ ],
+ "watch": [
+  "An approval that shows no details is only a click",
+  "Tools that look read-only can leak data through their arguments or output",
+  "Scopes tend to grow over time; review them regularly"
+ ],
+ "answer": "\"I give an agent the smallest set of tools that does its job, each with a narrow scope. Tools default to read-only; anything that changes data, spends money or contacts people needs human approval that shows the exact details. Limits such as maximum refund are enforced in the tool code, not in the prompt, so a tricked or mistaken model cannot exceed them. This bounds the damage of prompt injection and plain errors. Risks are scope creep and approval fatigue.\"",
+ "quiz": "An agent can search orders, refund, delete accounts and email customers. Which tools would you remove or gate, and how?",
+ "papers": [
+  ["OWASP LLM06: Excessive Agency (2025)", "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/", "the risk of giving a model too many tools, permissions or autonomy, with mitigations"],
+  ["Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection", "https://arxiv.org/abs/2302.12173", "(2023): shows why injected text becomes dangerous when the model has tools"]
+ ],
+ "related": ["How tool calling works", "Human-in-the-loop", "Prompt injection: direct and indirect", "MCP security risks"],
+ "by": ["Authorization for agents", "Secure AI architecture"]
+}

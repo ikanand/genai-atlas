@@ -1,0 +1,30 @@
+{
+ "chapter": "18-safety-security",
+ "topic": "Authorization for agents",
+ "title": "Authorization for agents",
+ "sub": "Deciding what an agent may do for which user.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "An agent may do only what the user it acts for may do",
+  "Give each tool a scope and have the service check it",
+  "Use on-behalf-of tokens and keep an audit log of every action"
+ ],
+ "where": [
+  "Customer-facing agents that read or change user data",
+  "Enterprise agents that call internal APIs",
+  "MCP servers that front other systems"
+ ],
+ "watch": [
+  "An agent running with one powerful service account ignores per-user rules",
+  "The model must never be the thing that enforces access; the service does",
+  "Tokens that are long-lived or too broad make a leak worse"
+ ],
+ "answer": "\"The agent acts on behalf of a user, so its effective permissions are the intersection of its own and the user's. Each tool needs a named scope and the downstream service enforces it. The agent exchanges the user's token for a short-lived, narrow token that names both the user and the agent, following OAuth token exchange. Every call is written to an audit log with user, agent, scope, object and result. Risks are shared service accounts, over-broad tokens and relying on the model to decide access.\"",
+ "quiz": "Ana asks an agent for an order that belongs to another customer. Where should the refusal happen and why?",
+ "papers": [
+  ["RFC 8693: OAuth 2.0 Token Exchange", "https://www.rfc-editor.org/rfc/rfc8693", "the standard way to swap a token for one that acts on behalf of a user"]
+ ],
+ "related": ["OAuth 2.0", "Authorization (OAuth 2.1)", "Least-privilege tools", "MCP security risks"],
+ "by": ["Secure AI architecture"]
+}

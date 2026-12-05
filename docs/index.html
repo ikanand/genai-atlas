@@ -14,7 +14,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 .bar .pri{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
 .bar button[aria-pressed=true]{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
 .bar input{font:14px "IBM Plex Sans",sans-serif;flex:1;min-width:150px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink)}
-.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:420px}.prog i{display:block;height:100%;width:84%;background:var(--acc)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:420px}.prog i{display:block;height:100%;width:89%;background:var(--acc)}
 .part{margin-top:30px}
 .part h2{font:700 20px "IBM Plex Mono",monospace;margin:0}.part h2 span{color:var(--muted);font-weight:500;margin-right:8px}
 .tag{color:var(--muted);margin:2px 0 10px;font-size:14px}
@@ -34,7 +34,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 </style></head><body><div class="wrap">
 <h1>GenAI Atlas</h1>
 <p class="lead">Learn generative AI engineering one animated lesson at a time. Vendor-neutral, every topic tagged Beginner, Intermediate or Advanced.</p>
-<div class="prog" aria-hidden="true"><i></i></div><p class="tag">222 of 263 lessons ready</p>
+<div class="prog" aria-hidden="true"><i></i></div><p class="tag">236 of 263 lessons ready</p>
 <div class="bar"><a class="pri" href="lessons/welcome--what-is-generative-ai.html">Start with lesson 1</a><a href="plan.html">Course plan</a>
 <button data-l="all" aria-pressed="true">All levels</button><button data-l="b" aria-pressed="false">Beginner</button><button data-l="i" aria-pressed="false">Intermediate</button><button data-l="a" aria-pressed="false">Advanced</button>
 <input id="q" type="search" placeholder="Search lessons" aria-label="Search lessons"></div>
@@ -283,22 +283,22 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 </ol></details>
 </section>
 <section class="part"><h2><span>Part 6</span> Safe and responsible AI</h2><p class="tag">Security, governance and responsible AI</p>
-<details class="ch" open><summary><b>18</b> Safety and security<em>6/13 ready</em></summary><p class="tag">Protecting AI systems from misuse and attack</p><ol>
+<details class="ch" open><summary><b>18</b> Safety and security<em>13/13 ready</em></summary><p class="tag">Protecting AI systems from misuse and attack</p><ol>
 <li data-l="b"><a href="lessons/safety-security--guardrails.html"><span>Guardrails</span><i class="lv b">Beginner</i></a><small>Input and output checks that enforce policy: topic, format, toxicity, groundedness.</small></li>
 <li data-l="i"><a href="lessons/safety-security--prompt-injection-direct-and-indirect.html"><span>Prompt injection: direct and indirect</span><i class="lv i">Intermediate</i></a><small>Attacks typed by the user, or hidden in documents and tool results the model reads.</small></li>
 <li data-l="i"><a href="lessons/safety-security--jailbreaks.html"><span>Jailbreaks</span><i class="lv i">Intermediate</i></a><small>Prompts crafted to get around a model&#x27;s safety training.</small></li>
 <li data-l="b"><a href="lessons/safety-security--owasp-top-10-for-llm-applications.html"><span>OWASP Top 10 for LLM applications</span><i class="lv b">Beginner</i></a><small>A community checklist of the most common LLM app risks.</small></li>
 <li data-l="b"><a href="lessons/safety-security--pii-redaction.html"><span>PII redaction</span><i class="lv b">Beginner</i></a><small>Detect and mask personal data before and after model calls.</small></li>
 <li data-l="b"><a href="lessons/safety-security--content-moderation.html"><span>Content moderation</span><i class="lv b">Beginner</i></a><small>Classify and filter harmful content.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Least-privilege tools</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Give agents only the tools and scopes they need; approval for write actions.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Secrets management and key rotation</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Keeping API keys out of code and replacing them on a schedule.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Authorization for agents</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Deciding what an agent may do for which user.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Red teaming</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Attack your own system before release to find failures.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Data leakage and exfiltration</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>How sensitive data escapes through prompts, outputs, logs or tool calls, and how to stop it.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Data poisoning</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Bad data placed in training or retrieval sources to steer a model.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Secure AI architecture</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Private networking, managed identities, secrets in a vault, and no keys in clients.</small></li>
+<li data-l="i"><a href="lessons/safety-security--least-privilege-tools.html"><span>Least-privilege tools</span><i class="lv i">Intermediate</i></a><small>Give agents only the tools and scopes they need; approval for write actions.</small></li>
+<li data-l="i"><a href="lessons/safety-security--secrets-management-and-key-rotation.html"><span>Secrets management and key rotation</span><i class="lv i">Intermediate</i></a><small>Keeping API keys out of code and replacing them on a schedule.</small></li>
+<li data-l="i"><a href="lessons/safety-security--authorization-for-agents.html"><span>Authorization for agents</span><i class="lv i">Intermediate</i></a><small>Deciding what an agent may do for which user.</small></li>
+<li data-l="i"><a href="lessons/safety-security--red-teaming.html"><span>Red teaming</span><i class="lv i">Intermediate</i></a><small>Attack your own system before release to find failures.</small></li>
+<li data-l="i"><a href="lessons/safety-security--data-leakage-and-exfiltration.html"><span>Data leakage and exfiltration</span><i class="lv i">Intermediate</i></a><small>How sensitive data escapes through prompts, outputs, logs or tool calls, and how to stop it.</small></li>
+<li data-l="i"><a href="lessons/safety-security--data-poisoning.html"><span>Data poisoning</span><i class="lv i">Intermediate</i></a><small>Bad data placed in training or retrieval sources to steer a model.</small></li>
+<li data-l="i"><a href="lessons/safety-security--secure-ai-architecture.html"><span>Secure AI architecture</span><i class="lv i">Intermediate</i></a><small>Private networking, managed identities, secrets in a vault, and no keys in clients.</small></li>
 </ol></details>
-<details class="ch" open><summary><b>19</b> Governance and Responsible AI<em>11/12 ready</em></summary><p class="tag">Rules, accountability and trust</p><ol>
+<details class="ch" open><summary><b>19</b> Governance and Responsible AI<em>12/12 ready</em></summary><p class="tag">Rules, accountability and trust</p><ol>
 <li data-l="b"><a href="lessons/governance-responsible-ai--what-ai-governance-is.html"><span>What AI governance is</span><i class="lv b">Beginner</i></a><small>The policies, roles and processes that decide which AI is built, how it is checked, and who is accountable.</small></li>
 <li data-l="b"><a href="lessons/governance-responsible-ai--responsible-ai-principles.html"><span>Responsible AI principles</span><i class="lv b">Beginner</i></a><small>Fairness, reliability and safety, privacy and security, inclusiveness, transparency, accountability, and how to achieve each.</small></li>
 <li data-l="i"><a href="lessons/governance-responsible-ai--fairness-and-bias.html"><span>Fairness and bias</span><i class="lv i">Intermediate</i></a><small>How models can treat groups differently, and how to test and reduce it.</small></li>
@@ -310,14 +310,14 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li data-l="b"><a href="lessons/governance-responsible-ai--audit-logs.html"><span>Audit logs</span><i class="lv b">Beginner</i></a><small>Records of who asked what and which actions the system took.</small></li>
 <li data-l="i"><a href="lessons/governance-responsible-ai--data-governance-for-ai.html"><span>Data governance for AI</span><i class="lv i">Intermediate</i></a><small>Data lineage, consent, retention and residency for training data, prompts and outputs.</small></li>
 <li data-l="i"><a href="lessons/governance-responsible-ai--regulations-and-standards.html"><span>Regulations and standards</span><i class="lv i">Intermediate</i></a><small>EU AI Act risk tiers, GDPR, NIST AI RMF and ISO/IEC 42001, in plain terms.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Responsible AI in practice</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Review boards, release checklists, impact assessments and incident response for AI.</small></li>
+<li data-l="i"><a href="lessons/governance-responsible-ai--responsible-ai-in-practice.html"><span>Responsible AI in practice</span><i class="lv i">Intermediate</i></a><small>Review boards, release checklists, impact assessments and incident response for AI.</small></li>
 </ol></details>
 </section>
 <section class="part"><h2><span>Part 7</span> Go deeper</h2><p class="tag">Fine-tuning, inference, knowledge engineering, frontier</p>
-<details class="ch" ><summary><b>20</b> Fine-tuning<em>0/10 ready</em></summary><p class="tag">Changing the weights</p><ol>
-<li class="soon" data-l="i"><span class="a"><span>When to fine-tune</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>For consistent format, style, a narrow task or lower cost; not for adding fresh knowledge.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Training data preparation</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Collect, clean, format and split examples; quality beats quantity.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>SFT</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Supervised fine-tuning on input and ideal-output pairs.</small></li>
+<details class="ch" open><summary><b>20</b> Fine-tuning<em>3/10 ready</em></summary><p class="tag">Changing the weights</p><ol>
+<li data-l="i"><a href="lessons/fine-tuning--when-to-fine-tune.html"><span>When to fine-tune</span><i class="lv i">Intermediate</i></a><small>For consistent format, style, a narrow task or lower cost; not for adding fresh knowledge.</small></li>
+<li data-l="i"><a href="lessons/fine-tuning--training-data-preparation.html"><span>Training data preparation</span><i class="lv i">Intermediate</i></a><small>Collect, clean, format and split examples; quality beats quantity.</small></li>
+<li data-l="i"><a href="lessons/fine-tuning--sft.html"><span>SFT</span><i class="lv i">Intermediate</i></a><small>Supervised fine-tuning on input and ideal-output pairs.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>LoRA and QLoRA</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Train small add-on matrices instead of the whole model (on a compressed base for QLoRA).</small></li>
 <li class="soon" data-l="a"><span class="a"><span>RLHF</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Train a reward model from human preferences, then optimise the model against it.</small></li>
 <li class="soon" data-l="a"><span class="a"><span>DPO</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Learn directly from pairs of preferred and rejected answers, no reward model.</small></li>
@@ -326,15 +326,15 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li class="soon" data-l="i"><span class="a"><span>Distillation</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Train a small student model on a large teacher model&#x27;s outputs.</small></li>
 <li class="soon" data-l="i"><span class="a"><span>Synthetic data</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Training or test data generated by an LLM, then filtered for quality.</small></li>
 </ol></details>
-<details class="ch" open><summary><b>21</b> Inference optimization<em>5/8 ready</em></summary><p class="tag">Faster and cheaper serving</p><ol>
+<details class="ch" open><summary><b>21</b> Inference optimization<em>8/8 ready</em></summary><p class="tag">Faster and cheaper serving</p><ol>
 <li data-l="i"><a href="lessons/inference-optimization--quantization.html"><span>Quantization</span><i class="lv i">Intermediate</i></a><small>Store weights in fewer bits (8, 4) to save memory and speed up serving.</small></li>
 <li data-l="i"><a href="lessons/inference-optimization--kv-cache.html"><span>KV cache</span><i class="lv i">Intermediate</i></a><small>Keep past attention keys and values so each new token doesn&#x27;t recompute them.</small></li>
 <li data-l="a"><a href="lessons/inference-optimization--continuous-batching.html"><span>Continuous batching</span><i class="lv a">Advanced</i></a><small>Add and remove requests from the running batch at every step.</small></li>
 <li data-l="a"><a href="lessons/inference-optimization--speculative-decoding.html"><span>Speculative decoding</span><i class="lv a">Advanced</i></a><small>A small model drafts tokens and the big model checks them in parallel.</small></li>
 <li data-l="a"><a href="lessons/inference-optimization--flashattention.html"><span>FlashAttention</span><i class="lv a">Advanced</i></a><small>An attention implementation that avoids slow GPU memory reads and writes.</small></li>
-<li class="soon" data-l="a"><span class="a"><span>PagedAttention</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Manage the KV cache in pages, like operating-system memory.</small></li>
-<li class="soon" data-l="a"><span class="a"><span>Parallelism</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Split a model or its work across GPUs: data, tensor, pipeline, expert.</small></li>
-<li class="soon" data-l="a"><span class="a"><span>Prefill and decode split</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Run prompt processing and token generation on separate hardware.</small></li>
+<li data-l="a"><a href="lessons/inference-optimization--pagedattention.html"><span>PagedAttention</span><i class="lv a">Advanced</i></a><small>Manage the KV cache in pages, like operating-system memory.</small></li>
+<li data-l="a"><a href="lessons/inference-optimization--parallelism.html"><span>Parallelism</span><i class="lv a">Advanced</i></a><small>Split a model or its work across GPUs: data, tensor, pipeline, expert.</small></li>
+<li data-l="a"><a href="lessons/inference-optimization--prefill-and-decode-split.html"><span>Prefill and decode split</span><i class="lv a">Advanced</i></a><small>Run prompt processing and token generation on separate hardware.</small></li>
 </ol></details>
 <details class="ch" ><summary><b>22</b> Knowledge engineering<em>0/12 ready</em></summary><p class="tag">Turning information into context agents can use</p><ol>
 <li class="soon" data-l="b"><span class="a"><span>RAG vs compiled knowledge</span><i class="lv b">Beginner</i><u>coming soon</u></span><small>RAG re-finds facts on every question; a compiled knowledge base is written once, kept up to date, and builds on itself.</small></li>

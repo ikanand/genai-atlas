@@ -1,0 +1,31 @@
+{
+ "chapter": "18-safety-security",
+ "topic": "Data leakage and exfiltration",
+ "title": "Data leakage and exfiltration",
+ "sub": "How sensitive data escapes through prompts, outputs, logs or tool calls, and how to stop it.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Three paths: outputs, logs, and tools or links",
+  "A model repeats what it can see, so show it only the current user's data",
+  "Combine controls: filtering, redaction, retention, allow-lists and approvals"
+ ],
+ "where": [
+  "Assistants that use customer data or internal documents",
+  "Chat windows that render images and links from model output",
+  "Agents with tools that send email or web requests"
+ ],
+ "watch": [
+  "Rendering an image or link from model output can send data without any click",
+  "Logs and traces are easy to forget and often kept too long",
+  "Caches shared between users can serve one user's answer to another"
+ ],
+ "answer": "\"I close three leak paths. For outputs: the model sees only the current user's data, retrieval is filtered by permission and secrets stay out of prompts. For logs: redact personal data, restrict access and expire records. For exfiltration through tools and links: do not auto-render external images or links, allow-list domains, and require approval for tools that send data out. No single control is enough, so they work as layers. Risks are shared caches, verbose logging and rendered links.\"",
+ "quiz": "Why can showing an image in a chat window leak data, and what control prevents it?",
+ "papers": [
+  ["Extracting Training Data from Large Language Models", "https://arxiv.org/abs/2012.07805", "(2020): models can reproduce examples from their training data"],
+  ["Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection", "https://arxiv.org/abs/2302.12173", "(2023): includes data theft through injected instructions"]
+ ],
+ "related": ["PII redaction", "Prompt injection: direct and indirect", "Security trimming", "Application logging and metrics"],
+ "by": ["Secure AI architecture"]
+}

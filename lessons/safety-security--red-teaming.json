@@ -1,0 +1,31 @@
+{
+ "chapter": "18-safety-security",
+ "topic": "Red teaming",
+ "title": "Red teaming",
+ "sub": "Attack your own system before release to find failures.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Red teaming is attacking your own system on purpose before release",
+  "Plan goals and entry points, then use people and attacker models",
+  "Report each finding so it can be reproduced, then keep the attack as a test"
+ ],
+ "where": [
+  "Before launching an assistant or agent",
+  "After adding a new tool or data source",
+  "Regular security testing of live AI systems"
+ ],
+ "watch": [
+  "Only attack systems you own or have permission to test",
+  "Automated attacks miss creative ideas that people find",
+  "A clean result is not proof of safety; it only means these attacks failed"
+ ],
+ "answer": "\"I red team before release: plan attacker goals and every entry point such as chat, retrieved documents and tool results, using the OWASP list for coverage. I combine human testers with an attacker model that generates many variants and a judge that scores success. Each finding is written up with reproduction steps, severity and an owner. After fixing, I rerun the attacks, add them to the regression set and record residual risk. Risks are overconfidence from a clean result and attack sets that go stale.\"",
+ "quiz": "Your agent passes all tests. How would you red team it before release, and what do you keep afterwards?",
+ "papers": [
+  ["Red Teaming Language Models with Language Models", "https://arxiv.org/abs/2202.03286", "(2022): using one model to generate test cases that find another model's failures"],
+  ["Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned", "https://arxiv.org/abs/2209.07858", "(2022): methods and lessons from large-scale human red teaming"]
+ ],
+ "related": ["Jailbreaks", "Prompt injection: direct and indirect", "OWASP Top 10 for LLM applications", "Regression tests and eval gates"],
+ "by": ["Secure AI architecture"]
+}
