@@ -250,9 +250,9 @@ add(3,NOTE(480,"A document store keeps JSON-like documents, found by id or field
 /* 4 key-value */
 g=add(4,CARD(30,90,540,180,"A key-value store","key-round"));TBL(g,50,145,[200,290],[["key","value"],["session:7f3a","user Ana, step 2"],["chat:41","the whole chat as one blob"],["limit:ana","17 requests today"]],{h:30});
 add(4,P("get by key: very fast",190,330,"ok",{icon:"check",fs:13}));add(4,P("find all keys for Ana: not what it is for",340,385,"bad",{icon:"x",fs:13}));
-add(4,NOTE(445,"Redis is a common example, covered in Caching with Redis."));add(4,NOTE(468,"Graph databases store links between things."));add(4,NOTE(491,"Our example does not need one."));
+add(4,NOTE(445,"Redis is a common example of a key-value store."));add(4,NOTE(468,"Graph databases store links between things."));add(4,NOTE(491,"Our example does not need one."));
 /* 5 consistency and scale */
-g=add(5,CARD(30,90,250,260,"Relational (typical)","database"));["One main server,","strict rules: a change is","saved fully or not at all","(see Transactions and ACID).","Scale up: a bigger machine."].forEach((s,i)=>txt(g,48,152+i*26,s,{fs:12.5}));
+g=add(5,CARD(30,90,250,260,"Relational (typical)","database"));["One main server,","strict rules: a change is","saved fully or not at all","(details in a later lesson).","Scale up: a bigger machine."].forEach((s,i)=>txt(g,48,152+i*26,s,{fs:12.5}));
 g=add(5,CARD(320,90,250,260,"Many NoSQL (typical)","database"));["Data spread over servers.","Scale out: add machines."].forEach((s,i)=>txt(g,338,152+i*26,s,{fs:12.5}));PL(g,"copy A: new value",445,240,"ok");PL(g,"copy B: old value",445,285,"amb");txt(g,338,322,"copies may briefly differ",{fs:12.5,fill:MUTE});
 add(5,NOTE(400,"This is a tendency, not a law. Many SQL databases also scale out,"));add(5,NOTE(423,"and some NoSQL databases offer strict rules."));
 /* 6 solved */

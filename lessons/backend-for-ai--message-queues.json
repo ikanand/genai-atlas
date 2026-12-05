@@ -23,7 +23,7 @@
  "answer": "\"What: a message queue is a buffer between producers that create work and consumers that do it. How: the API puts a message on the queue and returns quickly; workers pull messages, process them and acknowledge. Delivery is at least once, so processing must be safe to repeat; messages that fail several times go to a dead-letter queue. With what: a managed or self-hosted broker. Why: it absorbs bursts, lets me scale workers separately and retries failures. Risks: duplicates, poison messages and an ever-growing queue, so I use idempotent consumers, dead-letter queues and queue-length alerts.\"",
  "quiz": "A worker crashes after processing a message but before acknowledging it. What happens, and what must the worker be ready for?",
  "papers": [
-  ["Designing Data-Intensive Applications (Martin Kleppmann, 2017), chapter 11: Stream Processing","https://dataintensive.net/","messaging systems, acknowledgements, redelivery and dead-letter handling"],
+  ["Designing Data-Intensive Applications (Martin Kleppmann, 2017), chapter 11: Stream Processing","https://dataintensive.net/","messaging systems, acknowledgements and redelivery"],
   ["Apache Kafka documentation: Message delivery semantics","https://kafka.apache.org/documentation/#semantics","at-most-once, at-least-once and exactly-once explained for one widely used system"],
   ["Amazon SQS documentation: Dead-letter queues","https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html","how a managed queue moves repeatedly failing messages aside"]
  ],

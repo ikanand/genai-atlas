@@ -7,7 +7,7 @@
  "steps": 7,
  "remember": ["Most of an LLM call is waiting, not computing","await marks where a task may pause so another can run","Concurrent waiting costs the longest wait, not the sum"],
  "where": ["Chat endpoints that call an LLM provider","Fetching several documents or tools in parallel","Streaming responses to many users from one server"],
- "watch": ["A blocking call inside async code freezes every request","Forgetting await returns a pending task, not the result","Too many concurrent calls hit provider rate limits"],
+ "watch": ["A blocking call inside async code freezes every request","Forgetting await returns a coroutine or promise object, not the result","Too many concurrent calls hit provider rate limits"],
  "answer": "\"What: async code lets one worker serve many requests while they wait on slow I/O. How: an event loop runs a task until it hits await, parks it and runs another. With what: async frameworks and async HTTP clients, plus gather-style helpers to run LLM calls together. Why: LLM calls are mostly waiting, so overlapping them cuts latency and cost per server. Risks: blocking calls freeze the loop, and unbounded concurrency triggers rate limits, so I cap it.\"",
  "quiz": "Why does a server that awaits an LLM call serve more users than one that blocks?",
  "papers": [

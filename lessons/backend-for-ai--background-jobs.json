@@ -23,7 +23,7 @@
  "answer": "\"What: a background job runs slow work outside the request. How: the API validates the request, stores a job record and enqueues it, then returns a job id with 202 Accepted; a worker picks it up, updates the status and stores the result, and the client polls or gets a callback. With what: a queue, a worker pool and a job table. Why: requests stay fast, work survives restarts and workers scale separately. Risks: duplicate runs, stuck jobs and retry storms, so jobs are idempotent, have timeouts and use backoff with jitter.\"",
  "quiz": "A job fails because the model provider is briefly overloaded. Should it retry? What if the input file is corrupt?",
  "papers": [
-  ["Designing Data-Intensive Applications (Martin Kleppmann, 2017), chapter 11: Stream Processing","https://dataintensive.net/","messaging, retries and processing work outside the request path"],
+  ["Designing Data-Intensive Applications (Martin Kleppmann, 2017), chapter 11: Stream Processing","https://dataintensive.net/","message brokers, acknowledgements and redelivery for work done outside the request"],
   ["RFC 9110: HTTP Semantics, section 15.3.3 202 Accepted","https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted","the status code for a request accepted but not yet completed"]
  ],
  "related": ["Message queues","Async and await","Idempotency keys","Rate limiting"],
