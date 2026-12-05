@@ -1,0 +1,31 @@
+{
+ "chapter": "14-backend-for-ai",
+ "topic": "Rate limiting",
+ "title": "Rate limiting",
+ "sub": "Cap how fast each client can call you, to protect the service, other users and the bill.",
+ "minutes": 8,
+ "steps": 6,
+ "remember": [
+  "A rate limit caps requests per client per time; fixed windows are simple but allow bursts at the boundary",
+  "A token bucket allows short bursts and a steady refill rate",
+  "Over the limit, return 429 Too Many Requests with a Retry-After header, and clients wait before retrying"
+ ],
+ "where": [
+  "An AI gateway or API in front of a shared LLM budget",
+  "Per-customer fairness in a multi-tenant product",
+  "Protecting downstream providers that have their own limits"
+ ],
+ "watch": [
+  "Limit by requests and by tokens, since one long request costs far more than a short one",
+  "A limit keyed on IP address can punish many users behind one office network",
+  "Counters shared across servers need a shared store such as Redis, or limits are only approximate"
+ ],
+ "answer": "\"What: rate limiting caps how many requests a client may send in a period. How: I key limits per user, API key or tenant, use a token bucket so short bursts pass but the average rate is capped, count tokens as well as requests for LLM calls, and answer over-limit calls with 429 and a Retry-After header. With what: a gateway or middleware with counters in a shared store such as Redis. Why: it protects shared capacity, other customers and the bill from loops and abuse. Risks: wrong keys, per-server counters that drift and clients that retry without waiting.\"",
+ "quiz": "A client sends request number 11 when the limit is 10 per minute. What should the server return, and what should the client do?",
+ "papers": [
+  ["RFC 6585: Additional HTTP Status Codes (429 Too Many Requests)","https://www.rfc-editor.org/rfc/rfc6585.html","defines the 429 status code for rate limiting"],
+  ["RFC 9110: HTTP Semantics, section 10.2.3 Retry-After","https://www.rfc-editor.org/rfc/rfc9110.html#name-retry-after","the header that tells a client how long to wait"]
+ ],
+ "related": ["Caching with Redis","Message queues","Background jobs","Idempotency keys"],
+ "by": ["Idempotency keys"]
+}

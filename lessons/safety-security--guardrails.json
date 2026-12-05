@@ -1,0 +1,31 @@
+{
+ "chapter": "18-safety-security",
+ "topic": "Guardrails",
+ "title": "Guardrails",
+ "sub": "Input and output checks that enforce policy: topic, format, toxicity, groundedness.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "A prompt is a request; guardrails enforce rules in code around the model",
+  "Check inputs before the model and outputs before the user",
+  "Run cheap code checks first and model-based checks last"
+ ],
+ "where": [
+  "Keeping a support assistant on its topic",
+  "Blocking secrets or personal data in replies",
+  "Checking that answers match the retrieved documents"
+ ],
+ "watch": [
+  "Every check adds delay and cost",
+  "Classifier checks make mistakes both ways: they block good text and miss bad text",
+  "Guardrails are one layer; they do not replace least privilege or testing"
+ ],
+ "answer": "\"Guardrails are checks around the model that enforce policy on every request. Input guards test topic, length and attack patterns before the model runs. Output guards check format, secrets, toxicity and groundedness before the user sees a reply. Rules live in versioned configuration, cheap code checks run first and classifier models last. Failures trigger a refusal, a retry or a safe fallback. Risks are added latency, false positives and a false sense of safety, so I pair them with least privilege and red teaming.\"",
+ "quiz": "A model ignores the instruction to stay on topic. What would you add around it?",
+ "papers": [
+  ["Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations", "https://arxiv.org/abs/2312.06674", "(2023): a model that classifies prompts and replies against a policy"],
+  ["NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails", "https://arxiv.org/abs/2310.10501", "(2023): an open toolkit for adding programmable rules around a model"]
+ ],
+ "related": ["Structured outputs", "Grounded answers and citations", "Content moderation", "Prompt injection: direct and indirect"],
+ "by": ["Prompt injection: direct and indirect", "Content moderation", "Secure AI architecture"]
+}

@@ -1,0 +1,8 @@
+{"chapter":"16-ai-frontends","topic":"Collecting feedback","title":"Collecting feedback","sub":"Thumbs up or down and comments, logged to improve prompts and models.","minutes":6,"steps":6,
+"remember":["Make feedback one click: thumbs under every answer","After a thumbs down, ask for a reason with a few tappable choices","Log the vote with the prompt version, model and sources, then close the loop"],
+"where":["Chat assistants and copilots","Review queues for low-rated answers","Building a test set from real failures"],
+"watch":["Treating votes as if every user voted","Logging personal data you do not need","Collecting feedback and never acting on it"],
+"answer":"\"I add one-click thumbs to every answer and, after a thumbs down, a short reason picker with an optional comment. Each event is stored with the answer, prompt version, model, retrieved sources and a trace link, within privacy limits. I review the top reasons, fix the cause (often content or the prompt rather than the model), add the case to the evaluation set and track the votes afterwards. Votes are a biased sample, so I combine them with other evaluation.\"",
+"quiz":"Why store the prompt version and sources with each vote?",
+"papers":[["Google PAIR: People + AI Guidebook","https://pair.withgoogle.com/guidebook/","design guidance including feedback and error handling in AI products"]],
+"related":["Showing sources and uncertainty","Streaming UI","Human oversight and accountability"],"by":["Chat state and history"]}

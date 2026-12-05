@@ -1,0 +1,31 @@
+{
+ "chapter": "14-backend-for-ai",
+ "topic": "Application logging and metrics",
+ "title": "Application logging and metrics",
+ "sub": "Structured logs and counters that show what the service did and when it went wrong.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Structured logs are events with named fields, so you can search and filter them",
+  "Log levels separate normal events from warnings and errors",
+  "A request id on every log line lets you follow one request across services; metrics and alerts show trends and wake someone up"
+ ],
+ "where": [
+  "Debugging one user's failed or slow request",
+  "Tracking error rate, latency, token use and cost over time",
+  "Alerting before users report a problem"
+ ],
+ "watch": [
+  "Do not log secrets, credentials or private user text, and redact what you must keep",
+  "Too much debug logging in production is noisy and expensive",
+  "Alerts that fire too often get ignored, so tune thresholds"
+ ],
+ "answer": "\"What: logs record what happened; metrics are numbers over time. How: I write structured logs with fields such as level, event, user id, model and latency, generate a request id at the edge and pass it to every service and job, and export counters and latency histograms for requests, errors, tokens and cost. With what: a logging library, a log store and a metrics system with alert rules. Why: logs explain one failure, metrics show trends and trigger alerts. Risks: logging private data, noisy levels and alert fatigue, so I redact, set levels sensibly and alert on symptoms users feel.\"",
+ "quiz": "A user says their request failed around 14:02. Which two things do you use to find it, and why?",
+ "papers": [
+  ["The Twelve-Factor App: XI. Logs","https://12factor.net/logs","treat logs as a stream of events written by the app"],
+  ["Site Reliability Engineering (Google), chapter 6: Monitoring Distributed Systems","https://sre.google/sre-book/monitoring-distributed-systems/","what to measure, how to alert and why symptoms beat causes"]
+ ],
+ "related": ["Pagination","Rate limiting","Background jobs","Caching with Redis"],
+ "by": []
+}

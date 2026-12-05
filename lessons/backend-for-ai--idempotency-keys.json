@@ -1,0 +1,32 @@
+{
+ "chapter": "14-backend-for-ai",
+ "topic": "Idempotency keys",
+ "title": "Idempotency keys",
+ "sub": "Make a retried request safe: doing it twice has the effect of doing it once.",
+ "minutes": 8,
+ "steps": 6,
+ "remember": [
+  "A client cannot tell a lost request from a lost response, so it must retry",
+  "The client sends one unique key per user action and reuses it on every retry",
+  "The server stores the result under the key and returns it for repeats instead of redoing the work"
+ ],
+ "where": [
+  "Requests that charge credits or money",
+  "Agent tool calls with side effects such as sending an email or creating a ticket",
+  "Expensive LLM generations that a retry should not pay for twice"
+ ],
+ "watch": [
+  "Make one key per user action, not one per attempt",
+  "A repeat with the same key but a different body should be rejected",
+  "Stored results need an expiry, and a request that is still running needs a clear answer for repeats"
+ ],
+ "answer": "\"What: an idempotency key makes a retried request have the effect of one request. How: the client sends a unique key with the request and reuses it on retries; the server records the key before doing the work, stores the response under it, and returns the stored response for any repeat. With what: a key-value or database table with an expiry. Why: networks lose responses, clients retry, and without it users are charged twice and LLM calls are paid for twice. Risks: new key per attempt, keys reused with a different body and requests still in progress, so I validate the body, keep a status and expire old keys.\"",
+ "quiz": "The first request succeeded but its response was lost. The client retries with the same key. What does the server do?",
+ "papers": [
+  ["RFC 9110: HTTP Semantics, section 9.2.2 Idempotent Methods","https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods","what idempotent means for HTTP methods"],
+  ["Stripe documentation: Idempotent requests","https://docs.stripe.com/api/idempotent_requests","a widely used production example of client-sent idempotency keys"],
+  ["The Idempotency-Key HTTP Header Field (IETF Internet-Draft)","https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/","a draft standard for the header, still in progress"]
+ ],
+ "related": ["Message queues","Background jobs","Rate limiting","Transactions and ACID"],
+ "by": []
+}

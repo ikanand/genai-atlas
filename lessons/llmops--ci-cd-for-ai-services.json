@@ -1,0 +1,31 @@
+{
+ "chapter": "17-llmops",
+ "topic": "CI/CD for AI services",
+ "title": "CI/CD for AI services",
+ "sub": "Build, test, eval gate, deploy, roll back.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "CI checks every change; CD releases it in a repeatable way",
+  "Code tests cannot judge answers, so add an eval gate with golden questions",
+  "Keep the previous version ready so rollback is one step"
+ ],
+ "where": [
+  "Releasing a new prompt, model or retrieval setting",
+  "Teams where several people change the same assistant",
+  "Pipelines that must show an audit trail of what shipped"
+ ],
+ "watch": [
+  "Eval runs cost money and time; keep the gate set small and focused",
+  "A model that is non-deterministic can fail a gate by chance; repeat or use a margin",
+  "A passing gate does not replace monitoring after release"
+ ],
+ "answer": "\"Every change to code, prompt or configuration runs through a pipeline: build, unit and integration tests for the ordinary code, then an eval gate that scores the golden test set and compares it with the current version, then a staged deploy. If production metrics degrade, the pipeline redeploys the previous version. Risks are slow or costly eval runs, flaky scores from non-deterministic models, and a golden set that no longer matches real traffic.\"",
+ "quiz": "A prompt change passes all code tests but makes answers worse. Which pipeline stage catches it?",
+ "papers": [
+  ["MLOps: Continuous delivery and automation pipelines in machine learning (Google Cloud)", "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning", "CI, CD and continuous training for ML systems"],
+  ["Hidden Technical Debt in Machine Learning Systems (Sculley et al., NeurIPS 2015)", "https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html", "why ML systems need more than code tests"]
+ ],
+ "related": ["Regression tests and eval gates", "Prompt versioning", "Safe rollout"],
+ "by": ["Safe rollout", "Production monitoring"]
+}

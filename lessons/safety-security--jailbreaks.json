@@ -1,0 +1,31 @@
+{
+ "chapter": "18-safety-security",
+ "topic": "Jailbreaks",
+ "title": "Jailbreaks",
+ "sub": "Prompts crafted to get around a model's safety training.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "A jailbreak is a prompt that gets a model past its safety refusal",
+  "Tricks come in families; defend against families, not single prompts",
+  "Measure the attack success rate on a test set, every release"
+ ],
+ "where": [
+  "Public chatbots exposed to anyone",
+  "Safety evaluation before launching a model",
+  "Choosing what to put in input and output classifiers"
+ ],
+ "watch": [
+  "New tricks appear all the time; a past test result does not last",
+  "A system prompt that says do not be tricked is a weak defence",
+  "Strict filters block some honest requests too"
+ ],
+ "answer": "\"A jailbreak is a prompt that gets a model past its safety training, for example by role play, hiding the request in another format, building it over many turns or using optimised adversarial suffixes. It works because training has competing goals and does not cover every form of request. I defend in layers: safety-trained models, input and output classifiers, and abuse monitoring, and I measure the attack success rate on a maintained set of tricks before each release. Risks are new techniques and over-blocking.\"",
+ "quiz": "Your model refuses a request in plain words but complies when the request is wrapped in a story. What do you do?",
+ "papers": [
+  ["Jailbroken: How Does LLM Safety Training Fail?", "https://arxiv.org/abs/2307.02483", "(2023): names competing objectives and mismatched generalization as failure modes"],
+  ["Universal and Transferable Adversarial Attacks on Aligned Language Models", "https://arxiv.org/abs/2307.15043", "(2023): automatically found suffixes that make aligned models comply"]
+ ],
+ "related": ["Post-training", "Guardrails", "Prompt injection: direct and indirect", "Red teaming"],
+ "by": ["Red teaming", "OWASP Top 10 for LLM applications"]
+}

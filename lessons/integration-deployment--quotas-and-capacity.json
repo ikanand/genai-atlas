@@ -1,0 +1,8 @@
+{"chapter":"15-integration-deployment","topic":"Quotas and capacity","title":"Quotas and capacity","sub":"Tokens-per-minute limits, reserved versus shared capacity, and regions.","minutes":7,"steps":6,
+"remember":["Quotas are counted in tokens per minute and sometimes requests per minute","Retry a 429 with backoff and a little randomness","Quotas are per region and deployment; reserve capacity only for steady high load"],
+"where":["Launching an AI feature that must not hit rate limits","Capacity planning with a provider account team","AI gateways that enforce limits before the provider does"],
+"watch":["Sizing by requests and forgetting tokens","Retrying instantly in a loop","Planning to use 100 percent of a quota"],
+"answer":"\"Providers cap throughput in tokens and requests per minute, per region and deployment. I estimate need as requests times tokens per request, add headroom, spread across regions where data rules allow, and retry 429s with backoff and jitter. I stay on pay-as-you-go while load is bursty and move to reserved capacity when it is steady and high enough to pay for itself.\"",
+"quiz":"Why is retrying instantly after a 429 a bad idea?",
+"papers":[["Azure Architecture Center: Retry pattern","https://learn.microsoft.com/en-us/azure/architecture/patterns/retry","retrying transient failures with backoff"],["Azure Architecture Center: Throttling pattern","https://learn.microsoft.com/en-us/azure/architecture/patterns/throttling","why services limit consumers and how clients should react"]],
+"related":["AI gateway","Load balancing and autoscaling","Model routing and fallbacks"],"by":["Batch inference","Multi-tenant design"]}

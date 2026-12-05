@@ -1,0 +1,31 @@
+{
+ "chapter": "17-llmops",
+ "topic": "Versioning models, prompts and data together",
+ "title": "Versioning models, prompts and data together",
+ "sub": "Record which model, prompt and data produced each result, so it can be reproduced.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Model, prompt and data all change the answer, so version all three",
+  "Save a lineage record with every result, or one release tag that names the set",
+  "Reproducing a result needs the old versions to be kept"
+ ],
+ "where": [
+  "Explaining why a past answer was wrong",
+  "Auditing which data a regulated answer was based on",
+  "Finding which of several changes made quality drop"
+ ],
+ "watch": [
+  "Data changes such as re-indexed documents are the version most often forgotten",
+  "Hosted models can change behind the same name unless you pin a dated version",
+  "Logged inputs may contain personal data, so keep the lineage record separate"
+ ],
+ "answer": "\"I attach a lineage record to every result: the pinned model version, the prompt version, a snapshot id of the data or index, and the generation settings, usually bundled as one release tag. With that I can reproduce a past answer, compare two releases part by part to find which change moved quality, and answer audit questions about which data was used. Risks are unpinned hosted models, forgotten data versions and the storage cost of keeping old snapshots.\"",
+ "quiz": "A user disputes an answer from last week. What do you need to have recorded to investigate it?",
+ "papers": [
+  ["Model Cards for Model Reporting", "https://arxiv.org/abs/1810.03993", "(2018): documenting what a model is, how it was trained and tested"],
+  ["Datasheets for Datasets", "https://arxiv.org/abs/1803.09010", "(2018): documenting where a dataset came from and how it should be used"]
+ ],
+ "related": ["Prompt versioning", "Seed and determinism", "Tracing"],
+ "by": ["Model registry", "CI/CD for AI services"]
+}

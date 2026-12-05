@@ -1,0 +1,31 @@
+{
+ "chapter": "17-llmops",
+ "topic": "Model registry",
+ "title": "Model registry",
+ "sub": "A catalog of model versions with owners, metadata and approval status.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "Every saved model gets a new version number and never changes",
+  "Store owner, training data, test score, intended use and limits beside it",
+  "Stages and a recorded approval decide which version serves production"
+ ],
+ "where": [
+  "Teams that fine-tune or train their own models",
+  "Audits that ask which model produced a result",
+  "Rolling back to an earlier model version"
+ ],
+ "watch": [
+  "A registry is only useful if every release really goes through it",
+  "Metadata that is not kept up to date is worse than none",
+  "For hosted models, record the provider's exact model version, not only its family name"
+ ],
+ "answer": "\"A model registry is the catalog of model versions. Each version is immutable and carries metadata: owner, training data snapshot, evaluation scores, intended use and known limits. Versions move through stages such as candidate, staging, production and archived, and each move needs tests and a recorded approval. Applications ask for a stage, not a file, so rollback is moving the stage back. Risks are bypassing the registry and stale metadata.\"",
+ "quiz": "A teammate asks which model is serving production and who approved it. How does a registry help?",
+ "papers": [
+  ["Model Cards for Model Reporting", "https://arxiv.org/abs/1810.03993", "(2018): short documents that state what a model is for and how it performs"],
+  ["Hidden Technical Debt in Machine Learning Systems (Sculley et al., NeurIPS 2015)", "https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html", "why undocumented model and data dependencies become costly"]
+ ],
+ "related": ["Versioning models, prompts and data together", "Safe rollout", "CI/CD for AI services"],
+ "by": ["Continual learning"]
+}

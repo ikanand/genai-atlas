@@ -1,0 +1,8 @@
+{"chapter":"15-integration-deployment","topic":"Multi-tenant design","title":"Multi-tenant design","sub":"Serving many customers from one system without mixing their data or budgets.","minutes":7,"steps":6,
+"remember":["A tenant is one customer; their data, budgets and queues must be separate","Take the tenant from sign-in, never from user text","Fair queues stop a noisy neighbour from slowing the others"],
+"where":["Software products that add AI for many customers","Shared RAG assistants with per-customer documents","AI gateways with per-team or per-customer limits"],
+"watch":["A shared index where a missing filter leaks data","Letting the prompt choose the tenant","One shared queue and one shared budget for everyone"],
+"answer":"\"I derive the tenant from the authenticated identity and use it to select the index or apply a mandatory filter, with separate indexes or deployments for the most sensitive tenants. Each tenant has its own token budget and rate limits, and requests are queued per tenant and served fairly so a heavy tenant cannot starve the rest. The level of isolation is a cost-versus-risk decision.\"",
+"quiz":"Why must the tenant ID come from sign-in and not from the user's message?",
+"papers":[["Azure Architecture Center: Architect multitenant solutions","https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/overview","tenancy models, isolation and noisy neighbours"],["OWASP Top 10 for LLM Applications","https://genai.owasp.org/llm-top-10/","includes sensitive information disclosure, relevant to mixed tenant data"]],
+"related":["AI gateway","Quotas and capacity","Load balancing and autoscaling"],"by":["On-device models"]}

@@ -1,0 +1,32 @@
+{
+ "chapter": "17-llmops",
+ "topic": "Continual learning",
+ "title": "Continual learning",
+ "sub": "Updating models over time without forgetting what they knew.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Training further on new data alone can erase old skills (catastrophic forgetting)",
+  "Reduce forgetting by replaying old examples and changing only a small part of the model",
+  "Check the cause first: outdated facts need documents, not training"
+ ],
+ "where": [
+  "A fine-tuned model that must follow a changing product catalogue",
+  "Domain models that need regular updates",
+  "Deciding between updating documents and training"
+ ],
+ "watch": [
+  "Always test old skills after an update, not only the new ones",
+  "More training can also bring in new errors or bias from fresh data",
+  "Most knowledge updates are cheaper through retrieval than through training"
+ ],
+ "answer": "\"I treat training as the last resort. First I diagnose from the quality signals: outdated facts are fixed by updating retrieval documents, a missing skill or style by fine-tuning. When I do update the model, I mix replayed old examples with new data, change only a small part of the model, and run both old and new test questions so forgetting shows up before release. Risks are catastrophic forgetting, new bias from fresh data and the cost of repeated training.\"",
+ "quiz": "A fine-tuned model must learn a new product line. What do you check before fine-tuning, and what after?",
+ "papers": [
+  ["Overcoming catastrophic forgetting in neural networks", "https://arxiv.org/abs/1612.00796", "(2016): shows forgetting in networks trained on tasks in sequence and a way to reduce it"],
+  ["Continual Learning for Large Language Models: A Survey", "https://arxiv.org/abs/2402.01364", "(2024): overview of ways to update large language models over time"],
+  ["Don't Stop Pretraining: Adapt Language Models to Domains and Tasks", "https://arxiv.org/abs/2004.10964", "(2020): continuing training on domain data helps in that domain"]
+ ],
+ "related": ["Prompt, RAG or fine-tune?", "Model registry", "Production monitoring", "Post-training"],
+ "by": []
+}

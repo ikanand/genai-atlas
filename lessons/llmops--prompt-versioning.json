@@ -1,0 +1,30 @@
+{
+ "chapter": "17-llmops",
+ "topic": "Prompt versioning",
+ "title": "Prompt versioning",
+ "sub": "Keep prompts in code or a registry with versions, reviews and rollbacks.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "A prompt change can change every answer, so treat it like a code change",
+  "Keep prompts in version control or a registry, with reviews and version numbers",
+  "Rollback means pointing production back to the last good version"
+ ],
+ "where": [
+  "Finding which prompt edit made answers worse",
+  "Letting product staff change prompts safely",
+  "Comparing two prompt versions on the same test questions"
+ ],
+ "watch": [
+  "A prompt stored in a settings page or notebook has no history",
+  "A new version needs the same test questions as the old one",
+  "Some prompt changes only fail on rare inputs, so keep watching after release"
+ ],
+ "answer": "\"I keep prompts as versioned artifacts, either as files in the repository with pull-request review or in a prompt registry with immutable versions and an alias such as production. Each version is scored on the golden test set before it is promoted, and the app resolves the alias at run time so I can roll back by moving it. Risks are unreviewed edits in a UI and prompt changes that pass the test set but fail on rare inputs.\"",
+ "quiz": "Answers got worse after someone edited a prompt. What would you want to have in place to find and fix it?",
+ "papers": [
+  ["Hidden Technical Debt in Machine Learning Systems (Sculley et al., NeurIPS 2015)", "https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html", "why changes to ML system parts need the same care as code"]
+ ],
+ "related": ["System prompt", "Prompt optimization", "Regression tests and eval gates"],
+ "by": ["Versioning models, prompts and data together", "CI/CD for AI services", "Safe rollout"]
+}

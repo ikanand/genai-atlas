@@ -1,0 +1,31 @@
+{
+ "chapter": "17-llmops",
+ "topic": "Latency percentiles (P50, P95, P99)",
+ "title": "Latency percentiles (P50, P95, P99)",
+ "sub": "Why an average hides slow requests and how percentiles show them.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "P95 is the time that 95% of requests stay within",
+  "An average mixes fast and slow requests and can hide the slow ones",
+  "Set a target per feature, such as P95 under a number of seconds"
+ ],
+ "where": [
+  "Latency charts on a production dashboard",
+  "Service level objectives for a chat or agent feature",
+  "Comparing two models or prompts on speed"
+ ],
+ "watch": [
+  "Percentiles need many requests; P99 of 20 requests is just the maximum",
+  "Do not average percentiles from different servers or hours",
+  "Many calls per request make a small tail common"
+ ],
+ "answer": "\"I track latency as percentiles, not averages. P50 shows the typical request, P95 and P99 show the slow tail that real users notice, and the gap between them shows how uneven the service is. For an agent that makes several calls the tail compounds, so I set a target such as P95 under a few seconds per feature, alert when it is missed, and use traces to find the slow requests. I compute percentiles from raw timings over enough requests, never by averaging percentiles.\"",
+ "quiz": "A dashboard shows average latency 2 s but users report 8 s waits. What would you add to the dashboard?",
+ "papers": [
+  ["The Tail at Scale (Dean and Barroso, 2013)", "https://research.google/pubs/the-tail-at-scale/", "why rare slow responses dominate when a request fans out to many calls"],
+  ["Google SRE Book: Monitoring Distributed Systems", "https://sre.google/sre-book/monitoring-distributed-systems/", "why to measure latency distributions, not only averages"]
+ ],
+ "related": ["Observability", "Tracing", "Serving metrics: time to first token, throughput and latency"],
+ "by": ["Production monitoring", "Safe rollout"]
+}

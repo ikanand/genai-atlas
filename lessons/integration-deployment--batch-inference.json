@@ -1,0 +1,8 @@
+{"chapter":"15-integration-deployment","topic":"Batch inference","title":"Batch inference","sub":"Run many requests offline, at lower cost, when nobody is waiting.","minutes":6,"steps":6,
+"remember":["Batch inference sends many requests together to run later, at lower cost","Use it only when no human is waiting for the answer","Give each request an ID and match results by ID, not order"],
+"where":["Summarising or tagging a large archive","Building embeddings for a document set","Running evaluation sets before a release"],
+"watch":["Using batch for anything a user is waiting on","Assuming results come back in request order","Forgetting to retry the failed requests"],
+"answer":"\"Batch inference trades latency for cost: I upload a file of requests with my own IDs, the provider runs them when capacity is free, usually within a stated window such as 24 hours, and I download results. Providers commonly discount it, and it keeps live traffic quotas free. I use it for summarisation, tagging, embeddings and evaluations, match results by ID, and re-run failures in a second batch.\"",
+"quiz":"Why must every request in a batch carry its own ID?",
+"papers":[["OpenAI: Batch API guide","https://platform.openai.com/docs/guides/batch","a provider's batch interface, file format and completion window"],["Anthropic: Message Batches","https://docs.anthropic.com/en/docs/build-with-claude/batch-processing","another provider's batch interface and pricing notes"]],
+"related":["Quotas and capacity","Token cost control","Async pipelines for long AI jobs"],"by":["Async pipelines for long AI jobs"]}

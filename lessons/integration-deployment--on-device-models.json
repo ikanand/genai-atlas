@@ -1,0 +1,8 @@
+{"chapter":"15-integration-deployment","topic":"On-device models","title":"On-device models","sub":"Running small models on phones, laptops or edge hardware.","minutes":7,"steps":6,
+"remember":["Weights take parameters times bytes each, so memory decides what fits","Quantized small models (1 to 4 billion parameters) run on phones and laptops","On-device gives privacy, offline use and no per-call fee, at lower quality"],
+"where":["Phone and laptop assistants that work offline","Privacy-sensitive features such as notes and messages","Edge devices with poor or no connectivity"],
+"watch":["Counting only the weights and forgetting working memory","Expecting cloud-level quality from a small model","Ignoring battery, heat and speed on older devices"],
+"answer":"\"A model's weights need parameters times bytes per parameter of memory, so only small models of roughly 1 to 4 billion parameters, quantized to 4 or 8 bits, fit on a phone. Running locally keeps data on the device, works offline and has no per-call fee, but quality is lower and the model uses battery. I usually route easy private tasks to the device and hard ones to the cloud.\"",
+"quiz":"Why does a 70-billion-parameter model not fit on a phone?",
+"papers":[["MobileLLM: Optimizing Sub-billion Parameter Language Models for On-Device Use Cases","https://arxiv.org/abs/2402.14905","(2024): designing small models for phones"],["llama.cpp","https://github.com/ggml-org/llama.cpp","an open project for running quantized models locally, source of the GGUF format"]],
+"related":["Quantization","Small vs large routing","Model routing and fallbacks"],"by":[]}

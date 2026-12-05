@@ -1,0 +1,31 @@
+{
+ "chapter": "13-evaluation",
+ "topic": "Hallucination detection",
+ "title": "Hallucination detection",
+ "sub": "Five signals that an answer states something it should not, and how to combine them.",
+ "minutes": 9,
+ "steps": 7,
+ "remember": [
+  "A hallucination is text a model states that the facts or the given sources do not support",
+  "Signals: groundedness check, citation check, low token probabilities, disagreement between repeated answers, human review",
+  "No single signal is proof: combine them and send flagged answers to a person"
+ ],
+ "where": [
+  "Blocking or flagging unsupported answers in RAG assistants",
+  "Choosing which answers a human reviews",
+  "Measuring how often a system hallucinates before and after a change"
+ ],
+ "watch": [
+  "A model can be confidently wrong, so token probabilities are a hint only",
+  "A citation can exist and still not support the claim",
+  "Repeated sampling multiplies cost and latency"
+ ],
+ "answer": "\"What: hallucination detection finds answers that state unsupported things. How: I check each claim against the retrieved context, verify that cited sources exist and support the claim, look at low token probabilities where the API gives them, compare several sampled answers for agreement, and route flagged answers to human review. With what: an LLM judge, simple lookups and a review queue. Why: no single signal is reliable, but together they catch most unsupported answers. Risks: judge errors, extra cost from sampling and confident wrong answers that slip through.\"",
+ "quiz": "A cited document exists but never mentions the warranty. Which check catches this, and why is a citation alone not enough?",
+ "papers": [
+  ["SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models","https://arxiv.org/abs/2303.08896","(2023): flags hallucinations by checking whether repeated samples agree"],
+  ["FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation","https://arxiv.org/abs/2305.14251","(2023): splits text into atomic facts and checks each against a source"]
+ ],
+ "related": ["Answer metrics","RAG evaluation: faithfulness, relevance, context precision","Human labeling","LLM-as-judge"],
+ "by": ["Regression tests and eval gates"]
+}

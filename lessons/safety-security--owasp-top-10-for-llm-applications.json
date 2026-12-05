@@ -1,0 +1,31 @@
+{
+ "chapter": "18-safety-security",
+ "topic": "OWASP Top 10 for LLM applications",
+ "title": "OWASP Top 10 for LLM applications",
+ "sub": "A community checklist of the most common LLM app risks.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "It is a community-written list of the most common risks in LLM apps",
+  "Turn each risk into a control you can build and test",
+  "In a review ask: does it apply, is there a control, who owns the gap"
+ ],
+ "where": [
+  "Security reviews before launching an assistant or agent",
+  "Planning a threat model for a new AI feature",
+  "Giving a team a shared vocabulary for AI risks"
+ ],
+ "watch": [
+  "The list changes between editions; read the current version",
+  "It is a starting point; your own system will have risks it does not name",
+  "A ticked checklist is not proof of safety; test the controls"
+ ],
+ "answer": "\"The OWASP Top 10 for LLM Applications is a community-maintained list of the most common risks, such as prompt injection, sensitive information disclosure, excessive agency and unbounded consumption. I use it as a shared checklist in design reviews: for each risk I ask whether it applies, which control addresses it and who owns any gap, then I test the controls. Risks of the list itself are that it changes between editions and is not exhaustive for a specific system.\"",
+ "quiz": "How would you use the OWASP LLM list when reviewing a new support assistant?",
+ "papers": [
+  ["OWASP Top 10 for Large Language Model Applications", "https://owasp.org/www-project-top-10-for-large-language-model-applications/", "the project page with the current list and its history"],
+  ["OWASP GenAI Security Project: LLM Top 10", "https://genai.owasp.org/llm-top-10/", "descriptions, examples and mitigations for each risk"]
+ ],
+ "related": ["Prompt injection: direct and indirect", "Jailbreaks", "Guardrails", "Rate limiting"],
+ "by": ["Red teaming", "Secure AI architecture"]
+}

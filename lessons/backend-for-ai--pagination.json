@@ -1,0 +1,31 @@
+{
+ "chapter": "14-backend-for-ai",
+ "topic": "Pagination",
+ "title": "Pagination",
+ "sub": "Return big lists in pages, and keep the pages consistent while the data changes.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Never return an unbounded list: send a page and a way to ask for the next one",
+  "Offset and limit are simple, but pages shift when rows are added and deep offsets get slow",
+  "Cursor paging continues after the last item seen, and needs a stable total order such as time then id"
+ ],
+ "where": [
+  "Listing documents, chats, runs and traces in an AI product",
+  "Exporting logs or evaluation results page by page",
+  "Search results in a UI"
+ ],
+ "watch": [
+  "Sorting by a value with ties, such as a timestamp, can repeat or skip items between pages",
+  "Cursors should be treated as opaque and may expire",
+  "Deep pages of search results are costly and may be capped by the search engine"
+ ],
+ "answer": "\"What: pagination returns a long list in pages. How: I cap the page size, and for lists that change I use cursor paging: the response carries a cursor for the last item and the next request asks for items after it, ordered by a unique key such as created time then id. Offset and limit are fine for small, static lists. With what: indexed ordering columns and an opaque cursor token. Why: small responses, fast queries and no repeats or gaps when data changes. Risks: ties in the sort key and deep search pages, so I add an id tie-breaker and cap depth.\"",
+ "quiz": "A new row is added while a user pages through a list with offset and limit. What can go wrong, and how does a cursor avoid it?",
+ "papers": [
+  ["Use The Index, Luke: Fetching the next page (Markus Winand)","https://use-the-index-luke.com/sql/partial-results/fetch-next-page","explains offset paging and keyset paging and why the second scales better"],
+  ["PostgreSQL documentation: LIMIT and OFFSET","https://www.postgresql.org/docs/current/queries-limit.html","how limit and offset work and why a unique ORDER BY is needed for predictable pages"]
+ ],
+ "related": ["Database indexing","SQL vs NoSQL","Rate limiting","Application logging and metrics"],
+ "by": []
+}

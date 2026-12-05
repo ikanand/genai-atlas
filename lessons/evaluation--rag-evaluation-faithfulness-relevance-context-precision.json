@@ -1,0 +1,31 @@
+{
+ "chapter": "13-evaluation",
+ "topic": "RAG evaluation: faithfulness, relevance, context precision",
+ "title": "RAG evaluation",
+ "sub": "Faithfulness, answer relevance and context precision: is the fault in the retriever or the generator?",
+ "minutes": 9,
+ "steps": 6,
+ "remember": [
+  "Faithfulness checks the answer against the retrieved context; context precision and recall check the context itself",
+  "Answer relevance checks the answer against the question",
+  "Read the scores together: good context with an unfaithful answer points at the generator, missing context points at the retriever"
+ ],
+ "where": [
+  "Deciding whether to tune chunking and search or the prompt and model",
+  "Regression checks on a RAG system after each change",
+  "Dashboards that track retrieval and generation quality separately"
+ ],
+ "watch": [
+  "Names and exact formulas differ between libraries, so read the definition of the one you use",
+  "These metrics rely on an LLM judge, which can be wrong, so spot-check by hand",
+  "Context recall needs reference answers or points from a golden dataset"
+ ],
+ "answer": "\"What: RAG evaluation scores the retriever and the generator separately. How: context precision and recall judge the retrieved chunks, faithfulness judges whether the answer is supported by them, and answer relevance judges whether it addresses the question. With what: a golden dataset, an LLM judge and a library such as RAGAS. Why: the score pattern tells me whether to fix retrieval or generation. Risks: judge errors and library-specific definitions, so I spot-check by hand.\"",
+ "quiz": "Context recall is 1.00 but faithfulness is 0.67. Where do you look first?",
+ "papers": [
+  ["Ragas: Automated Evaluation of Retrieval Augmented Generation","https://arxiv.org/abs/2309.15217","(2023): reference-free metrics for faithfulness, answer relevance and context relevance"],
+  ["ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems","https://arxiv.org/abs/2311.09476","(2023): trains judges to score context relevance, answer faithfulness and answer relevance"]
+ ],
+ "related": ["Retrieval metrics","Answer metrics","LLM-as-judge","RAG end to end"],
+ "by": ["Hallucination detection","Regression tests and eval gates"]
+}

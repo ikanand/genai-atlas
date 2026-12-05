@@ -1,0 +1,52 @@
+/* Running example: a prompt change to the support assistant travelling to production. Scores and thresholds are examples. */
+/* helpers for declarative steps: every element made by P,T,A,... is hidden at build; each step lists what it shows; the previous step's items fade out unless kept with K(el). */
+const ALL=[];const reg=e=>(ALL.push(e),e);
+const KS={ok:{fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD},bad:{fill:AMBER,stroke:BAD,tc:BAD,ic:BAD},warn:{fill:AMBER,stroke:"#b4561c",tc:"#7a3410",ic:"#7a3410"},info:{fill:BLUE},dk:{fill:DARK,stroke:EDGE,tc:"#fffaf3",ic:"#fffaf3"},green:{fill:GREENBG},plain:{}};
+const BG={ok:"#e6f1dc",bad:"#fde9d6",warn:"#fdf0cf",info:"#e3ecfb",none:"#efe6d8"};
+const P=(x,y,s,o={})=>{const g=reg(pill(svg,s,{...KS[o.k||"plain"],...o}));S(g,{x,y});g._x=x;g._y=y;return g};
+const T=(x,y,s,o={})=>{const t=reg(txt(svg,x,y,s,{fs:13.5,fill:MUTE,a:"middle",...o}));return t};
+const TL=(x,y,lines,o={})=>lines.map((s,i)=>T(x,y+i*(o.lh||23),s,o));
+const A=(x1,y1,x2,y2,o={})=>{const a=reg(arrow(svg,x1,y1,x2,y2,o));a._draw=1;return a};
+const PN=(x,y,w,h,title,icon,o={})=>reg(panel(svg,x,y,w,h,title,icon,o));
+const BX=(x,y,w,h,o={})=>{const g=reg(mk("g",{},svg));box(g,x,y,w,h,o);return g};
+const LIFE=(x,y1,y2)=>reg(mk("line",{x1:x,y1,x2:x,y2,stroke:MUTE,"stroke-width":1.5,"stroke-dasharray":"5 5"},svg));
+const MSG=(x1,x2,y,label,o={})=>{const g=reg(mk("g",{},svg));mk("line",{x1,y1:y,x2,y2:y,stroke:o.k=="bad"?BAD:o.k=="ok"?GOOD:"#5c5248","stroke-width":2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},g);txt(g,(x1+x2)/2,y-8,label,{fs:o.fs||12,a:"middle",wt:600,fill:o.k=="bad"?BAD:TXT});return g};
+const LN=(x1,y1,x2,y2,o={})=>reg(mk("line",{x1,y1,x2,y2,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.5,...(o.dash?{"stroke-dasharray":"5 4"}:{})},svg));
+const ROWS=(x,y,w,rh,rows,cols,o={})=>{const out_=[];if(o.head){const g=reg(mk("g",{},svg));o.head.forEach((h,i)=>txt(g,cols[i],y+4,h,{fs:12,fill:MUTE,wt:600}));out_.push(g)}
+rows.forEach((r,ri)=>{const g=reg(mk("g",{},svg));const yy=y+(o.head?26:0)+ri*rh;const kd=(o.kinds||[])[ri]||"none";mk("rect",{x,y:yy-rh/2+4,width:w,height:rh-6,rx:8,fill:BG[kd],"fill-opacity":.85},g);
+r.forEach((c,i)=>{if(c&&typeof c=="object"){const p=pill(g,c.p,{fs:c.fs||12.5,...KS[c.k||"plain"]});S(p,{x:cols[i]+(c.p.length*(c.fs||12.5)*.6+22)/2,y:yy+4})}else txt(g,cols[i],yy+5,c,{fs:o.fs||13.5,wt:i==0?700:500,fill:i==0?TXT:(o.fill||TXT)})});out_.push(g)});return out_};
+const BAR=(x,y,lw,bw,label,val,max,color,fmt,o={})=>{const g=reg(mk("g",{},svg));g.setAttribute("data-nc",1);txt(g,x,y+5,label,{fs:o.fs||13.5,wt:700});mk("rect",{x:x+lw,y:y-9,width:bw,height:18,rx:5,fill:"#e8dfd2"},g);const f=mk("rect",{x:x+lw,y:y-9,width:0,height:18,rx:5,fill:color},g);const t=txt(g,x+lw+bw+10,y+5,fmt(0),{fs:o.fs||13.5,wt:700});g.anim=(tl,at)=>{tl.to(f,{attr:{width:bw*val/max},duration:.8,ease:"power2.out"},at);count(tl,t,0,val,at,.8,v=>fmt(v))};return g};
+const NUM=(x,y,from,to,fmt,o={})=>{const t=reg(txt(svg,x,y,fmt(from),{fs:o.fs||24,wt:700,a:o.a||"middle",fill:o.fill||TXT}));t.anim=(tl,at)=>count(tl,t,from,to,at,o.d||.9,fmt);return t};
+const CODE=(x,y,w,lines,title,o={})=>{const g=reg(mk("g",{},svg));box(g,x,y,w,(title?40:18)+lines.length*(o.lh||21)+4,{fill:o.fill||"#fffaf3"});let yy=y+26;if(title){txt(g,x+14,yy,title,{fs:12,fill:MUTE,wt:600});yy+=24}lines.forEach(l=>{const L=typeof l=="string"?[l,""]:l;txt(g,x+14,yy,L[0],{fs:o.fs||13,wt:600,fill:L[1]=="bad"?BAD:L[1]=="ok"?GOOD:L[1]=="mute"?MUTE:TXT});yy+=o.lh||21});g.querySelectorAll("text").forEach(t=>t.setAttribute("style","white-space:pre"));return g};
+const PK=(x1,y1,x2,y2,o={})=>{const g=reg(dot(svg,o.r||8,o.fill||"#e0b052"));S(g,{x:x1,y:y1});g._travel=[x1,y1,x2,y2,o.d||.9];return g};
+const K=e=>({keep:e});
+const flat=a=>a.flatMap(e=>Array.isArray(e)?flat(e):[e]);
+let SPEC=[];
+function runStep(i,tl){const cur=SPEC[i],ks=new Set(flat(cur).filter(e=>e.keep).map(e=>e.keep));
+if(i>0){const pv=flat(SPEC[i-1]).map(e=>e.keep||e).filter(e=>!ks.has(e)&&!e._travel);out(tl,pv,0,.4)}
+const slots=cur.reduce((n,e)=>n+(e.keep?0:1),0),gap=Math.max(.3,Math.min(.9,6.2/Math.max(1,slots)));let t=.55;
+const show=(e,at)=>{if(e._travel){const q=e._travel;travel(tl,e,q[0],q[1],q[2],q[3],at,q[4])}else if(e._draw)draw(tl,e,at,.5);else{inn(tl,e,at,{x:e._x,y0:e._y||0})}if(e.anim)e.anim(tl,at+.35)};
+cur.forEach(e=>{if(e.keep)return;if(Array.isArray(e)){flat(e).forEach((q,k)=>show(q,t+k*.22));t+=gap+.22*(flat(e).length-1)*.5}else{show(e,t);t+=gap}});}
+function buildWorld(){resetWorld();ALL.length=0;SPEC=SC();hid(...ALL)}
+const SC=()=>{
+const chain=[["Commit","git-commit",80],["Build","hammer",183],["Test","flask-conical",280],["Eval gate","shield-check",390],["Deploy","rocket",508]];
+const strip=(y,states)=>chain.map((c,i)=>P(c[2],y,c[0],{fs:12,icon:c[1],k:states[i]||"plain"}));
+const s1=[P(300,60,"Prompt change",{fs:14,icon:"file-text",k:"warn"}),A(300,88,300,125),P(300,155,"Straight to production",{fs:14,icon:"rocket",k:"bad"}),A(300,183,300,220),P(300,250,"Customers see worse answers",{fs:14,icon:"x",k:"bad"}),T(300,325,"Nothing checked the change before users did."),T(300,380,"CI/CD is an automatic path from a change to production."),T(300,404,"CI means checking every change; CD means releasing it."),T(300,428,"For AI services the path needs one extra check.")];
+const s2=[strip(80,["ok","ok","ok","plain","plain"]),CODE(40,150,520,["parse_json_reply     passed","empty_input_message   passed","tool_call_timeout     passed",["no model needed, runs in seconds","mute"]],"Build and test (example)"),T(300,320,"Build packages the service. Tests check the ordinary code:"),T(300,344,"parsing, validation, timeouts. They run fast and cost nothing,"),T(300,368,"but they cannot tell whether the answers are still good.")];
+const s3=[strip(80,["ok","ok","ok","warn","plain"]),PN(40,140,520,230,"Eval gate: golden questions (example)","shield-check"),BAR(70,215,150,240,"baseline v2",88,100,"#cfe5b4",v=>Math.round(v)+"%"),BAR(70,265,150,240,"candidate v3",79,100,"#e8a06a",v=>Math.round(v)+"%"),P(300,330,"rule: not below 86%, so blocked",{fs:13,icon:"ban",k:"bad"}),T(300,410,"The eval gate runs the golden test questions on the new version"),T(300,434,"and compares with the current one. Below the rule, the pipeline"),T(300,458,"stops. Covered in Regression tests and eval gates.",{fs:13})];
+const s4=[strip(80,["ok","ok","ok","ok","warn"]),P(300,170,"v4 candidate: 90%, passes the gate",{fs:13,icon:"check",k:"ok"}),A(300,198,300,238),P(300,268,"Staging first, then production",{fs:14,icon:"rocket",k:"info"}),T(300,340,"A passing change is deployed in steps: first to a staging"),T(300,364,"copy for a last check, then to production. Careful ways of"),T(300,388,"releasing to real users are covered in Safe rollout.")];
+const ln=[100,300,500],nm=[["Monitor","activity",AMBER],["Pipeline","workflow",BLUE],["Production","server",GREENBG]];
+const s5=[nm.map((c,i)=>P(ln[i],60,c[0],{fs:14,icon:c[1],fill:c[2]})),ln.map(x=>LIFE(x,90,380)),MSG(100,300,150,"errors rising after v4",{k:"bad"}),MSG(300,500,225,"redeploy v2"),MSG(500,100,300,"errors back to normal",{k:"ok"}),T(300,430,"Rollback means returning to the previous good version."),T(300,454,"Keep the old version ready, so going back is one command.")];
+const s6=[strip(80,["ok","ok","ok","ok","ok"]),P(300,170,"Bad change v3 blocked at the gate",{fs:13,icon:"ban",k:"bad"}),P(300,225,"Good change v4 released",{fs:13,icon:"rocket",k:"ok"}),P(300,280,"Rollback ready if it misbehaves",{fs:13,icon:"undo-2",k:"info"}),T(300,375,"Every change takes the same path: build, test, eval gate,"),T(300,399,"deploy. The eval gate is what stops bad answers from"),T(300,423,"reaching customers.")];
+return [s1,s2,s3,s4,s5,s6]};
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"What stops a bad change reaching users?",h:"A prompt change goes straight to production",b:`<p>A developer edits the assistant's prompt and it goes live at once. Customers see worse answers before anyone checked.</p><p>We want an automatic path with checks on it.</p>`,k:"Every change should pass checks before users see it."},
+{t:"Build and test",tag:"STEP 1",q:"What is the first check?",h:"Build the service and run code tests",b:`<p><b>CI</b>, continuous integration, builds each change and runs tests on the ordinary code: parsing, validation, timeouts.</p><p>These tests are fast and need no model, but they cannot judge answer quality.</p>`,k:"Code tests catch bugs, not bad answers."},
+{t:"Eval gate",tag:"STEP 2",q:"How do we check answer quality?",h:"Score the change before it goes on",b:`<p>An <b>eval gate</b> runs your golden test questions on the new version and compares the score with the current one.</p><p>Our candidate scores 79% against a rule of at least 86%, so the pipeline stops.</p>`,k:"The gate blocks changes that make answers worse.",f:"Scores and the 86% rule are examples. Eval gates are covered in Regression tests and eval gates."},
+{t:"Deploy",tag:"STEP 3",q:"What happens to a change that passes?",h:"Deploy in steps",b:`<p>A better version, v4, passes the gate. <b>CD</b>, continuous delivery, then ships it to a staging copy and then to production.</p><p>Release in stages is covered in Safe rollout.</p>`,k:"Passing the gate earns a release, not an instant full launch."},
+{t:"Rollback",tag:"STEP 4",q:"What if it still goes wrong?",h:"Keep the way back ready",b:`<p>After release the monitor sees errors rising. The pipeline redeploys the previous version, v2, and errors return to normal.</p><p>Going back must be as easy as going forward.</p>`,k:"A tested rollback turns an incident into a minor event."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So how did the bad change get stopped?",h:"Checks at every stage",b:`<p>The bad prompt change failed the eval gate and never reached customers. The good change went out in steps, with rollback ready.</p><p>All changes use the same path.</p>`,k:"Build, test, eval gate, deploy, roll back."}];
+const LEARN=["Why changes need checks","What CI tests cover","What an eval gate does","How a passing change is deployed","How a rollback works"];
+const LMAP=[0,1,2,3,4,5];
+const MQ=[["It runs the golden questions and blocks a change that scores too low",1,"Right. The gate checks answer quality, which code tests cannot."],["It makes the build run faster",0,"No. The gate adds a check, it does not speed anything up."],["It replaces monitoring after release",0,"No. Monitoring still catches what the test questions miss."]];
+const STEPS=N.map((_,i)=>tl=>runStep(i,tl));

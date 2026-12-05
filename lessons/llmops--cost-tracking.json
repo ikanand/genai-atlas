@@ -1,0 +1,31 @@
+{
+ "chapter": "17-llmops",
+ "topic": "Cost tracking",
+ "title": "Cost tracking",
+ "sub": "Measure token spend per user, feature and model, then add budgets and alerts.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Cost of a call = input tokens x input price + output tokens x output price",
+  "Store user, feature and model with every call so spend can be grouped",
+  "A budget is a limit; an alert at a lower line gives time to react"
+ ],
+ "where": [
+  "Monthly review of what each feature costs",
+  "Finding which team or customer drives spend",
+  "Deciding which jobs can move to a smaller model"
+ ],
+ "watch": [
+  "Prices change; store the price version used or recompute from tokens",
+  "Calls that fail or retry can still cost money",
+  "Labels you forget to add at logging time cannot be added later"
+ ],
+ "answer": "\"Cost tracking records token usage for every model call together with user, feature and model labels, and multiplies it by the current price list to get a cost per call. I group those records into dashboards by feature, model and customer, set monthly budgets, and alert at a lower threshold such as 80 percent so the team can act before the limit. Risks are missing labels, retries that are not counted and price changes, so I log tokens as the source of truth and compute cost from them.\"",
+ "quiz": "The invoice is $1,240 but you do not know why. What do you log so you can find out?",
+ "papers": [
+  ["OpenTelemetry: Semantic conventions for generative AI", "https://opentelemetry.io/docs/specs/semconv/gen-ai/", "standard attribute names for token usage on model calls"],
+  ["FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance", "https://arxiv.org/abs/2305.05176", "(2023): ways to cut LLM spend, with cost measured per query"]
+ ],
+ "related": ["Observability", "Token", "Cost optimization playbook"],
+ "by": ["Cost optimization playbook", "Production monitoring"]
+}

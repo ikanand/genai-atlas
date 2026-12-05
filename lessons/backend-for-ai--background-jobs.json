@@ -1,0 +1,31 @@
+{
+ "chapter": "14-backend-for-ai",
+ "topic": "Background jobs",
+ "title": "Background jobs",
+ "sub": "Run slow work outside the request and let the user check on it.",
+ "minutes": 8,
+ "steps": 6,
+ "remember": [
+  "Slow work such as embedding a document runs in a worker, not inside the HTTP request",
+  "The API enqueues a job, returns a job id at once, and the client checks the job's status",
+  "Retry temporary failures with growing waits, fail permanent ones at once, and record the error"
+ ],
+ "where": [
+  "Embedding or summarising uploaded documents",
+  "Batch generation and nightly evaluation runs",
+  "Sending results by email or webhook when ready"
+ ],
+ "watch": [
+  "Retried jobs can run twice, so make them safe to repeat",
+  "Jobs stuck in running need a timeout and cleanup",
+  "Retrying without waits can overload a provider that is already struggling"
+ ],
+ "answer": "\"What: a background job runs slow work outside the request. How: the API validates the request, stores a job record and enqueues it, then returns a job id with 202 Accepted; a worker picks it up, updates the status and stores the result, and the client polls or gets a callback. With what: a queue, a worker pool and a job table. Why: requests stay fast, work survives restarts and workers scale separately. Risks: duplicate runs, stuck jobs and retry storms, so jobs are idempotent, have timeouts and use backoff with jitter.\"",
+ "quiz": "A job fails because the model provider is briefly overloaded. Should it retry? What if the input file is corrupt?",
+ "papers": [
+  ["Designing Data-Intensive Applications (Martin Kleppmann, 2017), chapter 11: Stream Processing","https://dataintensive.net/","messaging, retries and processing work outside the request path"],
+  ["RFC 9110: HTTP Semantics, section 15.3.3 202 Accepted","https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted","the status code for a request accepted but not yet completed"]
+ ],
+ "related": ["Message queues","Async and await","Idempotency keys","Rate limiting"],
+ "by": ["Idempotency keys","File uploads to object storage"]
+}

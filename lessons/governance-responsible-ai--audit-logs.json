@@ -1,0 +1,8 @@
+{"chapter":"19-governance-responsible-ai","topic":"Audit logs","title":"Audit logs","sub":"Records of who asked what and which actions the system took.","minutes":6,"steps":6,
+"remember":["Record who, when, what was asked, which version answered, which sources and which actions","Protect logs: mask personal data, limit access, set a retention period","Chain entries with hashes and use append-only storage so tampering shows"],
+"where":["Investigating a complaint or incident","Proving who approved an AI action","Regulated industries that must show records"],
+"watch":["Logging nothing, then having no evidence","Logging private data in clear text forever","Logs that anyone with access can quietly edit"],
+"answer":"\"I record each request and action with timestamp, authenticated user, input, model, prompt and system version, retrieved sources, tool calls and outcome, linked to a trace. Personal data is masked or referenced by ID, access is restricted and audited, and retention follows legal and business needs. Entries are append-only and hash-chained, so alteration is detectable, which lets us reconstruct what the system did and who was responsible.\"",
+"quiz":"Why is an action such as a refund more important to log than the chat text alone?",
+"papers":[["NIST SP 800-92: Guide to Computer Security Log Management","https://csrc.nist.gov/pubs/sp/800/92/final","general guidance on what and how to log and keep logs"]],
+"related":["Human oversight and accountability","Data governance for AI","Cataloguing AI assets"],"by":["Data governance for AI","Responsible AI in practice"]}

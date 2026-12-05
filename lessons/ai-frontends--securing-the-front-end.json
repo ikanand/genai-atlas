@@ -1,0 +1,8 @@
+{"chapter":"16-ai-frontends","topic":"Securing the front end","title":"Securing the front end","sub":"No keys in the browser; sign users in and call models through a backend.","minutes":6,"steps":6,
+"remember":["Anything in the browser can be read, so API keys live only on the server","Sign users in and have the server check a short-lived token on every request","A backend proxy holds the key, applies limits and calls the model"],
+"where":["Every web or mobile app that uses a model API","Prototypes that later become public","Chat widgets embedded on other sites"],
+"watch":["Keys in page code, repos or mobile apps","Showing model output as raw HTML","No per-user spend or rate limits"],
+"answer":"\"The browser is untrusted, so no provider keys or secrets ship to it. Users authenticate, the client sends a short-lived token, and a backend verifies it, enforces per-user rate and spend limits and size limits, adds the provider key from a secret store, calls the model and returns the result. I render model output as plain text or sanitised content, restrict cross-origin access and keep secrets out of logs.\"",
+"quiz":"Why does hiding the API key inside the page's code not protect it?",
+"papers":[["OWASP Top 10 for LLM Applications","https://genai.owasp.org/llm-top-10/","common risks for LLM apps, including improper handling of model output"],["MDN: Cross-Origin Resource Sharing (CORS)","https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS","how a server decides which sites may call it"]],
+"related":["AI gateway","Streaming UI","Chat state and history"],"by":[]}

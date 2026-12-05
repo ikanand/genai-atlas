@@ -1,0 +1,30 @@
+{
+ "chapter": "13-evaluation",
+ "topic": "Online A/B evaluation",
+ "title": "Online A/B evaluation",
+ "sub": "Compare two versions on live traffic using user signals and business results.",
+ "minutes": 8,
+ "steps": 6,
+ "remember": [
+  "Split real users at random between the current version A and the new version B",
+  "Compare user metrics (thumbs, retries) and business KPIs (resolution, cost), not only offline scores",
+  "Collect enough users before deciding, then ramp up with guardrail metrics and a way to roll back"
+ ],
+ "where": [
+  "Confirming that an offline win holds with real users",
+  "Prompt, model and retrieval changes that affect what users see",
+  "Weighing quality gains against cost and latency"
+ ],
+ "watch": [
+  "Too few users make a gap look real when it is luck, and stopping the test at the first good-looking moment inflates false wins",
+  "A user must stay in the same group for the whole test",
+  "Optimise one metric and another may get worse, so watch guardrails such as cost and latency"
+ ],
+ "answer": "\"What: an online A/B test compares two versions on live traffic. How: assign users at random and consistently to A or B, start with a small share, measure user metrics such as thumbs and retries and business KPIs such as resolution rate and cost per conversation, and wait for enough users before judging the gap. With what: a feature-flag or traffic-splitting layer and logged metrics. Why: offline evals cannot fully predict real users. Risks: noise, early stopping and guardrail regressions, so I fix the decision rule first, ramp gradually and keep a rollback.\"",
+ "quiz": "Version B shows +3 points in thumbs-up after 200 users per group. Why is that not yet a reason to ship?",
+ "papers": [
+  ["Controlled experiments on the web: survey and practical guide (Kohavi et al., 2009)","https://doi.org/10.1007/s10618-008-0114-1","Data Mining and Knowledge Discovery: how to run and interpret online controlled experiments"]
+ ],
+ "related": ["Regression tests and eval gates","Golden datasets","Human labeling","Application logging and metrics"],
+ "by": []
+}

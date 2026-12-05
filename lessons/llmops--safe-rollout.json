@@ -1,0 +1,32 @@
+{
+ "chapter": "17-llmops",
+ "topic": "Safe rollout",
+ "title": "Safe rollout",
+ "sub": "Canary, blue-green, shadow traffic and feature flags for new models or prompts.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Expose a new version step by step, not to everyone at once",
+  "Canary: small share of real traffic; blue-green: two copies and a switch",
+  "Shadow traffic hides the answers; a feature flag chooses who sees the change"
+ ],
+ "where": [
+  "Releasing a new model, prompt or retrieval setting",
+  "Switching a provider or model version",
+  "Letting staff try a feature before customers"
+ ],
+ "watch": [
+  "A canary needs enough traffic to show a difference in quality",
+  "Shadow traffic doubles model calls, and so cost, for its duration",
+  "Old flags left in the code become clutter and risk; remove them"
+ ],
+ "answer": "\"I release changes in stages. Shadow traffic first, to compare the new version on real requests with no user exposure, then a canary of a few percent behind a feature flag while I watch error rate, latency and quality signals, growing the share only if they stay healthy. For infrastructure changes I use blue-green so the old copy is ready for an instant switch back. Risks are too little canary traffic to detect quality changes and the extra cost of running two versions.\"",
+ "quiz": "You have a new prompt that passed offline tests. How would you release it to production?",
+ "papers": [
+  ["Google SRE Workbook: Canarying Releases", "https://sre.google/workbook/canarying-releases/", "how to run and judge a canary release"],
+  ["Martin Fowler: Feature Toggles", "https://martinfowler.com/articles/feature-toggles.html", "kinds of toggles and how to manage them"],
+  ["Martin Fowler: Blue Green Deployment", "https://martinfowler.com/bliki/BlueGreenDeployment.html", "two environments and a router switch"]
+ ],
+ "related": ["CI/CD for AI services", "Prompt versioning", "Production monitoring"],
+ "by": ["Production monitoring", "Model registry"]
+}

@@ -1,0 +1,31 @@
+{
+ "chapter": "18-safety-security",
+ "topic": "Content moderation",
+ "title": "Content moderation",
+ "sub": "Classify and filter harmful content.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "A moderation model scores text per harm category",
+  "Limits turn scores into severity levels; each level has an action",
+  "Choose limits by measuring on your own labelled messages"
+ ],
+ "where": [
+  "Chat assistants open to the public",
+  "Checking model replies before users see them",
+  "Review queues for borderline messages"
+ ],
+ "watch": [
+  "A lower limit blocks more good text; a higher one lets more harm through",
+  "Categories and scores differ between providers and cannot be compared directly",
+  "Self-harm needs a caring reply, not only a block"
+ ],
+ "answer": "\"I run a moderation model on user input and on model output. It scores each message per harm category such as harassment, hate, violence and self-harm. I set limits per category to get severity levels: high is blocked with a clear message, medium is flagged for human review, low is allowed. I choose limits by measuring harm caught and good text blocked on a labelled sample of my own traffic, and I review flagged items to improve them. Risks are over-blocking, missed harm and differences between languages.\"",
+ "quiz": "Your moderation limit blocks many honest messages. What do you measure before changing it?",
+ "papers": [
+  ["A Holistic Approach to Undesired Content Detection in the Real World", "https://arxiv.org/abs/2208.03274", "(2022): how a moderation system with categories, labelling and tuning was built"],
+  ["Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations", "https://arxiv.org/abs/2312.06674", "(2023): a model that classifies inputs and outputs against a category list"]
+ ],
+ "related": ["Guardrails", "Human-in-the-loop", "Collecting feedback"],
+ "by": ["Red teaming", "Secure AI architecture"]
+}

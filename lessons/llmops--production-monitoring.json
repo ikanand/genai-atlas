@@ -1,0 +1,31 @@
+{
+ "chapter": "17-llmops",
+ "topic": "Production monitoring",
+ "title": "Production monitoring",
+ "sub": "Latency, errors, cost, drift and quality signals, with alerts.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Health signals (latency, errors, cost) catch outages, not bad answers",
+  "Drift is a change in real inputs over time; quality signals measure answers",
+  "An alert needs a limit, a time window and an owner"
+ ],
+ "where": [
+  "A dashboard for a live assistant or agent",
+  "On-call rotations for AI features",
+  "Deciding when to roll back or retrain"
+ ],
+ "watch": [
+  "Alert fatigue: too many alerts get ignored",
+  "Sampled quality scores have noise; use enough answers per window",
+  "Logged prompts and answers may hold personal data"
+ ],
+ "answer": "\"I monitor three layers. Health: P95 latency, error rate and cost per day from traces and metrics. Drift: how the topics and shape of real requests change compared with launch. Quality: thumbs-down rate, a scored sample of answers and the no-answer rate. Each has a limit, a time window and an owner, and alerts link to traces. Risks are alert fatigue, noisy sample scores and sensitive data in logs.\"",
+ "quiz": "Latency and error rates are fine but users say answers got worse. What else do you monitor?",
+ "papers": [
+  ["Google SRE Book: Monitoring Distributed Systems", "https://sre.google/sre-book/monitoring-distributed-systems/", "the four golden signals and how to write useful alerts"],
+  ["OpenTelemetry: Semantic conventions for generative AI", "https://opentelemetry.io/docs/specs/semconv/gen-ai/", "standard metric and attribute names for model calls"]
+ ],
+ "related": ["Observability", "Latency percentiles (P50, P95, P99)", "Cost tracking", "LLM-as-judge"],
+ "by": ["Feedback loops", "Continual learning"]
+}

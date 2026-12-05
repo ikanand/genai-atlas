@@ -1,0 +1,31 @@
+{
+ "chapter": "13-evaluation",
+ "topic": "Answer metrics",
+ "title": "Answer metrics",
+ "sub": "Groundedness, relevance and completeness: is the answer supported, on topic and whole?",
+ "minutes": 8,
+ "steps": 6,
+ "remember": [
+  "Groundedness: share of the answer's claims that the given context supports",
+  "Relevance: does the answer address the question that was asked",
+  "Completeness: share of the required points the answer includes"
+ ],
+ "where": [
+  "Scoring RAG answers against retrieved context",
+  "Comparing two prompts or two models on the same golden questions",
+  "Finding which kind of failure a bad answer has"
+ ],
+ "watch": [
+  "One blended score hides which of the three failed",
+  "Claim splitting and judging are done by an LLM judge and can be wrong, so spot-check by hand",
+  "Completeness needs the required points written down in the golden dataset"
+ ],
+ "answer": "\"What: answer metrics score the generated text itself. How: I split the answer into claims and check each against the context for groundedness, rate relevance to the question with a rubric, and check the required points from the golden dataset for completeness. With what: an LLM judge plus a golden dataset, often through a library such as RAGAS. Why: each metric points to a different fix. Risks: judge errors and one blended score, so I report the three scores separately and spot-check by hand.\"",
+ "quiz": "An answer is accurate but misses two of the three points the user needs. Which metric is low?",
+ "papers": [
+  ["Ragas: Automated Evaluation of Retrieval Augmented Generation","https://arxiv.org/abs/2309.15217","(2023): reference-free metrics for RAG such as faithfulness and answer relevance"],
+  ["Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena","https://arxiv.org/abs/2306.05685","(2023): when and how an LLM can grade answers, and where it is biased"]
+ ],
+ "related": ["LLM-as-judge","Golden datasets","Pairwise comparison and rubric scoring","Retrieval metrics"],
+ "by": ["RAG evaluation: faithfulness, relevance, context precision","Hallucination detection"]
+}

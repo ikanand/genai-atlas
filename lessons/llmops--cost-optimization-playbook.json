@@ -1,0 +1,30 @@
+{
+ "chapter": "17-llmops",
+ "topic": "Cost optimization playbook",
+ "title": "Cost optimization playbook",
+ "sub": "Ordered steps to cut LLM spend without hurting quality.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Measure where the cost is before changing anything",
+  "Cache repeats, shorten repeated prompts, then route easy jobs to smaller models",
+  "Re-run your test questions after every change"
+ ],
+ "where": [
+  "A bill that grew faster than usage",
+  "Planning a feature that will serve many users",
+  "Monthly cost review with the product team"
+ ],
+ "watch": [
+  "Savings that lower answer quality are not savings",
+  "Output tokens usually cost more than input tokens",
+  "Cached answers can go stale; decide how long to keep them"
+ ],
+ "answer": "\"First I measure which feature, model and part of the prompt costs most. Then I apply cheap, low-risk changes in order: cache repeated questions, shorten prompts that are sent on every call, and route easy requests to a smaller model while keeping the large model for hard ones. After each change I run the golden test set and keep the change only if quality holds, and I re-measure because usage and prices move. Risks are stale cache entries and routing mistakes that hurt quality.\"",
+ "quiz": "Your bill is too high. Why do you measure before choosing a fix?",
+ "papers": [
+  ["FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance", "https://arxiv.org/abs/2305.05176", "(2023): prompt adaptation, caching and model cascades to cut cost"]
+ ],
+ "related": ["Cost tracking", "Prompt cache vs semantic cache", "Small vs large routing", "Token cost control"],
+ "by": ["Production monitoring"]
+}

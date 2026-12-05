@@ -1,0 +1,31 @@
+{
+ "chapter": "13-evaluation",
+ "topic": "Tool call accuracy",
+ "title": "Tool call accuracy",
+ "sub": "Did the agent pick the right tools, with the right arguments, in a sensible order?",
+ "minutes": 8,
+ "steps": 6,
+ "remember": [
+  "Compare the agent's tool calls with the expected calls for the task: names first, then argument values",
+  "Also check the order and whether any call was unnecessary",
+  "Report each check separately, then require the checks that matter for a pass"
+ ],
+ "where": [
+  "Testing agents that call APIs, databases or other tools",
+  "Comparing tool descriptions and schemas, prompts and models",
+  "Catching risky calls such as acting on the wrong record"
+ ],
+ "watch": [
+  "Some tasks have more than one valid call sequence, so allow alternatives",
+  "Free-text arguments cannot be matched exactly and may need a judge",
+  "Correct calls do not guarantee a correct final answer, so also score the outcome"
+ ],
+ "answer": "\"What: tool call accuracy checks that an agent called the right tools with the right arguments in a sensible order. How: for each golden task I store the expected calls, compare tool names, compare argument values, check the order and count unnecessary calls, then score each check separately. With what: a golden dataset of tasks with expected calls and a test harness with mocked tools. Why: wrong or extra calls cost money and can change the wrong data. Risks: tasks with several valid paths and free-text arguments, so I allow alternatives and use a judge for text.\"",
+ "quiz": "An agent calls the right tool but with the wrong record id. Which check fails, and why does it matter?",
+ "papers": [
+  ["Gorilla: Large Language Model Connected with Massive APIs","https://arxiv.org/abs/2305.15334","(2023): evaluates whether models call APIs with correct names and arguments"],
+  ["tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains","https://arxiv.org/abs/2406.12045","(2024): checks an agent's final database state and policy compliance across tool calls"]
+ ],
+ "related": ["Trajectory evaluation","Golden datasets","How tool calling works","Regression tests and eval gates"],
+ "by": ["Regression tests and eval gates"]
+}

@@ -1,0 +1,31 @@
+{
+ "chapter": "18-safety-security",
+ "topic": "Prompt injection: direct and indirect",
+ "title": "Prompt injection: direct and indirect",
+ "sub": "Attacks typed by the user, or hidden in documents and tool results the model reads.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "A model cannot reliably separate instructions from data in its input",
+  "Direct: the user types the attack. Indirect: it hides in content the model reads",
+  "No complete defence is known, so limit what a successful attack can do"
+ ],
+ "where": [
+  "Assistants that read web pages, emails or documents",
+  "Agents with tools that send, delete or pay",
+  "RAG systems that retrieve text from many sources"
+ ],
+ "watch": [
+  "Hidden text can sit in pages, PDFs, images or metadata the user never sees",
+  "Detectors can be bypassed with new wording",
+  "Giving the model more tools increases what an attack can do"
+ ],
+ "answer": "\"Prompt injection exploits that a model reads instructions and data as one stream of text. Direct injection is typed by the user; indirect injection hides in pages, documents or tool results and targets the user. There is no complete defence, so I layer: treat retrieved text as untrusted data, give the model least-privilege tools, require human approval for risky actions, scan inputs with a detector and check outputs for leaks. I test with known attack sets before release.\"",
+ "quiz": "An agent summarizes emails and can also send emails. What could go wrong, and what would you limit?",
+ "papers": [
+  ["Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection", "https://arxiv.org/abs/2302.12173", "(2023): introduces indirect prompt injection and shows attacks on real applications"],
+  ["Formalizing and Benchmarking Prompt Injection Attacks and Defenses", "https://arxiv.org/abs/2310.12815", "(2023): a framework and benchmark for attacks and defences"]
+ ],
+ "related": ["Guardrails", "Least-privilege tools", "Human-in-the-loop", "MCP security risks"],
+ "by": ["Jailbreaks", "OWASP Top 10 for LLM applications", "Data leakage and exfiltration", "Least-privilege tools"]
+}

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pagination - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<a class="brand" href="../index.html" style="color:inherit;text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</a>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Backend for AI apps</span><span data-i="chevron-right"></span><b>Pagination</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>263 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">14. Backend for AI apps / Lesson 11 of 12</div><h1>Pagination</h1><p class="sub">Return big lists in pages, and keep the pages consistent while the data changes.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>7 min</span><span class="chip c2"><span data-i="gauge"></span>Beginner</span><span class="chip c3"><span data-i="list-ordered"></span>6 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="Pagination animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>Never return an unbounded list: send a page and a way to ask for the next one</li><li>Offset and limit are simple, but pages shift when rows are added and deep offsets get slow</li><li>Cursor paging continues after the last item seen, and needs a stable total order such as time then id</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Listing documents, chats, runs and traces in an AI product</li><li>Exporting logs or evaluation results page by page</li><li>Search results in a UI</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>Sorting by a value with ties, such as a timestamp, can repeat or skip items between pages</li><li>Cursors should be treated as opaque and may expire</li><li>Deep pages of search results are costly and may be capped by the search engine</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"What: pagination returns a long list in pages. How: I cap the page size, and for lists that change I use cursor paging: the response carries a cursor for the last item and the next request asks for items after it, ordered by a unique key such as created time then id. Offset and limit are fine for small, static lists. With what: indexed ordering columns and an opaque cursor token. Why: small responses, fast queries and no repeats or gaps when data changes. Risks: ties in the sort key and deep search pages, so I add an id tie-breaker and cap depth."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">A new row is added while a user pages through a list with offset and limit. What can go wrong, and how does a cursor avoid it?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://use-the-index-luke.com/sql/partial-results/fetch-next-page">Use The Index, Luke: Fetching the next page (Markus Winand)</a> explains offset paging and keyset paging and why the second scales better</li><li><a href="https://www.postgresql.org/docs/current/queries-limit.html">PostgreSQL documentation: LIMIT and OFFSET</a> how limit and offset work and why a unique ORDER BY is needed for predictable pages</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>Database indexing</li><li>SQL vs NoSQL</li><li>Rate limiting</li><li>Application logging and metrics</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul></ul></div>
+</div>
+<script src="../lib/course.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"id": "backend-for-ai--pagination", "chapters": [{"name": "Welcome", "total": 2, "done": 2, "cur": false}, {"name": "LLM basics", "total": 11, "done": 11, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 5, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 9, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 10, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 9, "cur": false}, {"name": "Model selection", "total": 5, "done": 5, "cur": false}, {"name": "Agents", "total": 18, "done": 18, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 17, "cur": false}, {"name": "Under the hood", "total": 10, "done": 10, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 14, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 16, "cur": false}, {"name": "Context engineering and memory", "total": 12, "done": 12, "cur": false}, {"name": "Evaluation", "total": 16, "done": 16, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 12, "cur": true}, {"name": "LLM integration and deployment", "total": 12, "done": 12, "cur": false}, {"name": "AI front ends", "total": 5, "done": 5, "cur": false}, {"name": "LLMOps", "total": 15, "done": 15, "cur": false}, {"name": "Safety and security", "total": 13, "done": 6, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 11, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 0, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 5, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 0, "cur": false}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}, {"name": "Architect practice", "total": 1, "done": 1, "cur": false}, {"name": "Reference", "total": 1, "done": 1, "cur": false}], "topics": [["Async and await", "done", "backend-for-ai--async-and-await.html"], ["SQL vs NoSQL", "done", "backend-for-ai--sql-vs-nosql.html"], ["Database indexing", "done", "backend-for-ai--database-indexing.html"], ["Transactions and ACID", "done", "backend-for-ai--transactions-and-acid.html"], ["Caching with Redis", "done", "backend-for-ai--caching-with-redis.html"], ["Message queues", "done", "backend-for-ai--message-queues.html"], ["Background jobs", "done", "backend-for-ai--background-jobs.html"], ["Rate limiting", "done", "backend-for-ai--rate-limiting.html"], ["Idempotency keys", "done", "backend-for-ai--idempotency-keys.html"], ["File uploads to object storage", "done", "backend-for-ai--file-uploads-to-object-storage.html"], ["Pagination", "cur", "backend-for-ai--pagination.html"], ["Application logging and metrics", "done", "backend-for-ai--application-logging-and-metrics.html"]], "nextUrl": "backend-for-ai--application-logging-and-metrics.html"};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+const C=window.ATLAS_COURSE; /* central course data (docs/lib/course.js); falls back to the META baked into this page */
+if(C){
+  const done=m=>m.topics.filter(t=>t[1]).length;
+  $("mods").innerHTML=C.chapters.map((m,i)=>{const cur=m.topics.some(t=>t[1]===META.id);return `<li><div class="mrow" data-toggle="1" style="cursor:pointer"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(m.n).padStart(2,"0")}. ${m.name}</span><em>${done(m)}/${m.topics.length}</em></div><ul class="tops"${cur?"":" hidden"}>${m.topics.map(t=>{const c=t[1]===META.id,ic=c?"circle-play":t[1]?"circle-check":"circle";const lab=t[1]&&!c?`<a href="${t[1]}.html" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0];return `<li class="${c?"cur":t[1]?"done":""}">${ih(ic,13)}${lab}</li>`}).join("")}</ul></li>`}).join("");
+  $("mods").addEventListener("click",e=>{const r=e.target.closest("[data-toggle]");if(r){const u=r.nextElementSibling;u.hidden=!u.hidden}});
+  const k=C.order.indexOf(META.id);META.nextUrl=k>=0&&k<C.order.length-1?C.order[k+1]+".html":META.nextUrl;
+}else{
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[2]&&t[1]!=="cur"?`<a href="${t[2]}" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+}
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+const ic=(p,name,x,y,size,color)=>{const e=iconEl(name,size);e.setAttribute("x",x-size/2);e.setAttribute("y",y-size/2);e.setAttribute("color",color);p.appendChild(e);return e};
+const G=[],KIDS=[];
+const grp=()=>{const g=mk("g",{},svg);G.push(g);return g};
+const kid=g=>{const k=mk("g",{},g);KIDS.push(k);return k};
+const rowc=(p,x,y,w,h,s,o={})=>{const g=kid(p);mk("rect",{x,y,width:w,height:h,rx:8,fill:o.fill||"#fbf5ea",stroke:o.stroke||"#d6ccbb","stroke-width":1.4},g);txt(g,x+12,y+h/2+5,s,{fs:o.fs||13,wt:o.wt||600});if(o.icon)ic(g,o.icon,x+w-20,y+h/2,16,o.ic||TXT);return g};
+const stage=(tl,i,kids=[],gap=.4)=>{out(tl,G.filter((_,j)=>j!==i),0,.35);tl.to(G[i],{autoAlpha:1,duration:.4},.35);kids.forEach((k,j)=>inn(tl,k,.9+j*gap))};
+const tk=(p,x,y,s,o)=>{const k=kid(p);txt(k,x,y,s,o);return k};
+const BADF="#f6d9d4",GOODF="#cfe5b4";
+let K={};
+function buildWorld(){resetWorld();G.length=0;KIDS.length=0;K={};
+const cells=(g,y,labels,o={})=>{const k=kid(g);labels.forEach((s,i)=>{const x=46+i*62,fill=(o.fills&&o.fills[i])||"#fbf5ea";mk("rect",{x,y,width:54,height:36,rx:8,fill,stroke:(o.strokes&&o.strokes[i])||"#d6ccbb","stroke-width":1.6},k);txt(k,x+27,y+23,s,{fs:14,wt:700,a:"middle"})});return k};
+const ring=(g,i0,n,y,col)=>{const k=kid(g);mk("rect",{x:46+i0*62-4,y:y-5,width:n*62-4,height:46,rx:10,fill:"none",stroke:col,"stroke-width":3,"stroke-dasharray":"7 5"},k);return k};
+/* 0 */
+let g=grp();panel(g,30,90,540,330,"Return everything at once","list");
+K.a=[rowc(g,46,140,508,36,"10,000 documents in the list",{fs:12.5}),rowc(g,46,182,508,36,"Each about 2 KB, so one response is about 20 MB (example)",{fs:12})];
+const ba=kid(g);txt(ba,46,262,"sent",{fs:12.5,wt:700});mk("rect",{x:110,y:246,width:400,height:22,rx:5,fill:"#e0b052"},ba);txt(ba,516,262,"20 MB",{fs:12,wt:700});
+txt(ba,46,298,"shown",{fs:12.5,wt:700});mk("rect",{x:110,y:282,width:2,height:22,rx:1,fill:GOOD},ba);txt(ba,122,298,"20 documents = 40 KB",{fs:12,wt:700,fill:GOOD});K.a.push(ba);
+K.a.push(tk(g,46,346,"The screen shows 20 and the server sent 10,000. Slow, costly,",{fs:12.5,wt:700}),tk(g,46,366,"and it can run the server out of memory. Send a page instead.",{fs:12.5,wt:700}));
+/* 1 offset */
+g=grp();panel(g,30,90,540,330,"Offset and limit","hash");
+const L1=["A","B","C","D","E","F","G"],L2=["N","A","B","C","D","E","F","G"];
+K.o=[tk(g,46,154,"newest first, request: limit=3, offset=0",{fs:12,fill:MUTE,wt:600}),cells(g,168,L1,{fills:["#cfe5b4","#cfe5b4","#cfe5b4"]}),ring(g,0,3,168,GOOD),tk(g,46,240,"new document N arrives at the front, then: limit=3, offset=3",{fs:12,fill:MUTE,wt:600}),cells(g,252,L2,{fills:[AMBER,0,0,BADF,"#cfe5b4","#cfe5b4"].map(v=>v||"#fbf5ea")}),ring(g,3,3,252,BAD)];
+K.o.push(tk(g,46,336,"Page 2 starts at position 3, so C appears again: a repeat.",{fs:12.5,wt:700,fill:BAD}),tk(g,46,362,"Deep offsets are also slow: the database still walks past",{fs:12.5}),tk(g,46,380,"every skipped row. Simple, but weak for big, changing lists.",{fs:12.5}));
+/* 2 cursor */
+g=grp();panel(g,30,90,540,330,"Cursor paging","bookmark");
+K.c=[tk(g,46,154,"request: limit=3  (no cursor)  returns A, B, C and cursor C",{fs:12,fill:MUTE,wt:600}),cells(g,168,L1,{fills:["#cfe5b4","#cfe5b4","#cfe5b4"]}),ring(g,0,3,168,GOOD),tk(g,46,240,"N arrives, then: limit=3, after=C",{fs:12,fill:MUTE,wt:600}),cells(g,252,L2,{fills:[AMBER,0,0,"#fbf5ea","#cfe5b4","#cfe5b4","#cfe5b4"].map(v=>v||"#fbf5ea")}),ring(g,4,3,252,GOOD)];
+K.c.push(tk(g,46,336,"Page 2 continues right after C: D, E, F. No repeat.",{fs:12.5,wt:700,fill:GOOD}),tk(g,46,362,"The cursor says where we stopped, not how many to skip.",{fs:12.5}),tk(g,46,380,"With an index the database jumps straight there: fast on any page.",{fs:12.5}));
+/* 3 stable order */
+g=grp();panel(g,30,90,540,330,"Stable ordering","arrow-down-up");
+txt(g,46,152,"4 documents share one timestamp. limit=2",{fs:12,fill:MUTE,wt:600});
+const side=(x,title,p1,p2,fill1,fill2,note,col)=>{const k=kid(g);box(k,x,166,246,130,{flat:true});txt(k,x+12,190,title,{fs:12.5,wt:700});txt(k,x+12,216,"page 1:",{fs:12,fill:MUTE});p1.forEach((v,i)=>{mk("rect",{x:x+80+i*50,y:200,width:42,height:24,rx:6,fill:fill1[i],stroke:"#d6ccbb"},k);txt(k,x+101+i*50,217,v,{fs:12.5,wt:700,a:"middle"})});txt(k,x+12,250,"page 2:",{fs:12,fill:MUTE});p2.forEach((v,i)=>{mk("rect",{x:x+80+i*50,y:234,width:42,height:24,rx:6,fill:fill2[i],stroke:"#d6ccbb"},k);txt(k,x+101+i*50,251,v,{fs:12.5,wt:700,a:"middle"})});txt(k,x+12,282,note,{fs:12,wt:700,fill:col});return k};
+K.t=[side(46,"sort by time only",["41","43"],["43","42"],["#fbf5ea","#fbf5ea"],[BADF,"#fbf5ea"],"43 twice, 44 missed",BAD),side(308,"sort by time, then id",["41","42"],["43","44"],["#cfe5b4","#cfe5b4"],["#cfe5b4","#cfe5b4"],"each exactly once",GOOD)];
+K.t.push(tk(g,46,330,"Ties can be ordered differently on each query. Add a unique",{fs:12.5,wt:700}),tk(g,46,350,"tie-breaker such as the id, so the order is the same every time.",{fs:12.5,wt:700}),tk(g,46,378,"Example ids; the shuffled order shows what ties can do.",{fs:12,fill:MUTE}));
+/* 4 search */
+g=grp();panel(g,30,90,540,330,"Paging search results","search");
+const SRH=[["Deep pages cost more","many engines rank offset + limit results, then drop the first offset"],["Results can move","the index changes between requests, so ranks shift"],["Common practice","cap how deep users can go, or page with a cursor of score and id"]];
+K.sr=SRH.map((r,i)=>{const k=kid(g),y=142+i*66;mk("rect",{x:46,y,width:508,height:56,rx:8,fill:i%2?"#f3ebdd":"#fbf5ea"},k);txt(k,58,y+22,r[0],{fs:13.5,wt:700});txt(k,58,y+43,r[1],{fs:11.5,fill:MUTE});return k});
+K.sr.push(tk(g,46,356,"For RAG, only the top few chunks go to the model, so deep",{fs:12.5,wt:700}),tk(g,46,376,"paging mostly matters for search screens and exports.",{fs:12.5,wt:700}),tk(g,46,400,"Details depend on the search engine you use.",{fs:12,fill:MUTE}));
+/* 5 solved */
+g=grp();panel(g,30,90,540,330,"The same list, paged well (example)","circle-check");
+K.z=[rowc(g,46,140,508,34,"GET /documents?limit=3",{fs:12.5}),rowc(g,46,178,508,34,"returns A, B, C and next = C",{fs:12.5,fill:GOODF}),rowc(g,46,216,508,34,"GET /documents?limit=3&after=C",{fs:12.5}),rowc(g,46,254,508,34,"returns D, E, F and next = F  (N arrived, no repeat)",{fs:12,fill:GOODF})];
+K.z.push(tk(g,46,320,"Ordered by created time, then id. Page size capped,",{fs:12.5,wt:700}),tk(g,46,340,"for example at 100. Fast pages, no repeats, no gaps.",{fs:12.5,wt:700}),tk(g,46,372,"The cursor is an opaque token: clients should not build it.",{fs:12,fill:MUTE}));
+hid(G,KIDS);
+}
+const STEPS=[
+tl=>stage(tl,0,K.a,.45),
+tl=>stage(tl,1,K.o,.45),
+tl=>stage(tl,2,K.c,.45),
+tl=>stage(tl,3,K.t,.5),
+tl=>stage(tl,4,K.sr,.5),
+tl=>stage(tl,5,K.z,.5)
+];
+const N=[
+{t:"Problem",tag:"THE PROBLEM",q:"What if a list has 10,000 items?",h:"Returning everything is too much",b:`<p>An API lists a user's 10,000 documents. At about 2 KB each, one response is around 20 MB, while the screen shows 20.</p><p>It is slow, costs bandwidth and can exhaust the server's memory.</p>`,k:"Send a page at a time, with a way to ask for the next.",f:"Counts and sizes are examples."},
+{t:"Offset",tag:"STEP 1",q:"What is the simplest way to page?",h:"Offset and limit",b:`<p><b>Limit</b> is how many items to return and <b>offset</b> is how many to skip. Page 2 of size 3 is offset 3, limit 3.</p><p>But if a new document is added at the front between requests, everything shifts and C shows up twice.</p>`,k:"Offset paging shifts when data changes and slows down when deep.",f:"Fine for small lists that rarely change."},
+{t:"Cursor",tag:"STEP 2",q:"How do we avoid the shifting?",h:"Continue after the last item seen",b:`<p>Each page returns a <b>cursor</b>, a marker for the last item. The next request asks for items after it.</p><p>New documents at the front do not move the marker, so there are no repeats, and an index finds the spot quickly.</p>`,k:"A cursor remembers where you stopped, not how far you have counted.",f:"Cursors are often opaque encoded tokens, and some expire."},
+{t:"Ordering",tag:"STEP 3",q:"What does the cursor depend on?",h:"The order must be stable",b:`<p>Paging only works if the order is the same on every request. If several rows share a timestamp, the database may order them differently each time.</p><p>Sort by time and then by id, so every row has one fixed place.</p>`,k:"Always sort by a unique combination, such as time then id.",f:"The shuffled order in the example shows what ties can do. Some databases always order ties the same way, but you should not rely on it."},
+{t:"Search",tag:"STEP 4",q:"Does this work for search results too?",h:"Search results are harder to page",b:`<p>Results are sorted by relevance score, which can change as the index changes. Many engines also do more work for deep pages.</p><p>So search screens often cap how deep you can go.</p>`,k:"Page search results shallowly, or with a cursor of score and id.",f:"Behaviour differs between search engines and vector stores. Check the one you use."},
+{t:"Solved",tag:"PROBLEM SOLVED",q:"So how do we list the 10,000 documents?",h:"Small pages with a stable cursor",b:`<p>The client asks for 3 items, gets A, B, C and a cursor, then asks for the next 3 after C, even though N arrived in between.</p><p>Each response is small and each item appears exactly once.</p>`,k:"Cap the page size, use a cursor and a unique order.",f:"The page size of 3 is for the picture. Real pages are often 20 to 100 items."}];
+const LEARN=["Why not return everything","Offset and limit","Cursor paging","Stable ordering","Paging search results","The whole flow"];
+const LMAP=[0,1,2,3,4,5,6];
+const MQ=[["Offset paging shifts so an item can repeat; a cursor continues after the last item",1,"Right. The cursor does not depend on positions."],["Nothing, offset paging always works",0,"No. Added rows shift positions between requests."],["The database adds the row to the end of every page",0,"No. The new row changes positions, causing repeats or gaps."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>

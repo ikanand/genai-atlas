@@ -1,0 +1,32 @@
+{
+ "chapter": "14-backend-for-ai",
+ "topic": "File uploads to object storage",
+ "title": "File uploads to object storage",
+ "sub": "Send large files straight to storage with short-lived signed URLs, not through your API server.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Object storage keeps files as objects and is built for large uploads; your API server is not",
+  "A pre-signed URL lets one client upload one object for a short time without holding your credentials",
+  "Multipart upload sends big files in parts so only a failed part is retried; scan and limit every upload before use"
+ ],
+ "where": [
+  "Users uploading PDFs, audio or images for an AI pipeline",
+  "Storing source documents before chunking and embedding",
+  "Handing large model inputs and outputs between services"
+ ],
+ "watch": [
+  "Signed URLs are bearer links: anyone who has one can use it until it expires, so keep expiry short",
+  "Check file type by content, not only by file name, and enforce a size limit",
+  "Never process an uploaded file before it has been scanned and accepted"
+ ],
+ "answer": "\"What: object storage plus pre-signed URLs lets clients upload large files directly. How: the client asks my API for permission, the API checks the user and returns a short-lived signed URL for one object key, the client uploads straight to storage, using multipart upload for big files, then tells the API or storage notifies it. With what: an object store, signing in the API and a scan step before processing. Why: the API server never carries the bytes, so it stays small and fast. Risks: leaked or long-lived URLs, wrong file types and unscanned files, so I keep expiries short, check content type and size and quarantine until scanned.\"",
+ "quiz": "Why should a pre-signed URL expire quickly, and what does it allow?",
+ "papers": [
+  ["Amazon S3 documentation: Sharing objects with presigned URLs","https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html","one widely used implementation of pre-signed URLs"],
+  ["Amazon S3 documentation: Uploading and copying objects using multipart upload","https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html","how large objects are uploaded in parts"],
+  ["OWASP File Upload Cheat Sheet","https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html","risks of accepting uploads and how to limit them"]
+ ],
+ "related": ["Background jobs","Message queues","Rate limiting","Idempotency keys"],
+ "by": []
+}

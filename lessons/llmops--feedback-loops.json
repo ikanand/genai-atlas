@@ -1,0 +1,30 @@
+{
+ "chapter": "17-llmops",
+ "topic": "Feedback loops",
+ "title": "Feedback loops",
+ "sub": "Turn user feedback and failures into new test cases and fixes.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Collect, triage, add to the test set, fix: then repeat",
+  "Sort reports by cause so you fix the biggest one first",
+  "Every confirmed failure becomes a test case"
+ ],
+ "where": [
+  "Thumbs up and down in a chat window",
+  "Support hand-offs and repeated questions as failure signals",
+  "Growing the golden test set from real traffic"
+ ],
+ "watch": [
+  "Most users never give feedback, so silent failures remain",
+  "Feedback and logs can contain personal data; remove it before reuse",
+  "Fixing one cause can hurt another, so rerun the whole test set"
+ ],
+ "answer": "\"I run a loop: collect ratings, comments, human hand-offs and repeated questions with the full context; triage them by cause such as retrieval, prompt or model; turn confirmed failures into golden test cases; then fix the biggest cause and rerun the whole test set before release. Over time the test set reflects real usage and prevents regressions. Risks are sparse feedback, personal data in reports and fixes that regress other cases.\"",
+ "quiz": "Users keep reporting the same wrong answer. What process makes sure it is fixed and stays fixed?",
+ "papers": [
+  ["Red Teaming Language Models to Reduce Harms", "https://arxiv.org/abs/2209.07858", "(2022): collecting and studying failures found by attackers, to reduce harms"]
+ ],
+ "related": ["Collecting feedback", "Golden datasets", "Error analysis", "Regression tests and eval gates"],
+ "by": ["Continual learning"]
+}

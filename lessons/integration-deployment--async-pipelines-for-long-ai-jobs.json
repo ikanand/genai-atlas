@@ -1,0 +1,8 @@
+{"chapter":"15-integration-deployment","topic":"Async pipelines for long AI jobs","title":"Async pipelines for long AI jobs","sub":"Queue, process, store and notify for jobs that take minutes.","minutes":8,"steps":7,
+"remember":["Reply at once with a job ID; do the work in the background","Poll for status, or use a webhook so the service calls you","Retry a few times with one job ID, then park failures in a dead-letter queue"],
+"where":["Document analysis and report generation","Video, audio or image jobs that take minutes","Agent runs that take longer than a web request"],
+"watch":["Holding a web request open for minutes","Webhooks without signature checks or a polling fallback","Retries that repeat finished work"],
+"answer":"\"I do not hold a request open for a long job. The API validates the request, writes a job to a queue and returns 202 with a job ID. Workers process it, report progress, store the result and update the status. The client polls or receives a signed webhook. Jobs carry an ID so retries are idempotent, retry with backoff a limited number of times, and failures go to a dead-letter queue.\"",
+"quiz":"Why return a job ID at once instead of waiting for the result?",
+"papers":[["Azure Architecture Center: Asynchronous Request-Reply pattern","https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply","the submit and poll pattern with HTTP 202"],["MDN: 202 Accepted","https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/202","what the 202 status code means"]],
+"related":["Batch inference","Quotas and capacity","Load balancing and autoscaling"],"by":["Multi-tenant design"]}

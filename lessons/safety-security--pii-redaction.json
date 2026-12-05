@@ -1,0 +1,31 @@
+{
+ "chapter": "18-safety-security",
+ "topic": "PII redaction",
+ "title": "PII redaction",
+ "sub": "Detect and mask personal data before and after model calls.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "PII is data that points to a real person: names, emails, card numbers, addresses",
+  "Detect with patterns, checksums and models; mask with tags of the same type",
+  "Redact before the model call and in logs; restore real values only for the same user"
+ ],
+ "where": [
+  "Chat assistants that receive free text from customers",
+  "Logging and tracing of prompts and answers",
+  "Sending data to a model provider outside your own network"
+ ],
+ "watch": [
+  "Detectors miss some items and mask some harmless text",
+  "A mapping table of tags to real values is itself sensitive; keep it short-lived",
+  "Data can also appear in documents the assistant retrieves, not only in user messages"
+ ],
+ "answer": "\"I redact personal data before text reaches the model and before it is logged. Pattern and checksum detectors catch structured data like emails and card numbers, and a language-model detector catches names and addresses. Each find is replaced with a typed tag, with the same tag for the same value, so the model keeps the meaning. A short-lived mapping restores real values only in the reply to the same user. I measure recall on a labelled sample, because detectors miss items and over-mask.\"",
+ "quiz": "A customer pastes a card number into the chat. What happens to it in your pipeline?",
+ "papers": [
+  ["Microsoft Presidio documentation", "https://microsoft.github.io/presidio/", "an open-source toolkit for detecting and anonymizing personal data"],
+  ["Extracting Training Data from Large Language Models", "https://arxiv.org/abs/2012.07805", "(2020): models can reproduce personal data seen in training, a reason to keep it out"]
+ ],
+ "related": ["Application logging and metrics", "Data leakage and exfiltration", "Guardrails"],
+ "by": ["Data leakage and exfiltration", "Secure AI architecture"]
+}

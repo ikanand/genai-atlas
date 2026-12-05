@@ -1,0 +1,8 @@
+{"chapter":"16-ai-frontends","topic":"Chat state and history","title":"Chat state and history","sub":"Store sessions, manage context limits and resume multi-step flows.","minutes":7,"steps":6,
+"remember":["The model has no memory: the app stores messages under a session ID and resends them","History is trimmed or summarised so each request fits the context window","Multi-step flows save their own state so users can resume"],
+"where":["Chat assistants that users return to","Support flows with several steps","Long agent conversations"],
+"watch":["Silent truncation of the oldest messages","Summaries that drop important details","Sessions that any signed-in user could open"],
+"answer":"\"The model is stateless, so the application stores each message in a database under a session ID tied to the user. On every turn it builds a prompt from the system prompt, a summary of older turns and the most recent messages, sized to fit the context window, while the full history stays in storage. Multi-step flows keep explicit state, such as the current step and collected answers, so they can be resumed, rather than relying on the model to recall it.\"",
+"quiz":"Why store the full history if each request only sends a trimmed version?",
+"papers":[["Lost in the Middle: How Language Models Use Long Contexts","https://arxiv.org/abs/2307.03172","(2023): models use information in the middle of long inputs less well, a reason to trim rather than send everything"]],
+"related":["Context window","Streaming UI","Securing the front end"],"by":["Securing the front end"]}

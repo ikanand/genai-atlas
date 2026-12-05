@@ -1,0 +1,30 @@
+{
+ "chapter": "13-evaluation",
+ "topic": "Regression tests and eval gates",
+ "title": "Regression tests and eval gates",
+ "sub": "Run your evals on every change and stop a release that gets worse.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "A regression test reruns a fixed set of golden cases to check that a change did not break what worked",
+  "CI runs it automatically on every change, so nobody has to remember",
+  "An eval gate is a rule on the scores, such as a minimum pass rate, that blocks a release when it fails"
+ ],
+ "where": [
+  "Prompt, model and retrieval changes in a pull request",
+  "Model version upgrades from a provider",
+  "Release pipelines for AI features"
+ ],
+ "watch": [
+  "LLM outputs vary between runs, so leave a margin or repeat runs to avoid blocking on noise",
+  "Full eval runs cost money and time, so use a small set per change and the full set before release",
+  "A gate is only as good as the golden cases behind it, so keep adding failures you find in production"
+ ],
+ "answer": "\"What: regression tests rerun golden cases after every change, and an eval gate blocks a release when scores fall. How: CI runs a small smoke set on each pull request and the full set nightly or before release, compares the pass rate with the main branch, and enforces thresholds, including cases that must always pass. With what: a golden dataset, a test runner and a required CI check. Why: prompt and model changes quietly break old behaviour. Risks: noisy scores and cost, so I use margins, repeated runs and a layered suite.\"",
+ "quiz": "A prompt change lifts one case but drops the pass rate from 90% to 84% when the gate needs 88%. What happens, and what do you do?",
+ "papers": [
+  ["Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena","https://arxiv.org/abs/2306.05685","(2023): evidence on when an LLM judge agrees with people and where it is biased, relevant when a judge scores your gate"]
+ ],
+ "related": ["Golden datasets","LLM-as-judge","Online A/B evaluation","Trajectory evaluation"],
+ "by": ["Online A/B evaluation"]
+}
