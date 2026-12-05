@@ -13,7 +13,7 @@ W.sc5=txt(svg,300,320,"0 of 5",{fs:34,wt:700,a:"middle"});W.sc5b=txt(svg,300,352
 W.n5=txt(svg,300,410,"One try tells you almost nothing: the model picks words with some",{fs:13,fill:MUTE,a:"middle"});W.n5b=txt(svg,300,432,"chance, so the same prompt can pass today and fail a minute later.",{fs:13,fill:MUTE,a:"middle"});
 W.n5c=txt(svg,300,470,"So we measure many tries and count.",{fs:14,wt:700,a:"middle"});
 /* step 3: grid of 20 questions */
-const GR=[1,1,0,1,1,1,0,1,1,1,1,0,1,1,0,1,1,0,1,1];W.gr=GR.map((v,i)=>{const r=Math.floor(i/5),c=i%5,g=mk("g",{},svg),x=105+c*72,y=110+r*72;box(g,x,y,60,60,{flat:1,rx:8,fill:v?"#cfe5b4":"#f6c9c4",stroke:v?GOOD:BAD});txt(g,x+30,y+37,String(i+1),{fs:14,a:"middle",fill:MUTE,wt:600});return g});
+const GR=[1,1,0,1,1,1,0,1,0,1,1,0,1,1,0,1,1,0,1,1];W.gr=GR.map((v,i)=>{const r=Math.floor(i/5),c=i%5,g=mk("g",{},svg),x=105+c*72,y=110+r*72;box(g,x,y,60,60,{flat:1,rx:8,fill:v?"#cfe5b4":"#f6c9c4",stroke:v?GOOD:BAD});txt(g,x+30,y+37,String(i+1),{fs:14,a:"middle",fill:MUTE,wt:600});return g});
 W.pr=txt(svg,300,450,"0 of 20 passed",{fs:22,wt:700,a:"middle"});W.pr2=txt(svg,300,490,"0%",{fs:36,wt:700,a:"middle",fill:GOOD});W.pr3=txt(svg,300,525,"20 test questions, each marked pass or fail (example)",{fs:12.5,fill:MUTE,a:"middle"});
 /* step 4: compare A and B on 20 */
 W.cp=mk("g",{},svg);box(W.cp,40,110,520,250);txt(W.cp,60,140,"Pass rate on the same 20 questions (example)",{fs:12,fill:MUTE,wt:600});

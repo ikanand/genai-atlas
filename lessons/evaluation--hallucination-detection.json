@@ -20,7 +20,7 @@
   "A citation can exist and still not support the claim",
   "Repeated sampling multiplies cost and latency"
  ],
- "answer": "\"What: hallucination detection finds answers that state unsupported things. How: I check each claim against the retrieved context, verify that cited sources exist and support the claim, look at low token probabilities where the API gives them, compare several sampled answers for agreement, and route flagged answers to human review. With what: an LLM judge, simple lookups and a review queue. Why: no single signal is reliable, but together they catch most unsupported answers. Risks: judge errors, extra cost from sampling and confident wrong answers that slip through.\"",
+ "answer": "\"What: hallucination detection finds answers that state unsupported things. How: I check each claim against the retrieved context, verify that cited sources exist and support the claim, look at low token probabilities where the API gives them, compare several sampled answers for agreement, and route flagged answers to human review. With what: an LLM judge, simple lookups and a review queue. Why: no single signal is reliable, but together they catch more than any one alone. Risks: judge errors, extra cost from sampling and confident wrong answers that slip through.\"",
  "quiz": "A cited document exists but never mentions the warranty. Which check catches this, and why is a citation alone not enough?",
  "papers": [
   ["SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models","https://arxiv.org/abs/2303.08896","(2023): flags hallucinations by checking whether repeated samples agree"],

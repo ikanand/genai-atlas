@@ -6,7 +6,7 @@
  "minutes": 8,
  "steps": 7,
  "remember": [
-  "Pairwise comparison asks which of two answers is better, which is steadier than scoring one on a long scale",
+  "Pairwise comparison asks which of two answers is better, which is often easier for a judge than scoring one on a long scale",
   "Run each pair in both orders and count a win only when both agree",
   "A rubric defines each score level per criterion, so one answer gets a score you can act on"
  ],

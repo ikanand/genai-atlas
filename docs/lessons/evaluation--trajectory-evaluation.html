@@ -269,7 +269,7 @@ const n43=T(300,465,"Run A breaks the first rule, so it is flagged.");
 G[4]=[[h4,0],[pv,.8],...pl.map((l,i)=>[l,1.4+i*.5]),...ru.map((r,i)=>[r,2.8+i*.8]),[n41,5.6],[n42,6.2],[n43,6.8]];
 /* 5 tool call */
 const h5=P("Is each tool call correct?",300,45,{fs:13.5,icon:"wrench",...BL});
-const ck=["right tool","right order","right amount"];
+const ck=["right tool","right order id","right amount"];
 const hh=ck.map((c,i)=>R(txt(svg,300+i*95+30,112,c,{fs:12,a:"middle",wt:700,fill:MUTE})));
 const cl=[["issue_refund(1042, 12.50)",[1,1,1]],["issue_refund(1024, 12.50)",[1,0,1]]].map((r,i)=>{const g=R(mk("g",{},svg));const y=130+i*86;box(g,30,y,540,64,{flat:1,fill:r[1].every(Boolean)?"#e6f1dc":"#fde9d6",stroke:r[1].every(Boolean)?GOOD:BAD});txt(g,46,y+38,r[0],{fs:13,wt:700});r[1].forEach((k,j)=>{const p=pill(g,"",{fs:11,icon:k?"check":"x",w:0,...(k?OK:NO)});S(p,{x:330+j*95,y:y+32})});return g});
 const n51=T(300,330,"Check each call: the right tool, with the right arguments.",14,{wt:600,fill:TXT});
@@ -280,7 +280,7 @@ G[5]=[[h5,0],...hh.map((h,i)=>[h,.6]),...cl.map((c,i)=>[c,1+i*1.2]),[n51,4],[n52
 /* 6 efficiency */
 const h6=P("Efficiency: how many steps did it take?",300,45,{fs:13.5,icon:"coins",...BL});
 const eb=[["Reference path",4,"#dbe7ff",EDGE],["Run A",4,"#fde9d6",BAD],["Run B",9,"#fff1d6","#b4561c"]].map((b,i)=>{const g=R(mk("g",{},svg));const y=95+i*72;txt(g,50,y+4,b[0],{fs:13.5,wt:700});mk("rect",{x:50,y:y+14,width:500,height:32,rx:8,fill:PAPER,stroke:EDGE,"stroke-width":1.4},g);mk("rect",{x:50,y:y+14,width:b[1]*50,height:32,rx:8,fill:b[2],stroke:b[3],"stroke-width":1.6},g);txt(g,b[1]>6?64:60+b[1]*50,y+35,`${b[1]} steps`,{fs:12.5,wt:700});return g});
-const rp=P("Run B called lookup_order 4 times",300,340,{fs:13,icon:"repeat",...AM});
+const rp=P("Run B called lookup_order 6 times",300,340,{fs:13,icon:"repeat",...AM});
 const n61=T(300,395,"Extra steps and repeated calls cost time and money.",14,{wt:600,fill:TXT});
 const n62=T(300,421,"Run B is correct and safe, but 9 steps is more than twice 4.");
 const n63=T(300,445,"Step counts also reveal loops early. Counts are examples.",12.5);
