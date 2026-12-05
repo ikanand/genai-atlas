@@ -21,7 +21,7 @@ L[0]=[q0,g0,x0,n0,n0b];
 /* 1 references */
 const c1=CARD(40,60,520,290,"What the agent holds: paths, not contents","folder-tree","#dbe7ff");
 [["billing/annual-plans.md","#cfe5b4"],["billing/refunds.md","#cfe5b4"],["legal/terms-2024.md","#e8dfd2"],["archive/refunds-2019.md","#e8dfd2"],["... 496 more paths","#f2eadc"]].forEach((r,i)=>ROW(c1,56,130+i*40,488,r[1],r[0],{fs:13.5}));
-txt(c1,56,338,"about 1,000 tokens for the whole list (example)",{fs:12,fill:MUTE});
+txt(c1,56,338,"about 3,000 tokens for the whole list (example)",{fs:12,fill:MUTE});
 const n1=T(300,410,"A reference is a light identifier, such as a file path. Folder and");const n1b=T(300,434,"file names already hint at what is inside and how current it is.");
 L[1]=[c1,n1,n1b];
 /* 2 tools */
@@ -45,8 +45,8 @@ const n4=T(300,400,"Many agents mix both: small, stable notes are preloaded and 
 L[4]=[tb,n4,n4b];
 /* 5 solved */
 const g5=G();txt(g5,50,70,"Preload everything",{fs:13.5,wt:700});mk("rect",{x:50,y:82,width:500,height:26,rx:5,fill:"#b45309",stroke:EDGE,"stroke-width":1.4},g5);txt(g5,550,128,"400,000 tokens",{fs:12.5,fill:MUTE,a:"end",wt:600});
-txt(g5,50,170,"Fetch just in time",{fs:13.5,wt:700});mk("rect",{x:50,y:182,width:500,height:26,rx:5,fill:"#e8dfd2",stroke:EDGE,"stroke-width":1.4},g5);mk("rect",{x:50,y:182,width:4,height:26,fill:"#3f7a22"},g5);txt(g5,550,228,"2,000 tokens",{fs:12.5,fill:MUTE,a:"end",wt:600});
-txt(g5,50,258,"1,000 path list + 200 search results + 800 section = 2,000",{fs:12.5,fill:MUTE});
+txt(g5,50,170,"Fetch just in time",{fs:13.5,wt:700});mk("rect",{x:50,y:182,width:500,height:26,rx:5,fill:"#e8dfd2",stroke:EDGE,"stroke-width":1.4},g5);mk("rect",{x:50,y:182,width:5,height:26,fill:"#3f7a22"},g5);txt(g5,550,228,"4,000 tokens",{fs:12.5,fill:MUTE,a:"end",wt:600});
+txt(g5,50,258,"3,000 path list + 200 search results + 800 section = 4,000",{fs:12.5,fill:MUTE});
 const r5=P("Annual plans: refund within 30 days",300,320,{fs:14.5,icon:"circle-check",...OK});
 const n5=T(300,370,"The 30-day policy is a made-up example. The agent found it by");const n5b=T(300,394,"looking up one section of one file, not by carrying all 500.");
 L[5]=[g5,r5,n5,n5b];
@@ -54,11 +54,11 @@ hid(...A);}
 const STEPS=mkSteps(6);
 const N=[
 {t:"Problem",tag:"THE PROBLEM",q:"Why not load all the documents first?",h:"Preloading everything does not fit",b:`<p>An agent must answer <b>"What is the refund window for annual plans?"</b> from a folder of 500 documents. At about 800 tokens each, that is 400,000 tokens, far more than our example window of 128,000.</p><p>A preloaded copy also goes stale when a document changes.</p>`,k:"Loading everything up front is too big and goes out of date.",f:"Sizes are examples; the refund policy is made up."},
-{t:"References",tag:"STEP 1",q:"What does the agent keep instead?",h:"Keep light references",b:`<p>The agent holds only a list of <b>references</b>: file paths such as billing/refunds.md. That is about 1,000 tokens for all 500 files.</p><p>Paths and folder names already hint at content: "archive" suggests old material.</p>`,k:"Hold identifiers, not contents."},
+{t:"References",tag:"STEP 1",q:"What does the agent keep instead?",h:"Keep light references",b:`<p>The agent holds only a list of <b>references</b>: file paths such as billing/refunds.md. That is about 3,000 tokens for all 500 files (a short path is only a few tokens).</p><p>Paths and folder names already hint at content: "archive" suggests old material.</p>`,k:"Hold identifiers, not contents."},
 {t:"Tools",tag:"STEP 2",q:"How does a path become content?",h:"Give it lookup tools",b:`<p>The agent gets tools: <b>search</b> to find paths by words, <b>read</b> to load part of a file, <b>list</b> to see a folder. Tool calling was covered earlier.</p><p>Content enters the window only when a tool returns it.</p>`,k:"Tools fetch content at the moment it is needed."},
 {t:"Fetch",tag:"STEP 3",q:"What does a lookup look like?",h:"Search, then read the part you need",b:`<p>The agent searches "refund annual" and gets three paths. It reads lines 10 to 40 of billing/refunds.md and answers.</p><p>About 1,000 tokens came in, not 400,000.</p>`,k:"Just-in-time retrieval: fetch the piece when the step needs it.",f:"Sizes are examples."},
 {t:"Versus preload",tag:"STEP 4",q:"Is it always better?",h:"It trades speed for freshness and size",b:`<p>Fetching takes several tool calls, so it is slower than having text ready. In return the context stays small and reads the current file.</p><p>A poor search can miss the right file. Classic RAG, covered earlier, retrieves before the model runs; here the agent decides what to look up.</p>`,k:"Mix both: preload small stable notes, fetch the rest.",f:"Anthropic describes Claude Code as loading project notes up front and using search tools to fetch files just in time."},
-{t:"Solved",tag:"PROBLEM SOLVED",q:"What did our agent need in the end?",h:"Two lookups and 2,000 tokens",b:`<p>The agent carried 1,000 tokens of paths, searched, read one section and answered: annual plans can be refunded within 30 days.</p><p>It never held the other 499 files.</p>`,k:"Keep references in context and fetch the content on demand.",f:"All numbers and the policy are examples."}];
+{t:"Solved",tag:"PROBLEM SOLVED",q:"What did our agent need in the end?",h:"Two lookups and 4,000 tokens",b:`<p>The agent carried 3,000 tokens of paths, searched, read one section and answered: annual plans can be refunded within 30 days.</p><p>It never held the other 499 files.</p>`,k:"Keep references in context and fetch the content on demand.",f:"All numbers and the policy are examples."}];
 const LEARN=["Why preloading everything fails","What a light reference is","What lookup tools do","How a just-in-time lookup runs","How it compares with preloading"];
 const LMAP=[0,1,2,3,4,5];
 const MQ=[["Keep paths in context and fetch a section with a tool when needed",1,"Right. Content enters the window only when a step needs it."],["Load all 500 files into every prompt",0,"No. That is the approach that does not fit and goes stale."],["Never use tools, just guess from the filenames",0,"No. Names hint at content; the answer must come from reading the file."]];
