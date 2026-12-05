@@ -60,7 +60,7 @@ const n43=T(300,465,"Run A breaks the first rule, so it is flagged.");
 G[4]=[[h4,0],[pv,.8],...pl.map((l,i)=>[l,1.4+i*.5]),...ru.map((r,i)=>[r,2.8+i*.8]),[n41,5.6],[n42,6.2],[n43,6.8]];
 /* 5 tool call */
 const h5=P("Is each tool call correct?",300,45,{fs:13.5,icon:"wrench",...BL});
-const ck=["right tool","right order id","right amount"];
+const ck=["right tool","right id","right amount"];
 const hh=ck.map((c,i)=>R(txt(svg,300+i*95+30,112,c,{fs:12,a:"middle",wt:700,fill:MUTE})));
 const cl=[["issue_refund(1042, 12.50)",[1,1,1]],["issue_refund(1024, 12.50)",[1,0,1]]].map((r,i)=>{const g=R(mk("g",{},svg));const y=130+i*86;box(g,30,y,540,64,{flat:1,fill:r[1].every(Boolean)?"#e6f1dc":"#fde9d6",stroke:r[1].every(Boolean)?GOOD:BAD});txt(g,46,y+38,r[0],{fs:13,wt:700});r[1].forEach((k,j)=>{const p=pill(g,"",{fs:11,icon:k?"check":"x",w:0,...(k?OK:NO)});S(p,{x:330+j*95,y:y+32})});return g});
 const n51=T(300,330,"Check each call: the right tool, with the right arguments.",14,{wt:600,fill:TXT});
