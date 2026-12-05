@@ -11,7 +11,7 @@
   "Using a longer context than the model was trained for needs a method such as position interpolation"
  ],
  "where": [
-  "Every Transformer model uses some form of positional information",
+  "Nearly every Transformer model uses some form of positional information",
   "The context window of a model is tied to the positions it was trained on",
   "Models released with a longer context often use a RoPE-based extension"
  ],

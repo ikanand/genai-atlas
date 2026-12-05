@@ -25,7 +25,7 @@
  "papers": [
   [
    "Reciprocal rank fusion outperforms Condorcet and individual rank learning methods",
-   "https://research.google/pubs/reciprocal-rank-fusion-outperforms-condorcet-and-individual-rank-learning-methods/",
+   "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf",
    "(2009): the original RRF paper by Cormack, Clarke and Buettcher, SIGIR 2009"
   ],
   [

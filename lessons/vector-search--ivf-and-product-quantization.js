@@ -73,8 +73,8 @@ mk("rect",{x:60,y:178,width:480,height:22,rx:6,fill:"#e0b052"},W.sv);txt(W.sv,54
 W.sv1=mk("rect",{x:60,y:230,width:0,height:22,rx:6,fill:"#7fae6a"},W.sv);W.s1t=txt(W.sv,540,270,"IVF: about "+(NV/NLIST*NPROBE).toLocaleString("en-US")+" ("+NPROBE+" of "+NLIST+" lists)",{fs:12.5,a:"end",fill:MUTE});
 mk("rect",{x:60,y:302,width:480,height:22,rx:6,fill:"#e0b052"},W.sv);txt(W.sv,540,342,"full: "+(VB/1e9).toFixed(2)+" GB",{fs:12.5,a:"end",fill:MUTE});
 W.sv2=mk("rect",{x:60,y:354,width:0,height:22,rx:6,fill:"#7fae6a"},W.sv);txt(W.sv,540,394,"PQ codes: "+(NV*PQM/1e6)+" MB + small codebooks",{fs:12.5,a:"end",fill:MUTE});
-W.n6=T(300,468,"Bars are to scale. Real recall falls a little (previous step), and",{fs:13,fill:MUTE,a:"middle"});
-W.n6b=T(300,490,"1,000 lists and 10 probed are example settings, not a benchmark.",{fs:13,fill:MUTE,a:"middle"});
+W.n6=T(300,468,"Bars are to scale; the PQ bar is drawn a little wider to be seen.",{fs:13,fill:MUTE,a:"middle"});
+W.n6b=T(300,490,"Real recall falls a little. 1,000 lists, 10 probed: examples, not a benchmark.",{fs:13,fill:MUTE,a:"middle"});
 hid(ALL);
 }
 const paint=(idx,c)=>idx.forEach(i=>W.dots[i].setAttribute("fill",c));

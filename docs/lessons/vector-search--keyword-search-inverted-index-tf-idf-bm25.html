@@ -268,7 +268,7 @@ AN.forEach((r,i)=>{const y=130+i*86;const b=mk("g",{},W.an);box(b,40,y,520,66,{f
 W.n5=T(300,500,"An analyzer turns text into the words stored in the index.",{fs:13,fill:MUTE,a:"middle"});
 W.n5b=T(300,522,"Documents and queries must use the same one, or words will not match.",{fs:13,fill:MUTE,a:"middle"});
 /* 6 limits */
-W.lm=G();box(W.lm,40,110,520,150,{fill:PAPER});txt(W.lm,60,140,"Query",{fs:12,fill:MUTE,wt:600});txt(W.lm,60,166,"I forgot how to log in",{fs:17,wt:700});txt(W.lm,60,204,"Best article",{fs:12,fill:MUTE,wt:600});txt(W.lm,60,230,"D1: reset your password",{fs:17,wt:700});
+W.lm=G();box(W.lm,40,110,520,150,{fill:PAPER});txt(W.lm,60,140,"Query",{fs:12,fill:MUTE,wt:600});txt(W.lm,60,166,"I forgot how to log in",{fs:17,wt:700});txt(W.lm,60,204,"Matching article",{fs:12,fill:MUTE,wt:600});txt(W.lm,60,230,"D1: reset your password",{fs:17,wt:700});
 W.lmx=pill(W.lm,"BM25 score 0: no shared word",{fs:14,icon:"x",fill:"#fde9d6",stroke:BAD,tc:BAD,ic:BAD});S(W.lmx,{x:410,y:190});
 W.lm2=G();box(W.lm2,40,280,520,110,{fill:"#e6f1dc"});txt(W.lm2,60,310,"Where keyword search shines",{fs:13.5,wt:700,fill:"#2c4a17"});txt(W.lm2,60,336,"exact names, error codes and product ids, such as ERR-4012",{fs:13});txt(W.lm2,60,360,"A rare exact word weighs a lot, so the right article wins.",{fs:13,fill:MUTE});
 W.n6=T(300,430,"BM25 matches words, not meaning. Searching by meaning is Semantic search.",{fs:13,fill:MUTE,a:"middle"});

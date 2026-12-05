@@ -223,7 +223,7 @@ const QV=[.8,.1,.7,.2,.6,.1,.5,.3],DV=[.7,.2,.8,.1,.6,.2,.4,.3],XV=[.1,.9,.2,.8,
 function vec(g,x,y,v,label,col){txt(g,x,y-8,label,{fs:12.5,wt:700});v.forEach((a,i)=>{mk("rect",{x:x+i*30,y:y,width:24,height:50,rx:3,fill:"#e8dfd2"},g);mk("rect",{x:x+i*30,y:y+50-a*50,width:24,height:a*50,rx:3,fill:col},g)})}
 W.dn=panel(svg,40,100,520,330,"Dense: one vector per text","rows-3");
 vec(W.dn,60,170,QV,"query",GOOD);vec(W.dn,60,250,DV,"doc: repair a dripping faucet",GOOD);vec(W.dn,60,330,XV,"doc: tax invoice dates","#8b8378");
-const s1=pill(W.dn,"similar 0.97",{fs:13,fill:GREENBG,stroke:GOOD,tc:"#2c4a17"});S(s1,{x:430,y:230});const s2=pill(W.dn,"different 0.40",{fs:13,fill:AMBER,stroke:"#b4561c",tc:"#7a3410"});S(s2,{x:430,y:340});
+const s1=pill(W.dn,"similar 0.98",{fs:13,fill:GREENBG,stroke:GOOD,tc:"#2c4a17"});S(s1,{x:430,y:230});const s2=pill(W.dn,"different 0.47",{fs:13,fill:AMBER,stroke:"#b4561c",tc:"#7a3410"});S(s2,{x:430,y:340});
 W.dn2=txt(svg,300,470,"Only 8 numbers shown. Real models use hundreds or thousands.",{fs:12.5,fill:MUTE,a:"middle"});
 W.dn3=txt(svg,300,495,"Close vectors mean close meaning. Weak spot: rare exact strings.",{fs:12.5,fill:MUTE,a:"middle"});
 /* 3 sparse */
@@ -245,7 +245,7 @@ W.mn2=txt(svg,300,528,"Cost: a 100 token doc stores 100 vectors, not 1. Similari
 /* 5 compare */
 W.cp=panel(svg,30,90,540,330,"Side by side","columns-3");
 const H=["","vectors per text","matches","index size"];const CX=[44,150,300,470];
-const CR=[["Dense","1","meaning","small"],["Sparse","1, mostly 0","words and learned related words","medium"],["Multi","one per token","token by token","large"]];
+const CR=[["Dense","1","meaning","small"],["Sparse","1, mostly 0","words and learned related words","varies"],["Multi","one per token","token by token","large"]];
 H.forEach((h,i)=>txt(W.cp,CX[i],150,h,{fs:12,fill:MUTE,wt:600}));
 const cpr=[];CR.forEach((r,i)=>{const y=170+i*80;box(W.cp,40,y,520,70,{flat:1,fill:[BLUE,AMBER,"#e4dcf7"][i]});r.forEach((c,j)=>{if(j==2){const w=c.split(" and ");if(c.length>14){txt(W.cp,CX[j],y+30,i==1?"words and learned":"token by token",{fs:12.5,wt:j==0?700:500});if(i==1)txt(W.cp,CX[j],y+50,"related words",{fs:12.5})}else txt(W.cp,CX[j],y+40,c,{fs:12.5})}else txt(W.cp,CX[j],y+40,c,{fs:j==0?14:12.5,wt:j==0?700:500})})});
 W.cp2=txt(svg,300,470,"Index size is relative: multi-vector stores the most numbers.",{fs:12.5,fill:MUTE,a:"middle"});

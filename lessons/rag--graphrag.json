@@ -30,8 +30,8 @@
   ],
   [
    "Introducing DRIFT Search: Combining global and local search methods",
-   "https://microsoft.com/en-us/research/blog/introducing-drift-search-combining-global-and-local-search-methods-to-improve-quality-and-efficiency",
-   "Microsoft Research: a search mode that sits between local and global search"
+   "https://www.microsoft.com/en-us/research/blog/introducing-drift-search-combining-global-and-local-search-methods-to-improve-quality-and-efficiency",
+   "Microsoft Research: DRIFT, a local-search mode that starts from community summaries (global) and then follows up locally"
   ]
  ],
  "related": [

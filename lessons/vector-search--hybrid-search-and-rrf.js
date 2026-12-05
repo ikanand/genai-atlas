@@ -25,7 +25,7 @@ W.n0c=T(300,420,"Each list is missing something the other has. (Example lists.)"
 const k1=lst(30,92,260,"Keyword score","book-open",KW.map((d,i)=>[d,KWS[i].toFixed(1)]),"#fde9d6");const v1=lst(310,92,260,"Vector similarity","scatter-chart",VEC.map((d,i)=>[d,VECS[i].toFixed(2)]),BLUE);
 W.k1=k1.g;W.v1=v1.g;
 W.sc=P("11.2 + 0.83 = ?  Different units",300,376,{fs:15,icon:"x",fill:"#fde9d6",stroke:BAD,tc:BAD,ic:BAD});
-W.n1=T(300,420,"Keyword scores can be any size; vector similarity stays between -1 and 1.",{fs:13,fill:MUTE,a:"middle"});
+W.n1=T(300,420,"Keyword scores can be any size; cosine similarity stays between -1 and 1.",{fs:13,fill:MUTE,a:"middle"});
 W.n1b=T(300,442,"Adding or averaging the scores would let one list drown the other.",{fs:13,fill:MUTE,a:"middle"});
 W.n1c=T(300,464,"What can we compare? The positions in the lists, the ranks.",{fs:13,fill:MUTE,a:"middle"});
 /* 2 rrf one doc */
@@ -51,7 +51,7 @@ W.n4b=T(300,442,"Here doubling keyword moves "+R2[0][0]+" ahead of "+R2[1][0]+".
 /* 5 when */
 W.wn=G();[["Keyword list earns its place","Exact ids, error codes, names, rare terms","#fde9d6","book-open"],["Vector list earns its place","Paraphrases, synonyms, long natural questions","#dbe7ff","scatter-chart"],["Hybrid adds cost","Two indexes, two queries and a merge step","#fff3d1","layers"]].forEach((o,i)=>{const y=100+i*100;box(W.wn,40,y,520,84,{fill:o[2]});const ic=iconEl(o[3],20);ic.setAttribute("x",58);ic.setAttribute("y",y+14);W.wn.appendChild(ic);txt(W.wn,92,y+30,o[0],{fs:15,wt:700});txt(W.wn,60,y+60,o[1],{fs:13})});
 W.n5=T(300,420,"Compare keyword only, vector only and hybrid on your own questions.",{fs:13,fill:MUTE,a:"middle"});
-W.n5b=T(300,442,"Test sets and retrieval metrics are covered in Retrieval metrics.",{fs:13,fill:MUTE,a:"middle"});
+W.n5b=T(300,442,"Use real questions and check whether the right article is in the top results.",{fs:13,fill:MUTE,a:"middle"});
 /* 6 solved */
 W.sv=G();box(W.sv,40,100,520,300,{fill:PAPER});
 [["Keyword top 3",KW.slice(0,3),"book-open"],["Vector top 3",VEC.slice(0,3),"scatter-chart"],["Hybrid top 3 (RRF)",R1.slice(0,3).map(r=>r[0]),"git-merge"]].forEach((r,i)=>{const y=134+i*88;txt(W.sv,60,y,r[0],{fs:13.5,wt:700,fill:i==2?GOOD:TXT});r[1].forEach((d,j)=>{const g=mk("g",{},W.sv);mk("rect",{x:52+j*168,y:y+12,width:156,height:38,rx:7,fill:DC[d],"fill-opacity":i==2?.8:.4,stroke:i==2?GOOD:EDGE,"stroke-width":i==2?2.2:1.2},g);txt(g,60+j*168,y+36,d+" "+ART[d],{fs:12,wt:700})})});

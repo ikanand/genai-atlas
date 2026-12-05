@@ -20,7 +20,7 @@
   "Numbers, code and rare languages can split into many small pieces",
   "Changing the tokenizer means the model must be trained again"
  ],
- "answer": "\"Byte-pair encoding builds a vocabulary from a training text. It starts with single bytes or characters, counts every neighbouring pair, merges the most frequent pair into a new piece, records that merge as a rule, and repeats until the vocabulary reaches a chosen size, often tens of thousands to around a hundred thousand. To tokenize new text, replay the merge rules in order, so any input can be split and nothing is out of vocabulary. Each piece maps to an ID, and a few special tokens mark things like the end of a text. The tokenizer is tied to the model, and it explains why numbers, code and some languages cost more tokens.\"",
+ "answer": "\"Byte-pair encoding builds a vocabulary from a training text. It starts with single bytes or characters, counts every neighbouring pair, merges the most frequent pair into a new piece, records that merge as a rule, and repeats until the vocabulary reaches a chosen size, often tens of thousands to around a hundred thousand. To tokenize new text, replay the merge rules in order, so any input can be split; with byte-level pieces nothing is out of vocabulary. Each piece maps to an ID, and a few special tokens mark things like the end of a text. The tokenizer is tied to the model, and it explains why numbers, code and some languages cost more tokens.\"",
  "quiz": "How does a trained BPE tokenizer split a word it has never seen?",
  "papers": [
   [

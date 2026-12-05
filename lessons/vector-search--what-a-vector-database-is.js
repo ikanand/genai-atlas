@@ -46,7 +46,7 @@ W.n4=T(300,480,"A database changes one record without rewriting a whole file.",{
 W.n4b=T(300,502,"The index is updated too, so search sees the change.",{fs:13,fill:MUTE,a:"middle"});
 /* 5 compare */
 W.cmp=G();[["Vector library","icon:code","Index only, inside your program (Faiss is one). You store text and handle updates yourself.","#fff3d1"],["Vector database","database","Stores vectors, text and metadata, with index, filters and updates behind an API.","#e6f1dc"],["Search engine","search","Built for keyword search; many also store vectors now, so one system can do both.","#dbe7ff"]].forEach((o,i)=>{const y=110+i*130;box(W.cmp,40,y,520,112,{fill:o[3]});txt(W.cmp,60,y+30,o[0],{fs:16,wt:700});const words=o[2].split(" ");let ln="",ls=[];words.forEach(w=>{if((ln+" "+w).length>56){ls.push(ln);ln=w}else ln=(ln?ln+" ":"")+w});ls.push(ln);ls.forEach((l,j)=>txt(W.cmp,60,y+58+j*22,l,{fs:13,fill:TXT}))});
-W.n5=T(300,520,"Which one fits depends on what you already run (see Choosing a vector store).",{fs:12.5,fill:MUTE,a:"middle"});
+W.n5=T(300,520,"Which one fits depends on what you already run and what you need.",{fs:12.5,fill:MUTE,a:"middle"});
 /* 6 solved */
 W.q6=P("I forgot my password",300,60,{fs:14,icon:"message-square",fill:AMBER,stroke:"#b4561c",tc:"#7a3410",ic:"#7a3410"});
 W.db6=P("vector database",300,130,{fs:15,icon:"database",fill:GREENBG,stroke:GOOD,tc:"#2c4a17",ic:GOOD});

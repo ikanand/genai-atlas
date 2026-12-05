@@ -50,7 +50,7 @@ W.n4c=T(300,506,"Fixes: iterative scans (pgvector 0.8.0), larger ef_search, part
 W.wn=G();[["Good fit","Data already in Postgres; you want joins, transactions and one backup","#e6f1dc","circle-check"],["Also useful","Filters on ordinary columns, plus row-level access rules in the same database","#dbe7ff","filter"],["Look further","Very large collections or heavy search load that needs its own scaling","#fff3d1","arrow-up-right"]].forEach((o,i)=>{const y=100+i*104;box(W.wn,40,y,520,88,{fill:o[2]});const ic=iconEl(o[3],20);ic.setAttribute("x",58);ic.setAttribute("y",y+14);W.wn.appendChild(ic);txt(W.wn,92,y+30,o[0],{fs:15,wt:700});
 const w=o[1].split(" ");let line="",ln=0;w.forEach(x=>{if((line+" "+x).trim().length>60){txt(W.wn,60,y+56+ln*20,line.trim(),{fs:13});ln++;line=x}else line+=" "+x});txt(W.wn,60,y+56+ln*20,line.trim(),{fs:13})});
 W.n5=T(300,430,"Many teams start inside Postgres and move only if measurements say so.",{fs:13,fill:MUTE,a:"middle"});
-W.n5b=T(300,452,"Compare options in Choosing a vector store.",{fs:13,fill:MUTE,a:"middle"});
+W.n5b=T(300,452,"Measure on your own data and workload.",{fs:13,fill:MUTE,a:"middle"});
 /* 6 solved */
 W.c6=code(40,96,520,["SELECT id, title FROM articles","WHERE tenant_id = 7","ORDER BY embedding <=> $1","LIMIT 5;"],null);
 W.res=G();panel(W.res,40,236,520,150,"Result (example rows)","list",{head:"#cfe5b4"});
