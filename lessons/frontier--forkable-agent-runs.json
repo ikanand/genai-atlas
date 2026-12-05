@@ -1,0 +1,43 @@
+{
+ "chapter": "23-frontier",
+ "topic": "Forkable agent runs",
+ "title": "Forkable agent runs",
+ "sub": "Save an agent's state at a point, then branch, replay or explore several paths from it.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A snapshot saves enough state to resume from a point",
+  "Branching starts several runs from one snapshot",
+  "Replay re-runs from a snapshot to debug or compare"
+ ],
+ "where": [
+  "Trying two fixes in parallel",
+  "Debugging a bad run by replaying it",
+  "Exploring options without starting over"
+ ],
+ "watch": [
+  "This topic is flagged for verification: there is no single standard, and tools differ",
+  "Real-world side effects, such as sent emails, cannot be forked",
+  "Parallel branches multiply cost"
+ ],
+ "answer": "\"What: snapshotting an agent run so it can be branched or replayed. How: save the conversation state, the working files and tool state at a checkpoint; start several runs from it, each trying a different choice; compare results with a verifier and keep the best; replay a snapshot to debug. With what: checkpoints and copy-on-write sandboxes. Why: avoids restarting from scratch after a wrong turn. Risks: external side effects cannot be undone and branches cost money.\"",
+ "quiz": "Why can a snapshot not undo an email the agent already sent?",
+ "papers": [
+  [
+   "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+   "https://arxiv.org/abs/2305.10601",
+   "(2023): explores branching paths of reasoning (not full agent runs)"
+  ],
+  [
+   "Reflexion: Language Agents with Verbal Reinforcement Learning",
+   "https://arxiv.org/abs/2303.11366",
+   "(2023): agents retry using notes about earlier failures"
+  ]
+ ],
+ "related": [
+  "State and checkpoints",
+  "Sandboxed execution",
+  "Verifier engineering"
+ ],
+ "by": []
+}

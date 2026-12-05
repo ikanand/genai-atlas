@@ -1,0 +1,45 @@
+{
+ "chapter": "22-knowledge-engineering",
+ "topic": "Knowledge linting and freshness",
+ "title": "Knowledge linting and freshness",
+ "sub": "Regular checks that find contradictions, stale claims, orphan pages and missing links.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Linting means scanning a knowledge base for problems and fixing them",
+  "Four common problems: contradictions, stale claims, orphan pages, missing links",
+  "Run it on a schedule, because knowledge decays"
+ ],
+ "where": [
+  "LLM-maintained wikis",
+  "Internal documentation and runbooks",
+  "Agent memory stores that grow over time"
+ ],
+ "watch": [
+  "On a large wiki one lint pass can exceed the context window, so check in parts",
+  "A model's fixes need review",
+  "A page can be fresh and still wrong"
+ ],
+ "answer": "\"What: automated health checks for a knowledge base. How: a scan, often by an LLM plus simple scripts, looks for contradictions between pages, claims older than their sources, pages nothing links to, and mentions that lack links; it reports them and proposes fixes for review. With what: a schedule, page metadata such as last-checked dates, and a reviewer. Why: knowledge decays silently. Risks: false alarms and unreviewed automatic edits.\"",
+ "quiz": "Which lint problem means no page links to a given page?",
+ "papers": [
+  [
+   "Karpathy: LLM Wiki (gist)",
+   "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+   "(2026): describes lint as one of the three wiki operations"
+  ],
+  [
+   "Open Knowledge Format specification (v0.2 text)",
+   "https://raw.githubusercontent.com/GoogleCloudPlatform/open-knowledge-format/main/SPEC.md",
+   "Freshness, trust and provenance fields for agent-maintained knowledge"
+  ]
+ ],
+ "related": [
+  "The LLM Wiki pattern",
+  "Open Knowledge Format (OKF)",
+  "Keeping the index fresh"
+ ],
+ "by": [
+  "Graph memory"
+ ]
+}

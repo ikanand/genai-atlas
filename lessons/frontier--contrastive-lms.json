@@ -1,0 +1,50 @@
+{
+ "chapter": "23-frontier",
+ "topic": "Contrastive LMs",
+ "title": "Contrastive LMs",
+ "sub": "Language models that use contrast, either in training or when choosing the next word.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A contrastive objective trains by pulling matching pairs together and pushing others apart",
+  "Contrastive decoding prefers words a strong model likes much more than a weak model does",
+  "The two ideas share the word contrast but work at different times"
+ ],
+ "where": [
+  "Sentence and image embeddings trained with contrastive objectives",
+  "Text generation research that wants less generic output",
+  "Embedding models used for search"
+ ],
+ "watch": [
+  "This topic is flagged for verification: the name covers two separate lines of work",
+  "Contrastive decoding needs a second, weaker model",
+  "It can pick odd words if the plausible set is not restricted"
+ ],
+ "answer": "\"What: language modelling methods built on contrast. How: in training, a contrastive objective pulls matching pairs together in embedding space and pushes mismatched pairs apart, as in SimCSE and CLIP; in decoding, contrastive decoding scores candidate tokens by how much a strong expert model prefers them over a weak amateur model, among tokens the expert finds plausible. With what: paired data or two models. Why: better embeddings, or less generic text. Risks: extra model cost and tuning.\"",
+ "quiz": "What does contrastive decoding compare?",
+ "papers": [
+  [
+   "Contrastive Decoding: Open-ended Text Generation as Optimization",
+   "https://arxiv.org/abs/2210.15097",
+   "(2022): scores tokens by expert minus amateur log probability"
+  ],
+  [
+   "SimCSE: Simple Contrastive Learning of Sentence Embeddings",
+   "https://arxiv.org/abs/2104.08821",
+   "(2021): contrastive training for sentence embeddings"
+  ],
+  [
+   "Learning Transferable Visual Models From Natural Language Supervision",
+   "https://arxiv.org/abs/2103.00020",
+   "(2021): CLIP, contrastive training on image and text pairs"
+  ]
+ ],
+ "related": [
+  "Embedding",
+  "Temperature",
+  "Pretraining"
+ ],
+ "by": [
+  "Verifier engineering"
+ ]
+}

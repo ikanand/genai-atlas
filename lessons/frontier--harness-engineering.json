@@ -1,0 +1,45 @@
+{
+ "chapter": "23-frontier",
+ "topic": "Harness engineering",
+ "title": "Harness engineering",
+ "sub": "Design everything around the model: its tools, loop, context and permissions.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "The harness is the runtime around the model",
+  "Four parts: tools, loop, context and permissions",
+  "The same model behaves very differently in different harnesses"
+ ],
+ "where": [
+  "Coding agents",
+  "Any agent product",
+  "Tool and interface design for agents"
+ ],
+ "watch": [
+  "Too many tools confuse the model",
+  "Too much context hides what matters",
+  "Weak permissions let mistakes do real damage"
+ ],
+ "answer": "\"What: the runtime around a model. How: expose a small set of well-described tools, run a loop that feeds results back, manage what enters the context window, and enforce permissions on actions. With what: an agent runtime plus sandboxing and logging. Why: model quality alone does not give reliable work; the harness decides what the model can see and do. Risks: tool sprawl, context bloat and over-broad permissions.\"",
+ "quiz": "Name the four parts of a harness.",
+ "papers": [
+  [
+   "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+   "https://arxiv.org/abs/2405.15793",
+   "(2024): shows interface design strongly affects agent results"
+  ],
+  [
+   "ReAct: Synergizing Reasoning and Acting in Language Models",
+   "https://arxiv.org/abs/2210.03629",
+   "(2022): the reason and act loop"
+  ]
+ ],
+ "related": [
+  "Prompt vs context vs harness engineering",
+  "The agent loop",
+  "Least-privilege tools"
+ ],
+ "by": [
+  "Loop engineering"
+ ]
+}

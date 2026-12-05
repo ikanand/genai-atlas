@@ -1,0 +1,45 @@
+{
+ "chapter": "23-frontier",
+ "topic": "Recursive LMs",
+ "title": "Recursive LMs",
+ "sub": "The model treats a very long input as something to inspect with code, and calls itself on parts.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A recursive language model keeps the long input outside its prompt, as an environment",
+  "It writes code to peek at, split and search the input",
+  "It calls itself on the parts and combines the results"
+ ],
+ "where": [
+  "Questions over inputs much longer than the context window",
+  "Long document or codebase analysis",
+  "Research into inference-time scaling"
+ ],
+ "watch": [
+  "Early research results; check the paper's setting before generalising",
+  "Many sub-calls cost time and money",
+  "The model may inspect the wrong part"
+ ],
+ "answer": "\"What: an inference method where the model treats a long prompt as an external environment. How: the input sits in a variable inside a code sandbox; the model writes code to look at pieces, split them, and call itself recursively on snippets, then combines the answers. With what: a code environment and sub-calls to the same or a smaller model. Why: it handles inputs beyond the context window without losing detail to summaries. Risks: cost, depth control and wrong inspection choices.\"",
+ "quiz": "Where does the long input live in a recursive language model?",
+ "papers": [
+  [
+   "Recursive Language Models",
+   "https://arxiv.org/abs/2512.24601",
+   "(2025): the RLM paper; reports inputs up to two orders of magnitude beyond the context window"
+  ],
+  [
+   "Lost in the Middle: How Language Models Use Long Contexts",
+   "https://arxiv.org/abs/2307.03172",
+   "(2023): why simply stuffing a long context can fail"
+  ]
+ ],
+ "related": [
+  "Context window",
+  "Subagents",
+  "Compaction"
+ ],
+ "by": [
+  "Forkable agent runs"
+ ]
+}

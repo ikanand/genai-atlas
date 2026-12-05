@@ -1,0 +1,45 @@
+{
+ "chapter": "23-frontier",
+ "topic": "Verifier engineering",
+ "title": "Verifier engineering",
+ "sub": "Build checkers such as tests, graders and reward models that score answers.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A verifier scores or checks an output",
+  "Three kinds: tests, graders and reward models",
+  "Scores are used to pick the best answer and as a reward for training"
+ ],
+ "where": [
+  "Best-of-n selection at inference",
+  "Reinforcement learning with verifiable rewards",
+  "Code and math agents"
+ ],
+ "watch": [
+  "A weak verifier can be exploited by the model",
+  "Tests can pass for the wrong reason",
+  "A reward model is itself a model and can be wrong"
+ ],
+ "answer": "\"What: components that check or score model outputs. How: tests run code and give pass or fail; graders apply rules or a model-based rubric; reward models are trained to predict preference or correctness. With what: test suites, judge prompts and trained scorers. Why: scores let you pick the best of several answers and supply rewards for reinforcement learning. Risks: reward hacking against weak verifiers and verifier errors, so strengthen and audit them.\"",
+ "quiz": "What can a model do against a verifier that only checks one example?",
+ "papers": [
+  [
+   "Training Verifiers to Solve Math Word Problems",
+   "https://arxiv.org/abs/2110.14168",
+   "(2021): trains verifiers to rank candidate solutions"
+  ],
+  [
+   "Let's Verify Step by Step",
+   "https://arxiv.org/abs/2305.20050",
+   "(2023): process supervision, checking each reasoning step"
+  ]
+ ],
+ "related": [
+  "RLVR",
+  "LLM-as-judge",
+  "Test-time compute"
+ ],
+ "by": [
+  "Forkable agent runs"
+ ]
+}

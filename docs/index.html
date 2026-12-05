@@ -14,7 +14,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 .bar .pri{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
 .bar button[aria-pressed=true]{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
 .bar input{font:14px "IBM Plex Sans",sans-serif;flex:1;min-width:150px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink)}
-.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:420px}.prog i{display:block;height:100%;width:96%;background:var(--acc)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:420px}.prog i{display:block;height:100%;width:100%;background:var(--acc)}
 .part{margin-top:30px}
 .part h2{font:700 20px "IBM Plex Mono",monospace;margin:0}.part h2 span{color:var(--muted);font-weight:500;margin-right:8px}
 .tag{color:var(--muted);margin:2px 0 10px;font-size:14px}
@@ -34,7 +34,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 </style></head><body><div class="wrap">
 <h1>GenAI Atlas</h1>
 <p class="lead">Learn generative AI engineering one animated lesson at a time. Vendor-neutral, every topic tagged Beginner, Intermediate or Advanced.</p>
-<div class="prog" aria-hidden="true"><i></i></div><p class="tag">254 of 263 lessons ready</p>
+<div class="prog" aria-hidden="true"><i></i></div><p class="tag">263 of 263 lessons ready</p>
 <div class="bar"><a class="pri" href="lessons/welcome--what-is-generative-ai.html">Start with lesson 1</a><a href="plan.html">Course plan</a>
 <button data-l="all" aria-pressed="true">All levels</button><button data-l="b" aria-pressed="false">Beginner</button><button data-l="i" aria-pressed="false">Intermediate</button><button data-l="a" aria-pressed="false">Advanced</button>
 <input id="q" type="search" placeholder="Search lessons" aria-label="Search lessons"></div>
@@ -336,7 +336,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li data-l="a"><a href="lessons/inference-optimization--parallelism.html"><span>Parallelism</span><i class="lv a">Advanced</i></a><small>Split a model or its work across GPUs: data, tensor, pipeline, expert.</small></li>
 <li data-l="a"><a href="lessons/inference-optimization--prefill-and-decode-split.html"><span>Prefill and decode split</span><i class="lv a">Advanced</i></a><small>Run prompt processing and token generation on separate hardware.</small></li>
 </ol></details>
-<details class="ch" open><summary><b>22</b> Knowledge engineering<em>11/12 ready</em></summary><p class="tag">Turning information into context agents can use</p><ol>
+<details class="ch" open><summary><b>22</b> Knowledge engineering<em>12/12 ready</em></summary><p class="tag">Turning information into context agents can use</p><ol>
 <li data-l="b"><a href="lessons/knowledge-engineering--rag-vs-compiled-knowledge.html"><span>RAG vs compiled knowledge</span><i class="lv b">Beginner</i></a><small>RAG re-finds facts on every question; a compiled knowledge base is written once, kept up to date, and builds on itself.</small></li>
 <li data-l="b"><a href="lessons/knowledge-engineering--the-llm-wiki-pattern.html"><span>The LLM Wiki pattern</span><i class="lv b">Beginner</i></a><small>Raw sources, an LLM-maintained wiki of linked markdown pages, and a schema file; operations ingest, query and lint (Karpathy, 2026).</small></li>
 <li data-l="i"><a href="lessons/knowledge-engineering--open-knowledge-format-okf.html"><span>Open Knowledge Format (OKF)</span><i class="lv i">Intermediate</i></a><small>Open spec that formalises the LLM Wiki: a folder of markdown files with YAML frontmatter, one concept per file, a required type field, optional index.md and log.md (Google Cloud, v0.1, 2026).</small></li>
@@ -348,17 +348,17 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "IBM Plex Mono",ui-monospace,monospace;mar
 <li data-l="i"><a href="lessons/knowledge-engineering--code-and-project-knowledge-graphs.html"><span>Code and project knowledge graphs</span><i class="lv i">Intermediate</i></a><small>Map code, docs and media into a queryable graph (syntax trees for code, LLM extraction for the rest) so agents query instead of grepping.</small></li>
 <li data-l="i"><a href="lessons/knowledge-engineering--agent-memory-layers.html"><span>Agent memory layers</span><i class="lv i">Intermediate</i></a><small>A service between app and LLM that extracts facts from conversations, consolidates them and retrieves them per user, session or agent.</small></li>
 <li data-l="a"><a href="lessons/knowledge-engineering--graph-memory.html"><span>Graph memory</span><i class="lv a">Advanced</i></a><small>Memory stored as a graph so relationships between people, facts and events can be followed.</small></li>
-<li class="soon" data-l="i"><span class="a"><span>Knowledge linting and freshness</span><i class="lv i">Intermediate</i><u>coming soon</u></span><small>Regular checks for contradictions, stale claims, orphan pages and missing links.</small></li>
+<li data-l="i"><a href="lessons/knowledge-engineering--knowledge-linting-and-freshness.html"><span>Knowledge linting and freshness</span><i class="lv i">Intermediate</i></a><small>Regular checks for contradictions, stale claims, orphan pages and missing links.</small></li>
 </ol></details>
-<details class="ch" ><summary><b>23</b> Frontier<em>0/8 ready</em></summary><p class="tag">Emerging ideas, re-checked every quarter</p><ol>
-<li class="soon" data-l="a"><span class="a"><span>Decision models (Jev)</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Non-text models that output typed decisions with probabilities; related to JEPA world-model research.</small></li>
-<li class="soon" data-l="a"><span class="a"><span>Harness engineering</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Designing the runtime around a model: tools, loop, context, permissions.</small></li>
-<li class="soon" data-l="a"><span class="a"><span>Loop engineering</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Designing agent loops: stop conditions, retries, verification steps.</small></li>
-<li class="soon" data-l="a"><span class="a"><span>Recursive LMs</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>The model treats long input as an environment it inspects with code and calls itself on (arXiv 2512.24601).</small></li>
-<li class="soon" data-l="a"><span class="a"><span>Contrastive LMs</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Language models using contrastive training objectives or decoding.</small></li>
-<li class="soon" data-l="a"><span class="a"><span>Verifier engineering</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Building checkers (tests, graders, reward models) that score outputs for RL and selection.</small></li>
-<li class="soon" data-l="a"><span class="a"><span>WebMCP</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Draft W3C community proposal letting web pages expose tools to in-browser agents; Chrome preview.</small></li>
-<li class="soon" data-l="a"><span class="a"><span>Forkable agent runs</span><i class="lv a">Advanced</i><u>coming soon</u></span><small>Snapshotting agent state so runs can be branched, replayed or explored in parallel.</small></li>
+<details class="ch" open><summary><b>23</b> Frontier<em>8/8 ready</em></summary><p class="tag">Emerging ideas, re-checked every quarter</p><ol>
+<li data-l="a"><a href="lessons/frontier--decision-models-jev.html"><span>Decision models (Jev)</span><i class="lv a">Advanced</i></a><small>Non-text models that output typed decisions with probabilities; related to JEPA world-model research.</small></li>
+<li data-l="a"><a href="lessons/frontier--harness-engineering.html"><span>Harness engineering</span><i class="lv a">Advanced</i></a><small>Designing the runtime around a model: tools, loop, context, permissions.</small></li>
+<li data-l="a"><a href="lessons/frontier--loop-engineering.html"><span>Loop engineering</span><i class="lv a">Advanced</i></a><small>Designing agent loops: stop conditions, retries, verification steps.</small></li>
+<li data-l="a"><a href="lessons/frontier--recursive-lms.html"><span>Recursive LMs</span><i class="lv a">Advanced</i></a><small>The model treats long input as an environment it inspects with code and calls itself on (arXiv 2512.24601).</small></li>
+<li data-l="a"><a href="lessons/frontier--contrastive-lms.html"><span>Contrastive LMs</span><i class="lv a">Advanced</i></a><small>Language models using contrastive training objectives or decoding.</small></li>
+<li data-l="a"><a href="lessons/frontier--verifier-engineering.html"><span>Verifier engineering</span><i class="lv a">Advanced</i></a><small>Building checkers (tests, graders, reward models) that score outputs for RL and selection.</small></li>
+<li data-l="a"><a href="lessons/frontier--webmcp.html"><span>WebMCP</span><i class="lv a">Advanced</i></a><small>Draft W3C community proposal letting web pages expose tools to in-browser agents; Chrome preview.</small></li>
+<li data-l="a"><a href="lessons/frontier--forkable-agent-runs.html"><span>Forkable agent runs</span><i class="lv a">Advanced</i></a><small>Snapshotting agent state so runs can be branched, replayed or explored in parallel.</small></li>
 </ol></details>
 </section>
 <section class="part"><h2><span>Part 8</span> Architect practice</h2><p class="tag">Turn what you learned into clear design answers</p>

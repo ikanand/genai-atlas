@@ -1,0 +1,50 @@
+{
+ "chapter": "23-frontier",
+ "topic": "Decision models (Jev)",
+ "title": "Decision models (Jev)",
+ "sub": "Models that return a typed decision with probabilities instead of free text.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A decision model returns a typed value, such as a choice with probabilities",
+  "Software can use that value directly, with no text parsing",
+  "Probabilities should be calibrated: 70 percent should be right about 70 percent of the time"
+ ],
+ "where": [
+  "Approve, escalate or reject routing",
+  "Risk scores inside a workflow",
+  "Choosing one option from a fixed list"
+ ],
+ "watch": [
+  "This topic is flagged for verification: names and claims here come from few and recent sources",
+  "A confident probability can still be wrong",
+  "Check calibration and sensitivity to the order of options"
+ ],
+ "answer": "\"What: a model that returns a typed decision, such as a choice among options with probabilities. How: it is given evidence, a question and the allowed response type, and returns a value of that type. With what: a decision model such as Jev, named in 2026 sources, with threshold rules in code. Why: workflows need typed values, not prose. Risks: miscalibrated probabilities and option-order effects, so test them. Any link to JEPA is not confirmed.\"",
+ "quiz": "Why is a typed probability easier for software to use than a paragraph of text?",
+ "papers": [
+  [
+   "JevBench: Metamorphic Coherence Testing for Typed Probabilistic Decision Models",
+   "https://arxiv.org/abs/2611.31533",
+   "(2026): tests typed probabilistic decision models; unverified details beyond the title"
+  ],
+  [
+   "Beyond Calibration: Do a Typed-Decision Model's Probabilities Obey the Probability Axioms?",
+   "https://arxiv.org/abs/2609.33209",
+   "(2026): checks whether the probabilities behave like probabilities"
+  ],
+  [
+   "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture",
+   "https://arxiv.org/abs/2301.08243",
+   "(2023): I-JEPA, an example of JEPA research (a different line of work)"
+  ]
+ ],
+ "related": [
+  "Structured outputs",
+  "logprobs",
+  "Validating output"
+ ],
+ "by": [
+  "Verifier engineering"
+ ]
+}

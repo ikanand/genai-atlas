@@ -1,0 +1,46 @@
+{
+ "chapter": "23-frontier",
+ "topic": "Loop engineering",
+ "title": "Loop engineering",
+ "sub": "Design the agent loop: when to stop, when to retry and how to verify.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "Every loop needs explicit stop conditions",
+  "Retry temporary errors; change approach after real failures",
+  "Verify with a real check, not the model's claim of being done"
+ ],
+ "where": [
+  "Coding agents running tests",
+  "Data pipelines driven by agents",
+  "Any long-running agent task"
+ ],
+ "watch": [
+  "Endless loops burn money",
+  "Stopping too early leaves work undone",
+  "Retrying a real bug the same way never helps"
+ ],
+ "answer": "\"What: the design of an agent loop. How: define stop conditions (success, budget, stuck detection), retry only transient errors with backoff, change strategy after repeated failures, and verify progress with an external check such as running tests. With what: counters, timeouts and a verifier. Why: loops without these run forever or end falsely. Risks: premature success claims and runaway cost, so always cap turns and cost.\"",
+ "quiz": "Why should an agent loop verify with an external check?",
+ "papers": [
+  [
+   "Reflexion: Language Agents with Verbal Reinforcement Learning",
+   "https://arxiv.org/abs/2303.11366",
+   "(2023): agents that reflect on failures and try again"
+  ],
+  [
+   "ReAct: Synergizing Reasoning and Acting in Language Models",
+   "https://arxiv.org/abs/2210.03629",
+   "(2022): the reason and act loop"
+  ]
+ ],
+ "related": [
+  "Loop control and limits",
+  "The agent loop",
+  "Reflection"
+ ],
+ "by": [
+  "Verifier engineering",
+  "Forkable agent runs"
+ ]
+}

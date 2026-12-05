@@ -1,0 +1,45 @@
+{
+ "chapter": "23-frontier",
+ "topic": "WebMCP",
+ "title": "WebMCP",
+ "sub": "A proposal that lets a web page offer tools to an AI agent running in the browser.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "A web page can publish tools, such as book_table, for in-browser agents",
+  "Two APIs: declarative (on HTML forms) and imperative (JavaScript)",
+  "It is a draft community proposal with an early Chrome preview, not a finished standard"
+ ],
+ "where": [
+  "Booking, shopping and form-heavy sites",
+  "Browser-based assistants",
+  "Sites that want reliable agent actions instead of click guessing"
+ ],
+ "watch": [
+  "The spec is a draft and details such as the entry point have changed",
+  "Support is limited to early previews",
+  "Tools run with the user's session, so permissions and consent matter"
+ ],
+ "answer": "\"What: a draft W3C Web Machine Learning Community Group proposal that lets pages expose tools to in-browser agents. How: a declarative API describes actions on HTML forms; an imperative API registers tools in JavaScript with a name, description and input schema, and the agent calls them. With what: a supporting browser, currently an early Chrome preview. Why: structured calls beat guessing at buttons. Risks: unstable spec, limited support and the need for user consent.\"",
+ "quiz": "What are the two WebMCP APIs?",
+ "papers": [
+  [
+   "WebMCP specification (draft)",
+   "https://webmachinelearning.github.io/webmcp/",
+   "Draft Community Group report; not a W3C standard"
+  ],
+  [
+   "Chrome documentation: WebMCP imperative API",
+   "https://developer.chrome.com/docs/ai/webmcp/imperative-api",
+   "Chrome's description of the imperative API"
+  ]
+ ],
+ "related": [
+  "What MCP is and why",
+  "Computer use",
+  "Host, client and server"
+ ],
+ "by": [
+  "Forkable agent runs"
+ ]
+}
