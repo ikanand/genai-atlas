@@ -1,0 +1,34 @@
+{
+ "chapter": "20-fine-tuning",
+ "topic": "RLHF",
+ "title": "RLHF",
+ "sub": "Learn what people prefer, then optimise the model toward it.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Preference data: a person picks the better of two replies",
+  "A reward model learns to score replies like those people would",
+  "PPO updates the model to earn higher scores, with safeguards",
+  "Push too hard and the model games the reward model"
+ ],
+ "where": [
+  "Making assistants helpful and polite rather than merely correct",
+  "The stage after SFT in classic post-training pipelines",
+  "Reducing harmful or unwanted replies"
+ ],
+ "watch": [
+  "Reward hacking: high score, low real quality",
+  "Preference data is costly and people disagree",
+  "The pipeline is complex: several models must run together"
+ ],
+ "answer": "\"RLHF starts from an SFT model. People compare pairs of replies, and those preferences train a reward model that scores replies. Then reinforcement learning, usually PPO, updates the model to earn higher reward, with a penalty that keeps it close to the SFT model. The risk is reward hacking, so I monitor real human or held-out evaluations and stop early. It is powerful but heavy, so I consider simpler preference methods first.\"",
+ "quiz": "Why train a reward model instead of asking people to rate every reply during training?",
+ "papers": [
+  ["Training language models to follow instructions with human feedback", "https://arxiv.org/abs/2203.02155", "(2022): the InstructGPT recipe: SFT, reward model, PPO"],
+  ["Deep reinforcement learning from human preferences", "https://arxiv.org/abs/1706.03741", "(2017): learning a reward from human comparisons"],
+  ["Proximal Policy Optimization Algorithms", "https://arxiv.org/abs/1707.06347", "(2017): the PPO update method"],
+  ["Scaling Laws for Reward Model Overoptimization", "https://arxiv.org/abs/2210.10760", "(2022): how over-optimising a reward model hurts real quality"]
+ ],
+ "related": ["SFT", "Post-training", "DPO"],
+ "by": ["DPO", "GRPO", "RLVR"]
+}

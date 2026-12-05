@@ -1,0 +1,47 @@
+{
+ "chapter": "22-knowledge-engineering",
+ "topic": "Entity and relation extraction",
+ "title": "Entity and relation extraction",
+ "sub": "Use a model to pull named things and the links between them out of text.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "Named entities are the people, places and organisations in text",
+  "Relations are the links between them, written as triples",
+  "An LLM can extract both, but its output must be checked"
+ ],
+ "where": [
+  "Building a knowledge graph from documents",
+  "GraphRAG pipelines (covered in GraphRAG)",
+  "Filling a database from emails or reports"
+ ],
+ "watch": [
+  "The model may invent links the text does not support",
+  "The same entity can appear under several names",
+  "Allowed types should be set with a schema"
+ ],
+ "answer": "\"What: extracting entities and relations from text. How: either a trained tagger with fixed types, or an LLM prompted with a schema that returns triples; then validate and merge duplicates. With what: a schema or ontology, an LLM and a validator. Why: it turns text into a graph. Risks: invented relations and duplicate entities, so require evidence quotes and normalise names.\"",
+ "quiz": "Why should extracted triples include an evidence quote from the text?",
+ "papers": [
+  [
+   "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+   "https://arxiv.org/abs/2404.16130",
+   "(2024): uses an LLM to extract entities and relations into a graph"
+  ],
+  [
+   "Knowledge Graphs (Hogan et al.)",
+   "https://arxiv.org/abs/2003.02320",
+   "(2020): a survey of knowledge graphs, their data models and queries"
+  ]
+ ],
+ "related": [
+  "Knowledge graphs",
+  "Ontologies and taxonomies",
+  "GraphRAG"
+ ],
+ "by": [
+  "Automatic ontology generation",
+  "Code and project knowledge graphs",
+  "Graph memory"
+ ]
+}

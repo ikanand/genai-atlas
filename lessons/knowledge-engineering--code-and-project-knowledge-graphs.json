@@ -1,0 +1,45 @@
+{
+ "chapter": "22-knowledge-engineering",
+ "topic": "Code and project knowledge graphs",
+ "title": "Code and project knowledge graphs",
+ "sub": "Turn code, docs and media into a graph an agent can query instead of searching text.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "Code is parsed into a syntax tree, so functions and calls are exact",
+  "Docs and media need LLM extraction, which can be wrong",
+  "An agent queries the graph and opens only what it needs"
+ ],
+ "where": [
+  "Coding agents exploring large repositories",
+  "Impact analysis before changing a function",
+  "Project wikis linking code, docs and diagrams"
+ ],
+ "watch": [
+  "The graph goes stale as code changes, so rebuild or update it",
+  "LLM-extracted links should be marked as less certain",
+  "Dynamic calls may not show in a static graph"
+ ],
+ "answer": "\"What: a queryable graph of a project. How: parse code into syntax trees to extract definitions and calls exactly, extract facts from docs and media with an LLM, store everything as nodes and edges, and let the agent run graph queries. With what: a parser such as tree-sitter, an LLM extractor and a graph store. Why: the agent finds callers and dependencies without reading many files. Risks: stale graphs, missed dynamic calls and unreliable LLM links.\"",
+ "quiz": "Why is parsing code into a syntax tree more reliable than asking an LLM for the links?",
+ "papers": [
+  [
+   "Knowledge Graphs (Hogan et al.)",
+   "https://arxiv.org/abs/2003.02320",
+   "(2020): a survey of knowledge graphs, their data models and queries"
+  ],
+  [
+   "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+   "https://arxiv.org/abs/2404.16130",
+   "(2024): graph-based retrieval over text with LLM-extracted entities"
+  ]
+ ],
+ "related": [
+  "Knowledge graphs",
+  "Entity and relation extraction",
+  "Agentic RAG"
+ ],
+ "by": [
+  "Graph memory"
+ ]
+}

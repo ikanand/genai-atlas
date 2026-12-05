@@ -1,0 +1,46 @@
+{
+ "chapter": "22-knowledge-engineering",
+ "topic": "RAG vs compiled knowledge",
+ "title": "RAG vs compiled knowledge",
+ "sub": "Look facts up again on every question, or write them down once and keep them current.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "RAG searches the raw sources again for every question",
+  "Compiled knowledge is written once into pages and updated when sources change",
+  "Pick by how often the same topics come back and how fast sources change"
+ ],
+ "where": [
+  "Internal wikis and runbooks kept by a model",
+  "Support teams answering the same policy questions daily",
+  "Research notes that grow over months"
+ ],
+ "watch": [
+  "A compiled page can be wrong if the model summarised badly",
+  "Compiled pages need updating when sources change",
+  "RAG is still best for exact quotes and huge, changing collections"
+ ],
+ "answer": "\"What: two ways to give a model knowledge. How: RAG retrieves chunks of raw sources at question time; compiled knowledge has a model write and maintain linked pages once, then answers read those pages. With what: a vector index for RAG; markdown pages plus an update step for compiled knowledge. Why: compiling pays the reconciliation work once and lets knowledge accumulate. Risks: stale or wrongly summarised pages, so keep sources and re-check pages.\"",
+ "quiz": "Which fits better when the same policy questions come back every day and the sources rarely change?",
+ "papers": [
+  [
+   "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "https://arxiv.org/abs/2005.11401",
+   "(2020): the original RAG paper"
+  ],
+  [
+   "Karpathy: LLM Wiki (gist)",
+   "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+   "(2026): the compiled-wiki idea this lesson contrasts with RAG"
+  ]
+ ],
+ "related": [
+  "RAG end to end",
+  "The LLM Wiki pattern",
+  "Keeping the index fresh"
+ ],
+ "by": [
+  "The LLM Wiki pattern",
+  "Knowledge linting and freshness"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "chapter": "20-fine-tuning",
+ "topic": "RLVR",
+ "title": "RLVR",
+ "sub": "Reinforcement learning with rewards a program can check.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "The reward comes from a program, such as passing tests or a matching answer",
+  "It fits math, code and some measurable instructions",
+  "It plugs into RL methods like GRPO or PPO",
+  "Weak checks can be gamed: use hidden, varied tests"
+ ],
+ "where": [
+  "Training reasoning models on math problems",
+  "Code generation checked by unit tests",
+  "Instruction following with measurable limits, such as word counts or valid JSON"
+ ],
+ "watch": [
+  "Reward hacking: passing the tests without solving the task",
+  "Only works where right and wrong can be checked",
+  "A bad checker gives a bad signal at scale"
+ ],
+ "answer": "\"RLVR replaces a learned reward model with a programmatic verifier: a math answer compared with a known one, unit tests for code, or a rule such as a length limit. The model samples attempts, the verifier returns a reward, and an RL method such as GRPO or PPO updates it. It avoids the noise of a learned reward but only covers verifiable tasks, so I keep hidden tests, test for reward hacking and still use preference tuning for tone and taste.\"",
+ "quiz": "Why can a verifiable reward still be hacked, and how do you reduce that risk?",
+ "papers": [
+  ["Tulu 3: Pushing Frontiers in Open Language Model Post-Training", "https://arxiv.org/abs/2411.15124", "(2024): introduces RLVR"],
+  ["DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning", "https://arxiv.org/abs/2501.12948", "(2025): reasoning trained with rule-based rewards"],
+  ["DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models", "https://arxiv.org/abs/2402.03300", "(2024): GRPO on math problems"]
+ ],
+ "related": ["GRPO", "RLHF", "Reasoning models"],
+ "by": []
+}

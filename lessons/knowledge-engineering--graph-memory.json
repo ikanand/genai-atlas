@@ -1,0 +1,50 @@
+{
+ "chapter": "22-knowledge-engineering",
+ "topic": "Graph memory",
+ "title": "Graph memory",
+ "sub": "Store memory as a graph so the links between people, facts and events can be followed.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "Facts become nodes and edges instead of loose sentences",
+  "Following links answers questions that need several facts",
+  "Edges can carry time, so old facts are ended, not deleted"
+ ],
+ "where": [
+  "Assistants that track people, teams and projects",
+  "Support agents following customer history",
+  "Research assistants linking entities across sources"
+ ],
+ "watch": [
+  "Extraction errors create wrong edges",
+  "Graph memory costs more to build than a flat list",
+  "Time handling must be designed, not assumed"
+ ],
+ "answer": "\"What: agent memory kept as a graph. How: facts are extracted into entities and relationships, stored with timestamps, and retrieved by following links from the entities in the question. With what: an extractor LLM and a graph store; some systems add time-aware edges. Why: relationship questions need several joined facts and facts change over time. Risks: wrong edges, build cost and unclear conflict handling.\"",
+ "quiz": "Why does a graph help answer which colleague of Mia lives in Lisbon?",
+ "papers": [
+  [
+   "Zep: A Temporal Knowledge Graph Architecture for Agent Memory",
+   "https://arxiv.org/abs/2501.13956",
+   "(2025): agent memory stored as a temporal knowledge graph"
+  ],
+  [
+   "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory",
+   "https://arxiv.org/abs/2504.19413",
+   "(2025): extract, consolidate and retrieve memory for agents"
+  ],
+  [
+   "Knowledge Graphs (Hogan et al.)",
+   "https://arxiv.org/abs/2003.02320",
+   "(2020): a survey of knowledge graphs, their data models and queries"
+  ]
+ ],
+ "related": [
+  "Agent memory layers",
+  "Knowledge graphs",
+  "GraphRAG"
+ ],
+ "by": [
+  "Knowledge linting and freshness"
+ ]
+}

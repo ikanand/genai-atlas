@@ -1,0 +1,41 @@
+{
+ "chapter": "22-knowledge-engineering",
+ "topic": "Ontologies and taxonomies",
+ "title": "Ontologies and taxonomies",
+ "sub": "The agreed vocabulary of a domain: the types of things, their properties and how they relate.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "A taxonomy is a tree of kinds: a latte is a kind of coffee",
+  "An ontology adds properties and rules between classes",
+  "A shared vocabulary stops one thing having many names"
+ ],
+ "where": [
+  "Product and medical catalogues",
+  "Keeping a knowledge graph consistent",
+  "Telling an extractor which types to look for"
+ ],
+ "watch": [
+  "Agreeing on scope is harder than writing the file",
+  "Too many classes makes the model unusable",
+  "Real ontologies change; plan for versions"
+ ],
+ "answer": "\"What: the agreed vocabulary of a domain. How: a taxonomy arranges classes in a hierarchy of kinds; an ontology adds properties and constraints, such as which class can relate to which. With what: a schema or ontology language plus review by people who know the domain. Why: it keeps data and graphs consistent, so different sources mean the same thing. Risks: over-design and drift as the domain changes.\"",
+ "quiz": "What does an ontology add to a taxonomy?",
+ "papers": [
+  [
+   "Knowledge Graphs (Hogan et al.)",
+   "https://arxiv.org/abs/2003.02320",
+   "(2020): a survey of knowledge graphs, their data models and queries"
+  ]
+ ],
+ "related": [
+  "Knowledge graphs",
+  "Entity and relation extraction",
+  "Automatic ontology generation"
+ ],
+ "by": [
+  "Automatic ontology generation",
+  "Entity and relation extraction"
+ ]
+}

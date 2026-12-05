@@ -1,0 +1,40 @@
+{
+ "chapter": "22-knowledge-engineering",
+ "topic": "Automatic ontology generation",
+ "title": "Automatic ontology generation",
+ "sub": "Let a model draft the classes and hierarchy from documents, then have people review it.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "An LLM can propose classes, properties and a hierarchy from documents",
+  "People must review the result",
+  "The weak points are scope and hierarchy"
+ ],
+ "where": [
+  "Starting an ontology for a new domain",
+  "Drafting a schema for extraction",
+  "Exploring what a document collection contains"
+ ],
+ "watch": [
+  "Proposals can be too broad, too narrow or wrongly nested",
+  "A confident draft is still a draft",
+  "Results vary by model and prompt; this is an active research area"
+ ],
+ "answer": "\"What: using an LLM to draft an ontology from documents. How: the model proposes classes, properties and a hierarchy; people review scope and hierarchy, the weak points, merge duplicates and reject vague classes; the accepted ontology then drives extraction. With what: an LLM, sample documents and a domain reviewer. Why: experts get a draft instead of a blank page. Risks: wrong scope or parent-child links that look plausible.\"",
+ "quiz": "Which two things do people mainly review in a generated ontology?",
+ "papers": [
+  [
+   "LLMs4OL: Large Language Models for Ontology Learning",
+   "https://arxiv.org/abs/2307.16648",
+   "(2023): tests LLMs on ontology learning tasks"
+  ]
+ ],
+ "related": [
+  "Ontologies and taxonomies",
+  "Entity and relation extraction",
+  "Knowledge graphs"
+ ],
+ "by": [
+  "Code and project knowledge graphs"
+ ]
+}

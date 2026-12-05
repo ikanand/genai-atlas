@@ -1,0 +1,45 @@
+{
+ "chapter": "22-knowledge-engineering",
+ "topic": "Agent memory layers",
+ "title": "Agent memory layers",
+ "sub": "A service between the app and the model that extracts, consolidates and retrieves facts.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "The memory layer sits between the app and the LLM",
+  "It extracts facts, consolidates them, then retrieves the relevant ones",
+  "Memory has scopes: user, session and agent"
+ ],
+ "where": [
+  "Assistants that remember user preferences",
+  "Support bots that recall earlier tickets",
+  "Agents that learn from earlier runs"
+ ],
+ "watch": [
+  "Wrong or outdated memories mislead the model",
+  "Memory about people raises privacy questions",
+  "Retrieval must pick only what is relevant"
+ ],
+ "answer": "\"What: a memory service between the app and the LLM. How: after each exchange it extracts candidate facts, consolidates them against existing memory (add, update or skip), and at request time retrieves the relevant memories for the right scope (user, session or agent) into the prompt. With what: an LLM extractor and a store with search. Why: the model itself keeps nothing between calls. Risks: stale or wrong memories and privacy, so allow review and deletion.\"",
+ "quiz": "What are the three steps a memory layer performs?",
+ "papers": [
+  [
+   "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory",
+   "https://arxiv.org/abs/2504.19413",
+   "(2025): extract, consolidate and retrieve memory for agents"
+  ],
+  [
+   "MemGPT: Towards LLMs as Operating Systems",
+   "https://arxiv.org/abs/2310.08560",
+   "(2023): memory management inspired by operating systems"
+  ]
+ ],
+ "related": [
+  "Memory types",
+  "Building long-term memory",
+  "Graph memory"
+ ],
+ "by": [
+  "Graph memory"
+ ]
+}

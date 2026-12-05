@@ -1,0 +1,41 @@
+{
+ "chapter": "22-knowledge-engineering",
+ "topic": "The LLM Wiki pattern",
+ "title": "The LLM Wiki pattern",
+ "sub": "A model files every new source into a linked wiki of markdown pages and keeps it tidy.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "Three parts: raw sources, wiki pages written by the model, and a schema file of rules",
+  "Three operations: ingest, query and lint",
+  "index.md is the catalogue and log.md is the timeline"
+ ],
+ "where": [
+  "Personal research notes kept by an assistant",
+  "Team knowledge bases that would otherwise rot",
+  "Agent projects that keep notes between sessions"
+ ],
+ "watch": [
+  "The model can file a fact on the wrong page, so keep raw sources untouched",
+  "One source can touch many pages, so review the changes",
+  "Large wikis need lint passes that fit the context window"
+ ],
+ "answer": "\"What: a pattern where an LLM maintains a wiki. How: immutable raw sources, a folder of linked markdown pages the model owns, and a schema file (such as AGENTS.md) that tells it the rules; the model ingests new sources into pages, answers queries by reading index.md first, and lints for problems. With what: markdown files, git and an agent. Why: knowledge builds up instead of being re-found. Risks: bad summaries, so keep sources and review diffs.\"",
+ "quiz": "Which part of the LLM Wiki pattern should the model never edit?",
+ "papers": [
+  [
+   "Karpathy: LLM Wiki (gist)",
+   "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+   "(2026): the original description of the pattern"
+  ]
+ ],
+ "related": [
+  "RAG vs compiled knowledge",
+  "Open Knowledge Format (OKF)",
+  "Agent context files"
+ ],
+ "by": [
+  "Open Knowledge Format (OKF)",
+  "Knowledge linting and freshness"
+ ]
+}

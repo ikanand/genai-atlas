@@ -1,0 +1,33 @@
+{
+ "chapter": "20-fine-tuning",
+ "topic": "Synthetic data",
+ "title": "Synthetic data",
+ "sub": "Data written by a model, then filtered for quality.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "Seed a generator model with real examples and ask for new ones",
+  "Filter hard: duplicates, wrong format, low quality",
+  "Ask for variety in topic, tone and length",
+  "Mix with real data and test on real data"
+ ],
+ "where": [
+  "Growing a small labelled set for fine-tuning",
+  "Building test questions for RAG and agents",
+  "Training smaller models on a stronger model's outputs"
+ ],
+ "watch": [
+  "It copies the generator's mistakes and bias",
+  "Training on model output over and over narrows variety (model collapse)",
+  "Terms of use of the generator model may limit how the output is used"
+ ],
+ "answer": "\"I use synthetic data to extend a small set of real examples. I seed a strong model with real examples, prompt it for varied topics, tones and lengths, then filter with deduplication, format checks and a judge model, reading a sample by hand. I mix it with real data, keep the test set real, and watch for the generator's errors being copied or variety collapsing over repeated generations.\"",
+ "quiz": "Why should the test set for your bot stay real even if the training set is synthetic?",
+ "papers": [
+  ["Self-Instruct: Aligning Language Models with Self-Generated Instructions", "https://arxiv.org/abs/2212.10560", "(2022): a model writes its own instruction data from seed tasks"],
+  ["The Curse of Recursion: Training on Generated Data Makes Models Forget", "https://arxiv.org/abs/2305.17493", "(2023): repeated training on generated data loses rare cases"],
+  ["WizardLM: Empowering large pre-trained language models to follow complex instructions", "https://arxiv.org/abs/2304.12244", "(2023): evolving generated instructions to be harder and more varied"]
+ ],
+ "related": ["Training data preparation", "Synthetic test data", "Distillation"],
+ "by": []
+}

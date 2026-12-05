@@ -1,0 +1,32 @@
+{
+ "chapter": "20-fine-tuning",
+ "topic": "LoRA and QLoRA",
+ "title": "LoRA and QLoRA",
+ "sub": "Train a small add-on instead of the whole model.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "LoRA freezes the base model and trains small adapter matrices",
+  "Rank is the thin size of the adapter: more rank, more capacity, more numbers",
+  "QLoRA trains LoRA adapters on a 4-bit compressed base model",
+  "Adapters are small, so you can swap them per task or merge them in"
+ ],
+ "where": [
+  "Tuning an open-weights model on a single GPU",
+  "One shared base model with a different adapter per customer or task",
+  "Quick experiments before a heavier full fine-tune"
+ ],
+ "watch": [
+  "Rank too low can underfit a hard task",
+  "Quantization loses a little precision",
+  "Merge only after you have evaluated the adapter on a test set"
+ ],
+ "answer": "\"LoRA freezes the base weights and learns a low-rank update, two thin matrices whose product matches the weight shape, so only a fraction of a percent of the numbers train. QLoRA also stores the frozen base in 4-bit, which cuts memory enough to tune large models on one GPU. I choose the rank and target layers by validating, keep adapters per task on a shared base, or merge for serving without extra latency.\"",
+ "quiz": "Why does QLoRA fit on a smaller GPU than plain LoRA?",
+ "papers": [
+  ["LoRA: Low-Rank Adaptation of Large Language Models", "https://arxiv.org/abs/2106.09685", "(2021): the original low-rank adapter method"],
+  ["QLoRA: Efficient Finetuning of Quantized LLMs", "https://arxiv.org/abs/2305.14314", "(2023): LoRA on a 4-bit base, a 65B model on one 48 GB GPU"]
+ ],
+ "related": ["SFT", "Open vs closed weights", "Training data preparation"],
+ "by": ["RLHF", "DPO", "Distillation"]
+}

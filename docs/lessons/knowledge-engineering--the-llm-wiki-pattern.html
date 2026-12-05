@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The LLM Wiki pattern - GenAI Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#211e1a);--surface:light-dark(#f8f0e6,#26231e);--card2:light-dark(#f6eee3,#24201c);--ink:light-dark(#1d1b18,#efe6d6);--ink2:light-dark(#34302b,#ddd3c2);--muted:light-dark(#6f6961,#a3998b);--line:light-dark(#ddd3c5,#342f28);--strong:light-dark(#c6bbac,#4f473d);--acc:light-dark(#4f7a2c,#b2d491);--acc-bg:light-dark(#cfe5b4,#3b4a2c);--acc-ink:light-dark(#2c4a17,#e2f1d2);--canvas:light-dark(#ebefec,#1b1e1c);--grid:light-dark(#d9dfd9,#2a2e2b);--key:light-dark(#e9e1f7,#2f2940);--key-line:light-dark(#cfc2ee,#4a3f66);--warn:light-dark(#b45309,#f0b170);--shadow:inset 0 1px 0 #fff8,0 1px 0 #503c2310,0 10px 22px -16px #503c2359;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:16px}
+.brand svg{width:24px;height:24px}
+.crumbs{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.crumbs svg{width:13px;height:13px;flex:none}.crumbs b{color:var(--ink);font-weight:600}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.ib svg{width:17px;height:17px}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:14px;padding-block:14px;align-items:start;max-width:1500px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.side{padding:12px;position:sticky;top:12px;font:13px/1.35 var(--mono)}
+.side summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.side summary small{font-weight:400;color:var(--muted);font-size:12px}
+.mods{list-style:none;margin:6px 0 0;padding:0}
+.mods>li{padding:5px 0}
+.mrow{display:flex;gap:7px;align-items:flex-start}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px}
+.mrow em{font-style:normal;margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.tops{list-style:none;margin:6px 0 2px 7px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tops li{padding:5px 8px;border-radius:8px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tops li svg{width:13px;height:13px;flex:none}
+.tops li.done{color:var(--ink2)}
+.tops li.cur{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;border:1px solid var(--acc)}
+.head{padding:12px 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-end;font-family:var(--mono)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font:700 clamp(22px,2.4vw,28px)/1.15 var(--mono);letter-spacing:-.02em;margin:2px 0 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--mono);border-radius:999px;padding:3px 10px;border:1px solid var(--strong);white-space:nowrap;color:light-dark(#1d1b18,#efe6d6)}
+.chip svg{width:13px;height:13px}
+.c1{background:light-dark(#fbe3b8,#4a3a1c)}.c2{background:light-dark(#d9ecc6,#2f3f24)}.c3{background:light-dark(#e4dcf7,#342c4a)}
+.stagewrap{margin:0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas)}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--card2)}
+.stn{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;font:600 12px var(--mono)}
+.stn span:last-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.stn span{flex:none;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--surface)}
+.stn span.on{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc)}
+.ctrls{display:flex;gap:6px;flex:none}
+.stage{position:relative;aspect-ratio:1/1;max-height:74vh;margin:0 auto;touch-action:pan-y}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tl{margin:12px;padding:10px 12px;font-family:var(--mono)}
+.tl .h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dots{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));position:relative;margin-top:8px}
+.dots::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:1px;background:var(--strong)}
+.dots button{background:none;border:0;color:var(--muted);font:11.5px var(--mono);cursor:pointer;display:grid;justify-items:center;gap:4px;position:relative;padding:0;line-height:1.25}
+.dots b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--strong);background:var(--surface);color:var(--ink);font-size:12px}
+.dots b svg{width:13px;height:13px}
+.dots button.on{color:var(--ink);font-weight:600}.dots button.on b{background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.dots button.done b{border-color:var(--acc)}
+.right{display:grid;gap:14px;position:sticky;top:12px}
+.story{padding:14px;display:flex;flex-direction:column;gap:11px}
+.story .sh{display:flex;justify-content:space-between;align-items:center;font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tag{font:700 11px var(--mono);border-radius:6px;padding:2px 8px;border:1px solid currentColor}
+.ask{font:500 13px var(--mono);color:var(--ink2);display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ask svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.story h2{font:700 18px/1.3 var(--mono);margin:0;letter-spacing:-.01em}
+.story p{margin:0;font-size:15px;line-height:1.62}
+.story p b{font-weight:600}
+.key{background:var(--key);border:1px solid var(--key-line);border-radius:10px;padding:9px 11px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:9px}
+.key svg{width:17px;height:17px;color:light-dark(#5a43a6,#b7a6f0);margin-top:2px}
+.key small{display:block;font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fine{font-size:13px;color:var(--muted);border-left:3px solid var(--warn);padding-left:10px}
+.nav{display:flex;gap:8px;margin-top:2px}
+.btn{font:600 13px var(--mono);min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:space-between}
+.btn.pri{flex:1;background:var(--acc-bg);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 28%,transparent)}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font:11px var(--mono);color:var(--muted);text-align:center}
+kbd{font:11px var(--mono);border:1px solid var(--strong);border-radius:4px;padding:0 4px;background:var(--bg)}
+.learn{padding:12px 14px}
+.learn h3,.sec h3{font:600 11.5px var(--mono);color:var(--muted);margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase}
+.learn ul{list-style:none;margin:0;padding:0}
+.learn li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;line-height:1.4;color:var(--muted)}
+.learn li.done{color:var(--ink)}
+.learn svg{width:15px;height:15px;flex:none;margin-top:2px}
+.learn li.done svg{color:var(--acc)}
+.below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:28px;max-width:1500px;margin:0 auto}
+.sec{padding:14px}
+.sec ul{margin:0;padding-left:18px;font-size:14.5px}.sec li{margin-bottom:4px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.answer{font-size:15px;line-height:1.7;margin:0}
+.mcq{display:grid;gap:6px;margin-top:8px}
+.mcq button{font:14px var(--sans);text-align:left;min-height:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mcq button.ok{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.mcq button.no{border-color:#b3261e;box-shadow:inset 4px 0 0 #b3261e}
+.fb{font-size:14px;margin-top:8px}
+a{color:var(--acc)}
+.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--canvas)}
+.big .stage{flex:1;aspect-ratio:auto;max-height:none;width:100%}
+.big .cap{display:block}
+.cap{display:none;padding:9px 14px;font:600 14px var(--mono);border-top:1px solid var(--line);background:var(--surface)}
+@media(max-width:1220px){.room{grid-template-columns:minmax(0,1fr) 300px}.side{grid-column:1/-1;position:static}.side:not([open]) .mods{display:none}}
+@media(max-width:820px){.room{grid-template-columns:minmax(0,1fr);padding-bottom:84px}.right{position:static}.main{margin-inline:-20px;border-radius:0;border-inline:0}.stagewrap{margin:0;border-radius:0;border-inline:0}.below{grid-template-columns:minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1fr)}.dots span{display:none}.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.hint,.crumbs{display:none}}
+
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+
+</style></head><body>
+<header class="top pad">
+<a class="brand" href="../index.html" style="color:inherit;text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>GenAI Atlas</a>
+<div class="crumbs"><span>Generative AI</span><span data-i="chevron-right"></span><span>Knowledge engineering</span><span data-i="chevron-right"></span><b>The LLM Wiki pattern</b></div>
+<button class="ib" id="theme" aria-label="Switch light or dark mode"></button>
+</header>
+<div class="room pad">
+<details class="card side" id="side" open><summary><span>Course</span><small>263 topics</small></summary><ul class="mods" id="mods"></ul></details>
+<main class="card main">
+<div class="head"><div><div class="eyebrow">22. Knowledge engineering / Lesson 2 of 12</div><h1>The LLM Wiki pattern</h1><p class="sub">A model files every new source into a linked wiki of markdown pages and keeps it tidy.</p></div>
+<div class="meta"><span class="chip c1"><span data-i="clock"></span>8 min</span><span class="chip c2"><span data-i="gauge"></span>Beginner</span><span class="chip c3"><span data-i="list-ordered"></span>7 steps</span></div></div>
+<div class="stagewrap" id="wrap">
+<div class="stagebar"><div class="stn" id="stn"></div><div class="ctrls"><button class="ib" id="replay" aria-label="Replay step"></button><button class="ib" id="play" aria-label="Pause"></button><button class="ib" id="expand" aria-label="Expand"></button></div></div>
+<div class="stage" id="stage"><svg id="scene" viewBox="0 0 600 600" role="img" aria-label="The LLM Wiki pattern animated lesson"></svg></div>
+<div class="prog"><i id="prog"></i></div><div class="cap" id="cap"></div>
+</div>
+<div class="card tl"><div class="h"><span>In this lesson</span><span id="tlc"></span></div><div class="dots" id="dots"></div></div>
+</main>
+<aside class="right">
+<div class="card story" aria-live="polite">
+<div class="sh"><span id="sn"></span><span class="tag" id="tag"></span></div>
+<div class="ask" id="ask"></div><h2 id="st"></h2><div id="sb" style="display:grid;gap:11px"></div>
+<div class="nav"><button class="btn" id="back"><span data-i="arrow-left"></span>Back</button><button class="btn pri" id="next"></button></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> pause · <kbd>R</kbd> replay</div>
+</div>
+<div class="card learn"><h3>You'll learn</h3><ul id="learn"></ul></div>
+</aside>
+</div>
+<div class="below pad">
+<div class="card sec"><h3>Remember</h3><ul><li>Three parts: raw sources, wiki pages written by the model, and a schema file of rules</li><li>Three operations: ingest, query and lint</li><li>index.md is the catalogue and log.md is the timeline</li></ul></div>
+<div class="card sec"><h3>Where you meet it</h3><ul><li>Personal research notes kept by an assistant</li><li>Team knowledge bases that would otherwise rot</li><li>Agent projects that keep notes between sessions</li></ul></div>
+<div class="card sec"><h3>Watch out</h3><ul><li>The model can file a fact on the wrong page, so keep raw sources untouched</li><li>One source can touch many pages, so review the changes</li><li>Large wikis need lint passes that fit the context window</li></ul></div>
+<div class="wide">
+<div class="card sec"><h3>For interviews: the architect answer</h3><p class="answer">"What: a pattern where an LLM maintains a wiki. How: immutable raw sources, a folder of linked markdown pages the model owns, and a schema file (such as AGENTS.md) that tells it the rules; the model ingests new sources into pages, answers queries by reading index.md first, and lints for problems. With what: markdown files, git and an agent. Why: knowledge builds up instead of being re-found. Risks: bad summaries, so keep sources and review diffs."</p></div>
+<div class="card sec"><h3>Quick check</h3><p style="margin:0;font-size:14.5px">Which part of the LLM Wiki pattern should the model never edit?</p><div class="mcq" id="mcq"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+</div>
+<div class="card sec"><h3>Papers and sources</h3><ul><li><a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">Karpathy: LLM Wiki (gist)</a> (2026): the original description of the pattern</li></ul></div>
+<div class="card sec"><h3>Related</h3><ul><li>RAG vs compiled knowledge</li><li>Open Knowledge Format (OKF)</li><li>Agent context files</li></ul></div>
+<div class="card sec"><h3>Referenced by</h3><ul><li>Open Knowledge Format (OKF)</li><li>Knowledge linting and freshness</li></ul></div>
+</div>
+<script src="../lib/course.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const META={"id": "knowledge-engineering--the-llm-wiki-pattern", "chapters": [{"name": "Welcome", "total": 2, "done": 2, "cur": false}, {"name": "LLM basics", "total": 11, "done": 11, "cur": false}, {"name": "Web and API basics", "total": 5, "done": 5, "cur": false}, {"name": "Calling an LLM", "total": 9, "done": 9, "cur": false}, {"name": "Inputs that shape the output", "total": 10, "done": 10, "cur": false}, {"name": "Prompt engineering", "total": 9, "done": 9, "cur": false}, {"name": "Model selection", "total": 5, "done": 5, "cur": false}, {"name": "Agents", "total": 18, "done": 18, "cur": false}, {"name": "Model Context Protocol (MCP)", "total": 17, "done": 17, "cur": false}, {"name": "Under the hood", "total": 10, "done": 10, "cur": false}, {"name": "Vector databases and search", "total": 14, "done": 14, "cur": false}, {"name": "Retrieval (RAG)", "total": 16, "done": 16, "cur": false}, {"name": "Context engineering and memory", "total": 12, "done": 12, "cur": false}, {"name": "Evaluation", "total": 16, "done": 16, "cur": false}, {"name": "Backend for AI apps", "total": 12, "done": 12, "cur": false}, {"name": "LLM integration and deployment", "total": 12, "done": 12, "cur": false}, {"name": "AI front ends", "total": 5, "done": 5, "cur": false}, {"name": "LLMOps", "total": 15, "done": 15, "cur": false}, {"name": "Safety and security", "total": 13, "done": 13, "cur": false}, {"name": "Governance and Responsible AI", "total": 12, "done": 12, "cur": false}, {"name": "Fine-tuning", "total": 10, "done": 10, "cur": false}, {"name": "Inference optimization", "total": 8, "done": 8, "cur": false}, {"name": "Knowledge engineering", "total": 12, "done": 11, "cur": true}, {"name": "Frontier", "total": 8, "done": 0, "cur": false}, {"name": "Architect practice", "total": 1, "done": 1, "cur": false}, {"name": "Reference", "total": 1, "done": 1, "cur": false}], "topics": [["RAG vs compiled knowledge", "done", "knowledge-engineering--rag-vs-compiled-knowledge.html"], ["The LLM Wiki pattern", "cur", "knowledge-engineering--the-llm-wiki-pattern.html"], ["Open Knowledge Format (OKF)", "done", "knowledge-engineering--open-knowledge-format-okf.html"], ["Agent context files", "done", "knowledge-engineering--agent-context-files.html"], ["Knowledge graphs", "done", "knowledge-engineering--knowledge-graphs.html"], ["Ontologies and taxonomies", "done", "knowledge-engineering--ontologies-and-taxonomies.html"], ["Entity and relation extraction", "done", "knowledge-engineering--entity-and-relation-extraction.html"], ["Automatic ontology generation", "done", "knowledge-engineering--automatic-ontology-generation.html"], ["Code and project knowledge graphs", "done", "knowledge-engineering--code-and-project-knowledge-graphs.html"], ["Agent memory layers", "done", "knowledge-engineering--agent-memory-layers.html"], ["Graph memory", "done", "knowledge-engineering--graph-memory.html"], ["Knowledge linting and freshness", "", ""]], "nextUrl": "knowledge-engineering--open-knowledge-format-okf.html"};
+/* GenAI Atlas lesson engine. Inlined into every lesson by scripts/build_lessons.py.
+   A lesson file (lessons/<id>.js) provides: buildWorld(), STEPS[], N[], LEARN[], LMAP[], MQ[].
+   Helpers available to lessons: $, mk, txt, pill, box, panel, S, hid, inn, out, draw, count, ih, iconEl,
+   svg, W (world object), resetWorld(), colour constants. */
+{
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const pas=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+function iconEl(name,size=18){try{const e=lucide.createElement(lucide.icons[pas(name)]);e.setAttribute("width",size);e.setAttribute("height",size);return e}catch(err){const e=document.createElementNS(NS,"svg");e.setAttribute("width",size);e.setAttribute("height",size);return e}}
+const ih=(n,s)=>iconEl(n,s).outerHTML;
+document.querySelectorAll("[data-i]").forEach(x=>x.replaceWith(iconEl(x.dataset.i,14)));
+$("replay").innerHTML=ih("rotate-ccw");$("expand").innerHTML=ih("maximize-2");
+
+/* ---- course tree (META is injected by the build script) ---- */
+const HUE=["#7fae6a","#6aa5d6","#e0b052","#9c8ade","#e07f6a","#c98ac6","#6bbfb0","#d98fa8","#b9c25e","#8fa0c9"];
+const C=window.ATLAS_COURSE; /* central course data (docs/lib/course.js); falls back to the META baked into this page */
+if(C){
+  const done=m=>m.topics.filter(t=>t[1]).length;
+  $("mods").innerHTML=C.chapters.map((m,i)=>{const cur=m.topics.some(t=>t[1]===META.id);return `<li><div class="mrow" data-toggle="1" style="cursor:pointer"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(m.n).padStart(2,"0")}. ${m.name}</span><em>${done(m)}/${m.topics.length}</em></div><ul class="tops"${cur?"":" hidden"}>${m.topics.map(t=>{const c=t[1]===META.id,ic=c?"circle-play":t[1]?"circle-check":"circle";const lab=t[1]&&!c?`<a href="${t[1]}.html" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0];return `<li class="${c?"cur":t[1]?"done":""}">${ih(ic,13)}${lab}</li>`}).join("")}</ul></li>`}).join("");
+  $("mods").addEventListener("click",e=>{const r=e.target.closest("[data-toggle]");if(r){const u=r.nextElementSibling;u.hidden=!u.hidden}});
+  const k=C.order.indexOf(META.id);META.nextUrl=k>=0&&k<C.order.length-1?C.order[k+1]+".html":META.nextUrl;
+}else{
+$("mods").innerHTML=META.chapters.map((m,i)=>`<li><div class="mrow"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="${HUE[i%10]}" fill-opacity=".6" stroke="${HUE[i%10]}" stroke-width="1.5"/></svg><span>${String(i).padStart(2,"0")}. ${m.name}</span><em>${m.done}/${m.total}</em></div>${m.cur?`<ul class="tops">${META.topics.map(t=>`<li class="${t[1]||""}">${ih(t[1]==="done"?"circle-check":t[1]==="cur"?"circle-play":"circle",13)}${t[2]&&t[1]!=="cur"?`<a href="${t[2]}" style="color:inherit;text-decoration:none">${t[0]}</a>`:t[0]}</li>`).join("")}</ul>`:""}</li>`).join("");
+}
+
+/* ---- scene primitives ---- */
+const svg=$("scene");
+const mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const defs=mk("defs",{});
+defs.innerHTML=`<pattern id="iso" width="40" height="23.09" patternUnits="userSpaceOnUse"><path d="M0 0L40 23.09M40 0L0 23.09" stroke="var(--grid)" stroke-width="1"/></pattern><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3c2814" flood-opacity=".15"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5248"/></marker>`;
+const EDGE="#2b2621",PAPER="#fffaf3",TXT="#1d1b18",MUTE="#6f6961",GOOD="#3f7a22",BAD="#b3261e",BLUE="#dbe7ff",GREENBG="#e6f1dc",AMBER="#fde9d6",DARK="#4b4339";
+let W={};
+const S=(t,v)=>gsap.set(t,v);
+const hid=(...els)=>S(els.flat(),{autoAlpha:0});
+function resetWorld(){svg.innerHTML="";svg.appendChild(defs);W={};mk("rect",{x:-100,y:-100,width:800,height:800,fill:"url(#iso)"},svg)}
+const txt=(p,x,y,s,o={})=>{const t=mk("text",{x,y,"font-family":"IBM Plex Mono,monospace","font-size":o.fs||15,"font-weight":o.wt||500,fill:o.fill||TXT,"text-anchor":o.a||"start"},p);t.textContent=s;return t};
+function pill(p,text,o={}){const fs=o.fs||15,w=(o.w||text.length*fs*.6)+(o.icon?fs+24:22),h=o.h||fs+14;const g=mk("g",{},p);
+mk("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8},g);
+let tx=0;if(o.icon){const ic=iconEl(o.icon,fs);ic.setAttribute("x",-w/2+10);ic.setAttribute("y",-fs/2);ic.setAttribute("color",o.ic||TXT);g.appendChild(ic);tx=(fs+6)/2}
+const t=mk("text",{x:tx,y:1,"text-anchor":"middle","dominant-baseline":"central","font-family":"IBM Plex Mono,monospace","font-size":fs,"font-weight":o.wt||600,fill:o.tc||TXT},g);t.textContent=text;g.pw=w;return g}
+const box=(p,x,y,w,h,o={})=>mk("rect",{x,y,width:w,height:h,rx:o.rx||12,fill:o.fill||PAPER,stroke:o.stroke||EDGE,"stroke-width":o.sw||1.8,filter:o.flat?"":"url(#sh)"},p);
+/* titled card: header band with icon and title */
+function panel(p,x,y,w,h,title,icon,o={}){const g=mk("g",{},p);box(g,x,y,w,h,o);const hf=o.head||BLUE;mk("rect",{x,y,width:w,height:38,rx:12,fill:hf,stroke:EDGE,"stroke-width":1.8},g);mk("rect",{x:x+1,y:y+24,width:w-2,height:14,fill:hf},g);mk("line",{x1:x,y1:y+38,x2:x+w,y2:y+38,stroke:EDGE,"stroke-width":1.8},g);
+let tx=x+14;if(icon){const e=iconEl(icon,18);e.setAttribute("x",x+12);e.setAttribute("y",y+10);e.setAttribute("color",TXT);g.appendChild(e);tx=x+38}
+txt(g,tx,y+25,title,{fs:15,wt:700});return g}
+const arrow=(p,x1,y1,x2,y2,o={})=>mk("line",{x1,y1,x2,y2,stroke:o.stroke||"#5c5248","stroke-width":o.sw||2.2,"marker-end":"url(#ar)",...(o.dash?{"stroke-dasharray":"6 5"}:{})},p);
+const dot=(p,r=8,fill="#e0b052")=>mk("circle",{r,fill,stroke:"#fff","stroke-width":3},p);
+
+/* ---- animation helpers ---- */
+const count=(tl,el,from,to,at,d=.7,fmt=v=>v.toFixed(2))=>{const o={v:from};tl.to(o,{v:to,duration:d,ease:"power2.out",onUpdate:()=>el.textContent=fmt(o.v)},at)};
+const draw=(tl,path,at,d=.8)=>{const L=path.getTotalLength();tl.set(path,{autoAlpha:1,attr:{"stroke-dasharray":`${L} ${L}`,"stroke-dashoffset":L}},at);tl.to(path,{attr:{"stroke-dashoffset":0},duration:d,ease:"power2.inOut"},at)};
+const inn=(tl,el,at,o={})=>tl.fromTo(el,{autoAlpha:0,y:(o.y0??0)+(o.dy??12),x:o.x},{autoAlpha:1,y:o.y0??0,x:o.x,duration:o.d||.5,ease:o.ease||"power2.out"},at);
+const out=(tl,els,at,d=.4)=>tl.to(els,{autoAlpha:0,duration:d},at);
+/* a packet that travels from (x1,y1) to (x2,y2) */
+const travel=(tl,g,x1,y1,x2,y2,at,d=.9)=>{tl.set(g,{x:x1,y:y1,autoAlpha:1},at);tl.to(g,{x:x2,y:y2,duration:d,ease:"power2.inOut"},at);tl.to(g,{autoAlpha:0,duration:.2},at+d)};
+
+/* Running example: articles about coffee filed into a wiki. Page names are invented. */
+function buildWorld(){resetWorld();
+const E0=[];W.s0=E0;
+const ex0=pill(svg,"Three new coffee articles",{fs:14,icon:"message-square",fill:"#fffaf3"});S(ex0,{x:300,y:40});
+const c0_0=panel(svg,20,168,176,80,"Article 1","file-text",{head:"#fde68a"});
+txt(c0_0,34,234,"espresso basics",{fs:13,fill:TXT,wt:500});
+const c0_1=panel(svg,212,168,176,80,"Article 2","file-text",{head:"#fde68a"});
+txt(c0_1,226,234,"grinder types",{fs:13,fill:TXT,wt:500});
+const c0_2=panel(svg,404,168,176,80,"Article 3","file-text",{head:"#fde68a"});
+txt(c0_2,418,234,"bean freshness",{fs:13,fill:TXT,wt:500});
+const nt0_0=txt(svg,300,512,"Nobody updates the old notes when new facts arrive.",{fs:13,fill:MUTE,a:"middle"});
+E0.push(ex0,c0_0,c0_1,c0_2,nt0_0);
+Object.assign(W,{ex0,c0_0,c0_1,c0_2,nt0_0});
+const E1=[];W.s1=E1;
+const c1_0=panel(svg,20,140,176,132,"Raw sources","folder",{head:"#fde68a"});
+txt(c1_0,34,206,"articles, PDFs",{fs:13,fill:TXT,wt:500});
+txt(c1_0,34,232,"never edited",{fs:13,fill:TXT,wt:500});
+txt(c1_0,34,258,"you add them",{fs:13,fill:TXT,wt:500});
+const c1_1=panel(svg,212,140,176,132,"Wiki","book-open",{head:"#d9ecc6"});
+txt(c1_1,226,206,"markdown pages",{fs:13,fill:TXT,wt:500});
+txt(c1_1,226,232,"linked together",{fs:13,fill:TXT,wt:500});
+txt(c1_1,226,258,"model writes them",{fs:13,fill:TXT,wt:500});
+const c1_2=panel(svg,404,140,176,132,"Schema","settings",{head:"#dbe7ff"});
+txt(c1_2,418,206,"AGENTS.md",{fs:13,fill:TXT,wt:500});
+txt(c1_2,418,232,"page rules",{fs:13,fill:TXT,wt:500});
+txt(c1_2,418,258,"model obeys",{fs:13,fill:TXT,wt:500});
+E1.push(c1_0,c1_1,c1_2);
+Object.assign(W,{c1_0,c1_1,c1_2});
+const E2=[];W.s2=E2;
+const n2_0=pill(svg,"New article",{fs:13.5,fill:"#fde68a",stroke:"#b4561c",tc:"#7a3410",ic:TXT,icon:"file-text"});S(n2_0,{x:170,y:121});
+const a2_0=arrow(svg,170,138,170,200);
+const t2_0=mk("g",{},svg);
+txt(t2_0,330,125,"placed in raw sources",{fs:13,fill:MUTE});
+const n2_1=pill(svg,"Model reads it",{fs:13.5,fill:"#4b4339",stroke:EDGE,tc:"#fffaf3",ic:"#fffaf3",icon:"brain"});S(n2_1,{x:170,y:217});
+const a2_1=arrow(svg,170,234,170,296);
+const t2_1=mk("g",{},svg);
+txt(t2_1,330,212,"follows the schema",{fs:13,fill:MUTE});
+txt(t2_1,330,230,"rules",{fs:13,fill:MUTE});
+const n2_2=pill(svg,"Updates pages",{fs:13.5,fill:"#d9ecc6",stroke:GOOD,tc:TXT,ic:GOOD,icon:"book-open"});S(n2_2,{x:170,y:313});
+const a2_2=arrow(svg,170,330,170,392);
+const t2_2=mk("g",{},svg);
+txt(t2_2,330,308,"espresso.md, grinders.md",{fs:13,fill:MUTE});
+txt(t2_2,330,326,"and links between them",{fs:13,fill:MUTE});
+const n2_3=pill(svg,"Adds a log line",{fs:13.5,fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD,icon:"history"});S(n2_3,{x:170,y:409});
+const t2_3=mk("g",{},svg);
+txt(t2_3,330,413,"what changed and when",{fs:13,fill:MUTE});
+const pk2=dot(svg);
+E2.push(n2_0,a2_0,t2_0,n2_1,a2_1,t2_1,n2_2,a2_2,t2_2,n2_3,t2_3);
+E2.push(pk2);
+Object.assign(W,{n2_0,a2_0,t2_0,n2_1,a2_1,t2_1,n2_2,a2_2,t2_2,n2_3,t2_3,pk2});
+const E3=[];W.s3=E3;
+const c3_0=panel(svg,20,140,272,158,"index.md","list",{head:"#dbe7ff"});
+txt(c3_0,34,206,"espresso.md: how it works",{fs:13,fill:TXT,wt:500});
+txt(c3_0,34,232,"grinders.md: burr and blade",{fs:13,fill:TXT,wt:500});
+txt(c3_0,34,258,"beans.md: freshness",{fs:13,fill:TXT,wt:500});
+txt(c3_0,34,284,"read first, to navigate",{fs:13,fill:TXT,wt:500});
+const c3_1=panel(svg,308,140,272,158,"log.md","history",{head:"#dbe7ff"});
+txt(c3_1,322,206,"ingest: article 1",{fs:13,fill:TXT,wt:500});
+txt(c3_1,322,232,"ingest: article 2",{fs:13,fill:TXT,wt:500});
+txt(c3_1,322,258,"query: best grinder",{fs:13,fill:TXT,wt:500});
+txt(c3_1,322,284,"lint: 1 orphan page",{fs:13,fill:TXT,wt:500});
+E3.push(c3_0,c3_1);
+Object.assign(W,{c3_0,c3_1});
+const E4=[];W.s4=E4;
+const n4_0=pill(svg,"Question",{fs:13.5,fill:"#fde68a",stroke:"#b4561c",tc:"#7a3410",ic:TXT,icon:"message-square"});S(n4_0,{x:170,y:121});
+const a4_0=arrow(svg,170,138,170,200);
+const n4_1=pill(svg,"Read index.md",{fs:13.5,fill:"#d9ecc6",stroke:GOOD,tc:TXT,ic:GOOD,icon:"list"});S(n4_1,{x:170,y:217});
+const a4_1=arrow(svg,170,234,170,296);
+const t4_1=mk("g",{},svg);
+txt(t4_1,330,221,"finds the right pages",{fs:13,fill:MUTE});
+const n4_2=pill(svg,"Open those pages",{fs:13.5,fill:"#d9ecc6",stroke:GOOD,tc:TXT,ic:GOOD,icon:"book-open"});S(n4_2,{x:170,y:313});
+const a4_2=arrow(svg,170,330,170,392);
+const n4_3=pill(svg,"Answer with links",{fs:13.5,fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD,icon:"circle-check"});S(n4_3,{x:170,y:409});
+const t4_3=mk("g",{},svg);
+txt(t4_3,330,413,"may be saved as a page",{fs:13,fill:MUTE});
+const pk4=dot(svg);
+E4.push(n4_0,a4_0,n4_1,a4_1,t4_1,n4_2,a4_2,n4_3,t4_3);
+E4.push(pk4);
+Object.assign(W,{n4_0,a4_0,n4_1,a4_1,t4_1,n4_2,a4_2,n4_3,t4_3,pk4});
+const E5=[];W.s5=E5;
+const tb5=panel(svg,20,140,560,222,"What lint looks for","search",{head:"#dbe7ff"});
+txt(tb5,34,202,"Problem",{fs:12,fill:MUTE,wt:600});
+txt(tb5,220,202,"Example",{fs:12,fill:MUTE,wt:600});
+const r5_0=mk("g",{},svg);
+txt(r5_0,34,242,"Contradiction",{fs:13,fill:TXT,wt:700});
+txt(r5_0,220,242,"two pages give two answers",{fs:13,fill:TXT,wt:500});
+const r5_1=mk("g",{},svg);
+txt(r5_1,34,276,"Stale claim",{fs:13,fill:TXT,wt:700});
+txt(r5_1,220,276,"newer source disagrees",{fs:13,fill:TXT,wt:500});
+const r5_2=mk("g",{},svg);
+txt(r5_2,34,310,"Orphan page",{fs:13,fill:TXT,wt:700});
+txt(r5_2,220,310,"no page links to it",{fs:13,fill:TXT,wt:500});
+const r5_3=mk("g",{},svg);
+txt(r5_3,34,344,"Missing link",{fs:13,fill:TXT,wt:700});
+txt(r5_3,220,344,"topic named, not linked",{fs:13,fill:TXT,wt:500});
+E5.push(tb5,r5_0,r5_1,r5_2,r5_3);
+Object.assign(W,{tb5,r5_0,r5_1,r5_2,r5_3});
+const E6=[];W.s6=E6;
+const n6_0=pill(svg,"3 articles",{fs:13,fill:"#fde68a",stroke:"#b4561c",tc:"#7a3410",ic:TXT,icon:"file-text",w:123});S(n6_0,{x:100,y:190});
+const t6_0=mk("g",{},svg);
+txt(t6_0,100,226,"raw sources",{fs:12,fill:MUTE,a:"middle"});
+const a6_0=arrow(svg,184,190,216,190);
+const n6_1=pill(svg,"Model + schema",{fs:13,fill:"#4b4339",stroke:EDGE,tc:"#fffaf3",ic:"#fffaf3",icon:"brain",w:123});S(n6_1,{x:300,y:190});
+const t6_1=mk("g",{},svg);
+txt(t6_1,300,226,"ingest, query,",{fs:12,fill:MUTE,a:"middle"});
+txt(t6_1,300,244,"lint",{fs:12,fill:MUTE,a:"middle"});
+const a6_1=arrow(svg,384,190,416,190);
+const n6_2=pill(svg,"Linked wiki",{fs:13,fill:"#d9ecc6",stroke:GOOD,tc:TXT,ic:GOOD,icon:"book-open",w:123});S(n6_2,{x:500,y:190});
+const t6_2=mk("g",{},svg);
+txt(t6_2,500,226,"index.md and",{fs:12,fill:MUTE,a:"middle"});
+txt(t6_2,500,244,"log.md",{fs:12,fill:MUTE,a:"middle"});
+const bd6=pill(svg,"Knowledge that builds up",{fs:13,fill:"#cfe5b4",stroke:GOOD,tc:"#2c4a17",ic:GOOD,icon:"sparkles"});S(bd6,{x:300,y:482});
+E6.push(n6_0,t6_0,a6_0,n6_1,t6_1,a6_1,n6_2,t6_2,bd6);
+Object.assign(W,{n6_0,t6_0,a6_0,n6_1,t6_1,a6_1,n6_2,t6_2,bd6});
+hid(...W.s0,...W.s1,...W.s2,...W.s3,...W.s4,...W.s5,...W.s6);
+}
+const STEPS=[
+tl=>{const {ex0,c0_0,c0_1,c0_2,nt0_0}=W;inn(tl,ex0,.3,{x:300,y0:40});inn(tl,c0_0,0.50);inn(tl,c0_1,0.80);inn(tl,c0_2,1.10);inn(tl,nt0_0,1.60);},
+tl=>{const {c1_0,c1_1,c1_2}=W;out(tl,[...W.s0],0,.35);inn(tl,c1_0,0.50);inn(tl,c1_1,0.80);inn(tl,c1_2,1.10);},
+tl=>{const {n2_0,a2_0,t2_0,n2_1,a2_1,t2_1,n2_2,a2_2,t2_2,n2_3,t2_3,pk2}=W;out(tl,[...W.s1],0,.35);inn(tl,n2_0,0.50,{x:170,y0:121});inn(tl,a2_0,0.80);inn(tl,t2_0,0.95);inn(tl,n2_1,1.10,{x:170,y0:217});inn(tl,a2_1,1.40);inn(tl,t2_1,1.55);inn(tl,n2_2,1.70,{x:170,y0:313});inn(tl,a2_2,2.00);inn(tl,t2_2,2.15);inn(tl,n2_3,2.30,{x:170,y0:409});inn(tl,t2_3,2.60);tl.set(pk2,{x:170,y:121,autoAlpha:1},2.75);tl.to(pk2,{y:409,duration:1.40,ease:"power1.inOut"},2.75);tl.to(pk2,{autoAlpha:0,duration:.2},4.15);},
+tl=>{const {c3_0,c3_1}=W;out(tl,[...W.s2],0,.35);inn(tl,c3_0,0.50);inn(tl,c3_1,0.80);},
+tl=>{const {n4_0,a4_0,n4_1,a4_1,t4_1,n4_2,a4_2,n4_3,t4_3,pk4}=W;out(tl,[...W.s3],0,.35);inn(tl,n4_0,0.50,{x:170,y0:121});inn(tl,a4_0,0.80);inn(tl,n4_1,0.95,{x:170,y0:217});inn(tl,a4_1,1.25);inn(tl,t4_1,1.40);inn(tl,n4_2,1.55,{x:170,y0:313});inn(tl,a4_2,1.85);inn(tl,n4_3,2.00,{x:170,y0:409});inn(tl,t4_3,2.30);tl.set(pk4,{x:170,y:121,autoAlpha:1},2.45);tl.to(pk4,{y:409,duration:1.40,ease:"power1.inOut"},2.45);tl.to(pk4,{autoAlpha:0,duration:.2},3.85);},
+tl=>{const {tb5,r5_0,r5_1,r5_2,r5_3}=W;out(tl,[...W.s4],0,.35);inn(tl,tb5,0.50);inn(tl,r5_0,0.65);inn(tl,r5_1,0.95);inn(tl,r5_2,1.25);inn(tl,r5_3,1.55);},
+tl=>{const {n6_0,t6_0,a6_0,n6_1,t6_1,a6_1,n6_2,t6_2,bd6}=W;out(tl,[...W.s5],0,.35);inn(tl,n6_0,0.50,{x:100,y0:190});inn(tl,t6_0,1.00);inn(tl,a6_0,1.25);inn(tl,n6_1,1.50,{x:300,y0:190});inn(tl,t6_1,2.00);inn(tl,a6_1,2.25);inn(tl,n6_2,2.50,{x:500,y0:190});inn(tl,t6_2,3.00);inn(tl,bd6,3.45,{x:300,y0:482});}
+];
+const N=[
+{
+"t": "Problem",
+"tag": "THE PROBLEM",
+"q": "Why do reading notes never get organised?",
+"h": "Notes pile up",
+"b": "<p>You read an article about espresso, then one about grinders, then one about beans.</p><p>Filing each into the right place and linking them is dull work, so it never happens.</p>",
+"k": "Collecting is easy; maintaining is the part people skip."
+},
+{
+"t": "Three parts",
+"tag": "STEP 1",
+"q": "What is the pattern made of?",
+"h": "Raw sources, wiki, schema",
+"b": "<p><b>Raw sources</b> are the original articles, never changed. The <b>wiki</b> is a folder of linked markdown pages that the model writes and edits.</p><p>The <b>schema file</b> (for example AGENTS.md) tells the model the rules: page layout, naming, what to do on each new source.</p>",
+"k": "Sources stay true; the model maintains the wiki under written rules.",
+"f": "Names such as AGENTS.md are conventions; the pattern does not force them."
+},
+{
+"t": "Ingest",
+"tag": "STEP 2",
+"q": "What happens when a new source arrives?",
+"h": "Ingest: one source, many pages",
+"b": "<p>To <b>ingest</b> a source, the model reads it, then updates every page it touches: a new fact may change espresso, grinders and beans pages.</p><p>It also adds a line to the log.</p>",
+"k": "One new source updates several pages, not just one."
+},
+{
+"t": "Index and log",
+"tag": "STEP 3",
+"q": "How does the model find pages later?",
+"h": "index.md and log.md",
+"b": "<p><b>index.md</b> is a catalogue: every page with a one-line summary. The model reads it first to find the right pages.</p><p><b>log.md</b> is a timeline of what was ingested, asked and checked.</p>",
+"k": "The index is the map; the log is the history."
+},
+{
+"t": "Query",
+"tag": "STEP 4",
+"q": "How do I ask a question?",
+"h": "Query: read the index, then the pages",
+"b": "<p>For a question the model opens index.md, picks the relevant pages, reads them and answers with links to them.</p><p>A good answer can be saved as a new page, so the work is kept.</p>",
+"k": "Answers come from the maintained wiki, and good ones feed back into it."
+},
+{
+"t": "Lint",
+"tag": "STEP 5",
+"q": "How does the wiki stay healthy?",
+"h": "Lint: regular health checks",
+"b": "<p><b>Lint</b> means checking the wiki for problems and asking the model to fix them.</p><p>Typical problems are contradictions, stale claims, pages nothing links to and missing links. (Covered in Knowledge linting and freshness.)</p>",
+"k": "Linting keeps a growing wiki trustworthy."
+},
+{
+"t": "Solved",
+"tag": "PROBLEM SOLVED",
+"q": "So what happened to our three articles?",
+"h": "Three articles, one connected wiki",
+"b": "<p>Each article was ingested into raw sources and filed across linked pages by the model.</p><p>The index shows where things are, the log shows what changed, and lint keeps it tidy.</p>",
+"k": "Ingest, query, lint turn a pile into a wiki."
+}
+];
+const LEARN=["The three parts", "How ingest works", "The two special files", "How query works", "The third operation", "The pile became a wiki"];
+const LMAP=[0, 1, 2, 3, 4, 5, 6];
+const MQ=[["The raw sources, which stay as the original record", 1, "Right. Pages can be rebuilt from untouched sources."], ["The wiki pages", 0, "No. The model owns and edits the wiki pages."], ["The schema file", 0, "No. A person usually owns the schema and the model follows it."]];
+
+
+/* ---- player ---- */
+window.__atlas={tl:()=>tl,n:()=>n,go:i=>go(i)};
+let n=0,tl=null,playing=true;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.style.setProperty("--n",N.length);
+function setPlay(p){playing=p;$("play").innerHTML=ih(p?"pause":"play");$("play").setAttribute("aria-label",p?"Pause":"Play")}
+function build(i){buildWorld();for(let k=0;k<i;k++){const t=gsap.timeline({paused:true});STEPS[k](t);t.progress(1);t.kill()}tl=gsap.timeline({paused:true,onUpdate:()=>{$("prog").style.width=(tl.progress()*100)+"%"},onComplete:()=>{setPlay(false);$("next").classList.add("pulse")}});STEPS[i](tl)}
+function ui(){const x=N[n];$("sn").textContent=`Step ${n+1} of ${N.length}`;$("tag").textContent=x.tag;$("tag").style.color=n===0?"#b3261e":n===N.length-1?"var(--acc)":"var(--warn)";$("ask").innerHTML=ih("circle-help",15)+`<span>${x.q}</span>`;$("st").textContent=x.h;$("cap").textContent=x.h;
+$("sb").innerHTML=x.b+`<div class="key">${ih("lightbulb",17)}<div><small>KEY IDEA</small>${x.k}</div></div>`+(x.f?`<div class="fine">${x.f}</div>`:"");
+$("back").disabled=n===0;$("next").innerHTML=n<N.length-1?`<span>Next: ${N[n+1].t}</span>${ih("arrow-right",16)}`:`<span>Next lesson</span>${ih("check",16)}`;
+$("dots").innerHTML=N.map((s,j)=>`<button data-i="${j}" class="${j===n?"on":j<n?"done":""}" aria-label="${s.t}"><b>${j+1}</b><span>${s.t}</span></button>`).join("");$("tlc").textContent=`${n+1} / ${N.length}`;
+$("stn").innerHTML=`<span class="on">${x.tag}</span><span>${x.h}</span>`;
+$("learn").innerHTML=LEARN.map((s,j)=>`<li class="${j<LMAP[n]?"done":""}">${ih(j<LMAP[n]?"circle-check":"circle",15)}${s}</li>`).join("")}
+function go(i){if(i<0||i>=N.length)return;n=i;if(tl)tl.kill();build(n);ui();$("next").classList.remove("pulse");if(RM){tl.progress(1);setPlay(false)}else{tl.play(0);setPlay(true)}}
+$("back").onclick=()=>go(n-1);$("next").onclick=()=>{if(n<N.length-1)go(n+1);else if(META.nextUrl)location.href=META.nextUrl};$("replay").onclick=()=>go(n);
+$("play").onclick=()=>{if(!tl)return;if(tl.progress()>=1){go(n);return}if(playing){tl.pause();setPlay(false)}else{tl.play();setPlay(true)}};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(n+1);else if(e.key==="ArrowLeft")go(n-1);else if(e.key===" "){e.preventDefault();$("play").click()}else if(e.key==="r"||e.key==="R")go(n);else if(e.key==="Escape"&&$("wrap").classList.contains("big"))$("expand").click()});
+let tx0=null;$("stage").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});$("stage").addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)go(n+(dx<0?1:-1));tx0=null});
+$("expand").onclick=()=>{const b=$("wrap").classList.toggle("big");$("expand").innerHTML=ih(b?"minimize-2":"maximize-2");document.body.style.overflow=b?"hidden":""};
+const root=document.documentElement;const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const ti=()=>{$("theme").innerHTML=ih(dark()?"sun":"moon")};$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("atlas-theme",root.dataset.theme)}catch(e){}ti()};
+try{const t=localStorage.getItem("atlas-theme");if(t)root.dataset.theme=t}catch(e){}ti();
+$("mcq").innerHTML=MQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("mcq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=MQ[+b.dataset.i];$("mcq").querySelectorAll("button").forEach(x=>x.className="");b.className=q[1]?"ok":"no";$("fb").textContent=q[2]});
+if(innerWidth<1220)$("side").open=false;
+if(!window.gsap)$("stage").innerHTML='<p style="padding:20px">The animation library could not load.</p>';else go(0);
+}
+
+</script></body></html>

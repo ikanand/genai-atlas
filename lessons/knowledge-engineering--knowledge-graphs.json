@@ -1,0 +1,42 @@
+{
+ "chapter": "22-knowledge-engineering",
+ "topic": "Knowledge graphs",
+ "title": "Knowledge graphs",
+ "sub": "Store facts as things and the links between them, so you can follow the links.",
+ "minutes": 7,
+ "steps": 7,
+ "remember": [
+  "An entity is a named thing; a relationship links two entities",
+  "A fact is a triple: subject, relation, object",
+  "A graph query follows links across several facts"
+ ],
+ "where": [
+  "Company and product catalogues",
+  "Search engines showing facts about a person or place",
+  "GraphRAG-style retrieval (covered in GraphRAG)"
+ ],
+ "watch": [
+  "Someone must build and update the graph",
+  "Wrong or duplicate entities give wrong answers",
+  "Not every fact fits a clean triple"
+ ],
+ "answer": "\"What: facts stored as entities and typed relationships. How: each fact is a triple (subject, relation, object); a graph database or library lets you traverse and query them. With what: extraction from text or structured sources, plus a graph store. Why: questions needing several linked facts are easy to follow in a graph and hard for plain text search. Risks: duplicate or wrong entities and upkeep cost.\"",
+ "quiz": "What are the three parts of a fact stored as a triple?",
+ "papers": [
+  [
+   "Knowledge Graphs (Hogan et al.)",
+   "https://arxiv.org/abs/2003.02320",
+   "(2020): a survey of knowledge graphs, their data models and queries"
+  ]
+ ],
+ "related": [
+  "GraphRAG",
+  "Ontologies and taxonomies",
+  "Entity and relation extraction"
+ ],
+ "by": [
+  "Ontologies and taxonomies",
+  "Entity and relation extraction",
+  "Graph memory"
+ ]
+}

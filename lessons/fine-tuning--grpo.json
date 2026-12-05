@@ -1,0 +1,33 @@
+{
+ "chapter": "20-fine-tuning",
+ "topic": "GRPO",
+ "title": "GRPO",
+ "sub": "Compare a group of answers with each other, no value model needed.",
+ "minutes": 7,
+ "steps": 6,
+ "remember": [
+  "Sample a group of answers to the same question",
+  "Score each answer, then compare it with the group average",
+  "Above average gets pushed up, below average gets pushed down",
+  "The group average replaces PPO's value model"
+ ],
+ "where": [
+  "Training reasoning on math and code problems",
+  "DeepSeekMath and DeepSeek-R1 used GRPO",
+  "Reinforcement learning with less memory than PPO"
+ ],
+ "watch": [
+  "If every answer in a group gets the same reward, there is no signal",
+  "Larger groups cost more compute per question",
+  "It still needs a trustworthy reward, or it will exploit a weak one"
+ ],
+ "answer": "\"GRPO is a PPO-style reinforcement learning method that samples a group of answers per prompt, scores each, and uses the group's mean and spread as the baseline, so the advantage is how much better an answer is than its siblings. That removes the value model, which saves memory and a training job. I keep the clipped update and the penalty toward a reference model, and I rely on a reliable reward, such as a programmatic check.\"",
+ "quiz": "Where does GRPO get its baseline, and what does that let it skip?",
+ "papers": [
+  ["DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models", "https://arxiv.org/abs/2402.03300", "(2024): introduces GRPO"],
+  ["DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning", "https://arxiv.org/abs/2501.12948", "(2025): reasoning trained with GRPO"],
+  ["Proximal Policy Optimization Algorithms", "https://arxiv.org/abs/1707.06347", "(2017): the PPO method GRPO builds on"]
+ ],
+ "related": ["RLHF", "DPO", "Reasoning models"],
+ "by": ["RLVR"]
+}

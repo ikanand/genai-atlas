@@ -1,0 +1,33 @@
+{
+ "chapter": "20-fine-tuning",
+ "topic": "Distillation",
+ "title": "Distillation",
+ "sub": "Train a small student model on a large teacher model's outputs.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "The teacher is a large model, the student a small one",
+  "The teacher's outputs on real inputs become training pairs",
+  "The student is fine-tuned on them, as in SFT",
+  "You trade a little quality for much lower cost and latency"
+ ],
+ "where": [
+  "Serving a narrow task at high volume with a small model",
+  "On-device or low-latency models",
+  "Compact reasoning models trained from a larger one"
+ ],
+ "watch": [
+  "The student rarely beats the teacher",
+  "Teacher mistakes are copied by the student",
+  "A provider's terms of use may limit training on its outputs"
+ ],
+ "answer": "\"Distillation trains a small student model to imitate a large teacher. I run the teacher over representative inputs, filter the outputs for quality, and fine-tune the student on those pairs. The result approaches teacher quality on the narrow task at much lower cost and latency. I validate on a held-out set with real data, expect some loss against the teacher, and check licence and terms before using a provider's model as a teacher.\"",
+ "quiz": "Where do the training labels come from in distillation, and why is the student cheaper to serve?",
+ "papers": [
+  ["Distilling the Knowledge in a Neural Network", "https://arxiv.org/abs/1503.02531", "(2015): the original distillation paper"],
+  ["DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning", "https://arxiv.org/abs/2501.12948", "(2025): includes smaller models distilled from a larger reasoning model"],
+  ["Self-Instruct: Aligning Language Models with Self-Generated Instructions", "https://arxiv.org/abs/2212.10560", "(2022): training on model-generated data"]
+ ],
+ "related": ["SFT", "Small vs large routing", "Synthetic data"],
+ "by": ["Synthetic data"]
+}

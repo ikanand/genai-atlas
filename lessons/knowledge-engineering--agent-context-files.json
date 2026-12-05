@@ -1,0 +1,40 @@
+{
+ "chapter": "22-knowledge-engineering",
+ "topic": "Agent context files",
+ "title": "Agent context files",
+ "sub": "Plain files in a project that tell an agent the commands, layout and rules.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "AGENTS.md and CLAUDE.md are markdown files the agent reads at the start",
+  "Put commands, layout, rules and workflow in them",
+  "Keep them short, because they use context on every session"
+ ],
+ "where": [
+  "Coding agents opening a repository",
+  "Teams sharing one set of project rules",
+  "Any agent that needs stable instructions"
+ ],
+ "watch": [
+  "Long or outdated files waste context and mislead the agent",
+  "Never put secrets in them",
+  "Different tools look for different file names"
+ ],
+ "answer": "\"What: files that carry project conventions to an agent. How: AGENTS.md is a plain markdown file many coding agents read; CLAUDE.md is the file Claude Code reads and it can import AGENTS.md. Content: commands, layout, rules, workflow. Why: the agent otherwise guesses, and the file is loaded into context each session. Risks: stale text, length and secrets, so keep it short and reviewed.\"",
+ "quiz": "Why should an agent context file be short?",
+ "papers": [
+  [
+   "Lost in the Middle: How Language Models Use Long Contexts",
+   "https://arxiv.org/abs/2307.03172",
+   "(2023): models use information in long contexts unevenly"
+  ]
+ ],
+ "related": [
+  "Context window",
+  "Prompt vs context vs harness engineering",
+  "The LLM Wiki pattern"
+ ],
+ "by": [
+  "Harness engineering"
+ ]
+}

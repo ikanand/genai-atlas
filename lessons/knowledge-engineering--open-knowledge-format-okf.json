@@ -1,0 +1,45 @@
+{
+ "chapter": "22-knowledge-engineering",
+ "topic": "Open Knowledge Format (OKF)",
+ "title": "Open Knowledge Format (OKF)",
+ "sub": "A shared, minimal way to write knowledge as markdown files with a small metadata header.",
+ "minutes": 8,
+ "steps": 7,
+ "remember": [
+  "An OKF bundle is a folder of markdown files, one concept per file",
+  "Each file starts with YAML frontmatter and must have a type field",
+  "index.md and log.md are optional reserved files"
+ ],
+ "where": [
+  "Exchanging knowledge between teams and tools",
+  "Agent-written knowledge bases",
+  "Wikis that must stay readable in plain text and git"
+ ],
+ "watch": [
+  "The spec is young and has moved through several versions, so check the current one",
+  "Type values are not centrally registered, so choose clear names",
+  "Provenance and trust fields are optional extras, not guarantees"
+ ],
+ "answer": "\"What: an open spec for knowledge as files. How: a bundle is a directory of markdown concept files with YAML frontmatter; type is the only required key; links are ordinary markdown links; index.md and log.md are optional. With what: git and any text editor. Why: many agent-knowledge conventions are incompatible, and a shared format lets tools exchange them. Risks: spec still evolving, and the format does not verify that content is true.\"",
+ "quiz": "Which frontmatter field is required in an OKF concept file?",
+ "papers": [
+  [
+   "Open Knowledge Format specification (v0.2 text)",
+   "https://raw.githubusercontent.com/GoogleCloudPlatform/open-knowledge-format/main/SPEC.md",
+   "The spec text; the repository notes development has moved to a newer location (v0.3)"
+  ],
+  [
+   "Karpathy: LLM Wiki (gist)",
+   "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+   "(2026): the pattern OKF formalises"
+  ]
+ ],
+ "related": [
+  "The LLM Wiki pattern",
+  "Agent context files",
+  "Knowledge linting and freshness"
+ ],
+ "by": [
+  "Knowledge linting and freshness"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "chapter": "20-fine-tuning",
+ "topic": "DPO",
+ "title": "DPO",
+ "sub": "Learn preferences straight from chosen and rejected pairs.",
+ "minutes": 6,
+ "steps": 6,
+ "remember": [
+  "Data: a prompt with a chosen and a rejected reply",
+  "Training raises the chosen reply and lowers the rejected one",
+  "A frozen reference copy keeps the model from drifting",
+  "No separate reward model and no reinforcement learning loop"
+ ],
+ "where": [
+  "Aligning an open model with preference data on modest hardware",
+  "Tuning tone, helpfulness or safety after SFT",
+  "A simpler first step before trying full RLHF"
+ ],
+ "watch": [
+  "Quality depends on the quality of the pairs",
+  "It learns from a fixed set of pairs, not fresh replies",
+  "Beta and learning rate need tuning and evaluation"
+ ],
+ "answer": "\"DPO trains on pairs of chosen and rejected replies. A single loss raises the likelihood of the chosen reply relative to a frozen reference model and lowers the rejected one, with a beta setting limiting drift. It needs no separate reward model and no RL sampling loop, so it is simpler and more stable than PPO-based RLHF. I use it after SFT, evaluate against a held-out test set, and switch to online methods only if the fixed pairs limit quality.\"",
+ "quiz": "What two things does DPO remove compared with PPO-based RLHF?",
+ "papers": [
+  ["Direct Preference Optimization: Your Language Model is Secretly a Reward Model", "https://arxiv.org/abs/2305.18290", "(2023): the DPO paper"],
+  ["Training language models to follow instructions with human feedback", "https://arxiv.org/abs/2203.02155", "(2022): the RLHF recipe DPO simplifies"],
+  ["UltraFeedback: Boosting Language Models with Scaled AI Feedback", "https://arxiv.org/abs/2310.01377", "(2023): a large preference dataset used with preference tuning"]
+ ],
+ "related": ["RLHF", "SFT", "Training data preparation"],
+ "by": ["GRPO", "RLVR"]
+}
